@@ -1325,6 +1325,32 @@ reach you, then one every 2 seconds; more are dropped. One from the pane you're 
 as already read, with no desktop banner. Unlike an agent's, it never goes to your phone. ConEmu's
 progress codes (`\e]9;4;…`) aren't notifications.
 
+#### A long command finished <Badge text="Next release" />
+
+A shell command that ran for 10 seconds or more tells you when it ends, while its pane isn't the
+one you're looking at: **cargo finished** or **cargo failed (exit 101)**, with how long it took and
+where it ran, **Took 4m 5s · web › tab 2** (the space, then the tab's name or number). It names
+the program only, never its arguments, so a token on the command line stays out of the
+notification. It reaches the notification center and, while **Desktop notifications** is on, the
+desktop, and a click goes to the pane. A newer one for the same pane replaces the one before.
+
+It times the command by the marks AIDE's zsh and bash send (see
+[Prompts and command output](#prompts-and-command-output)), so it needs zsh or a newer bash than
+macOS's own, or a shell that sends the marks itself.
+
+Under **Settings › Terminal › Long commands**:
+
+| Setting | Default | What it does |
+|---|---|---|
+| **Notify when a long command finishes** | On | Off, no command's end is a notification. |
+| **Notify after** | 10 s | How long a command must run first: 5 s, 10 s, 30 s, 1 min or 5 min. |
+| **Programs that don't notify** | `vim nvim vi ssh mosh less more man top htop btop tmux aide-mux claude codex` | Programs you leave yourself, by name, separated by spaces. **Reset** sets the default list again. |
+
+They are the terminal server's settings, so every AIDE that uses it shows the same. On Linux they
+are also kept in `config.toml` under `[terminal]` as `notify_command`, `notify_command_after`
+(seconds, 1 to 3600) and `notify_command_exclude` (a list of names; without it the default list
+applies).
+
 #### Notification center
 
 The notification center keeps the notifications your agents raised on
