@@ -1322,8 +1322,10 @@ Programs can raise one too, with the escape codes other terminals use:
 center, on the desktop while **Desktop notifications** is on, and a click goes to the pane. Without
 a title it uses the pane's. A pane keeps only its latest one in the list, and up to three at once
 reach you, then one every 2 seconds; more are dropped. One from the pane you're typing in is kept
-as already read, with no desktop banner. Unlike an agent's, it never goes to your phone. ConEmu's
-progress codes (`\e]9;4;…`) aren't notifications.
+as already read, with no desktop banner. Unlike an agent's, it goes to your phone only while
+**Custom notices** is on <Badge text="Next release" /> (in
+[Settings › Terminal › Agents](#settings--terminal--agents)), and never the one from the pane you're
+typing in. ConEmu's progress codes (`\e]9;4;…`) aren't notifications.
 
 #### A long command finished <Badge text="Next release" />
 
@@ -1332,7 +1334,8 @@ one you're looking at: **cargo finished** or **cargo failed (exit 101)**, with h
 where it ran, **Took 4m 5s · web › tab 2** (the space, then the tab's name or number). It names
 the program only, never its arguments, so a token on the command line stays out of the
 notification. It reaches the notification center and, while **Desktop notifications** is on, the
-desktop, and a click goes to the pane. A newer one for the same pane replaces the one before.
+desktop, and a click goes to the pane. While **Custom notices** is on, it goes to your phone too. A
+newer one for the same pane replaces the one before.
 
 It times the command by the marks AIDE's zsh and bash send (see
 [Prompts and command output](#prompts-and-command-output)), so it needs zsh or a newer bash than
@@ -1391,6 +1394,7 @@ one reaches the server, and the last change wins. **Desktop notifications** is t
 | **Notify when an agent needs you** | On | A notification when an agent asks you something (`notify_blocked`). Desktop and phone only, as above. |
 | **Remind after** | 10 min | **Off**, 5, 10 or 30 min: one more notification that long after an agent started needing you, if you haven't looked at it (`notify_remind`). |
 | **Send to your phone** | On | The same notifications on phones you connect, sealed so only they can read them (`push`). A phone connects by opening this computer's AIDE sessions in the iPhone app with its **Agent notifications** on: see [Agent notifications](#agent-notifications). Until one has, nothing is sent. |
+| **Custom notices** <Badge text="Next release" /> | Off | Your own notifications go to your phone too: those from [`aidectl notify`](/docs/developers/aidectl/#notify), from programs' escape codes and from long commands (`push_custom`). It's dimmed while **Send to your phone** is off. `aidectl notify --push` sends one to your phone even while this is off. |
 | **Set up agent hooks…** | | Below. |
 | **Check setup…** | | [Below](#check-setup). |
 
@@ -1749,7 +1753,10 @@ notifications** (below).
 open that host's AIDE sessions, AIDE asks for permission to notify you and gives the host's AIDE a
 key made for this iPhone. It then sends its agents' notifications through a push relay to Apple's
 push service, sealed with that key: only this iPhone can read the title and text. The relay and
-Apple carry only a placeholder. If the host's AIDE turns notifications down, or is too old for
+Apple carry only a placeholder. <Badge text="Next release" /> When that computer has **Custom
+notices** on, under [Settings › Terminal › Agents](#settings--terminal--agents), its own
+notifications come the same way: those from `aidectl notify`, programs and long commands. If the
+host's AIDE turns notifications down, or is too old for
 them, the section says so, such as **Update AIDE on this host to get notifications.**
 
 Tapping a notification opens the SSH section on that host's AIDE sessions, connects, and shows the
