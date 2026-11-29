@@ -5,7 +5,7 @@ sidebar:
     order: 13
 ---
 
-import { Aside, Steps } from "@astrojs/starlight/components";
+import { Aside, Badge, Steps } from "@astrojs/starlight/components";
 
 Mac과 Linux의 AIDE는 같은 단축키를 써요. Linux에서 <kbd>Ctrl</kbd>을 쓰는 자리에 Mac에서는 <kbd>⌘</kbd>를 써요.
 Mac에서는 모든 단축키가 메뉴 막대에도 있고, 모든 명령은 단축키와 함께 명령 팔레트에 있어요.
@@ -42,6 +42,14 @@ Mac에서는 모든 단축키가 메뉴 막대에도 있고, 모든 명령은 �
 플러그인 탭이 순서대로 이어져요. Linux에서는 <kbd>Alt</kbd><kbd>1</kbd> 스크래치, <kbd>Alt</kbd><kbd>2</kbd> 위키,
 <kbd>Alt</kbd><kbd>3</kbd> 할 일, <kbd>Alt</kbd><kbd>4</kbd> 그래프, <kbd>Alt</kbd><kbd>5</kbd> 터미널,
 <kbd>Alt</kbd><kbd>6</kbd> 피드, <kbd>Alt</kbd><kbd>7</kbd> 캘린더예요. 번호는 [직접 정한](/ko/docs/guides/appearance/#사이드바-순서) 사이드바 순서를 따르고, Linux에서는 <kbd>Alt</kbd><kbd>9</kbd>까지 써요.
+
+### 섹션으로 이동
+
+<Badge text="다음 릴리스" /> 명령 팔레트에 **할 일로 이동**, **터미널로 이동**, **캘린더로 이동**처럼 섹션마다
+이동 명령이 있고, **편집기로 이동**도 있어요. **편집기로 이동**은 스크래치와 위키 중 마지막에 있던 곳으로, 열어
+둔 노트와 함께 돌아가요(리뷰가 보이고 있었으면 리뷰를 닫아요). Mac에서는 **이동** 메뉴에도 있어요(섹션 다음의 **편집기**). 위의 섹션 번호 말고는 따로
+단축키가 없어요. [단축키 바꾸기](#단축키-바꾸기)에서 단축키를 줄 수 있어요(`section/todos`, `section/calendar`,
+`go-to-editor`).
 
 마우스의 뒤로/앞으로 버튼으로도 뒤로, 앞으로 이동해요. <kbd>⌘</kbd>-클릭(Linux에서는 <kbd>Ctrl</kbd>-클릭)이나
 가운데 버튼으로 연 노트는 새 탭에서 열려요.
@@ -418,6 +426,7 @@ Mac에서는 같은 단축키가 앱 설정에 저장돼요. **설정 › 키보
 | `toggle-panel` | 패널 표시 전환 |
 | `toggle-right-panel` | 오른쪽 패널 표시 전환 |
 | `back`, `forward` | 뒤로, 앞으로 |
+| `go-to-editor` | 편집기로 이동(Mac과 Linux) <Badge text="다음 릴리스" /> |
 | `new-tab`, `close-tab`, `close-other-tabs` | 새 탭, 탭 닫기, 다른 탭 닫기 |
 | `next-tab`, `previous-tab` | 다음 탭, 이전 탭 |
 | `settings` | 설정 |

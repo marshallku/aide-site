@@ -989,8 +989,10 @@ To fork the agent in a pane you're looking at, right-click its row in the Agents
 - A web address (`http://` or `https://`) opens in your browser.
 - An AIDE link opens in AIDE: a note (`aide://note/<id>`), the Wiki (`aide://wiki`), or a card
   (`aide://card/<vault>/<card>`), which opens on the Board with its details rather than in its pane.
-  A program can print anything, so other AIDE links do nothing from a terminal, and these only show
-  a place: they never change anything.
+  <Badge text="Next release" /> Also a todo (`aide://todo/…`), an event (`aide://event/…`) and a
+  terminal space or pane (`aide://terminal/<host>/<space>[/<pane>]`, which Linux opens only for its
+  own computer and the iPhone opens as its SSH tab). A program can print anything, so other AIDE
+  links do nothing from a terminal, and these only show a place: they never change anything.
 - A file and line, such as `src/main.rs:10:5` or `/Users/you/app/File.swift:120:15`, as compilers and
   test runners print them. A relative path is read from the pane's folder. A note of the notes
   folder you have open opens in the editor at that line. Any other file opens in a new pane to the

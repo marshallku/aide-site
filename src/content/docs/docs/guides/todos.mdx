@@ -193,6 +193,7 @@ With the agent board on, **Show** picks whose work **Today** and **All** list: *
 With **Everyone**, the list ends with an **Agents** section that has one row per project, like an epic, in the Board's lane order with **No project** last. An agent todo outside a board note (a todo with an `agent` field) counts as one of its project's cards here, and clicking it opens its note at that line. Each row shows the project's name, how many of its cards' agents **need you** in their panes right now, how many are to do, doing, waiting and done this week, and its progress, such as **3/6** (the cards done out of all of them). A card's own steps aren't counted.
 
 - Click the arrow at the start of a row to see its cards under it: each card's title, its column (and what its agent needs from you, when it asks), its agent and its steps done, such as **1/2**. Click a card to open it as its [card link](/docs/guides/terminal/#cards-linked-to-panes) does: its agent's pane when a terminal here shows it, else the card selected on the [Board](#the-board). The steps themselves stay on the card.
+- A card's menu <Badge text="Next release" /> (right-click on the Mac and Linux, touch and hold on the iPhone) has **Open note at line**, **Open pane** when a pane is linked to the card (its agent finished or not), and **Copy link**.
 - Click anywhere else on the row to open the Board's **Cards** showing only that project.
 - On **Today**, the section shows only the projects with work today: a card in **Doing** or **Waiting**, one that needs you or whose agent is working, or one done today, and its arrow shows only those. A project with none of these is left out.
 
@@ -229,6 +230,12 @@ You can also just type a todo into any note.
 Click a todo to open its note at that line. Its menu (right-click on the Mac and Linux, touch and hold on the iPhone; on the iPhone, swipe left for **Done** and right for **Start**) has:
 
 - **Done**, **In progress**, **To do**, **Cancel**, and **Migrated** in the Bullet Journal preset.
+- **Open note at line** <Badge text="Next release" />: its note, with the cursor on the todo.
+- **Copy link** <Badge text="Next release" />: an `aide://todo/…` link to this todo. It names the
+  todo's line and its text, so after lines were added or removed above it, the link still opens
+  the note at the todo, or at the todo with the same text nearest that line. When no todo there has
+  that text (it was deleted or reworded), the note opens at its top. A link to a todo of another
+  vault says so.
 - **Move to today** and **Move to tomorrow**: the todo, its memo and its subtasks move to that day's daily note, and the line where it was becomes `[>]`. An earlier day's group has a **Move to today** button for all of its todos. A todo that moves out of a daily note takes that day along as its created date (` ➕ 2026-10-20`) unless it has one, so its [age](#old-todos) carries over.
 - **Move to a day…**: the same, to a day you pick from today on.
 - **Someday**: adds your someday tag (`#someday`) so the todo waits under **Someday / maybe** at the end of **All**, out of the way. It isn't asked about as an old todo.

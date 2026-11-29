@@ -5,7 +5,7 @@ sidebar:
     order: 13
 ---
 
-import { Aside, Steps } from "@astrojs/starlight/components";
+import { Aside, Badge, Steps } from "@astrojs/starlight/components";
 
 AIDE on the Mac and Linux has the same shortcuts, with <kbd>⌘</kbd> on the Mac where Linux uses
 <kbd>Ctrl</kbd>. On the Mac each one is also in the menu bar, and every command is in the command
@@ -44,6 +44,15 @@ Terminal and the plugins' tabs in their order. On Linux: <kbd>Alt</kbd><kbd>1</k
 <kbd>Alt</kbd><kbd>2</kbd> Wiki, <kbd>Alt</kbd><kbd>3</kbd> Todos, <kbd>Alt</kbd><kbd>4</kbd> Graph,
 <kbd>Alt</kbd><kbd>5</kbd> Terminal, <kbd>Alt</kbd><kbd>6</kbd> Feed, <kbd>Alt</kbd><kbd>7</kbd>
 Calendar. They follow the order you [arrange](/docs/guides/appearance/#sidebar-order) the sidebar in, up to <kbd>Alt</kbd><kbd>9</kbd> on Linux.
+
+### Go to a section
+
+<Badge text="Next release" /> The command palette has **Go to Todos**, **Go to Terminal**, **Go to Calendar** and the same for
+every other section, and **Go to Editor**, which takes you back to Scratch or Wiki, whichever you
+were in last, with the note you had open (it leaves Review if Review was showing). On the Mac they're also in the **Go** menu (**Editor**
+after the sections). They have no shortcut of their own beyond the section numbers above; give one
+a shortcut under [Change your shortcuts](#change-your-shortcuts) (`section/todos`,
+`section/calendar`, `go-to-editor`).
 
 The mouse's back and forward buttons also go back and forward. A note opened with <kbd>⌘</kbd>-click
 (<kbd>Ctrl</kbd>-click on Linux) or the middle button opens in a new tab.
@@ -436,6 +445,7 @@ window has now, with their titles (see [aidectl](/docs/developers/aidectl/#actio
 | `toggle-panel` | Toggle panel |
 | `toggle-right-panel` | Toggle right panel |
 | `back`, `forward` | Back, Forward |
+| `go-to-editor` | Go to Editor (Mac and Linux) <Badge text="Next release" /> |
 | `new-tab`, `close-tab`, `close-other-tabs` | New tab, Close tab, Close other tabs |
 | `next-tab`, `previous-tab` | Next tab, Previous tab |
 | `settings` | Settings |
