@@ -186,6 +186,18 @@ The **Todos** screen shows the number of open todos and switches between **Today
 
 With the [agent board](/docs/guides/agent-board/) on, the switch is **Today**, **Board** and **All**. Your coding agents' work (their cards, the steps under them, and any todo with an `agent` field and what's under it) stays off **Today** and **All**, and out of what the assistant plans with; **All** ends with a line such as **3 agent cards on the Board**, which opens the board showing only the agents' cards.
 
+### Mine and Everyone <Badge text="Next release" />
+
+With the agent board on, **Show** picks whose work **Today** and **All** list: **Mine** (the default) shows only your own todos, as above, and **Everyone** adds your agents' work after them. **Show** is in the preset menu in the Todos header (on Linux, the **Group and order** button next to it). Your choice is remembered on the device.
+
+With **Everyone**, the list ends with an **Agents** section that has one row per project, like an epic, in the Board's lane order with **No project** last. An agent todo outside a board note (a todo with an `agent` field) counts as one of its project's cards here, and clicking it opens its note at that line. Each row shows the project's name, how many of its cards' agents **need you** in their panes right now, how many are to do, doing, waiting and done this week, and its progress, such as **3/6** (the cards done out of all of them). A card's own steps aren't counted.
+
+- Click the arrow at the start of a row to see its cards under it: each card's title, its column (and what its agent needs from you, when it asks), its agent and its steps done, such as **1/2**. Click a card to open it as its [card link](/docs/guides/terminal/#cards-linked-to-panes) does: its agent's pane when a terminal here shows it, else the card selected on the [Board](#the-board). The steps themselves stay on the card.
+- Click anywhere else on the row to open the Board's **Cards** showing only that project.
+- On **Today**, the section shows only the projects with work today: a card in **Doing** or **Waiting**, one that needs you or whose agent is working, or one done today, and its arrow shows only those. A project with none of these is left out.
+
+The **3 agent cards on the Board** line isn't shown while **Everyone** is on, since the section lists them.
+
 A todo counts as today's when it's in today's daily note or its due (or scheduled) date is today.
 
 On the Mac and Linux, the right panel's **Today** view shows the same
