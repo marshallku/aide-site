@@ -274,6 +274,15 @@ board of every agent. The choice is per window and isn't kept. **All** shows:
 - **Idle** with its count and the two idle longest (**Longest: …**), without rows.
 - Your Claude and Codex usage limits at the bottom, as the status bar reads them.
 
+<Badge text="Next release" /> Under those, **This space** and **All spaces** choose whose agents the
+view shows, in both **Focused** and **All**. **This space**, the default, shows only the agents in
+the space you're looking at (in a remote AIDE's tab, that host's space), and under them **Cards**:
+the [cards](#cards-linked-to-panes) its panes work on, each with its steps. A click opens the card on
+the Board. Switch spaces any way you like (the sidebar, a shortcut, the switcher) and the view
+follows at once; an agent you clicked in the space you left gives way to the one in the pane you're
+in. A space without agents says **No agents in this space**, and **Show all** switches to **All
+spaces**. The choice is per window and isn't kept.
+
 #### Notifications in the right panel
 
 The right panel's **Notifications** view is the
@@ -1184,6 +1193,8 @@ it printed, with a small gauge of its context when AIDE knows it.
   two seconds, and **Open pane** to go there (**Can't read this pane** when they don't come). Where the
   pane's terminal server can't send its lines, or the panel has no Agents view, the button is **Open**
   and goes to the pane as a click on the row does. Neither shows while the row says **Not updating**.
+  <Badge text="Next release" /> For an agent in another space, **Open inline** switches the panel to
+  **All spaces** so it shows.
 
 The panel shows a **Tabs** list by default, instead of the Agents list
 above. To get the Agents list back, set **Settings › Terminal › Layout › Left list** to **Agents** (on
@@ -1677,7 +1688,10 @@ The screens follow the Mac's and Linux's terminal:
   and idle; those that need you; this tab's agent with its context and card; then every agent, with
   the actions below), **Notifications** (the host's notification center, from a host on this
   version; tap one to open its pane, or **That terminal has closed** when its pane is
-  gone) and **Today** (today's plan).
+  gone) and **Today** (today's plan). <Badge text="Next release" /> **This space** and **All
+  spaces** at the top of **Agents** work as in the [right panel](#agents-in-the-right-panel) for the
+  session you're in, with its **Cards**; the sheet opens on **This space** each time, so its counts,
+  **Needs you** and its agents are that session's until you pick **All spaces**.
 - The switcher button (⇧⌘O with a keyboard) opens [the switcher](#switch-go-back-mark) as on the Mac:
   **Spaces**, **Agents** and **Tabs** with their counts, the agents in groups.
 
