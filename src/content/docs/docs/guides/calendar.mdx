@@ -5,7 +5,7 @@ sidebar:
     order: 8
 ---
 
-import { Tabs, TabItem } from "@astrojs/starlight/components";
+import { Tabs, TabItem, Badge } from "@astrojs/starlight/components";
 
 The Calendar section shows your events next to your notes and todos, so you can plan a day in one
 place and start a meeting note from an event. The same events appear under **Todos › Today** and
@@ -67,6 +67,29 @@ swipe sideways: with a finger on the iPhone, with two fingers on a Mac or Linux 
 
 When the server's copy hasn't been synced for more than 15 minutes, a warning beside the arrows
 says when it last was, for example **Synced 2 hours ago**.
+
+## Your todos in the calendar <Badge text="Next release" />
+
+Your open [todos](/docs/guides/todos/) that have a date or a time show in every view beside the
+events, each once, with a checkbox in front instead of a calendar's colour:
+
+- A todo with a time block, such as `10:30 - 11:30`, sits on the timeline at those times: on its
+  scheduled day (⏳), else its due day (📅), else the day of the daily note it's in.
+- Any other todo with a date is an all-day entry on its scheduled day, else its due day.
+
+A meeting's action items aren't shown, since they came from the calendar, and neither are todos
+without a date or the work you gave an agent. An overdue todo stays on its own day; it isn't moved
+to today. Click a todo to open its note at that line.
+
+To hide them, open **Calendars** and turn off **Show todos** under **Todos**. It's on until you
+turn it off, and the choice is kept on that device.
+
+The todos don't need a calendar. With none to read (no calendar added yet in a notes folder, a server
+without the calendar plugin, or Calendar access turned off on a Mac or iPhone), the views still show
+your todos, and a line above them says what's missing, with **Add a calendar** where you can add one.
+
+Before the calendar plugin's first sync, the same goes: the todos show under a line saying it hasn't
+synced yet, and **Schedule** lists the days from the one you're on.
 
 ## Choose calendars, colours and reminders
 
