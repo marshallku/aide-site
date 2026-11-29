@@ -81,6 +81,10 @@ A meeting's action items aren't shown, since they came from the calendar, and ne
 without a date or the work you gave an agent. An overdue todo stays on its own day; it isn't moved
 to today. Click a todo to open its note at that line.
 
+**Schedule** keeps going past the synced days when a todo is dated later: it runs to the last such
+todo's day, listing only the days that hold a todo, each marked **Not synced yet**, since events
+there aren't known yet.
+
 To hide them, open **Calendars** and turn off **Show todos** under **Todos**. It's on until you
 turn it off, and the choice is kept on that device.
 
@@ -135,15 +139,53 @@ calendar app may alert for the same events: with both on, you get both.
 
 Clicking a reminder opens the **Calendar**.
 
+## An event at a glance <Badge text="Next release" />
+
+Click an event in any view to see it in a popover beside it. On the iPhone it's a sheet at half
+height that you can drag up to full height. It shows:
+
+- the calendar's colour, the title, when it is, where, and how many are invited;
+- **Join** when the event has a video call link, **Meeting note** and **Record**;
+- under **Meeting notes**, the meeting notes made for this event, each with what this device has of
+  its recording: **Audio on this device**, **Transcript only**, or **Recording** while it records;
+- under **Todos**, the first three open todos in those notes, and **N more in the details** when
+  there are more.
+
+Click a meeting note to open it, or a todo to open its note at that line. If two devices each made
+a meeting note for the event before they synced, both are listed; **Meeting note** opens the first.
+
+**Record** opens the event's meeting note the way **Meeting note** does (making it the first time)
+and starts recording it. Only one meeting records at a time, so **Record** is off while one does.
+If recording can't start, the note is kept and the popover says why.
+
+The button beside the title (**Open details**) opens the event's full details, also with
+<kbd>⌘</kbd><kbd>↩</kbd> on the Mac and <kbd>Ctrl</kbd><kbd>Enter</kbd> on Linux. <kbd>Esc</kbd>
+closes the popover, and <kbd>Tab</kbd> moves through its buttons.
+
 ## An event's details
 
-Click an event to open it. Under its title you see when it is, where, who is attending and which
-calendar it's in, then its description. The toolbar has:
+Click an event to open it (in the next release, choose **Open details** in its popover). Under its
+title you see when it is, where, who is attending and which calendar it's in, then its description.
+The details take the calendar's place; **Back** (or <kbd>Esc</kbd> on Linux) returns to it. On Linux
+that's new in the next release <Badge text="Next release" />; before it, they open in a dialog. The
+toolbar has:
 
 - **Meeting note**: opens the meeting note for this event, and makes it the first time.
 - **Join video call**: when the event has a video call link.
 - **Open in Google Calendar** for a Google event, or **Open link** for a device calendar's event
   when it has a link.
+
+### Everything related <Badge text="Next release" />
+
+Under the header, the details list everything that belongs to the event:
+
+- **Meeting notes**: every meeting note made for it, with its recording as above, and
+  **Transcript** when something was written down, which shows the transcript.
+- **Todos**: every todo in those notes, done ones too (approved action items included), then todos
+  in other notes that link to a meeting note.
+- **Linked from**: the other notes that link to a meeting note, each by the line that does.
+
+Click any of them to open it, at its line for a todo or a linking note.
 
 ### Meeting notes from events
 
