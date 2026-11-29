@@ -274,6 +274,11 @@ board of every agent. The choice is per window and isn't kept. **All** shows:
 - **Idle** with its count and the two idle longest (**Longest: …**), without rows.
 - Your Claude and Codex usage limits at the bottom, as the status bar reads them.
 
+<Badge text="Next release" /> Under the counts, **All** lists the agents by project in place of the
+groups: the [agents by project](#agents-by-project) view, of the agents **This space** or **All
+spaces** chooses. In **This space** it shows only the cards its panes work on. Click in it and
+<kbd>↑</kbd>, <kbd>↓</kbd> and <kbd>Return</kbd> work as there.
+
 <Badge text="Next release" /> Under those, **This space** and **All spaces** choose whose agents the
 view shows, in both **Focused** and **All**. **This space**, the default, shows only the agents in
 the space you're looking at (in a remote AIDE's tab, that host's space), and under them **Cards**:
@@ -1307,6 +1312,30 @@ read the agent and its state.
 
 The [status items](/docs/guides/appearance/#status-items-mac-and-linux) at the bottom of the sidebar
 also count the agents that need you or are done.
+
+#### Agents by project
+
+<Badge text="Next release" /> To see what all your agents are doing at a glance, open **Agents** on
+**Todos › Board** (also on the iPhone), or **All** in the right panel's **Agents**. It shows a section
+per project: an agent counts under its card's project, else its space's
+[project](#spaces-and-projects), else **No project**, which comes last. The projects with an agent
+that needs you come first, then those with a card that needs you. Under each project's name a line sums it up, such as **2 live · 1 needs
+you · 1 doing · 1 done today**. Then each agent:
+
+- the agent and its state, such as **Claude** **Needs you**;
+- where it works (**host › space › tab**) and what it's doing or asks;
+- when it last did something, such as **Active 3m ago**, and what its checkout changed. An agent
+  that has been working for 30 minutes without doing anything shows **Quiet** (**Quiet for 42m**): it
+  may be stuck;
+- the [card](/docs/guides/agent-board/) its pane works on, with the step it's at, such as **Fix login ·
+  2/5 · Run the tests**.
+- **Peek**, where the pane's computer supports it: the pane's last lines under the row, kept up to
+  date while it's on.
+
+After the agents come the project's cards in **Doing** or **Waiting** that no agent works on. Click an
+agent to go to its pane, and a card to open it on the Board. Click in the list, then <kbd>↑</kbd> and
+<kbd>↓</kbd> move between the lines and <kbd>Return</kbd> opens the one you're on (on Linux,
+<kbd>Tab</kbd> moves too). With no agents and no such cards it says **No agents running**.
 
 #### Notifications
 
