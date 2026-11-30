@@ -899,6 +899,7 @@ On a Mac, put `aide-mux` on your `PATH` first (below), or give its whole path:
 | **Folder name** | `{repo}-{branch}` | Under **Worktrees**: the folder a new worktree goes in, beside the repository. See [Worktrees](#worktrees). |
 | **Repository folder** and **Command to run** | None | Under **Worktrees**: a command a repository's new worktrees run in their first pane. |
 | **Keep shells running after AIDE quits** | On | Your shells and the programs in them go on when you quit AIDE or it closes unexpectedly. Off, quitting ends them. See [Shells that outlive AIDE](#shells-that-outlive-aide). |
+| **Paired devices can use the terminal** (Mac) | On | <Badge text="Next release" /> An iPhone paired with this Mac's hosted vault opens your spaces as **AIDE on** this Mac. Off, the terminal closes on every paired device at once. See [AIDE on your paired Mac](#aide-on-your-paired-mac). |
 | **Install aide-mux on PATH** (Mac) | Not installed | Under **From any terminal**: links `~/.local/bin/aide-mux` to AIDE's, for `aide-mux attach` in another terminal or over ssh. See [From any terminal, over ssh](#from-any-terminal-over-ssh). |
 
 Changes reach open tabs at once, except where the table says new tabs. On Linux the same settings
@@ -1676,6 +1677,29 @@ then your saved hosts by group, with a search field.
 
 On an iPad at full width, **SSH** is on the ribbon, where the Mac has the
 terminal.
+
+### AIDE on your paired Mac
+
+<Badge text="Next release" /> If the iPhone is paired with a Mac that hosts your vault (see
+[Let other devices in](/docs/self-hosting/desktop-host/#let-other-devices-in)), the first row of the SSH
+section is **AIDE on** that Mac (**AIDE on Studio**, say), while the Mac shares its terminal (below)
+and you haven't turned SSH off yourself: "The spaces on the computer this iPhone is
+paired with". It opens the Mac's spaces, the same ones its Terminal shows, over the paired connection.
+There is no host to add, no password and no SSH. The screens are the ones in
+[AIDE sessions on a host](#aide-sessions-on-a-host).
+
+- The Mac offers its terminal while its Terminal is on and **Settings › Terminal › Paired devices can use
+  the terminal** is on, which it is by default. That one switch covers every paired device; there is no
+  approval per device.
+- Turning the switch off, turning the Terminal off or quitting AIDE on the Mac closes the terminal on
+  the iPhone at once, and the iPhone says "Studio doesn't share its terminal with this device now."
+  Revoking the device closes it at once too.
+- While the Mac offers it, the SSH section is on even if you never turned it on. Once you turn SSH on
+  or off yourself in **Settings › Core plugins**, your choice stays.
+- The iPhone checks for the offer when it opens and every two minutes.
+- It sends no push notifications.
+- Only the Mac app offers it: a host on Linux, the App Store version of the Mac app and older versions
+  of AIDE show nothing new. Hosts you add yourself work as before.
 
 ### Add a host
 

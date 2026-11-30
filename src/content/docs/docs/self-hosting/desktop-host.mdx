@@ -5,7 +5,7 @@ sidebar:
     order: 1
 ---
 
-import { Aside, Steps } from "@astrojs/starlight/components";
+import { Aside, Badge, Steps } from "@astrojs/starlight/components";
 
 Hosting turns a vault on your Mac or Linux computer into a server of its own. You get what local mode
 leaves out (server plugins, the Feed, AI with your own key, Claude Code and other MCP apps reading your notes through `aidectl mcp`), your notes stay
@@ -146,6 +146,10 @@ off**.
 A device connected over the network can read and change notes and todos, read the Feed, use plugin tabs,
 run AI and Organize, and get its own notifications. It can't pair devices, change settings or AI keys,
 turn plugins on or off, or reach MCP. Those stay with you on the host.
+
+<Badge text="Next release" /> A paired iPhone can also open a Mac host's terminal spaces, while
+**Settings › Terminal › Paired devices can use the terminal** is on. See
+[AIDE on your paired Mac](/docs/guides/terminal/#aide-on-your-paired-mac).
 
 ### Remove a device
 
