@@ -801,6 +801,8 @@ after AIDE quits**. Then:
 - Quitting also ends every space nothing shows, such as one you switched away from (a space open
   in `aide-mux attach` is kept).
   The question before quitting names the programs running there too.
+- <Badge text="Next release" /> If AIDE is force quit or closes unexpectedly, nothing asks and nothing ends: the shells keep
+  running, and the next start shows them as you left them.
 - A server with no window for 24 hours ends its shells and stops.
 
 ### From any terminal, over ssh
