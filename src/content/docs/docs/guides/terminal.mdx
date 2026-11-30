@@ -801,7 +801,7 @@ after AIDE quits**. Then:
 - Quitting also ends every space nothing shows, such as one you switched away from (a space open
   in `aide-mux attach` is kept).
   The question before quitting names the programs running there too.
-- <Badge text="Next release" /> If AIDE is force quit or closes unexpectedly, nothing asks and nothing ends: the shells keep
+- If AIDE is force quit or closes unexpectedly, nothing asks and nothing ends: the shells keep
   running, and the next start shows them as you left them.
 - A server with no window for 24 hours ends its shells and stops.
 
@@ -899,7 +899,7 @@ On a Mac, put `aide-mux` on your `PATH` first (below), or give its whole path:
 | **Folder name** | `{repo}-{branch}` | Under **Worktrees**: the folder a new worktree goes in, beside the repository. See [Worktrees](#worktrees). |
 | **Repository folder** and **Command to run** | None | Under **Worktrees**: a command a repository's new worktrees run in their first pane. |
 | **Keep shells running after AIDE quits** | On | Your shells and the programs in them go on when you quit AIDE or it closes unexpectedly. Off, quitting ends them. See [Shells that outlive AIDE](#shells-that-outlive-aide). |
-| **Paired devices can use the terminal** (Mac) | On | <Badge text="Next release" /> An iPhone paired with this Mac's hosted vault opens your spaces as **AIDE on** this Mac. Off, the terminal closes on every paired device at once. See [AIDE on your paired Mac](#aide-on-your-paired-mac). |
+| **Paired devices can use the terminal** (Mac) | On | An iPhone paired with this Mac's hosted vault opens your spaces as **AIDE on** this Mac. Off, the terminal closes on every paired device at once. See [AIDE on your paired Mac](#aide-on-your-paired-mac). |
 | **Install aide-mux on PATH** (Mac) | Not installed | Under **From any terminal**: links `~/.local/bin/aide-mux` to AIDE's, for `aide-mux attach` in another terminal or over ssh. See [From any terminal, over ssh](#from-any-terminal-over-ssh). |
 
 Changes reach open tabs at once, except where the table says new tabs. On Linux the same settings
@@ -1680,7 +1680,7 @@ terminal.
 
 ### AIDE on your paired Mac
 
-<Badge text="Next release" /> If the iPhone is paired with a Mac that hosts your vault (see
+If the iPhone is paired with a Mac that hosts your vault (see
 [Let other devices in](/docs/self-hosting/desktop-host/#let-other-devices-in)), the first row of the SSH
 section is **AIDE on** that Mac (**AIDE on Studio**, say), while the Mac shares its terminal (below)
 and you haven't turned SSH off yourself: "The spaces on the computer this iPhone is
