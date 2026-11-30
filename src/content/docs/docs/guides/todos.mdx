@@ -54,7 +54,7 @@ The editor highlights these fields as you type. Off the line you're editing, a t
 Off the line you're editing, every field shows as a chip, the way the Todos screen shows it:
 
 - **Due** says Today, Tomorrow, Yesterday, a weekday or the date: red once it's past, orange today, blue later. **Scheduled** and **start** read the same way, in blue.
-- **Priority** <Badge text="Next release" /> shows as its icon alone, the same as on the Todos screen (see [calm todo lines](#calm-todo-lines)). **Repeat** shows its rule; **done**, **cancelled** and **created** show their date.
+- **Priority** shows as its icon alone, the same as on the Todos screen (see [calm todo lines](#calm-todo-lines)). **Repeat** shows its rule; **done**, **cancelled** and **created** show their date.
 - **Project** shows its name. **Source** shows where the link goes (Slack, Gmail, GitHub, or the site's address); click it to open the link, whether or not you're editing.
 - Only a field's first occurrence becomes a chip. A value AIDE can't read, such as `[due:: someday]`, shows as written in the warning colour.
 
@@ -79,9 +79,9 @@ Also read from a todo's text:
 
 Off the line you're editing, a todo reads the same way it will on every screen:
 
-- Its chips come **after the title**, at the end of the line as on the Todos screen and the board, always in the same order: its priority (<Badge text="Next release" />), the time block, due, scheduled, start, estimate, the agent working on it, its progress, its project, where it came from, a meeting it came from and its repeat rule.
+- Its chips come **after the title**, at the end of the line as on the Todos screen and the board, always in the same order: its priority, the time block, due, scheduled, start, estimate, the agent working on it, its progress, its project, where it came from, a meeting it came from and its repeat rule.
 - What doesn't help you decide is hidden: the **created**, **done** and **cancelled** dates (the checkbox already says it's done), who added it (`[by:: …]`), and an agent card's id and last update. Put the cursor on the line to see everything as written.
-- **Priority** <Badge text="Next release" /> is the first chip, an icon alone: a red alert sign for highest, three, two or one bars for high, medium and low, and empty bars for lowest. On the Mac and Linux, hover it to see its name, such as **Priority: High**; a screen reader reads that name everywhere. Normal priority shows nothing, and the checkbox looks the same whatever the priority. You change it on the line, or add it with **+**.
+- **Priority** is the first chip, an icon alone: a red alert sign for highest, three, two or one bars for high, medium and low, and empty bars for lowest. On the Mac and Linux, hover it to see its name, such as **Priority: High**; a screen reader reads that name everywhere. Normal priority shows nothing, and the checkbox looks the same whatever the priority. You change it on the line, or add it with **+**.
 - A todo with subtasks shows its **progress**, such as **2/4**: the subtasks done out of the subtasks directly under it, cancelled ones left out. An [agent card](#agent-cards) shows its agent (**Claude**, **Codex**, **Grok** or **Agent**) too. A card's project isn't shown in that project's own board note.
 - A long todo shows **two lines at most**: its title ends in **…** where its chips still fit, so you always see them. Click **…**, put the cursor on the todo, select across it, or find a word in it, and it shows in full; while reading, click it. Links in it stay links.
 - A todo's [memo](#memos) folds to its first line, smaller and muted, with **+3 lines** (or however many) after it. Put the cursor on the todo or in the memo, or click **+3 lines**, to see it all.
@@ -186,14 +186,14 @@ The **Todos** screen shows the number of open todos and switches between **Today
 
 With the [agent board](/docs/guides/agent-board/) on, the switch is **Today**, **Board** and **All**. Your coding agents' work (their cards, the steps under them, and any todo with an `agent` field and what's under it) stays off **Today** and **All**, and out of what the assistant plans with; **All** ends with a line such as **3 agent cards on the Board**, which opens the board showing only the agents' cards.
 
-### Mine and Everyone <Badge text="Next release" />
+### Mine and Everyone
 
 With the agent board on, **Show** picks whose work **Today** and **All** list: **Mine** (the default) shows only your own todos, as above, and **Everyone** adds your agents' work after them. **Show** is in the preset menu in the Todos header (on Linux, the **Group and order** button next to it). Your choice is remembered on the device.
 
 With **Everyone**, the list ends with an **Agents** section that has one row per project, like an epic, in the Board's lane order with **No project** last. An agent todo outside a board note (a todo with an `agent` field) counts as one of its project's cards here, and clicking it opens its note at that line. Each row shows the project's name, how many of its cards' agents **need you** in their panes right now, how many are to do, doing, waiting and done this week, and its progress, such as **3/6** (the cards done out of all of them). A card's own steps aren't counted.
 
 - Click the arrow at the start of a row to see its cards under it: each card's title, its column (and what its agent needs from you, when it asks), its agent and its steps done, such as **1/2**. Click a card to open it as its [card link](/docs/guides/terminal/#cards-linked-to-panes) does: its agent's pane when a terminal here shows it, else the card selected on the [Board](#the-board). The steps themselves stay on the card.
-- A card's menu <Badge text="Next release" /> (right-click on the Mac and Linux, touch and hold on the iPhone) has **Open note at line**, **Open pane** when a pane is linked to the card (its agent finished or not), and **Copy link**.
+- A card's menu (right-click on the Mac and Linux, touch and hold on the iPhone) has **Open note at line**, **Open pane** when a pane is linked to the card (its agent finished or not), and **Copy link**.
 - Click anywhere else on the row to open the Board's **Cards** showing only that project.
 - On **Today**, the section shows only the projects with work today: a card in **Doing** or **Waiting**, one that needs you or whose agent is working, or one done today, and its arrow shows only those. A project with none of these is left out.
 
@@ -211,11 +211,11 @@ editor, on the Mac, the iPhone and Linux alike:
 
 - Its title shows **two lines at most**, then **…**; the note has it in full.
 - Its [memo](#memos) shows its first line with **+2 lines** (or however many) after it.
-- Its chips come in the editor's order: its priority's icon (<Badge text="Next release" />), the time block (**09:00–09:30**), due, scheduled, start, estimate, the agent
+- Its chips come in the editor's order: its priority's icon, the time block (**09:00–09:30**), due, scheduled, start, estimate, the agent
   working on it, its progress (**1/2**: the subtasks right under it that are done, cancelled ones
   left out), its project, where it came from, a meeting it came from, the people it names and its
   repeat rule. A value AIDE can't read shows as written in the warning colour.
-- **Priority** <Badge text="Next release" /> shows as its icon, as in the editor: highest in red,
+- **Priority** shows as its icon, as in the editor: highest in red,
   the others quiet, normal not at all. The created and completion dates and who added it
   (`[by:: …]`) aren't shown.
 
@@ -230,8 +230,8 @@ You can also just type a todo into any note.
 Click a todo to open its note at that line. Its menu (right-click on the Mac and Linux, touch and hold on the iPhone; on the iPhone, swipe left for **Done** and right for **Start**) has:
 
 - **Done**, **In progress**, **To do**, **Cancel**, and **Migrated** in the Bullet Journal preset.
-- **Open note at line** <Badge text="Next release" />: its note, with the cursor on the todo.
-- **Copy link** <Badge text="Next release" />: an `aide://todo/…` link to this todo. It names the
+- **Open note at line**: its note, with the cursor on the todo.
+- **Copy link**: an `aide://todo/…` link to this todo. It names the
   todo's line and its text, so after lines were added or removed above it, the link still opens
   the note at the todo, or at the todo with the same text nearest that line. When no todo there has
   that text (it was deleted or reworded), the note opens at its top. A link to a todo of another
@@ -258,7 +258,7 @@ A todo's open subtasks ride on it instead of being cards of their own, and a car
 
 Each project is a lane across the columns: projects with an agent card in progress come first, then the others, then **No project**, which starts folded when it holds more than 10. Click a lane's name to fold it. In a column, cards that need you come first, then overdue ones, then by priority, due date and age.
 
-A card shows its title on two lines, then its priority's icon (<Badge text="Next release" />, as on a todo row), its agent (**Claude**, **Codex**, **Grok** or **Agent**) and its progress, such as **2/4**, and one line of what's happening; a card whose agent works in a terminal pane ends with where that pane is (below). While the agent's terminal pane is open in AIDE, the card shows what the pane is doing, the same way everywhere:
+A card shows its title on two lines, then its priority's icon (as on a todo row), its agent (**Claude**, **Codex**, **Grok** or **Agent**) and its progress, such as **2/4**, and one line of what's happening; a card whose agent works in a terminal pane ends with where that pane is (below). While the agent's terminal pane is open in AIDE, the card shows what the pane is doing, the same way everywhere:
 
 - a filled dot and **Working**, with what it's running (**Bash: Run the tests**);
 - a warning sign and **Needs you: Approve** or **Needs you: Answer**, with what it's asking;
@@ -278,7 +278,7 @@ The card's menu and details also have **Give to an agent** for a todo of yours t
 
 **Cards** and **Agents** above the filters switch what the board shows. **Agents** lists every coding agent AIDE's terminals know of, with what each asks, what it's doing or how long it has made no progress, what its checkout changed, its card's steps, **Open pane**, **Open card** and **Peek**: the [agent overview](/docs/guides/terminal/#agent-overview). The project chips keep the agents whose card is in that project. Your choice is remembered on the device. On the iPhone it lists the agents of the computers whose AIDE terminal it's connected to.
 
-<Badge text="Next release" /> **Agents** shows what your agents are doing at a glance, project by project: the [agents by project](/docs/guides/terminal/#agents-by-project) view. The project with an agent that needs you comes first, and **No project** last. The project chips keep only the projects you chose.
+**Agents** shows what your agents are doing at a glance, project by project: the [agents by project](/docs/guides/terminal/#agents-by-project) view. The project with an agent that needs you comes first, and **No project** last. The project chips keep only the projects you chose.
 
 ### Focus timer
 
@@ -343,7 +343,7 @@ Taking an old todo into today is the decision for that day: if it isn't done, it
 
 ### To decide
 
-**All** shows old todos under **To decide**, after today's groups, the oldest first (highest priority first with **Order by › Priority** <Badge text="Next release" />), each with a chip saying how many days old it is. They don't show in the preset's other groups. **Today** says how many wait (**N old todos to decide**). When a vault opens with more than 30 old todos, **All** says so once, with **Tidy up…**; **Not now** hides that for good on this device.
+**All** shows old todos under **To decide**, after today's groups, the oldest first (highest priority first with **Order by › Priority**), each with a chip saying how many days old it is. They don't show in the preset's other groups. **Today** says how many wait (**N old todos to decide**). When a vault opens with more than 30 old todos, **All** says so once, with **Tidy up…**; **Not now** hides that for good on this device.
 
 ### Tidy up
 
@@ -373,7 +373,7 @@ The preset menu in the Todos header, or **View** in **Settings › Todos**, pick
 
 In Eisenhower, a todo is important when its priority is high or highest, and urgent when it's due or scheduled within two days. The [Eisenhower plugin](/docs/plugins/eisenhower/) draws the same four quadrants as a matrix tab.
 
-### Group and order by priority <Badge text="Next release" />
+### Group and order by priority
 
 The same menu also has **Group by** and **Order by** (on Linux, the **Group and order** button next to it). Each is remembered on the device, so your phone and your computer can show **All** differently.
 

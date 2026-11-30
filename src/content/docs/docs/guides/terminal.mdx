@@ -274,12 +274,12 @@ board of every agent. The choice is per window and isn't kept. **All** shows:
 - **Idle** with its count and the two idle longest (**Longest: …**), without rows.
 - Your Claude and Codex usage limits at the bottom, as the status bar reads them.
 
-<Badge text="Next release" /> Under the counts, **All** lists the agents by project in place of the
+Under the counts, **All** lists the agents by project in place of the
 groups: the [agents by project](#agents-by-project) view, of the agents **This space** or **All
 spaces** chooses. In **This space** it shows only the cards its panes work on. Click in it and
 <kbd>↑</kbd>, <kbd>↓</kbd> and <kbd>Return</kbd> work as there.
 
-<Badge text="Next release" /> Under those, **This space** and **All spaces** choose whose agents the
+Under those, **This space** and **All spaces** choose whose agents the
 view shows, in both **Focused** and **All**. **This space**, the default, shows only the agents in
 the space you're looking at (in a remote AIDE's tab, that host's space), and under them **Cards**:
 the [cards](#cards-linked-to-panes) its panes work on, each with its steps. A click opens the card on
@@ -520,7 +520,7 @@ window shows one space at a time and switches between them; the shells of the ot
 - Your vault's own tabs are its first space, named after the vault.
 - **Spaces** at the top of the section's panel lists them, each with its git branch and how many
   tabs it has. Click one to show it.
-- <Badge text="Next release" /> **Spaces** and the list under it scroll on their own, and their
+- **Spaces** and the list under it scroll on their own, and their
   titles stay in place. With many spaces, **Spaces** takes up to half the panel. Drag the line
   between them to give either more room; AIDE remembers the height. Double-click the line to go
   back to the default.
@@ -993,7 +993,7 @@ To fork the agent in a pane you're looking at, right-click its row in the Agents
 - A web address (`http://` or `https://`) opens in your browser.
 - An AIDE link opens in AIDE: a note (`aide://note/<id>`), the Wiki (`aide://wiki`), or a card
   (`aide://card/<vault>/<card>`), which opens on the Board with its details rather than in its pane.
-  <Badge text="Next release" /> Also a todo (`aide://todo/…`), an event (`aide://event/…`) and a
+  Also a todo (`aide://todo/…`), an event (`aide://event/…`) and a
   terminal space or pane (`aide://terminal/<host>/<space>[/<pane>]`, which Linux opens only for its
   own computer and the iPhone opens as its SSH tab). A program can print anything, so other AIDE
   links do nothing from a terminal, and these only show a place: they never change anything.
@@ -1204,7 +1204,7 @@ it printed, with a small gauge of its context when AIDE knows it.
   two seconds, and **Open pane** to go there (**Can't read this pane** when they don't come). Where the
   pane's terminal server can't send its lines, or the panel has no Agents view, the button is **Open**
   and goes to the pane as a click on the row does. Neither shows while the row says **Not updating**.
-  <Badge text="Next release" /> For an agent in another space, **Open inline** switches the panel to
+  For an agent in another space, **Open inline** switches the panel to
   **All spaces** so it shows.
 
 The panel shows a **Tabs** list by default, instead of the Agents list
@@ -1321,7 +1321,7 @@ also count the agents that need you or are done.
 
 #### Agents by project
 
-<Badge text="Next release" /> To see what all your agents are doing at a glance, open **Agents** on
+To see what all your agents are doing at a glance, open **Agents** on
 **Todos › Board** (also on the iPhone), or **All** in the right panel's **Agents**. It shows a section
 per project: an agent counts under its card's project, else its space's
 [project](#spaces-and-projects), else **No project**, which comes last. The projects with an agent
@@ -1369,11 +1369,11 @@ center, on the desktop while **Desktop notifications** is on, and a click goes t
 a title it uses the pane's. A pane keeps only its latest one in the list, and up to three at once
 reach you, then one every 2 seconds; more are dropped. One from the pane you're typing in is kept
 as already read, with no desktop banner. Unlike an agent's, it goes to your phone only while
-**Custom notices** is on <Badge text="Next release" /> (in
+**Custom notices** is on (in
 [Settings › Terminal › Agents](#settings--terminal--agents)), and never the one from the pane you're
 typing in. ConEmu's progress codes (`\e]9;4;…`) aren't notifications.
 
-#### A long command finished <Badge text="Next release" />
+#### A long command finished
 
 A shell command that ran for 10 seconds or more tells you when it ends, while its pane isn't the
 one you're looking at: **cargo finished** or **cargo failed (exit 101)**, with how long it took and
@@ -1440,7 +1440,7 @@ one reaches the server, and the last change wins. **Desktop notifications** is t
 | **Notify when an agent needs you** | On | A notification when an agent asks you something (`notify_blocked`). Desktop and phone only, as above. |
 | **Remind after** | 10 min | **Off**, 5, 10 or 30 min: one more notification that long after an agent started needing you, if you haven't looked at it (`notify_remind`). |
 | **Send to your phone** | On | The same notifications on phones you connect, sealed so only they can read them (`push`). A phone connects by opening this computer's AIDE sessions in the iPhone app with its **Agent notifications** on: see [Agent notifications](#agent-notifications). Until one has, nothing is sent. |
-| **Custom notices** <Badge text="Next release" /> | Off | Your own notifications go to your phone too: those from [`aidectl notify`](/docs/developers/aidectl/#notify), from programs' escape codes and from long commands (`push_custom`). It's dimmed while **Send to your phone** is off. `aidectl notify --push` sends one to your phone even while this is off. |
+| **Custom notices** | Off | Your own notifications go to your phone too: those from [`aidectl notify`](/docs/developers/aidectl/#notify), from programs' escape codes and from long commands (`push_custom`). It's dimmed while **Send to your phone** is off. `aidectl notify --push` sends one to your phone even while this is off. |
 | **Set up agent hooks…** | | Below. |
 | **Check setup…** | | [Below](#check-setup). |
 
@@ -1469,7 +1469,7 @@ where it links to when it's a symlink, and the lines that change. Nothing is wri
 
 Claude Code started in an AIDE pane already gets the `Stop` and `Notification` hooks for that session, with nothing written to your files, while **Give agents AIDE's context** is on. Setting up hooks still adds Claude Code's `statusLine`, which reports how full its context is.
 
-<Badge text="Next release" /> Those sessions get two more:
+Those sessions get two more:
 
 - Claude Code also tells AIDE when its conversation ends (`/exit`, `/clear`): the pane's agent is
   **Idle** at once, with no notification.
@@ -1572,7 +1572,7 @@ agent you start anywhere else runs as it always does.
 - **Codex** gets a few lines of instructions after any of your own `developer_instructions` (from
   the command line, the profile you chose or `config.toml`), pointing it at `aidectl guide board`
   for the details. Your `AGENTS.md` files are read as usual. A project whose own
-  `.codex/config.toml` sets `developer_instructions` is left as it is. <Badge text="Next release" />
+  `.codex/config.toml` sets `developer_instructions` is left as it is.
   It also gets AIDE's `notify` program, which runs yours after it, unless you chose another one
   for that run ([Set up agent hooks…](#set-up-agent-hooks)).
 - Only the commands that start a session get it: `claude` and `codex`, `codex exec`, `codex resume`
@@ -1723,7 +1723,7 @@ The screens follow the Mac's and Linux's terminal:
   and idle; those that need you; this tab's agent with its context and card; then every agent, with
   the actions below), **Notifications** (the host's notification center, from a host on this
   version; tap one to open its pane, or **That terminal has closed** when its pane is
-  gone) and **Today** (today's plan). <Badge text="Next release" /> **This space** and **All
+  gone) and **Today** (today's plan). **This space** and **All
   spaces** at the top of **Agents** work as in the [right panel](#agents-in-the-right-panel) for the
   session you're in, with its **Cards**; the sheet opens on **This space** each time, so its counts,
   **Needs you** and its agents are that session's until you pick **All spaces**.
@@ -1802,7 +1802,7 @@ notifications** (below).
 open that host's AIDE sessions, AIDE asks for permission to notify you and gives the host's AIDE a
 key made for this iPhone. It then sends its agents' notifications through a push relay to Apple's
 push service, sealed with that key: only this iPhone can read the title and text. The relay and
-Apple carry only a placeholder. <Badge text="Next release" /> When that computer has **Custom
+Apple carry only a placeholder. When that computer has **Custom
 notices** on, under [Settings › Terminal › Agents](#settings--terminal--agents), its own
 notifications come the same way: those from `aidectl notify`, programs and long commands. If the
 host's AIDE turns notifications down, or is too old for
