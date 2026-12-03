@@ -209,12 +209,15 @@ while it shows, so a todo you write in a note appears there shortly.
 Each row reads like a [calm todo line](#calm-todo-lines) in the
 editor, on the Mac, the iPhone and Linux alike:
 
-- Its title shows **two lines at most**, then **…**; the note has it in full.
+- Its title shows as a short **lead** in bold and a muted **detail** line under it <Badge text="Next release" />. The lead is the title up to its first " — ", " – ", ": ", " (" or "; ", that has at least 3 characters before it, when those are no more than 40 (a link counts as its text, and a break inside code or a link doesn't count); a title without such a break is all lead. Tags and `@people` leave both lines, since they show as chips. This only changes how the row reads: the note keeps the todo as you wrote it, and opening the note shows it in full. On the iPhone and an iPad in a narrow window the lead takes up to two lines, and a detail cut short ends in **›**: tap it to read the whole detail, and again to fold it.
 - Its [memo](#memos) shows its first line with **+2 lines** (or however many) after it.
 - Its chips come in the editor's order: its priority's icon, the time block (**09:00–09:30**), due, scheduled, start, estimate, the agent
   working on it, its progress (**1/2**: the subtasks right under it that are done, cancelled ones
   left out), its project, where it came from, a meeting it came from, the people it names and its
-  repeat rule. A value AIDE can't read shows as written in the warning colour.
+  repeat rule, then its tags (**#ux**) and how many links it holds (**2 links** <Badge text="Next release" />). A value AIDE can't read shows as written in the warning colour.
+- On the Mac, Linux and an iPad at full width, the chips and the note's name sit in a column of their own at the row's right edge, so leads line up <Badge text="Next release" />. What doesn't fit folds under a **+n** chip; hover it to see the rest. Clicking the column opens the todo as the rest of the row does. On the iPhone and an iPad in a narrow window the chips get a line of their own.
+- A due date that has passed says how late it is, such as **3d late**, or **2w late** from two weeks on. One later this week shows its weekday, such as **Fri**. <Badge text="Next release" />
+- Todos in progress come first in their group, with a half-filled checkbox, except in time blocking's timed blocks (they stay in time order) and **To decide** <Badge text="Next release" />.
 - **Priority** shows as its icon, as in the editor: highest in red,
   the others quiet, normal not at all. The created and completion dates and who added it
   (`[by:: …]`) aren't shown.
@@ -320,6 +323,8 @@ A todo whose title runs past 80 characters, or holds two or more links, gets a s
 The suggestion waits under the todo like any proposal: the old title struck through, over **Shorten · ** and the new title, with why. Nothing changes until you take it (**✓**); **✕** drops it. The ✨ button hides while a suggestion waits.
 
 Taking it keeps everything else on the line where it was: the checkbox, the time block, tags, people and every field (dates, priority, estimate, links in `[source:: …]`). Only the words of the title change. The old title isn't lost: it becomes the first line of the todo's [memo](#memos), above whatever the memo already said. **Undo** on the taken card puts the line back and takes that memo line out again.
+
+Rows already show a long todo's [lead and detail](#the-todos-screen) without changing it; ✨ is how you rewrite the todo itself.
 
 The new title can't hold links, tags, `@people`, fields, dates, times or the field emoji, so it can't change anything else about the todo. A suggestion that would is asked for once more, then dropped with a note saying why.
 
