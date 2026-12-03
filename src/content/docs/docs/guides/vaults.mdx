@@ -5,7 +5,7 @@ sidebar:
     order: 3
 ---
 
-import { Aside, Badge, Steps } from "@astrojs/starlight/components";
+import { Aside, Steps } from "@astrojs/starlight/components";
 
 A vault is a folder of Markdown files. AIDE reads and writes the files themselves, so the same folder opens in Obsidian, a text editor, git or a sync tool, and nothing about your notes is locked inside AIDE.
 
@@ -69,14 +69,14 @@ A device keeps a list of the vaults it knows. The list is a setting of that devi
 - **New vault…** makes an empty vault in a new folder named after it, then switches to it. A name is at most 64 characters and can't start with `.` or hold `/`, `\` or `:`.
 - **Open folder…** adds a folder you pick and switches to it. Adding a folder that's already listed updates its row.
 - **Switch to** a vault opens it. The open note's unsaved text is kept in a draft for that vault and comes back when you return. Switching is refused while notes are being moved to or from a server ("Finish or cancel moving your notes first").
-- <Badge text="Next release" /> **Connect to a server or host…** asks for a server's address and pairing code, or a host's pairing link, as the first screen does, then uses the notes there. The vault that was open stays listed so you can switch back to it; nothing is moved. It's refused while notes are being moved, and on a computer that hosts its notes until you stop hosting. A pairing link you open while notes are open fills it in.
+- **Connect to a server or host…** asks for a server's address and pairing code, or a host's pairing link, as the first screen does, then uses the notes there. The vault that was open stays listed so you can switch back to it; nothing is moved. It's refused while notes are being moved, and on a computer that hosts its notes until you stop hosting. A pairing link you open while notes are open fills it in.
 - **Rename…** changes the name shown in the list, never the folder.
 - **Choose again…** appears when a folder you chose has moved or its disk isn't plugged in. Pick it again; it must be the same vault, or a folder with no vault yet.
 - **Remove from list** takes a vault off the list. Its files stay where they are. The open vault can't be removed.
 
 AIDE never creates a missing vault folder when you switch: a moved folder or an unplugged disk shows "Can't open" and the reason, rather than an empty vault.
 
-On the Mac and Linux, the footer under Scratch and the Wiki shows the open vault; its menu lists the others, **New vault…**, **Open folder…**, **Connect to a server or host…** (<Badge text="Next release" />) and **Manage vaults…**. On the iPhone the same menu is in Scratch's toolbar. A server you're signed in to is listed after the vaults, and switching to a vault keeps you signed in so you can switch back.
+On the Mac and Linux, the footer under Scratch and the Wiki shows the open vault; its menu lists the others, **New vault…**, **Open folder…**, **Connect to a server or host…** and **Manage vaults…**. On the iPhone the same menu is in Scratch's toolbar. A server you're signed in to is listed after the vaults, and switching to a vault keeps you signed in so you can switch back.
 
 ## Leave out of notes
 

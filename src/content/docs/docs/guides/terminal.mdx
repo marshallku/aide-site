@@ -5,7 +5,7 @@ sidebar:
     order: 14
 ---
 
-import { Aside, Badge } from "@astrojs/starlight/components";
+import { Aside } from "@astrojs/starlight/components";
 
 On the Mac and Linux, AIDE has a terminal of its own, so you can keep a shell next to your notes. On
 the iPhone, which has no local shell, the SSH section opens terminals to your servers instead.
@@ -364,7 +364,7 @@ seconds), and last the gauges, which become one icon that lists every limit when
 A tab whose agent reports how much of its context window it has used has a thin line under its label,
 as long as that share: green, orange from 80%.
 
-<Badge text="Next release" /> Claude Code names its context window only in its status line, so a Claude Code started in an AIDE
+Claude Code names its context window only in its status line, so a Claude Code started in an AIDE
 tab runs with AIDE's report added to its status line, a 1M window included. Your own status line
 still shows as before, and your settings files aren't changed. A Claude Code that AIDE can't add
 the report to, such as one started outside AIDE without
@@ -752,8 +752,7 @@ left it, still running, with its screen and scrollback.
   **System Settings › General › Login Items**). On Linux it's installed beside the app and runs as
   the `aide-mux.service` systemd user service when your session has a user manager; otherwise AIDE
   starts it on its own.
-- Each vault has its own set of tabs on the server. Two windows of the same vault (on Linux:
-  <Badge text="Next release" />) show the same
+- Each vault has its own set of tabs on the server. Two windows of the same vault show the same
   tabs, each window can show a space of its own, and closing a window that isn't the last ends no
   shell. An agent's notification opens its pane in the window showing it.
 - The first time you quit with shells open, AIDE says once that **Your shells keep running**, and
@@ -894,7 +893,7 @@ On a Mac, put `aide-mux` on your `PATH` first (below), or give its whole path:
 | **Font thickening** (Mac) | **Off** | **On**, **Off**, or **On non-Retina displays**: draws text a little heavier. |
 | **Color blending** (Mac) | **Native** | **Native** or **Linear**. Linear applies only when drawing with the GPU, and not over a wallpaper. |
 | **Kitty keyboard protocol** | On | Programs that ask for it get every key with its modifiers. Applies to new tabs. |
-| **Option+digit switches tabs** (Mac), **Alt+digit switches tabs** (Linux,) | On | <kbd>⌥</kbd><kbd>1</kbd>–<kbd>9</kbd> on the Mac, <kbd>Alt</kbd><kbd>1</kbd>–<kbd>9</kbd> on Linux, show a tab by its number. Off, the program in the terminal gets them (readline, Emacs, weechat). |
+| **Option+digit switches tabs** (Mac), **Alt+digit switches tabs** (Linux) | On | <kbd>⌥</kbd><kbd>1</kbd>–<kbd>9</kbd> on the Mac, <kbd>Alt</kbd><kbd>1</kbd>–<kbd>9</kbd> on Linux, show a tab by its number. Off, the program in the terminal gets them (readline, Emacs, weechat). |
 | **Images** | On | Programs can draw pictures with kitty graphics. On Linux, sixel too where the system's VTE has it, and pictures more than 200 lines up in the scrollback aren't drawn. Applies to new tabs. |
 | **Reopen tabs at launch** | On | After your computer restarts, your tabs, splits and folders come back. See [Tabs after a restart](#tabs-after-a-restart). |
 | **Bring back agents in their conversation** | On | Claude Code and Codex start again where they were. Off, their panes come back as shells. |
@@ -903,7 +902,7 @@ On a Mac, put `aide-mux` on your `PATH` first (below), or give its whole path:
 | **Folder name** | `{repo}-{branch}` | Under **Worktrees**: the folder a new worktree goes in, beside the repository. See [Worktrees](#worktrees). |
 | **Repository folder** and **Command to run** | None | Under **Worktrees**: a command a repository's new worktrees run in their first pane. |
 | **Keep shells running after AIDE quits** | On | Your shells and the programs in them go on when you quit AIDE or it closes unexpectedly. Off, quitting ends them. See [Shells that outlive AIDE](#shells-that-outlive-aide). |
-| **Paired devices can use the terminal** (Mac; Linux <Badge text="Next release" />) | On | An iPhone paired with this computer's hosted vault opens your spaces as **AIDE on** this computer. Off, the terminal closes on every paired device at once. See [AIDE on your paired computer](#aide-on-your-paired-computer). |
+| **Paired devices can use the terminal** (Mac; Linux) | On | An iPhone paired with this computer's hosted vault opens your spaces as **AIDE on** this computer. Off, the terminal closes on every paired device at once. See [AIDE on your paired computer](#aide-on-your-paired-computer). |
 | **Install aide-mux on PATH** (Mac) | Not installed | Under **From any terminal**: links `~/.local/bin/aide-mux` to AIDE's, for `aide-mux attach` in another terminal or over ssh. See [From any terminal, over ssh](#from-any-terminal-over-ssh). |
 
 Changes reach open tabs at once, except where the table says new tabs. On Linux the same settings
@@ -1051,11 +1050,11 @@ On the Mac and Linux, dropping files on a tab pastes their paths, quoted for the
 Code attaches a dropped picture. A dropped image from another app is saved first and its path
 pasted; a dropped link is pasted as text.
 
-<Badge text="Next release" /> On the Mac, a screenshot's thumbnail, a photo from Photos or a picture
+On the Mac, a screenshot's thumbnail, a photo from Photos or a picture
 from a browser is written to a file of AIDE's own before its path is pasted, so the file is still
 there when Claude Code reads it.
 
-<Badge text="Next release" /> When the tab's terminal is on another computer (a space over ssh, or a window on a vault another
+When the tab's terminal is on another computer (a space over ssh, or a window on a vault another
 computer hosts), the files are sent to that computer first and the paths there are pasted, so its
 programs can open them. A file can be up to 64 MB. If that computer's AIDE is too old to take
 files, nothing is pasted and AIDE says so, naming it: **Update AIDE on studio to drop files
@@ -1083,7 +1082,7 @@ prefix, <kbd>Ctrl</kbd><kbd>B</kbd> reaches it every time.
 A comux in a pane can still bring its pane forward when you click one of
 its notifications, through the terminal socket above.
 
-### A hosted vault's terminal <Badge text="Next release" />
+### A hosted vault's terminal
 
 When this window shows a vault another computer hosts (you connected to it with
 **Connect to a server or host…**; see [Host on your desktop](/docs/self-hosting/desktop-host/)), its Terminal shows that computer's terminal,
@@ -1107,9 +1106,9 @@ shows this computer's own terminal. There is no host to add, no password and no 
   this computer's terminal instead, and it tries again by itself every so often.
 - The host shares its terminal while its Terminal is on and its **Settings › Terminal › Paired
   devices can use the terminal** is on. See [AIDE on your paired computer](#aide-on-your-paired-computer).
-- This computer's own terminal is still there: open it in a [terminal window](#a-terminal-window-).
+- This computer's own terminal is still there: open it in a [terminal window](#a-terminal-window).
 
-### A terminal window <Badge text="Next release" />
+### A terminal window
 
 A window's Terminal follows its vault. To have another terminal beside it, whatever the vault,
 open a terminal window: **File › New Terminal Window** (<kbd>⌥</kbd><kbd>⇧</kbd><kbd>⌘</kbd><kbd>N</kbd>)
@@ -1124,7 +1123,7 @@ with only a terminal, and it first asks **Open a terminal on**:
   running.
 - **The vault's host** (when the window in front shows a vault another computer hosts, **Hosts this
   vault** under its name) opens that host's terminal, as [a hosted vault's
-  terminal](#a-hosted-vaults-terminal-) does, until you sign out or open another vault: then the window goes back to its list.
+  terminal](#a-hosted-vaults-terminal) does, until you sign out or open another vault: then the window goes back to its list.
 - Each host in your `~/.ssh/config` or open with Open remote AIDE… (**Over SSH**), or any other you type under **Host** and
   **Connect**, opens that computer's AIDE terminal over SSH, at the space someone used there last.
   It needs AIDE installed and opened once on that computer, as [Open remote AIDE…](#open-remote-aide)
@@ -1767,7 +1766,7 @@ connection. There is no host to add, no password and no SSH. The screens are the
   on or off yourself in **Settings › Core plugins**, your choice stays.
 - The iPhone checks for the offer when it opens and every two minutes.
 - It sends no push notifications.
-- <Badge text="Next release" /> A Linux host offers it too, on by default even if you paired devices
+- A Linux host offers it too, on by default even if you paired devices
   before. The first time you open the hosted vault after updating, AIDE says "Paired devices can now
   use this computer's terminal", with **Settings** to turn it off.
 - The App Store version of the Mac app and older versions of AIDE show nothing new. Hosts you add
@@ -1797,10 +1796,10 @@ list has an **AIDE** button beside it. It opens that computer's AIDE terminal se
 same ones its own Terminal shows, over the same sign-in, known hosts and keychain as a shell.
 Touching and holding the row offers **Open AIDE** too.
 
-1. Tap **AIDE**. <Badge text="Next release" /> The iPhone opens the tab you were in last on that
+1. Tap **AIDE**. The iPhone opens the tab you were in last on that
    host, from this iPhone or from another computer, full screen. With none yet, it opens the host's
    own session.
-2. <Badge text="Next release" /> For another space or tab, tap the sidebar button at the top left
+2. For another space or tab, tap the sidebar button at the top left
    (**Spaces and agents**), or swipe in from the left edge. The drawer lists the host's spaces with their tabs under
    them; tap a tab to go there. **Agents**, **Notifications** and **Today** are next to
    **Spaces**, and **Leave** goes back to your hosts. Swipe the drawer away or tap beside it to
@@ -1821,7 +1820,7 @@ The screens follow the Mac's and Linux's terminal:
 - In a session a short bar under the terminal takes the place of the tabs across the top: each
   tab's number and its agent's mark, with a thin line as long as the share of the context used
   (green, orange from 80%), a bell with how many agents and notifications want you, and the clock.
-  <Badge text="Next release" /> On an iPhone each tab also shows its title and is only as wide as
+  On an iPhone each tab also shows its title and is only as wide as
   it needs; when they don't all fit, scroll the tabs sideways. On an iPad the bar shows **+N** for
   the tabs that don't fit, and swiping it sideways goes to the next or previous tab. Switching tabs
   keeps the keyboard up. The title names the space, the tab and the card the tab works on.

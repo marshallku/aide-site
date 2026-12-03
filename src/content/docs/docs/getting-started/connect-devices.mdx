@@ -5,7 +5,7 @@ sidebar:
     order: 4
 ---
 
-import { Aside, Badge, Steps, Tabs, TabItem } from "@astrojs/starlight/components";
+import { Aside, Steps, Tabs, TabItem } from "@astrojs/starlight/components";
 
 Once one computer hosts your vault, or you run your own server, every other device you use pairs with
 it and works on the same notes. Pairing is a one-time step per device; afterwards the device connects
@@ -39,7 +39,7 @@ Linux, the **Host** group).
    devices in**. The host restarts and the page opens again.
 2. The page shows the pairing link as a QR code. On the iPhone, point the Camera at it and open the
    link in AIDE. If notes are already open on the iPhone, the link opens **Connect to a server or
-   host…** with the link filled in <Badge text="Next release" />. Notes kept on the iPhone stay where they are, and the vault menu
+   host…** with the link filled in. Notes kept on the iPhone stay where they are, and the vault menu
    or **Settings › Vaults** switches back to them; a server or host the iPhone was connected to is
    replaced, so pair with it again to go back.
 3. Choose **Connect to the host** on the iPhone, compare the key fingerprints, and choose **Approve** on
@@ -76,7 +76,7 @@ the page says so and there's nothing to pick.
 2. On the other device, paste the link into **Pairing link** under **Connect to a host**, then choose
    **Connect to the host**. The field is on AIDE's **Get started** screen, or, when the device
    already has notes open, under **Connect to a server or host…** in the vault menu or **Settings ›
-   Vaults** <Badge text="Next release" />. Opening the link instead fills the field.
+   Vaults**. Opening the link instead fills the field.
 3. The device shows its name and its key's fingerprint, and the host lists it under **Asking to
    pair** with a fingerprint too. Check that they match.
 4. Choose **Approve** on the host ("Approved: it's connecting"), or **Deny**.
@@ -115,7 +115,7 @@ a server on your own computer must be HTTPS.
       **Pair another device**.
 2. On the new device, in **Get started › Your AIDE server** (on Linux, **Connect to a server**), or
    under **Connect to a server or host…** in the vault menu or **Settings › Vaults** when it already
-   has notes open <Badge text="Next release" />, enter the **Server** address, such as `https://aide.my-tailnet.ts.net`, and the **Pairing code**.
+   has notes open, enter the **Server** address, such as `https://aide.my-tailnet.ts.net`, and the **Pairing code**.
 3. Choose **Connect**.
 
 </Steps>
