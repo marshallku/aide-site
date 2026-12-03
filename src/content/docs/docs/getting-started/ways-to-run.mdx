@@ -5,7 +5,7 @@ sidebar:
     order: 3
 ---
 
-import { Aside, Steps } from "@astrojs/starlight/components";
+import { Aside, Badge, Steps } from "@astrojs/starlight/components";
 
 AIDE runs in one of three ways, and you can change your mind later without losing notes. In every
 case your notes are Markdown files in a folder; what changes is whether AIDE's server runs beside
@@ -135,6 +135,20 @@ Connected to a server, **Settings › Notes › Keep notes on this device only**
 **Settings › General › Keep notes on this device only…**) copies every note from the server into AIDE's own folder, or into
 an empty folder you choose. A folder you choose can then be opened by other apps too, such as
 Obsidian.
+
+### Connect to a server or host later <Badge text="Next release" />
+
+Started with notes on this device and want a server or a hosting computer after all? Choose
+**Connect to a server or host…** in the vault menu at the bottom of the desktop's panel (on an
+iPhone, in Scratch's toolbar menu) or in **Settings › Vaults**. It asks for the same things
+**Get started** does: the server's address and a pairing code, or the host's pairing link. Once
+connected, this device uses the notes there. The notes you had stay where they are and stay listed,
+so you can switch back to them from the same menu. This connects; it doesn't move your notes. To take
+them along, use **Move notes to a server** instead.
+
+Opening a pairing link (from **Add your phone** or `aide pair`) while notes are open fills these
+fields in; nothing connects until you choose **Connect**. A computer that hosts its notes has to stop
+hosting first.
 
 ### Several vaults
 

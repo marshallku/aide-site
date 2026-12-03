@@ -364,10 +364,12 @@ seconds), and last the gauges, which become one icon that lists every limit when
 A tab whose agent reports how much of its context window it has used has a thin line under its label,
 as long as that share: green, orange from 80%.
 
-Claude Code names its context window only in its status line. Unless
-[`aidectl agent install-hooks`](/docs/developers/aidectl/#agent) put AIDE's report in yours, AIDE
-measures a Claude Code's context against 200k tokens, or 1M once it has used more than that, and
-marks its share with `~`, such as `~62%`; another agent whose window isn't known shows its tokens,
+<Badge text="Next release" /> Claude Code names its context window only in its status line, so a Claude Code started in an AIDE
+tab runs with AIDE's report added to its status line, a 1M window included. Your own status line
+still shows as before, and your settings files aren't changed. A Claude Code that AIDE can't add
+the report to, such as one started outside AIDE without
+[`aidectl agent install-hooks`](/docs/developers/aidectl/#agent), is measured against 200k tokens,
+or 1M once it has used more than that, and its share is marked with `~`, such as `~62%`; another agent whose window isn't known shows its tokens,
 such as `131k`. A one-line row in the left list shows how full its context is whenever that's
 known.
 
@@ -750,8 +752,10 @@ left it, still running, with its screen and scrollback.
   **System Settings › General › Login Items**). On Linux it's installed beside the app and runs as
   the `aide-mux.service` systemd user service when your session has a user manager; otherwise AIDE
   starts it on its own.
-- Each vault has its own set of tabs on the server. On the Mac, two windows of the same vault show
-  the same tabs.
+- Each vault has its own set of tabs on the server. Two windows of the same vault (on Linux:
+  <Badge text="Next release" />) show the same
+  tabs, each window can show a space of its own, and closing a window that isn't the last ends no
+  shell. An agent's notification opens its pane in the window showing it.
 - The first time you quit with shells open, AIDE says once that **Your shells keep running**, and
   where to turn that off.
 - On the Mac, while AIDE reaches the server, the Terminal section says **Starting the terminal…**.
@@ -899,7 +903,7 @@ On a Mac, put `aide-mux` on your `PATH` first (below), or give its whole path:
 | **Folder name** | `{repo}-{branch}` | Under **Worktrees**: the folder a new worktree goes in, beside the repository. See [Worktrees](#worktrees). |
 | **Repository folder** and **Command to run** | None | Under **Worktrees**: a command a repository's new worktrees run in their first pane. |
 | **Keep shells running after AIDE quits** | On | Your shells and the programs in them go on when you quit AIDE or it closes unexpectedly. Off, quitting ends them. See [Shells that outlive AIDE](#shells-that-outlive-aide). |
-| **Paired devices can use the terminal** (Mac) | On | An iPhone paired with this Mac's hosted vault opens your spaces as **AIDE on** this Mac. Off, the terminal closes on every paired device at once. See [AIDE on your paired Mac](#aide-on-your-paired-mac). |
+| **Paired devices can use the terminal** (Mac; Linux <Badge text="Next release" />) | On | An iPhone paired with this computer's hosted vault opens your spaces as **AIDE on** this computer. Off, the terminal closes on every paired device at once. See [AIDE on your paired computer](#aide-on-your-paired-computer). |
 | **Install aide-mux on PATH** (Mac) | Not installed | Under **From any terminal**: links `~/.local/bin/aide-mux` to AIDE's, for `aide-mux attach` in another terminal or over ssh. See [From any terminal, over ssh](#from-any-terminal-over-ssh). |
 
 Changes reach open tabs at once, except where the table says new tabs. On Linux the same settings
@@ -1043,8 +1047,19 @@ Keys with no text, such as <kbd>Home</kbd>, <kbd>F5</kbd> or the arrows, reach p
 xterm sends them. A program that asks for the kitty keyboard protocol gets every key with its
 modifiers instead, while **Kitty keyboard protocol** is on.
 
-On Linux, dropping files on a tab types their paths, quoted for the shell. A dropped image from
-another app is saved first and its path typed; a dropped link is typed as text.
+On the Mac and Linux, dropping files on a tab pastes their paths, quoted for the shell, so Claude
+Code attaches a dropped picture. A dropped image from another app is saved first and its path
+pasted; a dropped link is pasted as text.
+
+<Badge text="Next release" /> On the Mac, a screenshot's thumbnail, a photo from Photos or a picture
+from a browser is written to a file of AIDE's own before its path is pasted, so the file is still
+there when Claude Code reads it.
+
+<Badge text="Next release" /> When the tab's terminal is on another computer (a space over ssh, or a window on a vault another
+computer hosts), the files are sent to that computer first and the paths there are pasted, so its
+programs can open them. A file can be up to 64 MB. If that computer's AIDE is too old to take
+files, nothing is pasted and AIDE says so, naming it: **Update AIDE on studio to drop files
+here.**
 
 The terminal sets `TERM=xterm-256color`, `COLORTERM=truecolor` and `TERM_PROGRAM=AIDE`.
 The terminal server starts each shell with your login shell's environment, read once when
@@ -1067,6 +1082,60 @@ Pressed twice, the prefix still reaches a comux or tmux running in a pane; once 
 prefix, <kbd>Ctrl</kbd><kbd>B</kbd> reaches it every time.
 A comux in a pane can still bring its pane forward when you click one of
 its notifications, through the terminal socket above.
+
+### A hosted vault's terminal <Badge text="Next release" />
+
+When this window shows a vault another computer hosts (you connected to it with
+**Connect to a server or host…**; see [Host on your desktop](/docs/self-hosting/desktop-host/)), its Terminal shows that computer's terminal,
+the same spaces its own Terminal shows, over the paired connection. A window on any other vault
+shows this computer's own terminal. There is no host to add, no password and no SSH.
+
+- The status bar starts with **Terminal on** the host (**Terminal on Studio**, say).
+- Switching the window to another vault closes the host's terminal there and shows this computer's;
+  switching back shows the host's again, the same space you were in. Switching, closing the window
+  and quitting AIDE end nothing on the host, whatever **Keep shells running after AIDE quits** says
+  on this computer.
+- **New space…** asks for a **Folder on the host**, its whole path there, and a **Name**, filled in
+  from the folder. Under the folder, the folders the host's shells are in are one click away. If the
+  host's AIDE is older, it says "Update AIDE on Studio to make spaces from here." and **Create** stays
+  off.
+- What needs this computer stays off and says "This works only in a window showing this Mac's
+  terminal." ("this computer's" on Linux): **New space from layout…**, **New worktree…**, and
+  **Set up agent hooks…** and **Check setup…** in **Settings › Terminal**.
+- When the host doesn't share its terminal now, or can't be reached, the Terminal says why
+  ("Studio doesn't share its terminal with this device now.") with **Try again**. It never shows
+  this computer's terminal instead, and it tries again by itself every so often.
+- The host shares its terminal while its Terminal is on and its **Settings › Terminal › Paired
+  devices can use the terminal** is on. See [AIDE on your paired computer](#aide-on-your-paired-computer).
+- This computer's own terminal is still there: open it in a [terminal window](#a-terminal-window-).
+
+### A terminal window <Badge text="Next release" />
+
+A window's Terminal follows its vault. To have another terminal beside it, whatever the vault,
+open a terminal window: **File › New Terminal Window** (<kbd>⌥</kbd><kbd>⇧</kbd><kbd>⌘</kbd><kbd>N</kbd>)
+on the Mac, <kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>Shift</kbd><kbd>T</kbd> on Linux (it works with a
+terminal focused too), or **New terminal window** in the command palette on both. It is a window
+with only a terminal, and it first asks **Open a terminal on**:
+
+- **This computer** opens this computer's own terminal, with the spaces of the vault open in AIDE.
+  `aidectl` in its shells reaches that vault, also when another computer hosts it and after you
+  close AIDE's other windows, so this is where to run agents on your own machine while your notes
+  live on the host. When you switch vaults, it follows, as AIDE's other windows do; its shells keep
+  running.
+- **The vault's host** (when the window in front shows a vault another computer hosts, **Hosts this
+  vault** under its name) opens that host's terminal, as [a hosted vault's
+  terminal](#a-hosted-vaults-terminal-) does, until you sign out or open another vault: then the window goes back to its list.
+- Each host in your `~/.ssh/config` or open with Open remote AIDE… (**Over SSH**), or any other you type under **Host** and
+  **Connect**, opens that computer's AIDE terminal over SSH, at the space someone used there last.
+  It needs AIDE installed and opened once on that computer, as [Open remote AIDE…](#open-remote-aide)
+  does. If it can't be reached, it says why with **Try again**, and tries again by itself.
+
+The pick is the window's: its title and status bar say **Terminal on** that computer. Open another
+terminal window for another computer.
+Closing a terminal window ends no shell, except on Linux when it is AIDE's last window: closing it
+quits AIDE, as below. When you quit AIDE with **Keep shells running after AIDE
+quits** off, a **This computer** window ends only the spaces it shows; a host's terminal ends
+nothing there.
 
 ### Open remote AIDE…
 
@@ -1678,28 +1747,31 @@ then your saved hosts by group, with a search field.
 On an iPad at full width, **SSH** is on the ribbon, where the Mac has the
 terminal.
 
-### AIDE on your paired Mac
+### AIDE on your paired computer
 
-If the iPhone is paired with a Mac that hosts your vault (see
+If the iPhone is paired with a Mac or Linux computer that hosts your vault (see
 [Let other devices in](/docs/self-hosting/desktop-host/#let-other-devices-in)), the first row of the SSH
-section is **AIDE on** that Mac (**AIDE on Studio**, say), while the Mac shares its terminal (below)
-and you haven't turned SSH off yourself: "The spaces on the computer this iPhone is
-paired with". It opens the Mac's spaces, the same ones its Terminal shows, over the paired connection.
-There is no host to add, no password and no SSH. The screens are the ones in
+section is **AIDE on** that computer (**AIDE on Studio**, say), while the computer shares its terminal
+(below) and you haven't turned SSH off yourself: "The spaces on the computer this iPhone is
+paired with". It opens the computer's spaces, the same ones its Terminal shows, over the paired
+connection. There is no host to add, no password and no SSH. The screens are the ones in
 [AIDE sessions on a host](#aide-sessions-on-a-host).
 
-- The Mac offers its terminal while its Terminal is on and **Settings › Terminal › Paired devices can use
-  the terminal** is on, which it is by default. That one switch covers every paired device; there is no
-  approval per device.
-- Turning the switch off, turning the Terminal off or quitting AIDE on the Mac closes the terminal on
-  the iPhone at once, and the iPhone says "Studio doesn't share its terminal with this device now."
+- The computer offers its terminal while AIDE is open on it, its Terminal is on and **Settings › Terminal ›
+  Paired devices can use the terminal** is on, which it is by default. That one switch covers every
+  paired device; there is no approval per device.
+- Turning the switch off, turning the Terminal off or quitting AIDE on the computer closes the terminal
+  on the iPhone at once, and the iPhone says "Studio doesn't share its terminal with this device now."
   Revoking the device closes it at once too.
-- While the Mac offers it, the SSH section is on even if you never turned it on. Once you turn SSH on
-  or off yourself in **Settings › Core plugins**, your choice stays.
+- While the computer offers it, the SSH section is on even if you never turned it on. Once you turn SSH
+  on or off yourself in **Settings › Core plugins**, your choice stays.
 - The iPhone checks for the offer when it opens and every two minutes.
 - It sends no push notifications.
-- Only the Mac app offers it: a host on Linux, the App Store version of the Mac app and older versions
-  of AIDE show nothing new. Hosts you add yourself work as before.
+- <Badge text="Next release" /> A Linux host offers it too, on by default even if you paired devices
+  before. The first time you open the hosted vault after updating, AIDE says "Paired devices can now
+  use this computer's terminal", with **Settings** to turn it off.
+- The App Store version of the Mac app and older versions of AIDE show nothing new. Hosts you add
+  yourself work as before.
 
 ### Add a host
 
@@ -1725,26 +1797,34 @@ list has an **AIDE** button beside it. It opens that computer's AIDE terminal se
 same ones its own Terminal shows, over the same sign-in, known hosts and keychain as a shell.
 Touching and holding the row offers **Open AIDE** too.
 
-1. Tap **AIDE**. **AIDE on** the host (**AIDE on box**, say) lists its sessions, each with its name
-   and tab count.
-2. Pick a session. Its tabs run across the top, with **+** for **New tab**, and the tab you pick
-   shows one pane at a time.
+1. Tap **AIDE**. <Badge text="Next release" /> The iPhone opens the tab you were in last on that
+   host, from this iPhone or from another computer, full screen. With none yet, it opens the host's
+   own session.
+2. <Badge text="Next release" /> For another space or tab, tap the sidebar button at the top left
+   (**Spaces and agents**), or swipe in from the left edge. The drawer lists the host's spaces with their tabs under
+   them; tap a tab to go there. **Agents**, **Notifications** and **Today** are next to
+   **Spaces**, and **Leave** goes back to your hosts. Swipe the drawer away or tap beside it to
+   close it.
 3. Type. What you type, paste and tap goes to that pane's shell on the other computer.
+
+On an iPad, **AIDE on** lists the sessions first and a session opens over the list.
 
 The screens follow the Mac's and Linux's terminal:
 
-- **Sessions** says how many spaces and tabs the host has, and **Search spaces, tabs, agents**
-  narrows it as you type. First, under **Needs you**, the agents waiting for your answer with
+- **Spaces** (the list on an iPad) says how many spaces and tabs the host has, and **Search
+  spaces, tabs, agents** narrows it as you type. First, under **Needs you**, the agents waiting for your answer with
   **Open**, then the first of those that finished while you weren't looking, with
   **N more finished** to list the rest; then the host's own session (its
   vault's, else its first) with its tabs, each with what its agent is doing and, from 80%, how full
   its context is; then **Other spaces**, one row each, or, while you search, with their matching
-  tabs under them.
+  tabs under them. In the iPhone's drawer every space shows its tabs.
 - In a session a short bar under the terminal takes the place of the tabs across the top: each
   tab's number and its agent's mark, with a thin line as long as the share of the context used
-  (green, orange from 80%), **+N** for the tabs that don't fit, a bell with how many agents and
-  notifications want you, and the clock. Swipe the bar sideways for the next or previous tab. The title names the
-  space, the tab and the card the tab works on.
+  (green, orange from 80%), a bell with how many agents and notifications want you, and the clock.
+  <Badge text="Next release" /> On an iPhone each tab also shows its title and is only as wide as
+  it needs; when they don't all fit, scroll the tabs sideways. On an iPad the bar shows **+N** for
+  the tabs that don't fit, and swiping it sideways goes to the next or previous tab. Switching tabs
+  keeps the keyboard up. The title names the space, the tab and the card the tab works on.
 - Swipe the bar up, or tap the bell, for a sheet with **Agents** (how many are working, need you, are unseen
   and idle; those that need you; this tab's agent with its context and card; then every agent, with
   the actions below), **Notifications** (the host's notification center, from a host on this
@@ -1799,7 +1879,7 @@ Coding agents in the host's panes show here too, as the host's AIDE reports them
 - A tab's mark shows its most urgent agent: working, done or needs you. **Panes** names each pane's
   agent and what it's doing.
 - A session's row adds what needs you, such as "1 needs you, 2 done".
-- **Agents** (beside the list, and in the **Session** menu) lists the host's agents across its
+- **Agents** (in the drawer, beside the list on an iPad, and in the **Session** menu) lists the host's agents across its
   sessions, those that need you first, each with its tab, what it's waiting for or doing, and how
   full its context is. Tapping one opens its pane. One whose pane
   works on an agent card says **on:** with the card's title; touch and hold it for **Open card**.
