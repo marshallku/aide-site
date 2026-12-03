@@ -5,7 +5,7 @@ sidebar:
     order: 4
 ---
 
-import { LinkCard } from "@astrojs/starlight/components";
+import { Badge, LinkCard } from "@astrojs/starlight/components";
 
 A todo in AIDE is a checkbox line in a note, so there's no separate todo database: `- [ ] Call the bank` in any note is a todo, and the Todos screen gathers every open one from all your notes. Checking it off anywhere changes that line in its note.
 
@@ -183,6 +183,15 @@ The **Todos** screen shows the number of open todos and switches between **Today
 - **No time yet**: today's todos without a time block.
 
 **All** groups every open todo the way your [view preset](#view-presets) says.
+
+### Folding and long groups <Badge text="Next release" />
+
+On the Mac, the iPhone, the iPad and Linux alike:
+
+- Every group in **All** and every section of **Today** has a header with its name, its count and an arrow. Click the header's arrow to fold the group, and again to open it. Each group's fold is remembered on the device.
+- A long group shows its first five todos, then a button such as **12 more in Upcoming** (in **Overdue**, **12 more overdue**). Click it to see the rest in place until you quit the app. A group of six shows all six. On **Today**, this applies to **Schedule**, **Overdue** and **No time yet**; **All day** always shows whole.
+- **Overdue** puts the todos more than two weeks late after the others, under **Older than 2 weeks (n)**. That header starts folded; click it to open it, and the device remembers that too. **n more overdue** counts only the more recent ones.
+- When today has no all-day event, no time block and no todo, **Today** says **Nothing for today.** When **All** has an **Overdue** group, it adds a button such as **5 overdue** that opens **All** with **Overdue** unfolded. The button counts only what that group holds: an overdue todo tagged `#someday` sits in **Someday / maybe** instead. Other view presets and grouping by priority have no **Overdue** group, so there's no button; **Today**'s own **Overdue** section still lists the overdue todos. An empty **All** says **No open todos.**
 
 With the [agent board](/docs/guides/agent-board/) on, the switch is **Today**, **Board** and **All**. Your coding agents' work (their cards, the steps under them, and any todo with an `agent` field and what's under it) stays off **Today** and **All**, and out of what the assistant plans with; **All** ends with a line such as **3 agent cards on the Board**, which opens the board showing only the agents' cards.
 
