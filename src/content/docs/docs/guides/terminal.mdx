@@ -305,7 +305,10 @@ For the tab, pane, find and text-size keys, see [Keyboard shortcuts](/docs/guide
 ### The status bar
 
 On the Mac and Linux the Terminal section has one status bar under the panes, as comux and tmux have. The
-tab row at the top is gone: everything you used it for is in the bar. From left to right:
+tab row at the top is gone: everything you used it for is in the bar.
+<Badge text="Next release" /> A wide iPad window shows the same bar in an [AIDE session](#aide-sessions-on-a-host), with
+the default settings; there a tap shows a tab, and tabs have no × or double-click rename. From
+left to right:
 
 - **The space pill**: the [space](#spaces) on screen and its git branch. Click it to switch spaces,
   or for **New space…**, **Rename space…** and **End space…**. A needs-you mark before it means a
@@ -1825,10 +1828,15 @@ The screens follow the Mac's and Linux's terminal:
   tab's number and its agent's mark, with a thin line as long as the share of the context used
   (green, orange from 80%), a bell with how many agents and notifications want you, and the clock.
   On an iPhone each tab also shows its title and is only as wide as
-  it needs; when they don't all fit, scroll the tabs sideways. On an iPad the bar shows **+N** for
+  it needs; when they don't all fit, scroll the tabs sideways. On an iPad in a narrow window the bar shows **+N** for
   the tabs that don't fit, and swiping it sideways goes to the next or previous tab. Switching tabs
   keeps the keyboard up. The title names the space, the tab and the card the tab works on.
-- Swipe the bar up, or tap the bell, for a sheet with **Agents** (how many are working, need you, are unseen
+- <Badge text="Next release" /> When AIDE's window on an iPad is wide, the Mac's [status bar](#the-status-bar) takes the
+  place of the title and the short bar: the space pill (tap it to go to another space), the tabs and
+  **+**, the mic, the bell, how many agents are working, need you or are done across every space,
+  your usage limits and the clock. Tap a tab to show it; tap the agent counts or the bell for the
+  sheet below. Rename a tab from the **Session** menu; a tab closes when its last pane does.
+- Swipe the short bar up, or tap the bell, for a sheet with **Agents** (how many are working, need you, are unseen
   and idle; those that need you; this tab's agent with its context and card; then every agent, with
   the actions below), **Notifications** (the host's notification center, from a host on this
   version; tap one to open its pane, or **That terminal has closed** when its pane is
