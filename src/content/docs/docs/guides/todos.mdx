@@ -203,8 +203,14 @@ With **Everyone**, the list ends with an **Agents** section that has one row per
 
 - Click the arrow at the start of a row to see its cards under it: each card's title, its column (and what its agent needs from you, when it asks), its agent and its steps done, such as **1/2**. Click a card to open it as its [card link](/docs/guides/terminal/#cards-linked-to-panes) does: its agent's pane when a terminal here shows it, else the card selected on the [Board](#the-board). The steps themselves stay on the card.
 - A card's menu (right-click on the Mac and Linux, touch and hold on the iPhone) has **Open note at line**, **Open pane** when a pane is linked to the card (its agent finished or not), and **Copy link**.
-- Click anywhere else on the row to open the Board's **Cards** showing only that project.
+- Click anywhere else on the row to open the Board's **Cards** showing only that project. <Badge text="Next release" /> It opens that project's lane under **Agents** instead, so agent tasks that aren't cards show too.
 - On **Today**, the section shows only the projects with work today: a card in **Doing** or **Waiting**, one that needs you or whose agent is working, or one done today, and its arrow shows only those. A project with none of these is left out.
+
+#### How agents' work looks <Badge text="Next release" />
+
+The **Agents** section looks different from your own todos, so you never mistake an agent's work for yours. On the Mac, Linux and an iPad at full width, each project and each of its cards is a card of its own with a filled background; on the iPhone and an iPad in a narrow window, they're a grouped list. Each starts with the agent's sign, tinted by its state: a warning sign when its agent needs you, the agent sign in the accent colour while it works, in green when the card is done, and grey otherwise. A project shows the most pressing of its cards: needs you if any agent is waiting for you, else working if any agent is working, else the first column it has cards in.
+
+A card's title shows as its lead, with the rest on one muted line under it, as on your own [rows](#the-todos-screen). Its first chip says its state: **Needs you**, **Working**, or its column (**To do**, **Doing**, **Waiting**, **Done**), then its agent and its steps done.
 
 The **3 agent cards on the Board** line isn't shown while **Everyone** is on, since the section lists them.
 
@@ -268,6 +274,8 @@ Click a todo to open its note at that line. Its menu (right-click on the Mac and
 
 A todo's open subtasks ride on it instead of being cards of their own, and a card's steps always ride on the card. The line under the title counts what matters now, such as **2 working · 1 needs you · 4 done this week**; click a figure to show only those cards, and again to show all. Under it, **All**, **Agents** and **Mine** pick whose work shows, and a chip for each project shows only that project's lane. Your choices are remembered on the device.
 
+<Badge text="Next release" /> **All**, the default, shows only cards: your own todos that aren't cards are under **Mine**, and an agent's task that isn't a card is under **Agents**. The counts above count what **All**, **Agents** or **Mine** shows, in every project.
+
 Each project is a lane across the columns: projects with an agent card in progress come first, then the others, then **No project**, which starts folded when it holds more than 10. Click a lane's name to fold it. In a column, cards that need you come first, then overdue ones, then by priority, due date and age.
 
 A card shows its title on two lines, then its priority's icon (as on a todo row), its agent (**Claude**, **Codex**, **Grok** or **Agent**) and its progress, such as **2/4**, and one line of what's happening; a card whose agent works in a terminal pane ends with where that pane is (below). While the agent's terminal pane is open in AIDE, the card shows what the pane is doing, the same way everywhere:
@@ -275,6 +283,8 @@ A card shows its title on two lines, then its priority's icon (as on a todo row)
 - a filled dot and **Working**, with what it's running (**Bash: Run the tests**);
 - a warning sign and **Needs you: Approve** or **Needs you: Answer**, with what it's asking;
 - an hourglass and how long it has been idle (**Idle 12m**).
+
+<Badge text="Next release" /> A card's title shows as its lead on up to two lines, with the rest on one muted line under it, split as on your own [rows](#the-todos-screen): **Fix the tab bar — it jumps on resize** shows **Fix the tab bar**, then **it jumps on resize**.
 
 The board never moves a card because of this: the column is what the note says. Without an open pane, a card in **Doing** says when the agent last wrote it and its status line, such as **Updated 2h ago · Running the Linux e2e**.
 
