@@ -5,7 +5,7 @@ sidebar:
     order: 4
 ---
 
-import { Badge, LinkCard } from "@astrojs/starlight/components";
+import { LinkCard } from "@astrojs/starlight/components";
 
 A todo in AIDE is a checkbox line in a note, so there's no separate todo database: `- [ ] Call the bank` in any note is a todo, and the Todos screen gathers every open one from all your notes. Checking it off anywhere changes that line in its note.
 
@@ -186,17 +186,17 @@ The **Todos** screen shows the number of open todos and switches between **Today
 
 ### Figures and filters
 
-<Badge text="Next release" /> The line under the **Todos** title reads its figures, such as **317 open · 54 overdue · 3 in progress · 9 agent cards**. **open** always shows, any other figure at 0 is left out, **overdue** is in red, and **agent cards** shows while the [agent board](/docs/guides/agent-board/) is on.
+ The line under the **Todos** title reads its figures, such as **317 open · 54 overdue · 3 in progress · 9 agent cards**. **open** always shows, any other figure at 0 is left out, **overdue** is in red, and **agent cards** shows while the [agent board](/docs/guides/agent-board/) is on.
 
 On the Mac, Linux and an iPad at full width, each figure but **open** is a filter: click **overdue** to see only the overdue todos, and again to see them all. **Overdue** and **in progress** together show the todos that are either; **agent cards** shows your agents' work, and with another figure, that work too. With **Everyone** it counts the agents' cards the page shows (a card done today included) and shows them; with **Mine** it counts the agents' items and shows a link to them on the Board. A figure that's on stays on the line, even at 0, so you can turn it off. On the iPhone and an iPad in a narrow window the figures are words at the top of the list, and the filters are in **More › Show**. When a filter leaves nothing to show, the list says **No todos match**, with **Clear filter**. Filters belong to the window and aren't remembered.
 
 ### Selecting a todo
 
-<Badge text="Next release" /> On the Mac, Linux and an iPad at full width, a click on a todo selects it and shows its whole text: the title, its detail and its memo, with nothing cut. Press <kbd>Return</kbd> or double-click to open it. <kbd>↑</kbd> and <kbd>↓</kbd> move the selection and scroll it into view (with <kbd>Shift</kbd>, <kbd>Control</kbd>, <kbd>Option</kbd> or <kbd>⌘</kbd> held they do what they did before), <kbd>→</kbd> shows the selected todo whole and <kbd>←</kbd> folds it to one line again. ⌘-click on the Mac (Ctrl-click on Linux) still opens it in a new tab. An agent's card under **Everyone** selects the same way, and <kbd>Return</kbd> opens it. The selection belongs to the window and isn't remembered.
+ On the Mac, Linux and an iPad at full width, a click on a todo selects it and shows its whole text: the title, its detail and its memo, with nothing cut. Press <kbd>Return</kbd> or double-click to open it. <kbd>↑</kbd> and <kbd>↓</kbd> move the selection and scroll it into view (with <kbd>Shift</kbd>, <kbd>Control</kbd>, <kbd>Option</kbd> or <kbd>⌘</kbd> held they do what they did before), <kbd>→</kbd> shows the selected todo whole and <kbd>←</kbd> folds it to one line again. ⌘-click on the Mac (Ctrl-click on Linux) still opens it in a new tab. An agent's card under **Everyone** selects the same way, and <kbd>Return</kbd> opens it. The selection belongs to the window and isn't remembered.
 
 On the iPhone a tap still opens the todo. To read a long one in place, tap the **›** at the end of its detail, or touch and hold it and choose **Show all**.
 
-### Folding and long groups <Badge text="Next release" />
+### Folding and long groups
 
 On the Mac, the iPhone, the iPad and Linux alike:
 
@@ -211,14 +211,14 @@ With the [agent board](/docs/guides/agent-board/) on, the switch is **Today**, *
 
 With the agent board on, **Show** picks whose work **Today** and **All** list: **Mine** (the default) shows only your own todos, as above, and **Everyone** adds your agents' work after them. **Show** is in the preset menu in the Todos header (on Linux, the **Group and order** button next to it). Your choice is remembered on the device.
 
-With **Everyone**, the list ends with an **Agents** section that has one row per project, like an epic, in the Board's lane order with **No project** last. An agent todo outside a board note (a todo with an `agent` field) counts as one of its project's cards here, and clicking it opens its note at that line. Each row shows the project's name, how many of its cards' agents **need you** in their panes right now, how many are to do, doing, waiting and done this week, and its progress, such as **3/6** (the cards done out of all of them). A card's own steps aren't counted.
+With **Everyone**, the list ends with an **Agents** section that has one row per project, like an epic, in the Board's lane order with **No project** last. An agent todo outside a board note (a todo with an `agent` field) counts as one of its project's cards here, and opening it opens its note at that line (a click selects it first on the Mac, Linux and a full-width iPad, as a card does). Each row shows the project's name, how many of its cards' agents **need you** in their panes right now, how many are to do, doing, waiting and done this week, and its progress, such as **3/6** (the cards done out of all of them). A card's own steps aren't counted.
 
-- Click the arrow at the start of a row to see its cards under it: each card's title, its column (and what its agent needs from you, when it asks), its agent and its steps done, such as **1/2**. Click a card to open it as its [card link](/docs/guides/terminal/#cards-linked-to-panes) does: its agent's pane when a terminal here shows it, else the card selected on the [Board](#the-board). <Badge text="Next release" /> On the Mac, Linux and an iPad at full width, a click selects the card and <kbd>Return</kbd> or a double-click opens it. The steps themselves stay on the card.
+- Click the arrow at the start of a row to see its cards under it: each card's title, its column (and what its agent needs from you, when it asks), its agent and its steps done, such as **1/2**. Open a card and it opens as its [card link](/docs/guides/terminal/#cards-linked-to-panes) does: its agent's pane when a terminal here shows it, else the card selected on the [Board](#the-board). On the Mac, Linux and an iPad at full width, a click selects the card and <kbd>Return</kbd> or a double-click opens it. The steps themselves stay on the card.
 - A card's menu (right-click on the Mac and Linux, touch and hold on the iPhone) has **Open note at line**, **Open pane** when a pane is linked to the card (its agent finished or not), and **Copy link**.
-- Click anywhere else on the row to open the Board's **Cards** showing only that project. <Badge text="Next release" /> It opens that project's lane under **Agents** instead, so agent tasks that aren't cards show too.
+- Click anywhere else on the row to open that project's lane under **Agents** on the Board, so agent tasks that aren't cards show too.
 - On **Today**, the section shows only the projects with work today: a card in **Doing** or **Waiting**, one that needs you or whose agent is working, or one done today, and its arrow shows only those. A project with none of these is left out.
 
-#### How agents' work looks <Badge text="Next release" />
+#### How agents' work looks
 
 The **Agents** section looks different from your own todos, so you never mistake an agent's work for yours. On the Mac, Linux and an iPad at full width, each project and each of its cards is a card of its own with a filled background; on the iPhone and an iPad in a narrow window, they're a grouped list. Each starts with the agent's sign, tinted by its state: a warning sign when its agent needs you, the agent sign in the accent colour while it works, in green when the card is done, and grey otherwise. A project shows the most pressing of its cards: needs you if any agent is waiting for you, else working if any agent is working, else the first column it has cards in.
 
@@ -257,7 +257,7 @@ You can also just type a todo into any note.
 
 ### Working with a todo
 
-Click a todo to open its note at that line. <Badge text="Next release" /> On the Mac, Linux and an iPad at full width, a click [selects it](#selecting-a-todo) and <kbd>Return</kbd> or a double-click opens it. Its menu (right-click on the Mac and Linux, touch and hold on the iPhone; on the iPhone, swipe left for **Done** and right for **Start**) has:
+Opening a todo opens its note at that line: on the iPhone tap it; on the Mac, Linux and an iPad at full width, a click [selects it](#selecting-a-todo) and <kbd>Return</kbd> or a double-click opens it. Its menu (right-click on the Mac and Linux, touch and hold on the iPhone; on the iPhone, swipe left for **Done** and right for **Start**) has:
 
 - **Done**, **In progress**, **To do**, **Cancel**, and **Migrated** in the Bullet Journal preset.
 - **Open note at line**: its note, with the cursor on the todo.
@@ -286,7 +286,7 @@ Click a todo to open its note at that line. <Badge text="Next release" /> On the
 
 A todo's open subtasks ride on it instead of being cards of their own, and a card's steps always ride on the card. The line under the title counts what matters now, such as **2 working · 1 needs you · 4 done this week**; click a figure to show only those cards, and again to show all. Under it, **All**, **Agents** and **Mine** pick whose work shows, and a chip for each project shows only that project's lane. Your choices are remembered on the device.
 
-<Badge text="Next release" /> **All**, the default, shows only cards: your own todos that aren't cards are under **Mine**, and an agent's task that isn't a card is under **Agents**. The counts above count what **All**, **Agents** or **Mine** shows, in every project.
+ **All**, the default, shows only cards: your own todos that aren't cards are under **Mine**, and an agent's task that isn't a card is under **Agents**. The counts above count what **All**, **Agents** or **Mine** shows, in every project.
 
 Each project is a lane across the columns: projects with an agent card in progress come first, then the others, then **No project**, which starts folded when it holds more than 10. Click a lane's name to fold it. In a column, cards that need you come first, then overdue ones, then by priority, due date and age.
 
@@ -296,7 +296,7 @@ A card shows its title on two lines, then its priority's icon (as on a todo row)
 - a warning sign and **Needs you: Approve** or **Needs you: Answer**, with what it's asking;
 - an hourglass and how long it has been idle (**Idle 12m**).
 
-<Badge text="Next release" /> A card's title shows as its lead on up to two lines, with the rest on one muted line under it, split as on your own [rows](#the-todos-screen): **Fix the tab bar — it jumps on resize** shows **Fix the tab bar**, then **it jumps on resize**.
+ A card's title shows as its lead on up to two lines, with the rest on one muted line under it, split as on your own [rows](#the-todos-screen): **Fix the tab bar — it jumps on resize** shows **Fix the tab bar**, then **it jumps on resize**.
 
 The board never moves a card because of this: the column is what the note says. Without an open pane, a card in **Doing** says when the agent last wrote it and its status line, such as **Updated 2h ago · Running the Linux e2e**.
 
