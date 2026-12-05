@@ -5,7 +5,7 @@ sidebar:
     order: 5
 ---
 
-import { Aside, Badge, Steps } from "@astrojs/starlight/components";
+import { Aside, Steps } from "@astrojs/starlight/components";
 
 Scratch is where you write without deciding where something belongs. Each scratch note is an ordinary note kept under `scratch/`; later, **Organize** proposes a place in your wiki for each one, and nothing moves until you approve it.
 
@@ -16,8 +16,8 @@ Scratch is where you write without deciding where something belongs. Each scratc
 - **Quick capture** (Mac): press <kbd>⌥</kbd><kbd>Space</kbd> from any app. A small window opens with "Jot something down…"; <kbd>Return</kbd> saves it to Scratch ("Saved to Scratch") and closes the window, <kbd>⇧</kbd><kbd>Return</kbd> starts a new line, and <kbd>Esc</kbd> closes it.
 - **The menu bar icon** (Mac): **Quick capture…**, **New note**, **Open today's note**, **Open AIDE** and **Quit AIDE**. While the icon or the shortcut is on, AIDE keeps running after you close its last window.
 - **From a terminal or a launcher**: `aidectl capture "call the bank"` adds a scratch note, the same way the apps do; with `-` or no text it reads standard input. On Linux, bind it to a key in your desktop's keyboard settings for a capture shortcut. See [aidectl](/docs/developers/aidectl/).
-- **With Siri or Shortcuts** (iPhone, iPad, Mac) <Badge text="Next release" />: the **Jot down** action (say "Jot down in AIDE" to Siri) asks "What should I jot down?" and keeps the answer as a new scratch note ("Jotted down in Scratch."). On the iPhone and iPad it runs in the background without opening AIDE; on the Mac it opens AIDE to write. If Siri or Shortcuts runs it again with the same words within five minutes, the note is kept once ("Already in Scratch."); the same words later make a new note.
-- **The Jot down control** (iPhone, iPad) <Badge text="Next release" />: add **Jot down** to Control Center or the Lock Screen. It opens AIDE on Scratch with the capture field ready to type.
+- **With Siri or Shortcuts** (iPhone, iPad, Mac): the **Jot down** action (say "Jot down in AIDE" to Siri) asks "What should I jot down?" and keeps the answer as a new scratch note ("Jotted down in Scratch."). On the iPhone and iPad it runs in the background without opening AIDE; on the Mac it opens AIDE to write. If Siri or Shortcuts runs it again with the same words within five minutes, the note is kept once ("Already in Scratch."); the same words later make a new note.
+- **The Jot down control** (iPhone, iPad): add **Jot down** to Control Center or the Lock Screen. It opens AIDE on Scratch with the capture field ready to type.
 
 **Settings › Quick capture** on the Mac turns **Show AIDE in the menu bar** and **Quick capture shortcut** on or off (both on by default) and records another shortcut: click the field and press the keys, <kbd>Esc</kbd> keeps the old one, and **Reset** goes back to <kbd>⌥</kbd><kbd>Space</kbd>.
 

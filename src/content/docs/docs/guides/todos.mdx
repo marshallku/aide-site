@@ -5,7 +5,7 @@ sidebar:
     order: 4
 ---
 
-import { Badge, LinkCard } from "@astrojs/starlight/components";
+import { LinkCard } from "@astrojs/starlight/components";
 
 A todo in AIDE is a checkbox line in a note, so there's no separate todo database: `- [ ] Call the bank` in any note is a todo, and the Todos screen gathers every open one from all your notes. Checking it off anywhere changes that line in its note.
 
@@ -253,7 +253,7 @@ editor, on the Mac, the iPhone and Linux alike:
 
 **+** (**Add todo**) asks **Add to today** and adds the line under the **Todo** heading of today's daily note, creating the note or the heading if needed. In the Scribble and GTD presets it asks **Add to inbox** and adds it to your inbox note instead. In Time blocking you can type the block first: `09:00 - 10:00 Focus`. The heading and the inbox note are set in **Settings › Todos**.
 
-<Badge text="Next release" /> With Siri or Shortcuts on the iPhone, iPad and Mac, the **Add todo** action (say "Add todo in AIDE" to Siri) asks for the todo and, if you like, a time, and adds it under today's daily note's **Todo** heading (or the one set in **Settings › Todos › Add under heading**) ("Added to today's todos."). A time becomes the todo's time block, in your time zone: `18:00 Dinner`. On the iPhone and iPad it runs in the background without opening AIDE; on the Mac it opens AIDE to write. A todo that is already open in today's note isn't added again ("Already in today's todos."), so Siri or Shortcuts trying again doesn't add it twice. On Linux, `aidectl todo add` does the same from a terminal or a key binding.
+With Siri or Shortcuts on the iPhone, iPad and Mac, the **Add todo** action (say "Add todo in AIDE" to Siri) asks for the todo and, if you like, a time, and adds it under today's daily note's **Todo** heading (or the one set in **Settings › Todos › Add under heading**) ("Added to today's todos."). A time becomes the todo's time block, in your time zone: `18:00 Dinner`. On the iPhone and iPad it runs in the background without opening AIDE; on the Mac it opens AIDE to write. A todo that is already open in today's note isn't added again ("Already in today's todos."), so Siri or Shortcuts trying again doesn't add it twice. On Linux, `aidectl todo add` does the same from a terminal or a key binding.
 
 You can also just type a todo into any note.
 
@@ -268,7 +268,7 @@ Opening a todo opens its note at that line: on the iPhone tap it; on the Mac, Li
   the note at the todo, or at the todo with the same text nearest that line. When no todo there has
   that text (it was deleted or reworded), the note opens at its top. A link to a todo of another
   vault says so.
-- **Move to today** and **Move to tomorrow**: the todo, its memo and its subtasks move to that day's daily note, and the line where it was becomes `[>]`. An earlier day's group has a **Move to today** button for all of its todos. A todo that moves out of a daily note takes that day along as its created date (` ➕ 2026-10-20`) unless it has one, so its [age](#old-todos) carries over. <Badge text="Next release" /> The todo and its subtasks are scheduled (⏳) for the day they move to; a due date (📅) stays.
+- **Move to today** and **Move to tomorrow**: the todo, its memo and its subtasks move to that day's daily note, and the line where it was becomes `[>]`. An earlier day's group has a **Move to today** button for all of its todos. A todo that moves out of a daily note takes that day along as its created date (` ➕ 2026-10-20`) unless it has one, so its [age](#old-todos) carries over. The todo and its subtasks are scheduled (⏳) for the day they move to; a due date (📅) stays.
 - **Move to a day…**: the same, to a day you pick from today on.
 - **Someday**: adds your someday tag (`#someday`) so the todo waits under **Someday / maybe** at the end of **All**, out of the way. It isn't asked about as an old todo.
 - **Add memo…** or **Edit memo…**: the memo under the todo.
@@ -347,7 +347,7 @@ For a separate timer that logs a daily count, see the [Pomodoro plugin](/docs/pl
 
 ### Reminders
 
-<Badge text="Next release" /> An open todo with a time block (`09:00 Standup`, or `09:00 - 10:00 Standup`) sends you a notification at its start, on the day Todos and the Calendar show it: its scheduled day (⏳), else its due day (📅), else its daily note's day. A todo with none of these (in an ordinary note, with no date) doesn't remind. The notification's title is the todo's title, and it says when the todo starts ("09:00, in 15 minutes" when it comes early). Clicking it opens Todos.
+An open todo with a time block (`09:00 Standup`, or `09:00 - 10:00 Standup`) sends you a notification at its start, on the day Todos and the Calendar show it: its scheduled day (⏳), else its due day (📅), else its daily note's day. A todo with none of these (in an ordinary note, with no date) doesn't remind. The notification's title is the todo's title, and it says when the todo starts ("09:00, in 15 minutes" when it comes early). Clicking it opens Todos.
 
 - **Done** checks the todo off and **Tomorrow** moves it to tomorrow, as on the Todos screen, without opening AIDE. On a Mac that hosts its vault with no window open, AIDE opens a window first so the vault can start. A todo you already changed since is left alone. When the change isn't written, for that or any other reason, a notification says so, and clicking it opens Todos.
 - A todo that's done, moved, edited or deleted doesn't ring at its old time on a device once AIDE there has caught up; a device where AIDE stays closed may still ring once.
@@ -443,7 +443,7 @@ The same menu also has **Group by** and **Order by** (on Linux, the **Group and 
 | **Someday tag** | a tag name, without `#` | `someday` |
 | **Weekly tidy** | **The day before the week starts**, **Off**, or a day of the week | The day before the week starts |
 | **Agent board** | on or off | on |
-| **Reminders** <Badge text="Next release" /> | **Remind at a todo's time** on or off; **When**: **At the start**, **5**, **10**, **15**, **30 min before**, **1 hour before** | on, at the start |
+| **Reminders** | **Remind at a todo's time** on or off; **When**: **At the start**, **5**, **10**, **15**, **30 min before**, **1 hour before** | on, at the start |
 
 **Except on that day's daily** leaves out the date when you complete a todo in the daily note of that same day, where the note's date already says when.
 

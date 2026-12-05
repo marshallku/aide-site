@@ -5,7 +5,7 @@ sidebar:
     order: 2
 ---
 
-import { Aside, Badge } from "@astrojs/starlight/components";
+import { Aside } from "@astrojs/starlight/components";
 
 Periodic notes are one note per day, week, month, quarter or year, made from a template the first time you open them. They're where AIDE puts the day's todos, your calendar agenda and what plugins write about a day.
 
@@ -157,8 +157,8 @@ joy:: Tea with Mina
 You fill it in these ways:
 
 - **In the evening**: from the time set in **Settings › Assistant › Speak first › Evening recap** until the day ends, a **Diary** card sits at the top of the Assistant (on the Mac, iPhone and Linux). A card you opened in the evening stays on that day, so saving it after midnight still writes to the evening's note. Pick a mood and an energy, write any of the three lines, then **Save**, or **Skip** for today. The card folds to **Diary saved** or **Skipped**; **Edit** opens it again with what the note now holds. It works without **Keep conversations** and without a model. Leaving **Evening recap** empty turns the card off.
-- **With Shortcuts** on the iPhone and Mac: **Log mood and energy in AIDE** asks for both, and **Add to Today's Diary in AIDE** adds a line under them. On the iPhone they run in the background without opening AIDE; on the Mac they open AIDE to write. <Badge text="Next release" /> **Add to Today's Diary in AIDE** writes the line with the time you added it, like `- 14:05 Called Mom`, so it shows in the Diary page's **Log**.
-- **On the Diary page** <Badge text="Next release" />: the book button beside **New conversation** in the Assistant opens the whole day, at any time of day, in a sheet on the iPhone, iPad and Mac and a dialog on Linux:
+- **With Shortcuts** on the iPhone and Mac: **Log mood and energy in AIDE** asks for both, and **Add to Today's Diary in AIDE** adds a line under them. On the iPhone they run in the background without opening AIDE; on the Mac they open AIDE to write. **Add to Today's Diary in AIDE** writes the line with the time you added it, like `- 14:05 Called Mom`, so it shows in the Diary page's **Log**.
+- **On the Diary page**: the book button beside **New conversation** in the Assistant opens the whole day, at any time of day, in a sheet on the iPhone, iPad and Mac and a dialog on Linux:
     - **Morning note**: one line on how the day starts.
     - **Today**: the day's events and todos as **Todos › Today** plans them. They're read from your calendar and todos when the page shows and never copied into the note.
     - **Log**: type a line and **Add**. It's written at once with the time, as `- 09:30 Coffee with Mina`, in your Settings timezone. Added lines stay as written: to change or remove one, edit the daily note.

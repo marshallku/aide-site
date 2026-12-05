@@ -5,7 +5,7 @@ sidebar:
     order: 14
 ---
 
-import { Aside, Badge } from "@astrojs/starlight/components";
+import { Aside } from "@astrojs/starlight/components";
 
 On the Mac and Linux, AIDE has a terminal of its own, so you can keep a shell next to your notes. On
 the iPhone, which has no local shell, the SSH section opens terminals to your servers instead.
@@ -1762,18 +1762,17 @@ ones its own Terminal shows, over the paired connection, with the same bar as an
 [AIDE session](#aide-sessions-on-a-host) on a wide iPad.
 
 - The bar starts with **Terminal on** the computer (**Terminal on Studio**, say).
-- The space menu lists this vault's spaces only (<Badge text="Next release" /> it no longer does: you switch
-  spaces in the panel beside the terminal, below). **New space…** asks for a **Folder on the host** and
+- The space menu doesn't list spaces: you switch spaces in the panel beside the terminal, below. **New space…** asks for a **Folder on the host** and
   a **Name**; if the computer's AIDE is older, it says "Update AIDE on Studio to make spaces from here."
   and **Create** stays off. **Rename space…** and **End space…** (after you confirm) act on this vault's
   spaces, never the computer's home space. **New space from layout…** and **New worktree…** stay off:
   "These work only on Studio itself."
-- <Badge text="Next release" /> Beside it is the panel the Mac's Terminal has (see [The Agents list](#the-agents-list)),
+- Beside it is the panel the Mac's Terminal has (see [The Agents list](#the-agents-list)),
   over this vault's spaces on the computer: the **Tabs** list, every tab under its space's heading, quiet
   spaces folded into **Quiet · N spaces**. Tap a row to show its tab, in its space; tap a heading to fold
   it, and it stays folded when you come back to **Terminal**. The filter field and its chips narrow the
   list as on the Mac. The iPad's **Settings › Terminal › Layout** sets it as the Mac's does
-  (<Badge text="Next release" /> with **Right panel views** for the right panel; `today` there is for the Mac's right
+  (with **Right panel views** for the right panel; `today` there is for the Mac's right
   panel, so the iPad warns and leaves it out): with **Left list** at **Agents** the panel is **Spaces** with the Agents list under it;
   drag the line between them to share the height, and tap a space to show it. Touch and hold an agent's
   row for **Compact at next step** (**Cancel compact**; a Claude agent, on a host that supports it) and **Open card** (an
@@ -1787,7 +1786,7 @@ ones its own Terminal shows, over the paired connection, with the same bar as an
   with the way back: **Settings › Devices › Sign out** on the iPad, then pair again.
   When the connection drops, it comes back by itself, in the same tab. While the computer has no space
   for this vault yet, the Terminal says "No spaces of this vault on Studio yet." with **New space…**.
-- <Badge text="Next release" /> The right panel offers the Mac's terminal views for this vault's spaces:
+- The right panel offers the Mac's terminal views for this vault's spaces:
   [Agents](#agents-in-the-right-panel) (the agents of **This space** or **All spaces**, by project, with the
   computer's usage),
   [Notifications](#notifications-in-the-right-panel) and the [Work graph](#work-graph). Tap a row or a
@@ -1878,8 +1877,8 @@ The screens follow the Mac's and Linux's terminal:
 - When AIDE's window on an iPad is wide, the Mac's [status bar](#the-status-bar) takes the
   place of the title and the short bar: the space pill (tap it to go to another space), the tabs and
   **+**, the mic, the bell, how many agents are working, need you or are done across every space,
-  your usage limits and the clock. Tap a tab to show it; tap the agent counts or the bell for the sheet below. Rename a tab from the **Session** menu; a tab
-  closes when its last pane does. <Badge text="Next release" /> In a wide window, tap the agent counts for the Mac's
+  your usage limits and the clock. Tap a tab to show it. Rename a tab from the **Session** menu; a tab
+  closes when its last pane does. Tap the agent counts for the Mac's
   [agent overview](#agent-overview) and the bell for its [notification center](#notification-center),
   over the bar; a row opens its pane's tab. ⇧⌘O opens the Mac's [switcher](#switch-go-back-mark),
   with its preview; tap beside it to put it away. In a narrow window they stay the sheets below.
