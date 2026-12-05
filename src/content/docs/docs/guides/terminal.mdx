@@ -1753,6 +1753,31 @@ then your saved hosts by group, with a search field.
 On an iPad at full width, **SSH** is on the ribbon, where the Mac has the
 terminal.
 
+### The paired computer's terminal on an iPad
+
+<Badge text="Next release" /> When an iPad at full width shows a vault that a paired Mac or Linux
+computer hosts, and that computer shares its terminal (see [AIDE on your paired computer](#aide-on-your-paired-computer)),
+the ribbon has **Terminal** too, above **SSH**. It shows that computer's spaces for this vault, the
+ones its own Terminal shows, over the paired connection, with the same bar as an
+[AIDE session](#aide-sessions-on-a-host) on a wide iPad.
+
+- The bar starts with **Terminal on** the computer (**Terminal on Studio**, say).
+- The space menu lists this vault's spaces only. **New space…** asks for a **Folder on the host** and
+  a **Name**; if the computer's AIDE is older, it says "Update AIDE on Studio to make spaces from here."
+  and **Create** stays off. **Rename space…** and **End space…** (after you confirm) act on this vault's
+  spaces, never the computer's home space. **New space from layout…** and **New worktree…** stay off:
+  "These work only on Studio itself."
+- When the computer stops sharing its terminal, the terminal closes at once and says why ("Studio
+  doesn't share its terminal with this device now.") with **Try again**. When the computer no longer
+  accepts the iPad (its device was removed), the terminal says so, or that it couldn't reach Studio,
+  with the way back: **Settings › Devices › Sign out** on the iPad, then pair again.
+  When the connection drops, it comes back by itself, in the same tab. While the computer has no space
+  for this vault yet, the Terminal says "No spaces of this vault on Studio yet." with **New space…**.
+- Switching to another vault closes the computer's terminal; **Terminal** leaves the ribbon when the
+  vault isn't hosted by a paired computer that shares its terminal.
+- In Split View's narrow half or Slide Over, the iPad shows the iPhone's tabs, and the computer's
+  terminal is the first row of **SSH**, as on the iPhone.
+
 ### AIDE on your paired computer
 
 If the iPhone is paired with a Mac or Linux computer that hosts your vault (see
