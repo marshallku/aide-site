@@ -5,7 +5,7 @@ sidebar:
     order: 2
 ---
 
-import { Aside } from "@astrojs/starlight/components";
+import { Aside, Badge } from "@astrojs/starlight/components";
 
 Periodic notes are one note per day, week, month, quarter or year, made from a template the first time you open them. They're where AIDE puts the day's todos, your calendar agenda and what plugins write about a day.
 
@@ -154,10 +154,18 @@ joy:: Tea with Mina
 - Walked home the long way
 ```
 
-You fill it in two ways:
+You fill it in these ways:
 
 - **In the evening**: from the time set in **Settings › Assistant › Speak first › Evening recap** until the day ends, a **Diary** card sits at the top of the Assistant (on the Mac, iPhone and Linux). A card you opened in the evening stays on that day, so saving it after midnight still writes to the evening's note. Pick a mood and an energy, write any of the three lines, then **Save**, or **Skip** for today. The card folds to **Diary saved** or **Skipped**; **Edit** opens it again with what the note now holds. It works without **Keep conversations** and without a model. Leaving **Evening recap** empty turns the card off.
-- **With Shortcuts** on the iPhone and Mac: **Log mood and energy in AIDE** asks for both, and **Add to Today's Diary in AIDE** adds a line under them. On the iPhone they run in the background without opening AIDE; on the Mac they open AIDE to write.
+- **With Shortcuts** on the iPhone and Mac: **Log mood and energy in AIDE** asks for both, and **Add to Today's Diary in AIDE** adds a line under them. On the iPhone they run in the background without opening AIDE; on the Mac they open AIDE to write. <Badge text="Next release" /> **Add to Today's Diary in AIDE** writes the line with the time you added it, like `- 14:05 Called Mom`, so it shows in the Diary page's **Log**.
+- **On the Diary page** <Badge text="Next release" />: the book button beside **New conversation** in the Assistant opens the whole day, at any time of day, in a sheet on the iPhone, iPad and Mac and a dialog on Linux:
+    - **Morning note**: one line on how the day starts.
+    - **Today**: the day's events and todos as **Todos › Today** plans them. They're read from your calendar and todos when the page shows and never copied into the note.
+    - **Log**: type a line and **Add**. It's written at once with the time, as `- 09:30 Coffee with Mina`, in your Settings timezone. Added lines stay as written: to change or remove one, edit the daily note.
+    - **Evening**: the card's mood, energy, **Joy**, **Reset** and **Tomorrow**, and the photo of the day next to the date (**Photo of the day** there picks one as the card does).
+    - **Comment**: one line on the day.
+
+    **Save** writes the morning note, the evening's fields, a photo you picked and the comment you changed, as `morning::` and `comment::` with the other fields. The evening card keeps working as before.
 
 **Photo of the day** on the card picks one photo (from your photo library on the Mac and iPhone, a file on Linux). AIDE saves a copy in `attachments/` as soon as you pick it and shows it on the card; it's written into the Diary with the rest when you **Save**. **Skip** leaves it out of the Diary, but the copy stays in `attachments/`. The copy is a JPEG without the photo's location or other metadata (anything visible in the picture itself stays), and a GIF is saved as a still JPEG of its first frame. Picking another photo replaces the day's photo; the earlier file stays in `attachments/`.
 
