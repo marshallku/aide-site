@@ -5,7 +5,7 @@ sidebar:
     order: 9
 ---
 
-import { Aside } from "@astrojs/starlight/components";
+import { Aside, Badge } from "@astrojs/starlight/components";
 
 The assistant plans your day with you. You tell it what you want ("Plan my day", "I lost the
 afternoon, what can move?"), and it answers with a short reply and concrete changes to your todos:
@@ -267,7 +267,9 @@ You can say a message instead of typing it:
   Voice › Hold to talk** sets a shortcut that works in any app (none by default). On Linux,
   <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>Space</kbd> works in AIDE; for a shortcut anywhere, bind
   `aide-desktop --voice` in your desktop's keyboard settings.
-- On the iPhone, say "Talk to AIDE" to Siri or Shortcuts.
+- On the iPhone, say "Talk to AIDE" to Siri or Shortcuts. <Badge text="Next release" /> On the iPhone
+  and iPad you can also add **Talk to AIDE** to Control Center or the Lock Screen: it opens the
+  assistant listening.
 - **Send when I stop** (on by default) sends the words when you stop. Off, or when you already typed
   something, the words go into the composer for you to edit.
 - **Language**: **Automatic**, **English** or **한국어**.

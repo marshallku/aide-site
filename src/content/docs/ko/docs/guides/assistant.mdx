@@ -5,7 +5,7 @@ sidebar:
     order: 9
 ---
 
-import { Aside } from "@astrojs/starlight/components";
+import { Aside, Badge } from "@astrojs/starlight/components";
 
 어시스턴트는 함께 하루를 계획해 줘요. 원하는 걸 말하면("오늘 계획 세워 줘", "오후를 통째로 날렸어, 뭘 옮길 수
 있을까?") 짧은 답과 함께 할 일에 대한 구체적인 변경을 제안해요. 시간 블록, 예상 소요 시간, 새 할 일, 다른 날로
@@ -249,7 +249,8 @@ Linux에서는 gtk4-layer-shell이 설치되어 있으면 Hyprland, KDE, 그 밖
   말하기**에서 어느 앱에서든 동작하는 단축키를 정할 수 있어요(기본값 없음). Linux에서는 AIDE 안에서
   <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>Space</kbd>가 동작해요. 어디서나 쓰려면 데스크톱 키보드 설정에서
   `aide-desktop --voice`에 단축키를 지정하세요.
-- iPhone에서는 Siri나 단축어에 "AIDE와 대화"라고 말하세요.
+- iPhone에서는 Siri나 단축어에 "AIDE와 대화"라고 말하세요. <Badge text="다음 릴리스" /> iPhone과 iPad에서는
+  제어 센터나 잠금 화면에 **AIDE와 대화**를 추가할 수도 있어요. 누르면 어시스턴트가 열리고 바로 들어요.
 - **말을 멈추면 전송**(기본값 켜짐)은 말을 멈추면 내용을 보내요. 꺼져 있거나 이미 입력한 내용이 있으면, 말한
   내용이 입력창에 들어가서 직접 고칠 수 있어요.
 - **언어**: **자동**, **English**, **한국어**.

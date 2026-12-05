@@ -5,7 +5,7 @@ sidebar:
     order: 4
 ---
 
-import { LinkCard } from "@astrojs/starlight/components";
+import { Badge, LinkCard } from "@astrojs/starlight/components";
 
 A todo in AIDE is a checkbox line in a note, so there's no separate todo database: `- [ ] Call the bank` in any note is a todo, and the Todos screen gathers every open one from all your notes. Checking it off anywhere changes that line in its note.
 
@@ -252,6 +252,8 @@ editor, on the Mac, the iPhone and Linux alike:
 ### Adding todos
 
 **+** (**Add todo**) asks **Add to today** and adds the line under the **Todo** heading of today's daily note, creating the note or the heading if needed. In the Scribble and GTD presets it asks **Add to inbox** and adds it to your inbox note instead. In Time blocking you can type the block first: `09:00 - 10:00 Focus`. The heading and the inbox note are set in **Settings › Todos**.
+
+<Badge text="Next release" /> With Siri or Shortcuts on the iPhone, iPad and Mac, the **Add todo** action (say "Add todo in AIDE" to Siri) asks for the todo and, if you like, a time, and adds it under today's daily note's **Todo** heading (or the one set in **Settings › Todos › Add under heading**) ("Added to today's todos."). A time becomes the todo's time block, in your time zone: `18:00 Dinner`. On the iPhone and iPad it runs in the background without opening AIDE; on the Mac it opens AIDE to write. A todo that is already open in today's note isn't added again ("Already in today's todos."), so Siri or Shortcuts trying again doesn't add it twice. On Linux, `aidectl todo add` does the same from a terminal or a key binding.
 
 You can also just type a todo into any note.
 
