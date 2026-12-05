@@ -5,7 +5,7 @@ sidebar:
     order: 14
 ---
 
-import { Aside } from "@astrojs/starlight/components";
+import { Aside, Badge } from "@astrojs/starlight/components";
 
 On the Mac and Linux, AIDE has a terminal of its own, so you can keep a shell next to your notes. On
 the iPhone, which has no local shell, the SSH section opens terminals to your servers instead.
@@ -1762,11 +1762,24 @@ ones its own Terminal shows, over the paired connection, with the same bar as an
 [AIDE session](#aide-sessions-on-a-host) on a wide iPad.
 
 - The bar starts with **Terminal on** the computer (**Terminal on Studio**, say).
-- The space menu lists this vault's spaces only. **New space…** asks for a **Folder on the host** and
+- The space menu lists this vault's spaces only (<Badge text="Next release" /> it no longer does: you switch
+  spaces in the panel beside the terminal, below). **New space…** asks for a **Folder on the host** and
   a **Name**; if the computer's AIDE is older, it says "Update AIDE on Studio to make spaces from here."
   and **Create** stays off. **Rename space…** and **End space…** (after you confirm) act on this vault's
   spaces, never the computer's home space. **New space from layout…** and **New worktree…** stay off:
   "These work only on Studio itself."
+- <Badge text="Next release" /> Beside it is the panel the Mac's Terminal has (see [The Agents list](#the-agents-list)),
+  over this vault's spaces on the computer: the **Tabs** list, every tab under its space's heading, quiet
+  spaces folded into **Quiet · N spaces**. Tap a row to show its tab, in its space; tap a heading to fold
+  it, and it stays folded when you come back to **Terminal**. The filter field and its chips narrow the
+  list as on the Mac. The iPad's **Settings › Terminal › Layout** sets it as the Mac's does (without
+  **Right panel views**): with **Left list** at **Agents** the panel is **Spaces** with the Agents list under it;
+  drag the line between them to share the height, and tap a space to show it. Touch and hold an agent's
+  row for **Compact at next step** (**Cancel compact**; a Claude agent, on a host that supports it) and **Open card** (an
+  agent linked to a card), or a space's heading for
+  **Rename space…** and **End space…**. There is no **Open inline** button: tap the row to go to the pane.
+  The space menu then no longer lists the spaces, as the panel does: it keeps **New space…**,
+  **Rename space…** and **End space…**.
 - When the computer stops sharing its terminal, the terminal closes at once and says why ("Studio
   doesn't share its terminal with this device now.") with **Try again**. When the computer no longer
   accepts the iPad (its device was removed), the terminal says so, or that it couldn't reach Studio,
