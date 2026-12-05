@@ -5,7 +5,7 @@ sidebar:
     order: 14
 ---
 
-import { Aside, Badge } from "@astrojs/starlight/components";
+import { Aside } from "@astrojs/starlight/components";
 
 On the Mac and Linux, AIDE has a terminal of its own, so you can keep a shell next to your notes. On
 the iPhone, which has no local shell, the SSH section opens terminals to your servers instead.
@@ -132,7 +132,7 @@ and choose **Rename**.
 - The name stays when AIDE or your computer restarts. Rename it with an empty name to show the
   program's title again.
 - On the iPhone and the iPad the **Panes** list of an AIDE session names each pane by its name.
-  <Badge text="Next release" /> A pane with no name shows its program and, unless it's at `/`, its folder (`zsh · aide`), and
+  A pane with no name shows its program and, unless it's at `/`, its folder (`zsh · aide`), and
   panes still alike get a number (`zsh · aide 2`).
 - Agents name panes with [`aidectl terminal rename-pane`](/docs/developers/aidectl/#terminal), or give a pane its name as
   they start it (`split --name`, `spawn --name`).
@@ -306,7 +306,7 @@ For the tab, pane, find and text-size keys, see [Keyboard shortcuts](/docs/guide
 
 On the Mac and Linux the Terminal section has one status bar under the panes, as comux and tmux have. The
 tab row at the top is gone: everything you used it for is in the bar.
-<Badge text="Next release" /> A wide iPad window shows the same bar in an [AIDE session](#aide-sessions-on-a-host), with
+A wide iPad window shows the same bar in an [AIDE session](#aide-sessions-on-a-host), with
 the default settings; there a tap shows a tab, and tabs have no × or double-click rename. From
 left to right:
 
@@ -1755,7 +1755,7 @@ terminal.
 
 ### The paired computer's terminal on an iPad
 
-<Badge text="Next release" /> When an iPad at full width shows a vault that a paired Mac or Linux
+When an iPad at full width shows a vault that a paired Mac or Linux
 computer hosts, and that computer shares its terminal (see [AIDE on your paired computer](#aide-on-your-paired-computer)),
 the ribbon has **Terminal** too, above **SSH**. It shows that computer's spaces for this vault, the
 ones its own Terminal shows, over the paired connection, with the same bar as an
@@ -1856,7 +1856,7 @@ The screens follow the Mac's and Linux's terminal:
   it needs; when they don't all fit, scroll the tabs sideways. On an iPad in a narrow window the bar shows **+N** for
   the tabs that don't fit, and swiping it sideways goes to the next or previous tab. Switching tabs
   keeps the keyboard up. The title names the space, the tab and the card the tab works on.
-- <Badge text="Next release" /> When AIDE's window on an iPad is wide, the Mac's [status bar](#the-status-bar) takes the
+- When AIDE's window on an iPad is wide, the Mac's [status bar](#the-status-bar) takes the
   place of the title and the short bar: the space pill (tap it to go to another space), the tabs and
   **+**, the mic, the bell, how many agents are working, need you or are done across every space,
   your usage limits and the clock. Tap a tab to show it; tap the agent counts or the bell for the
@@ -1874,7 +1874,7 @@ The screens follow the Mac's and Linux's terminal:
 
 - A tab split into panes shows its focused pane; **Panes** in the bar lists the others to switch to.
   The iPhone shows splits other computers make, but doesn't split itself.
-- <Badge text="Next release" /> When AIDE's window on an iPad is wide (full screen, or the wider side of Split View, not
+- When AIDE's window on an iPad is wide (full screen, or the wider side of Split View, not
   Slide Over), a split tab shows all its panes side by side, as on the Mac. Tap a pane to type in it, and
   drag the line between two panes to resize them. The **Session** menu adds **Split right**, **Split
   down**, **Zoom pane** (one pane fills the screen until you pick it again) and **Show pane
