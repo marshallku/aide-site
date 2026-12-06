@@ -5,7 +5,7 @@ sidebar:
     order: 13
 ---
 
-import { Aside, Steps } from "@astrojs/starlight/components";
+import { Aside, Badge, Steps } from "@astrojs/starlight/components";
 
 AIDE on the Mac and Linux has the same shortcuts, with <kbd>⌘</kbd> on the Mac where Linux uses
 <kbd>Ctrl</kbd>. On the Mac each one is also in the menu bar, and every command is in the command
@@ -306,6 +306,16 @@ shortcuts that loses one keeps the other, and AIDE says nothing: Linux's **Back*
 - **Reset all** gives every action its built-in shortcut back. Your commands stay.
 
 On the Mac, the menu bar shows each action's shortcut as you set it.
+
+<Badge text="Next release" /> On an iPad with a keyboard, **Settings › Keyboard** lists the
+actions in the iPad's menu bar with the Mac's shortcuts. Tap a shortcut, then press the new one, with <kbd>⌘</kbd>, on the keyboard
+(<kbd>Esc</kbd> keeps the old one). The iPad's menu bar shows them as you set them. The terminal's
+actions act on the pane on screen in **Terminal**; there is no terminal prefix on the iPad, since the
+keys you type into a pane go to the paired computer. **Open Quickly…** has no <kbd>⌘</kbd><kbd>O</kbd>
+on the iPad: iPadOS keeps it for its own **File › Open…**. For the same reason you can't pick a shortcut
+iPadOS or a fixed menu item keeps, such as <kbd>⌘</kbd><kbd>C</kbd>, <kbd>⌘</kbd><kbd>V</kbd>,
+<kbd>⌘</kbd><kbd>Z</kbd>, <kbd>⌘</kbd><kbd>Q</kbd> or the command palette's <kbd>⌘</kbd><kbd>P</kbd>.
+While AIDE is narrow in Split View, **Settings** has no **Keyboard**; widen AIDE to change them.
 
 ### Which shortcuts you can use
 

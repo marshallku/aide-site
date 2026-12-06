@@ -5,7 +5,7 @@ sidebar:
     order: 13
 ---
 
-import { Aside, Steps } from "@astrojs/starlight/components";
+import { Aside, Badge, Steps } from "@astrojs/starlight/components";
 
 Mac과 Linux의 AIDE는 같은 단축키를 써요. Linux에서 <kbd>Ctrl</kbd>을 쓰는 자리에 Mac에서는 <kbd>⌘</kbd>를 써요.
 Mac에서는 모든 단축키가 메뉴 막대에도 있고, 모든 명령은 단축키와 함께 명령 팔레트에 있어요.
@@ -300,6 +300,15 @@ Mac에서 **오늘 노트 열기**에 <kbd>⌘</kbd><kbd>T</kbd>를 돌려줘도
 - **모두 초기화**는 모든 동작의 기본 단축키를 되돌려요. 명령은 그대로 남아요.
 
 Mac에서는 메뉴 막대에도 각 동작의 단축키가 바꾼 대로 나와요.
+
+<Badge text="다음 릴리스" /> 키보드를 연결한 iPad에서도 **설정 › 키보드**에 iPad 메뉴 막대에 있는 동작이 Mac의 단축키와 함께
+나와요. 단축키를 탭한 뒤 키보드로 <kbd>⌘</kbd>가 들어간 새 단축키를 누르세요(<kbd>Esc</kbd>는 그대로 둬요). iPad의 메뉴 막대에도 바꾼
+대로 나와요. 터미널 동작은 **터미널**에서 화면에 보이는 페인에 적용돼요. iPad에는 터미널 프리픽스가 없어요: 페인에
+입력하는 키는 페어링한 컴퓨터로 가기 때문이에요. iPad에서는 **빠르게 열기…**에 <kbd>⌘</kbd><kbd>O</kbd>가 없어요:
+iPadOS가 자기 **파일 › 열기…**에 쓰거든요. 같은 이유로 iPadOS나 고정된 메뉴 항목이 쓰는 단축키(<kbd>⌘</kbd><kbd>C</kbd>,
+<kbd>⌘</kbd><kbd>V</kbd>, <kbd>⌘</kbd><kbd>Z</kbd>, <kbd>⌘</kbd><kbd>Q</kbd>, 명령 팔레트의 <kbd>⌘</kbd><kbd>P</kbd> 등)는
+고를 수 없어요.
+Split View에서 AIDE가 좁을 때는 **설정**에 **키보드**가 없어요. AIDE를 넓히면 바꿀 수 있어요.
 
 ### 쓸 수 있는 단축키
 
