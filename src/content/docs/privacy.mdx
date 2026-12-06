@@ -3,6 +3,8 @@ title: Privacy policy
 description: What the developer of AIDE receives from the apps, what goes to the services you set up, and what never leaves your devices.
 ---
 
+import { Badge } from "@astrojs/starlight/components";
+
 AIDE is made by Marshall Ku. This policy covers the AIDE apps for iPhone, Mac and Linux and the services
 the developer runs for them. It was last updated on October 25, 2026.
 
@@ -41,6 +43,15 @@ the developer runs for them. It was last updated on October 25, 2026.
   data is sent.
 - **Apple.** On the iPhone and Mac, speech you dictate is turned into text on the device, and the Calendar
   reads the calendars already on it.
+- **Apple Health.** <Badge text="Next release" /> Only after you turn on **Settings › Assistant › Health** and
+  agree, the iPhone or iPad reads your sleep, steps, active energy, exercise minutes, workouts and resting
+  heart rate from Health and writes them into your daily notes, wherever your vault is (never a vault in
+  iCloud Drive). With **Share Health with the assistant** on, a one-line summary goes to the AI you set up
+  with each message, and the notes sent to it keep their Health section. Turned off, the summary and the notes'
+  Health sections stop going to an AI; replies the assistant already gave stay in that conversation and go back
+  to the AI with later messages in it (start a new conversation to leave them behind), and your own Claude Code setup, if you let the assistant use it, can still read your notes.
+  AIDE never writes to Health, and none of it goes to the developer or is used for
+  advertising.
 
 ## What stays on your device
 
