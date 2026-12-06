@@ -5,7 +5,7 @@ sidebar:
     order: 7
 ---
 
-import { Aside } from "@astrojs/starlight/components";
+import { Aside, Badge } from "@astrojs/starlight/components";
 
 피드는 플러그인과 연결된 서비스가 알려 주려는 모든 것을 하나의 목록에 모아, 내가 얼마나 챙겨야 하는지에 따라
 정렬해 보여 줘요. 서버 기능이라서 노트가 데스크톱 호스트나 내 서버에 있을 때 동작해요. 서버 없이 기기에
@@ -92,6 +92,7 @@ Linux에서는 **설정 › 일반 › 알림**에서 **“알아둘 내용”�
 <Aside type="note" title="알림이 도착하는 곳">
 Mac과 Linux 앱은 실행 중일 때 서버에서 알림을 직접 가져와요. iPhone은 Apple의 푸시 서비스가 필요하고, 푸시
 릴레이를 거쳐 앱에 도달해요. 아직 공개 릴레이가 운영되지 않아서, 지금은 iPhone에서 피드 알림을 받을 수 없어요.
+<Badge text="다음 릴리스" /> 서버가 기본으로 공식 릴레이를 써서 iPhone에도 알림이 와요.
 </Aside>
 
 어시스턴트가 직접 보내는 알림(아침 계획, 회의 전 확인, 넛지)은 이와 별개예요. 따로 일정과 방해 금지 시간이

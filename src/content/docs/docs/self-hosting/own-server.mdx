@@ -5,7 +5,7 @@ sidebar:
     order: 2
 ---
 
-import { Aside } from "@astrojs/starlight/components";
+import { Aside, Badge } from "@astrojs/starlight/components";
 
 A dedicated server is the same AIDE server a [desktop host](/docs/self-hosting/desktop-host/) runs, on a
 machine that stays on. Your notes, the Feed and the server plugins are there whether or not your desktop
@@ -84,8 +84,12 @@ nothing extra. The iPhone needs Apple's push service, which the server reaches o
   notification's title and body over TLS and keeps neither. There is no public relay yet, so iPhone pushes
   from your own server aren't available with the published app today.
 
-`AIDE_PUSH_RELAY_URL=off`, or leaving it empty, turns iPhone pushes off. Everything else, desktop
-notifications included, keeps working.
+<Badge text="Next release" /> With no setting, the server and a [computer hosting its vault](/docs/self-hosting/desktop-host/)
+use the official relay, `https://aide-push.marshallku.dev`, so iPhone and iPad pushes work out of the
+box. Set `AIDE_PUSH_RELAY_URL` to use another relay.
+
+Without an APNs key, `AIDE_PUSH_RELAY_URL=off` turns iPhone pushes off (today, leaving it empty does too).
+Everything else, desktop notifications included, keeps working.
 
 ## Environment variables
 
@@ -108,7 +112,7 @@ These are the variables you'd set. The server refuses to start when one is malfo
 | `AIDE_ALLOW_PRIVATE_GATEWAYS` | `false`                     | Allow a gateway on `http://`, a LAN or a Tailscale address. Safe when you're the only user |
 | `AIDE_GATEWAY_TIMEOUT`        | `150s`                      | How long a gateway call may take                                            |
 | `AIDE_APNS_KEY_FILE`, `AIDE_APNS_KEY_ID`, `AIDE_APNS_TEAM_ID` | (none) | An APNs auth key (`.p8`) and its ids, for iPhone pushes          |
-| `AIDE_PUSH_RELAY_URL`         | (none)                      | A push relay to use without an APNs key; `off` turns iPhone pushes off      |
+| `AIDE_PUSH_RELAY_URL`         | (none; next release: the official relay) | A push relay to use without an APNs key; `off` turns iPhone pushes off |
 
 Keep `AIDE_SECRET_KEY` with your backups. Losing it makes the stored AI keys, gateway tokens and plugin
 secrets (Slack's tokens, for example) unreadable, and you type them in again. See

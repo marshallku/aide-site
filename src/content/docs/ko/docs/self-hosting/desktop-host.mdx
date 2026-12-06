@@ -5,7 +5,7 @@ sidebar:
     order: 1
 ---
 
-import { Aside, Steps } from "@astrojs/starlight/components";
+import { Aside, Badge, Steps } from "@astrojs/starlight/components";
 
 호스팅하면 Mac이나 Linux 컴퓨터의 보관소가 그 자체로 서버가 돼요. 로컬 모드에 없는 기능(서버 플러그인, 피드,
 내 키로 쓰는 AI, 노트를 읽는 Claude Code 같은 MCP 앱(`aidectl mcp`))을 쓸 수 있고, 노트는 같은 폴더에 Markdown 파일로 그대로 남고,
@@ -208,7 +208,11 @@ Mac에서는 키체인에 있어요. Linux에서는 키링(GNOME Keyring, KeePas
 - **컴퓨터가 켜져 있어야 해요.** 호스트는 로그인해 있고 컴퓨터가 깨어 있는 동안에만 돌아가요. 컴퓨터가 잠자는
   동안에는 밖에 있는 기기가 노트에 닿을 수 없어요.
 - **iPhone 푸시 알림이 없어요.** 호스트에는 Apple 푸시 키가 없어서, 연결된 iPhone은 푸시 알림을 받지 못해요.
-  Mac과 Linux 앱은 직접 알림을 가져와요.
+  Mac과 Linux 앱은 직접 알림을 가져와요. <Badge text="다음 릴리스" /> 호스트는 기본적으로 공식 푸시 릴레이를 거쳐 iPhone과
+  iPad로 푸시를 보내요. 릴레이는 제목과 본문을 Apple에 넘기기만 하고 저장하지 않아요. Linux에서는
+  `AIDE_PUSH_RELAY_URL=off`로 AIDE를 시작하면 보내지 않아요. Mac의 **설정 › 알림 › “알아둘 내용”도 푸시 알림**이나
+  Linux의 **설정 › 일반 › 알림 › “알아둘 내용”도 알림**을 끄면 어시스턴트 알림을 포함한 "알아둘 내용" 푸시가 멈춰요.
+  **조치 필요** 이벤트와 리마인더는 그대로 와요.
 - **보관소 하나에 호스트 하나예요.** 다른 AIDE나 같은 폴더를 가리키는 서버는 보관소가 이미 사용 중인 걸
   알게 돼요.
 - **호스팅한 보관소를 Syncthing, iCloud, git으로 컴퓨터끼리 동기화하지 마세요.** 한 번에 한 프로그램만 보관소에

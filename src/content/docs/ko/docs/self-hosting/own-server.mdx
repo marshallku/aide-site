@@ -5,7 +5,7 @@ sidebar:
     order: 2
 ---
 
-import { Aside } from "@astrojs/starlight/components";
+import { Aside, Badge } from "@astrojs/starlight/components";
 
 전용 서버는 [데스크톱 호스트](/ko/docs/self-hosting/desktop-host/)가 돌리는 것과 같은 AIDE 서버를 항상 켜져
 있는 기기에서 돌리는 거예요. 데스크톱이 깨어 있든 아니든 노트, 피드, 서버 플러그인이 그대로 있고, iPhone은
@@ -81,8 +81,12 @@ AIDE나 다른 Markdown 편집기로 열 수 있는 보관소예요. 한 번에 
   본문을 보지만 어느 것도 저장하지 않아요. 아직 공개된 릴레이가 없어서, 지금은 배포된 앱으로 내 서버의 iPhone
   푸시를 받을 수 없어요.
 
-`AIDE_PUSH_RELAY_URL=off`로 두거나 비워 두면 iPhone 푸시가 꺼져요. 데스크톱 알림을 비롯한 나머지는 모두 계속
-동작해요.
+<Badge text="다음 릴리스" /> 따로 설정하지 않으면 서버와 [보관소를 호스팅하는 컴퓨터](/ko/docs/self-hosting/desktop-host/)는
+공식 릴레이 `https://aide-push.marshallku.dev`를 써서, 바로 iPhone과 iPad로 푸시를 보내요. 다른 릴레이를 쓰려면
+`AIDE_PUSH_RELAY_URL`에 지정하세요.
+
+APNs 키가 없을 때 `AIDE_PUSH_RELAY_URL=off`로 두면 iPhone 푸시가 꺼져요(지금은 비워 둬도 꺼져요). 데스크톱 알림을 비롯한 나머지는
+모두 계속 동작해요.
 
 ## 환경 변수
 
@@ -105,7 +109,7 @@ AIDE나 다른 Markdown 편집기로 열 수 있는 보관소예요. 한 번에 
 | `AIDE_ALLOW_PRIVATE_GATEWAYS` | `false`                     | `http://`, LAN, Tailscale 주소의 게이트웨이를 허용해요. 사용자가 나뿐이라면 안전해요 |
 | `AIDE_GATEWAY_TIMEOUT`        | `150s`                      | 게이트웨이 호출에 걸릴 수 있는 최대 시간                                     |
 | `AIDE_APNS_KEY_FILE`, `AIDE_APNS_KEY_ID`, `AIDE_APNS_TEAM_ID` | (없음) | iPhone 푸시용 APNs 인증 키(`.p8`)와 그 ID                     |
-| `AIDE_PUSH_RELAY_URL`         | (없음)                      | APNs 키 없이 쓸 푸시 릴레이. `off`면 iPhone 푸시가 꺼져요                    |
+| `AIDE_PUSH_RELAY_URL`         | (없음. 다음 릴리스: 공식 릴레이) | APNs 키 없이 쓸 푸시 릴레이. `off`면 iPhone 푸시가 꺼져요 |
 
 `AIDE_SECRET_KEY`는 백업과 함께 보관하세요. 잃어버리면 저장된 AI 키, 게이트웨이 토큰, 플러그인 비밀 값(예:
 Slack 토큰)을 읽을 수 없게 되고, 다시 입력해야 해요. [백업과 복원](/ko/docs/self-hosting/backups/)을 보세요.

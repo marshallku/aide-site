@@ -5,7 +5,7 @@ sidebar:
     order: 4
 ---
 
-import { Aside, Steps, Tabs, TabItem } from "@astrojs/starlight/components";
+import { Aside, Badge, Steps, Tabs, TabItem } from "@astrojs/starlight/components";
 
 Once one computer hosts your vault, or you run your own server, every other device you use pairs with
 it and works on the same notes. Pairing is a one-time step per device; afterwards the device connects
@@ -176,6 +176,9 @@ event to always or never notify.
 - **iPhone** notifications go through Apple's push service, which the server reaches through a push
   relay (or its own APNs key when you build the app yourself). There is no public push relay yet, so an
   iPhone gets no push notifications today; the events are in its Feed when you open it.
+  <Badge text="Next release" /> A server or a computer hosting its vault uses the official push relay by
+  default, so the iPhone and iPad get them; `AIDE_PUSH_RELAY_URL=off` (a host's `--push-relay off`) turns
+  that off.
 
 See [The Feed](/docs/guides/feed/) for how events are triaged.
 
