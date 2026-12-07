@@ -257,6 +257,10 @@ While a terminal has the keyboard, the prefix doesn't reach the program: the sta
   composition the terminal is holding; a key that types Hangul or kana there cancels the prefix and
   goes to the program.
 - Clicking outside the terminal, or leaving the window, lets go of it too.
+- <Badge text="Next release" /> On an iPad with a keyboard, the prefix works in **Terminal** too, on the paired
+  computer's pane on screen, and **Settings › Keyboard › Terminal prefix** sets it. The keys for what the iPad can't do
+  there do nothing: marks, copy mode, the switcher key's lock, history in an editor, the agent jumps, resuming a
+  conversation, listing tabs, the panel and new worktrees.
 
 The keys are matched where they are on a US keyboard, so they work with any layout or input
 source. On Linux you can change the table in `config.toml`:
@@ -310,8 +314,7 @@ On the Mac, the menu bar shows each action's shortcut as you set it.
 <Badge text="Next release" /> On an iPad with a keyboard, **Settings › Keyboard** lists the
 actions in the iPad's menu bar with the Mac's shortcuts. Tap a shortcut, then press the new one, with <kbd>⌘</kbd>, on the keyboard
 (<kbd>Esc</kbd> keeps the old one). The iPad's menu bar shows them as you set them. The terminal's
-actions act on the pane on screen in **Terminal**; there is no terminal prefix on the iPad, since the
-keys you type into a pane go to the paired computer. **Open Quickly…** has no <kbd>⌘</kbd><kbd>O</kbd>
+actions act on the pane on screen in **Terminal**. **Open Quickly…** has no <kbd>⌘</kbd><kbd>O</kbd>
 on the iPad: iPadOS keeps it for its own **File › Open…**. For the same reason you can't pick a shortcut
 iPadOS or a fixed menu item keeps, such as <kbd>⌘</kbd><kbd>C</kbd>, <kbd>⌘</kbd><kbd>V</kbd>,
 <kbd>⌘</kbd><kbd>Z</kbd>, <kbd>⌘</kbd><kbd>Q</kbd> or the command palette's <kbd>⌘</kbd><kbd>P</kbd>.
