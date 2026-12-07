@@ -416,7 +416,7 @@ Taking an old todo into today is the decision for that day: if it isn't done, it
 
 ### To decide
 
-**All** shows old todos under **To decide**, after today's groups, the oldest first (highest priority first with **Order by › Priority**), each with a chip saying how many days old it is. They don't show in the preset's other groups. **Today** says how many wait (**N old todos to decide**). When a vault opens with more than 30 old todos, **All** says so once, with **Tidy up…**; **Not now** hides that for good on this device.
+**All** shows old todos under **To decide**, after today's groups, the oldest first (highest priority first with **Order by › Priority**), each with a chip saying how old it is (<Badge text="Next release" /> "3 days old" under two weeks, then "3 weeks old"). They don't show in the preset's other groups. **Today** says how many wait (**N old todos to decide**). When a vault opens with more than 30 old todos, **All** says so once, with **Tidy up…**; **Not now** hides that for good on this device.
 
 ### Tidy up
 
@@ -425,6 +425,7 @@ Taking an old todo into today is the decision for that day: if it isn't done, it
 - **Old** lists the old todos, oldest first. **No age** lists the open todos in notes without a date that have no created date, by note: nothing tells how old they are, so they're never asked about otherwise. **All open** lists every open todo.
 - Pick todos, then **Today**, **A day…**, **Someday** or **Drop**. Drop marks them cancelled (`[-]`) where they are. A todo that changed meanwhile is left as it is, and AIDE says how many.
 - **Look alike** groups open todos whose titles read the same (case and spaces aside). Open a group to see each one as it's written, with its memo and note, and **Keep** the one to keep: the others are dropped. Recurring todos are never grouped.
+- <Badge text="Next release" /> **Clear the backlog…** sends every old todo with no date (no due, scheduled or start date) to Someday at once. It first says how many and names the first five, then adds your someday tag to each. It never drops one. **Undo** takes off only the tag it added; a todo you changed since is left as it is.
 - **Ask the assistant** hands the old todos to the [assistant](/docs/guides/assistant/), which proposes a decision for each: today, a day, someday or drop. Nothing changes until you take a proposal.
 
 ### The weekly tidy
@@ -466,6 +467,7 @@ The same menu also has **Group by** and **Order by** (on Linux, the **Group and 
 | **Ask about old todos** | on or off, and after how many days (3 to 90) | on, 14 days |
 | **Old todos when carrying** | **Leave them where they are**, **Keep carrying** | Leave them where they are |
 | **Someday tag** | a tag name, without `#` | `someday` |
+| **Move to Someday by itself** <Badge text="Next release" /> | on or off, and after how many days (7 to 365): an old todo with no date gets the someday tag once it's that old, when Todos opens (once a day for each device and workspace), while **Ask about old todos** is on | off (56 days when turned on) |
 | **Weekly tidy** | **The day before the week starts**, **Off**, or a day of the week | The day before the week starts |
 | **Agent board** | on or off | on |
 | **Reminders** | **Remind at a todo's time** on or off; **When**: **At the start**, **5**, **10**, **15**, **30 min before**, **1 hour before** | on, at the start |
