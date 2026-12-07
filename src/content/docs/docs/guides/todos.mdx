@@ -5,7 +5,7 @@ sidebar:
     order: 4
 ---
 
-import { LinkCard } from "@astrojs/starlight/components";
+import { Badge, LinkCard } from "@astrojs/starlight/components";
 
 A todo in AIDE is a checkbox line in a note, so there's no separate todo database: `- [ ] Call the bank` in any note is a todo, and the Todos screen gathers every open one from all your notes. Checking it off anywhere changes that line in its note.
 
@@ -46,6 +46,7 @@ AIDE reads the fields of the Obsidian Tasks plugin (emoji) and of Dataview (`[ke
 | agent | — | `[agent:: claude]`: which coding agent works on an [agent card](#agent-cards). `claude`, `codex` and `grok` read as themselves, any other name (up to 20 of `a`–`z`, `0`–`9` and `-`) as `agent` |
 | card | — | `[card:: k7f2q]`: an agent card's id, 5 to 12 of `a`–`z` and `0`–`9` |
 | updated | — | `[updated:: 2026-11-10T14:03Z]`: when the card was last written, in UTC to the minute |
+| focus <Badge text="Next release" /> | — | `[focus:: 1]`: its place in [today's Focus](#todays-focus), 1 to 999 |
 
 The editor highlights these fields as you type. Off the line you're editing, a todo's time block is tinted, its estimate shows as a timer chip and `[by:: aide]` as an **AI** chip, so what the assistant added stands out; put the cursor on the line to see them as written. Completing a todo with a recurrence rule creates its next occurrence: see [Recurring todos](#recurring-todos).
 
@@ -177,6 +178,7 @@ The **Todos** screen shows the number of open todos and switches between **Today
 
 **Today** is the day in order:
 
+- <Badge text="Next release" /> **Focus**: what you picked to get done today. See [Today's Focus](#todays-focus).
 - **All day**: today's all-day calendar events.
 - **Schedule**: today's timed calendar events (read-only) together with today's time-blocked todos, by start time.
 - **Overdue**: todos whose due or scheduled date has passed.
@@ -345,6 +347,29 @@ pomodoro did:
 
 For a separate timer that logs a daily count, see the [Pomodoro plugin](/docs/plugins/pomodoro/).
 
+### Today's Focus
+
+<Badge text="Next release" />
+
+Your Focus is the short list of todos you pick to get done today, in your order. A pick is kept on the todo's line as `[focus:: 1]` (its place), so every device shows the same Focus, and it never comes from dates alone.
+
+- **Pick a todo**: on **Today**, open a todo's menu and choose **Add to Focus**. It joins the end of the Focus, and its scheduled date becomes today, as **Move to today** sets it (a due date stays). **Remove from Focus** takes the pick off and leaves the dates.
+- The **Focus** strip sits at the top of **Today**, the first three starred as the top of the day, each with **Remove from Focus**. A picked todo shows only there, not again in the sections below. With nothing picked, it says **Nothing picked for today.** with **Plan today**.
+- A pick counts only on the day it's scheduled: yesterday's Focus doesn't carry over by itself. Moving a todo to another day or to **Someday** takes it out of the Focus.
+- **Focus limit** (**Settings › Todos**, 5 by default) is advice, never a block. Under the strip, **Today** warns "6 picked, more than your limit of 5" when you pick more, and "About 10h booked, more than your workday" when your picks' time blocks (or estimates) and the part of today's timed meetings inside the assistant's workday (09:00 to 18:00 unless you changed it) add up to more than that workday. Set it to 0 to turn both warnings off.
+- With Focus in place, **Today**'s **Overdue** and **No time yet** fold to one button each, such as **12 more overdue**: click it to see them.
+
+### Plan today
+
+<Badge text="Next release" />
+
+**Plan today** (the button in **Today**'s header, or the morning's **Plan your day** notification) walks you through what's waiting so you can choose today's Focus. It uses no model. Each card is one todo: one that's overdue, left over from an earlier day, scheduled for today, [old](#old-todos), or sitting in the inbox, with how many days old it is.
+
+- For each card choose **Focus**, **Tomorrow**, **Next week**, **Pick a date…**, **Someday** or **Drop**. The days move the todo as **Move** does; **Drop** marks it cancelled (`[-]`).
+- **Everything not picked → Tomorrow** and **Everything not picked → Someday** handle every card you haven't decided yet in one go. Due dates never change.
+- **Done** ends the pass at any time and says what it did, such as "3 in Focus · 4 moved · 2 for someday · 1 dropped", adding "Over your limit of 5" when the Focus is over your limit. When no card is left, it says **Nothing left to plan.**
+- On the Mac and the iPad it's a sheet listing every card, and on Linux a dialog. On the iPhone it shows one card at a time (**2 of 9**), with **Skip** to leave a card for now.
+
 ### Reminders
 
 An open todo with a time block (`09:00 Standup`, or `09:00 - 10:00 Standup`) sends you a notification at its start, on the day Todos and the Calendar show it: its scheduled day (⏳), else its due day (📅), else its daily note's day. A todo with none of these (in an ordinary note, with no date) doesn't remind. The notification's title is the todo's title, and it says when the todo starts ("09:00, in 15 minutes" when it comes early). Clicking it opens Todos.
@@ -444,6 +469,7 @@ The same menu also has **Group by** and **Order by** (on Linux, the **Group and 
 | **Weekly tidy** | **The day before the week starts**, **Off**, or a day of the week | The day before the week starts |
 | **Agent board** | on or off | on |
 | **Reminders** | **Remind at a todo's time** on or off; **When**: **At the start**, **5**, **10**, **15**, **30 min before**, **1 hour before** | on, at the start |
+| **Focus limit** <Badge text="Next release" /> | 0 (**No limit**) to 20: how many picks [today's Focus](#todays-focus) holds before **Today** warns | 5 |
 
 **Except on that day's daily** leaves out the date when you complete a todo in the daily note of that same day, where the note's date already says when.
 

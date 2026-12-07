@@ -184,10 +184,11 @@ The assistant can start the conversation on its own, under **Settings › Assist
 | Setting | Default | What it does |
 |---|---|---|
 | **Morning plan** | 08:30 | Plans your day from your todos and calendar. Made up for 3 hours if AIDE wasn't open. |
+| **Plan my day in the morning** <Badge text="Next release" /> | On | At the morning plan's time (08:30 when the plan is off), if you have open todos and nothing in [today's Focus](/docs/guides/todos/#todays-focus): "Plan your day". Clicking it opens [Plan today](/docs/guides/todos/#plan-today). Made up for 3 hours; during quiet hours it runs but doesn't notify you. No model involved. |
 | **Evening recap** | 21:00 | What got done, what's left, what should move to tomorrow. Made up for 3 hours. |
 | **Before meetings** | 15 minutes | Checks your todos and calendar before each timed event and tells you only when there's something to say. Off, 5, 10, 15, 30 or 60 minutes. |
 | **When a time block passes** | On | Within an hour after a todo's time block ends while it's still open: "A time block passed", with **Done** and **Tomorrow**. No model involved. |
-| **Ask about my day in the evening** <Badge text="Next release" /> | On | At the evening recap's time (21:00 when the recap is off), if today's [Diary](/docs/guides/periodic-notes/#diary) has no mood, energy, **Joy**, **Reset** or **Tomorrow** yet: "How was your day?". Clicking it opens the Diary page. Made up for 3 hours; during quiet hours it runs but says nothing aloud. No model involved. |
+| **Ask about my day in the evening** <Badge text="Next release" /> | On | At the evening recap's time (21:00 when the recap is off), if today's [Diary](/docs/guides/periodic-notes/#diary) has no mood, energy, **Joy**, **Reset** or **Tomorrow** yet: "How was your day?". Clicking it opens the Diary page. Made up for 3 hours; during quiet hours it runs but doesn't notify you. No model involved. |
 | **Quiet from** / **Quiet until** | 22:00 / 07:00 | Meeting checks and nudges hold off; the morning, the evening, and the weekly tidy still run but say nothing aloud. |
 
 **Weekly tidy**: once a week, on the day **Settings › Todos › Weekly tidy** names, at the evening recap's time (21:00 when the recap is off), when you have [old todos](/docs/guides/todos/#old-todos), the assistant proposes a decision for each: today, a day, someday or drop. Its notification is **Weekly tidy**. The assistant also sees old todos in every conversation, each with its age.
@@ -199,8 +200,8 @@ The assistant can start the conversation on its own, under **Settings › Assist
 - <Badge text="Next release" /> A Mac that [hosts your vault](/docs/self-hosting/desktop-host/) keeps speaking
   first with no window open (closing the last window doesn't quit AIDE then; after **Quit AIDE** it
   still serves the vault but doesn't speak first). It also sends the morning plan, the evening recap,
-  meeting checks and the Diary question to your iPhone and iPad as notifications: tapping one opens the
-  conversation, or the Diary page for the Diary question. They arrive only while **Settings ›
+  meeting checks, Plan your day and the Diary question to your iPhone and iPad as notifications: tapping
+  one opens the conversation, Plan today for Plan your day, or the Diary page for the Diary question. They arrive only while **Settings ›
   Notifications › Also push "need to know"** is on, and nothing is sent during quiet hours. By default they go
   through the official push relay, which passes each title and body to Apple and keeps neither (see
   [Privacy](/privacy/)); a host started with another `AIDE_PUSH_RELAY_URL` sends them through that relay instead. To keep them off your iPhone and iPad, turn that setting off.
