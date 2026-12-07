@@ -5,7 +5,7 @@ sidebar:
     order: 3
 ---
 
-import { Aside } from "@astrojs/starlight/components";
+import { Aside, Badge } from "@astrojs/starlight/components";
 
 While the AIDE app on the Mac or Linux has a vault open, it serves that vault's notes on a Unix socket. Any program you run on the same computer can read and write notes there with plain HTTP, with no server and no token, and gets the same answers a server would give. [`aidectl`](/docs/developers/aidectl/) is built on it; this page is for when you want to call it yourself.
 
@@ -42,7 +42,9 @@ The socket exists only while the app holds the vault open. It disappears when yo
 
 ## A desktop host's socket
 
-When a [desktop host](/docs/self-hosting/desktop-host/) serves the vault, its socket sits in the same folder, named `host-<same name>.sock`. It serves the whole server API instead of the routes below, also as you without a token, and its `GET /me` names the folder it serves under `"host"`. `aidectl` tries the host's socket first, then the app's, then opens the folder itself.
+When a [desktop host](/docs/self-hosting/desktop-host/) serves the vault, its socket sits in the same folder, named `host-<same name>.sock`. It serves the whole server API instead of the routes below, also as you without a token, and its `GET /me` names the folder it serves under `"host"`. For notes, `aidectl` tries the host's socket first, then the app's, then opens the folder itself; its app commands (`aidectl action`, `browser` and the rest) use the app's socket.
+
+<Badge text="Next release" /> The app window showing a hosted vault serves the app's socket too, under the usual name, with `"mode": "hosted"` in `GET /me`. It has the app's routes (actions, the Browser, Triggers, status items, the terminal status bar and layout, responsiveness) and no note routes (`404`): read and write notes through the host's socket.
 
 ## Routes
 
@@ -50,7 +52,7 @@ The same inputs, JSON shapes, status codes and errors as the note routes of an A
 
 | Route | What it does |
 | --- | --- |
-| `GET /me` | Which vault this socket serves: `mode` (`local`), `vaultId`, `root`, `dev`, `ino` |
+| `GET /me` | Which vault this socket serves: `mode` (`local`, or `hosted` in a window showing a hosted vault), `vaultId`, `root`, `dev`, `ino` |
 | `GET /notes?kind=&prefix=` | `{"notes": [Note]}`, newest change first; `kind=scratch` lists scratch notes |
 | `GET /notes/lookup?path=` | A note by its path or by the file it mirrors (`topics/x.md`); the note path wins |
 | `GET /notes/{id}` | One live note |
