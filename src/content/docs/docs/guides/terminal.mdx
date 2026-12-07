@@ -1647,6 +1647,9 @@ agent you start anywhere else runs as it always does.
 - **Claude Code** starts with AIDE's plugin `aide` for the session: the `aide:aide-board` skill, and
   a short note at the start of each session naming the pane, the pane's own `aidectl` and its card.
   Your own plugins, MCP servers and hooks stay as they are.
+  <Badge text="Next release" /> At the end of a turn that ran tools, if the pane's card is still in
+  **To do** or **Doing** and unchanged since your message, Claude is asked once to update it before
+  it stops ([Agent board](/docs/guides/agent-board/#how-agents-learn-it)).
 - **Codex** gets a few lines of instructions after any of your own `developer_instructions` (from
   the command line, the profile you chose or `config.toml`), pointing it at `aidectl guide board`
   for the details. Your `AGENTS.md` files are read as usual. A project whose own

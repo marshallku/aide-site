@@ -1481,6 +1481,9 @@ AIDE 페인 안의 코딩 에이전트가 `aidectl board add`로 [에이전트 �
 
 - **Claude Code**는 그 세션에 AIDE의 플러그인 `aide`를 받아요. `aide:aide-board` 스킬, 그리고 세션을 시작할 때마다
   페인, 그 페인의 `aidectl`, 카드를 알려 주는 짧은 안내예요. 내 플러그인, MCP 서버, 훅은 그대로예요.
+  <Badge text="다음 릴리스" /> 도구를 쓴 턴이 끝날 때 페인의 카드가 아직 **할 일**이나 **진행 중**이고
+  내 메시지 뒤로 바뀐 게 없으면, 멈추기 전에 카드를 최신으로 두라고 Claude에게 한 번 요청해요
+  ([에이전트 보드](/ko/docs/guides/agent-board/#에이전트가-배우는-방법)).
 - **Codex**는 내 `developer_instructions`(명령줄, 고른 프로필, `config.toml`에서 온 것) 뒤에 몇 줄짜리 안내를 받아요.
   자세한 내용은 `aidectl guide board`를 보라고 알려 줘요. `AGENTS.md` 파일은 평소처럼 읽어요. 프로젝트의
   `.codex/config.toml`이 `developer_instructions`를 정해 두었으면 그대로 둬요.
