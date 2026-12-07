@@ -88,6 +88,11 @@ Each meeting has a word list (`meeting-glossary` in its frontmatter): attendees,
 notes, and names from the event's title and description. The recognizer is told to expect those
 words. Add your own to the list to help with names and jargon.
 
+<Badge text="Next release" /> The recognizer also expects words from your vault: the attendees,
+the meeting's word list, the linked notes' titles, people's names and aliases, your tags and short
+note titles, up to 200 (notes the assistant can't read are left out). When the engine says how
+sure it was of each word, the transcript keeps that too.
+
 When it can't write a meeting down (no engine for the language, permission refused, on Linux the
 speech model not downloaded), the note says **Not written down yet** with the reason and
 **Retry**. On Linux, get the speech model under **Settings › Assistant › Voice**.
@@ -107,7 +112,11 @@ The note then gets:
   summed up, **Tokens** gives the input and output tokens the backend used, or "unknown" when it
   doesn't report them.
 - **Corrections**: words the model thinks were misheard, based on the attendees and your notes,
-  shown in the transcript as the corrected word with what was heard.
+  shown in the transcript as the corrected word with what was heard. <Badge text="Next release" />
+  When every word of a recording has that confidence, only the words the recognizer wasn't sure of
+  go to the model, each with a few words around it and the vault's words that sound like it, in a
+  request of their own; its tokens are added to **Tokens**. Otherwise (an older recording, or an
+  engine that didn't say) it's corrected as before.
 - **Proposed action items**, waiting for you.
 
 ### Summary template <Badge text="Next release" />
