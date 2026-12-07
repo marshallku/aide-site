@@ -141,6 +141,31 @@ To reach the day note from your daily note, link it in the daily template. With 
 [Briefing](../briefings/{{date}}.md)
 ```
 
+## Assistant log
+
+<Badge text="Next release" /> What assistants write about your day stays out of the way of what you wrote.
+
+- **[Catch-up](/docs/plugins/catchup/)** writes the day's summary into its own note, `logs/` followed
+  by the date (`logs/2026-12-07`), and leaves one link to it under the daily note's **Notes** (unless you
+  turn that off, or its token can't write `logs/`: then it writes into the daily note, marked).
+- Text an assistant wrote into the daily note itself is marked with a comment line,
+  `<!-- aide:by catchup -->` before it and `<!-- /aide:by -->` after it. The editor folds every marked
+  block of a daily note into one **Assistant log (n)** row; click it to unfold them in place. The note's
+  text doesn't change, and Backspace or Delete next to the row leaves the folded blocks alone.
+
+To clean up a daily note, open it and choose **Move assistant notes out…**: the sparkles button on the
+note's bar (on the iPhone, in its **…** menu). It lists what looks written by an assistant:
+
+- marked blocks, ticked;
+- unmarked sections under **Notes** whose heading looks like a catch-up (a folder such as
+  `~/dev/aide`, a session, commits, a release) and that hold no tasks, not ticked, since you may have
+  written them yourself.
+
+**Move** puts the ticked blocks in `logs/<date>` and leaves a link to it under **Notes**. Your
+own lines stay as they are. If the note changed after the list was made (you typed, or another device
+saved), nothing is taken out and the list is made again. Running it again after it was cut short
+takes the blocks out without writing them to the log twice.
+
 ## Diary
 
 Your daily note can keep a short diary: a photo of the day, your mood and energy from 1 to 5, and one line each for **Joy**, **Reset** (what recharged you) and **Tomorrow**. AIDE keeps it in a **Diary** block of the daily note, written as fields you can query:

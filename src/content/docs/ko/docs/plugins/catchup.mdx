@@ -5,7 +5,7 @@ sidebar:
     order: 19
 ---
 
-import { Aside, Steps } from "@astrojs/starlight/components";
+import { Aside, Badge, Steps } from "@astrojs/starlight/components";
 import PluginFacts from "#components/PluginFacts.astro";
 import PluginSettings from "#components/PluginSettings.astro";
 
@@ -14,6 +14,8 @@ import PluginSettings from "#components/PluginSettings.astro";
 Code나 Codex로 일하는 사람을 위한 플러그인이에요.
 
 <PluginFacts id="catchup" />
+
+<Badge text="다음 릴리스" /> 위의 `notes:write:logs` 범위와 아래의 **하루 기록은 따로** 설정은 다음 릴리스에 나와요.
 
 ## 하는 일
 
@@ -37,6 +39,10 @@ Code나 Codex로 일하는 사람을 위한 플러그인이에요.
 에이전트는 노트에 직접 쓰지 않아요. 변경 목록으로 답하면 플러그인이 적용해요.
 
 - 작업한 날의 **데일리 노트**에 **Notes** 제목 아래로 덧붙여요.
+  <Badge text="다음 릴리스" /> **하루 기록은 따로**를 켜 두면(기본값) 대신 `logs/<날짜>`에 쓰고, 데일리 노트의
+  **Notes** 아래에는 그 노트로 가는 링크 하나만 남겨요. 꺼 두었거나, 기록 노트가 생기기 전에 만든 토큰이라 `logs/`에
+  쓸 수 없으면 데일리 노트에 플러그인이 쓴 것이라는 표시와 함께 쓰고, 편집기는 이를 **어시스턴트 기록** 한 줄로
+  접어요([어시스턴트 기록](/ko/docs/guides/periodic-notes/#어시스턴트-기록)).
 - 그 주가 끝나면 **주간 노트**에 덧붙여요.
 - **기존 주제 노트**(`topics/…`)에 덧붙이고 `updated:` 날짜를 바꿔요. 주제
   노트는 **주제 폴더**(기본값 `topics`) 아래의 노트예요. 플러그인이 그 목록을 에이전트에게 주기 때문에,
@@ -90,6 +96,8 @@ AIDE에서 받기 때문에 노트가 파일로 복사되어 있지 않아도 �
 
 ## 설정
 
+<Badge text="다음 릴리스" /> **하루 기록은 따로**는 다음 릴리스에 나와요.
+
 <PluginSettings
     id="catchup"
     defaults={{
@@ -99,6 +107,7 @@ AIDE에서 받기 때문에 노트가 파일로 복사되어 있지 않아도 �
         budgetMinutes: "30",
         repos: "",
         instructions: "",
+        separateLog: "켬",
     }}
 />
 

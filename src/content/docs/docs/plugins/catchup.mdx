@@ -5,7 +5,7 @@ sidebar:
     order: 19
 ---
 
-import { Aside, Steps } from "@astrojs/starlight/components";
+import { Aside, Badge, Steps } from "@astrojs/starlight/components";
 import PluginFacts from "#components/PluginFacts.astro";
 import PluginSettings from "#components/PluginSettings.astro";
 
@@ -15,6 +15,8 @@ decided and learned into entries in your daily, weekly and topic notes. It's for
 work in Claude Code or Codex.
 
 <PluginFacts id="catchup" />
+
+<Badge text="Next release" /> The `notes:write:logs` scope above and the **Day's log in its own note** setting below come with the next release.
 
 ## What it does
 
@@ -40,6 +42,11 @@ The agent reads, for the days since the last run:
 The agent never writes to your notes. It answers with a list of changes, and the plugin applies them:
 
 - **Appends to the daily note** of the day the work happened, under a **Notes** heading.
+  <Badge text="Next release" /> With **Day's log in its own note** on (the default), it writes to
+  `logs/<date>` instead and leaves one link to it under the daily note's **Notes**. With it off, or
+  when its token was made before the log existed and can't write `logs/`, it writes into the daily note,
+  marked as the plugin's, and the editor folds it into an **Assistant log** row
+  ([Assistant log](/docs/guides/periodic-notes/#assistant-log)).
 - **Appends to the weekly note**, once that week is over.
 - **Appends to an existing topic note** (`topics/…`), and sets its `updated:` date.
   Topic notes are the ones under **Topics folder** (`topics` by
@@ -98,6 +105,8 @@ different.
 
 ## Settings
 
+<Badge text="Next release" /> **Day's log in its own note** comes with the next release.
+
 <PluginSettings
     id="catchup"
     defaults={{
@@ -107,6 +116,7 @@ different.
         budgetMinutes: "30",
         repos: "",
         instructions: "",
+        separateLog: "On",
     }}
 />
 

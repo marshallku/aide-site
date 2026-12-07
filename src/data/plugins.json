@@ -644,6 +644,13 @@
                         "title": "Your instructions",
                         "type": "text",
                         "help": "Added to the built-in prompt: what to look at, what to leave out, how to write. Its answer format stays."
+                    },
+                    {
+                        "key": "separateLog",
+                        "title": "Day's log in its own note",
+                        "type": "bool",
+                        "help": "Writes the daily summary to logs/<date> and only links it from the daily note. Off: under the daily note's Notes, folded as \"Assistant log\" in the day view.",
+                        "default": "true"
                     }
                 ],
                 "locales": {
@@ -672,6 +679,8 @@
                         "settings.prompt.title": "프롬프트",
                         "settings.repos.help": "확인할 저장소의 glob 패턴이에요. 예: ~/code/*. 비우면 저장소를 확인하지 않아요.",
                         "settings.repos.title": "저장소",
+                        "settings.separateLog.help": "데일리에 쓸 정리를 logs/<날짜> 노트에 쓰고 데일리에서는 링크만 걸어요. 끄면 데일리의 Notes 아래에 쓰고, 일간 화면에서는 '어시스턴트 기록'으로 접혀요.",
+                        "settings.separateLog.title": "하루 기록은 따로",
                         "settings.topicsFolder.help": "주제 노트가 있는 폴더예요. 기본값은 topics예요. 이 경로의 읽기·쓰기 권한이 필요해요.",
                         "settings.topicsFolder.title": "주제 폴더"
                     }
@@ -682,6 +691,7 @@
                 "notes:write:weekly",
                 "notes:write:topics",
                 "notes:write:catchup",
+                "notes:write:logs",
                 "notes:read:templates",
                 "events:publish:catchup"
             ]
