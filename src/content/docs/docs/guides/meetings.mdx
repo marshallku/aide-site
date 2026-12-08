@@ -135,6 +135,19 @@ When it can't write a meeting down (no engine for the language, permission refus
 speech model not downloaded), the note says **Not written down yet** with the reason and
 **Retry**. On Linux, get the speech model under **Settings › Assistant › Voice**.
 
+### Who spoke <Badge text="Next release" />
+
+On the Mac and Linux, when a recording has both the microphone and what the computer plays, AIDE
+tells the two sides of a call apart by which was loud when each word was said: your lines start with
+`Me:`, the other side's with `Them:`. It's a guess from loudness, not from voices: everyone on the
+far side is one **Them**, and words said over each other go to the far side. A meeting in one room,
+a recording from the microphone alone (the iPhone and iPad record only the microphone) and an
+imported file have no labels.
+
+To name the far side, open **Transcript** and pick an attendee under **Them is**: every `Them:`
+line takes that name, and the note keeps it as `meeting-them`. Pick **Them** to go back. The summary
+reads the lines with their names, so it can tell who agreed to what.
+
 ## Summed up
 
 Once the recording has stopped and is fully written down, AIDE sums it up on its own with the
