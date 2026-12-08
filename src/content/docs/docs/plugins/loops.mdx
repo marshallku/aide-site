@@ -5,7 +5,7 @@ sidebar:
     order: 15
 ---
 
-import { Aside, Steps } from "@astrojs/starlight/components";
+import { Aside, Steps, Badge } from "@astrojs/starlight/components";
 import PluginFacts from "#components/PluginFacts.astro";
 import PluginSettings from "#components/PluginSettings.astro";
 
@@ -26,7 +26,7 @@ At 21:15 (or the time you set) the plugin:
 3. Takes back only the items the AI changed or added, checks them against the note's format, and merges them into the note by id. An item the AI didn't mention stays exactly as it was, so a long note never has to fit in one answer, and nothing is ever deleted. Closed items stay in the note, under their heading.
 4. Saves the note only if it changed, and only if you didn't edit it in the meantime. If you did, it reads it again and retries 10 minutes later, so your edit is never overwritten.
 
-A day without a daily note (or with an empty one) leaves the list as it is. An evening missed while the computer was off or asleep is made up if it wakes within 3 hours.
+A day without a daily note (or with an empty one) leaves the list as it is. An evening missed while the computer was off or asleep is made up if it wakes within 3 hours. <Badge text="Next release" /> From the next release it's made up whenever the computer wakes before midnight.
 
 ## Before you start
 

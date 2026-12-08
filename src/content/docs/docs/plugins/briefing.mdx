@@ -29,7 +29,9 @@ At 07:00 (or the time you set) the plugin:
 4. Writes it under `## ☀️ Morning briefing` in its own section of the day note, `briefings/{date}` (for example `briefings/2026-10-22`, titled "2026-10-22 (Thu) briefing"). Running again the same day replaces that section, and only that section.
 5. Posts "☀️ Today's briefing" to the Feed, with the briefing as its text, and notifies you.
 
-Material that can't be read is skipped: without a weather location there's no weather paragraph; without a Google sign-in there's no schedule. If the AI call fails, the plugin tries again every 10 minutes until it succeeds or the next morning comes. A morning missed while the computer was off or asleep is made up if it wakes within 3 hours.
+Material that can't be read is skipped: without a weather location there's no weather paragraph; without a Google sign-in there's no schedule. If the AI call fails, the plugin tries again every 10 minutes until it succeeds or the next morning comes. A morning missed while the computer was off or asleep is made up if it wakes within 3 hours. <Badge text="Next release" /> From the next release it's made up whenever the computer wakes that same day.
+
+<Badge text="Next release" /> **Run now** in **Automations** writes the briefing at once; before its time it counts as that day's briefing, so the scheduled one doesn't come.
 
 ## Before you start
 
@@ -103,7 +105,7 @@ The schedule comes from the calendars ticked in Google Calendar's own list, not 
 ### The briefing didn't arrive
 
 - Check that the plugin is on and that **Settings › AI** isn't **Rules (no AI)**.
-- The host must be running at the briefing time, or wake within 3 hours of it. A Mac that stays asleep all morning skips that day.
+- The host must be running at the briefing time, or wake within 3 hours of it. A Mac that stays asleep all morning skips that day. <Badge text="Next release" /> From the next release, waking any time that day is enough.
 - Look in the host log (its path is under **Log** in Settings › Host) for `daily task failed`, followed by the reason.
 
 ### The weather paragraph is missing or says the forecast failed

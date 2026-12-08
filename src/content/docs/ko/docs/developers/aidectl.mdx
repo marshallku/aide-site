@@ -382,6 +382,29 @@ AIDE 앱의 [트리거](/ko/docs/guides/triggers/)를 보여 주고, 하나를 �
 번 실행해요. 트리거가 꺼져 있거나, 멈췄거나, 이미 실행 중이거나, `allow_privileged` 없는 명령이면 거절해요. 둘 다
 트리거 코어 플러그인이 켜져 있어야 해요.
 
+### automations
+
+<Badge text="다음 릴리스" />
+
+```sh
+aidectl automations list [--json]
+aidectl automations run <plugin>/<job> [--json] [--no-wait] [--timeout 30m]
+```
+
+서버나 [데스크톱 호스트](/ko/docs/self-hosting/desktop-host/)에서 도는 [서버 플러그인](/ko/docs/plugins/overview/)의
+예약 작업을 보여 주고, 하나를 지금 실행해요. `list`는 작업마다 `plugin/job`, 일정(`daily 07:00`, `every 5m`,
+`on a new daily note`), 다음 실행(플러그인이 꺼져 있으면 `off`, 러너가 돌지 않으면 `runner offline`), 마지막
+실행(`ok`, `failed`, 또는 포기한 날짜와 함께 `missed`)을 출력해요. `run briefing/morning`은 실행이 끝날 때까지
+기다렸다가 결과와 쓴 노트를 보여 줘요. `--no-wait`를 붙이면 대기열에 넣고 바로 끝나요. 예정 시간보다 일찍
+실행하면 하루를 여는 작업(아침 브리핑, Recall 알림, 생활 혜택)은 그날의 실행으로 쳐서 예정된 실행이 다시 돌지
+않아요. 나머지(저녁 정리, Gmail의 하루, 열린 이슈, Catch-up, Recall 카드)는 한 번 더 실행하는 것이라 예정된
+실행도 제시간에 돌아요. 지금 실행은 언제나 처음부터 다시 해요. GitHub는
+검색과 알림을 다시 읽고, 생활 혜택은 이미 살펴본 주도 다시 살펴봐요. 네트워크 너머에서 `run`을 쓰려면
+`automations:run`이 있는 토큰이 필요해요. 설정에서 Claude를 연결해 받은 토큰에는 이 권한이 없어서, 직접 토큰을
+만들어 주지 않는 한(`aide plugin-token claude --scope "notes:read:*" --scope automations:run`) 에이전트는 작업을
+실행할 수 없어요. 실행이 실패하면 1, 플러그인이 꺼져 있거나 이벤트에만
+반응하는 작업이거나 이미 실행 중이면 4, 그런 작업이 없거나 서버나 호스트가 제공하지 않는 볼트면 5로 끝나요.
+
 ### event
 
 ```sh

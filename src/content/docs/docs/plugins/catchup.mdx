@@ -64,7 +64,8 @@ example `2026-10-20–2026-10-21: updated 4 notes, 1 new topic candidates`). Not
 **Reliable.** The agent's answer is saved before anything is applied, and each change is marked done
 as it's applied. A crash or a restart carries on where it stopped without asking the agent again. The
 window moves on only when everything is applied. If the agent fails three times in a night, the
-plugin posts **Couldn't catch up** with the reason and tries the same window again the next night.
+plugin posts **Couldn't catch up** with the reason and tries the same window again the next night. <Badge text="Next release" /> To try again the same night, run
+`aidectl automations run catchup/catchup`.
 
 If the computer was asleep at 23:59, it runs when it wakes, up to 20 hours later. The first run
 looks back a week.

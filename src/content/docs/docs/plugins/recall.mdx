@@ -5,7 +5,7 @@ sidebar:
     order: 17
 ---
 
-import { Aside, Steps } from "@astrojs/starlight/components";
+import { Aside, Badge, Steps } from "@astrojs/starlight/components";
 import PluginFacts from "#components/PluginFacts.astro";
 import PluginSettings from "#components/PluginSettings.astro";
 
@@ -82,6 +82,8 @@ as the briefing), todos and anything that is already a card. It writes at most 1
   the next night, oldest first.
 - On the first night, only notes changed in the last 24 hours count.
 - If the run is retried, the AI isn't asked twice for the same night.
+- <Badge text="Next release" /> `aidectl automations run recall/generate` the same night makes another
+  batch from what you wrote since, added to that night's note.
 
 The cards wait in the **Recall** tab under **Made from your notes**. Choose **Accept** or **Discard**
 on each, or **Accept all**. An accepted card joins your reviews; a discarded one is deleted from the

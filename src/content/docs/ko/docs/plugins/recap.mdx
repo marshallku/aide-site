@@ -5,7 +5,7 @@ sidebar:
     order: 14
 ---
 
-import { Steps } from "@astrojs/starlight/components";
+import { Steps, Badge } from "@astrojs/starlight/components";
 import PluginFacts from "#components/PluginFacts.astro";
 import PluginSettings from "#components/PluginSettings.astro";
 
@@ -29,7 +29,7 @@ import PluginSettings from "#components/PluginSettings.astro";
 4. 하루 노트 `briefings/{date}`의 자기 섹션에 `## 🌙 저녁 정리` 아래로 써요. [아침 브리핑](/ko/docs/plugins/briefing/)과 같은 노트예요.
 5. 피드에 "🌙 저녁 정리 완료"를 올려요. 알림은 보내지 않아요.
 
-AI 요청이 실패하면 다음 날 저녁까지 10분마다 다시 시도해요. 컴퓨터가 꺼져 있거나 잠자기 중이어서 놓친 저녁은 3시간 안에 깨어나면 다시 실행해요.
+AI 요청이 실패하면 다음 날 저녁까지 10분마다 다시 시도해요. 컴퓨터가 꺼져 있거나 잠자기 중이어서 놓친 저녁은 3시간 안에 깨어나면 다시 실행해요. <Badge text="다음 릴리스" /> 다음 릴리스부터는 자정 전에 깨어나면 언제든 실행해요.
 
 ## 시작하기 전에
 
@@ -84,7 +84,7 @@ AI 요청이 실패하면 다음 날 저녁까지 10분마다 다시 시도해�
 
 - 플러그인이 켜져 있는지, **설정 › AI**가 <strong>규칙(AI 미사용)</strong>이 아닌지 확인하세요.
 - 저녁 정리는 기본적으로 알림을 보내지 않아요. 피드나 하루 노트를 확인하세요.
-- 21:30에 호스트가 실행 중이거나, 그 뒤 3시간 안에 깨어나야 해요.
+- 21:30에 호스트가 실행 중이거나, 그 뒤 3시간 안에 깨어나야 해요(<Badge text="다음 릴리스" /> 다음 릴리스부터는 자정 전).
 
 ### 저녁 정리에 열린 이슈가 나오지 않아요
 

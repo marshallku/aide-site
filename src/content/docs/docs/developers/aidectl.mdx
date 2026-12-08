@@ -386,6 +386,32 @@ trigger with what it listens for or its schedule, whether it's on or paused, and
 paused, already running, or a command without `allow_privileged`. Both need the Triggers core
 plugin on.
 
+### automations
+
+<Badge text="Next release" />
+
+```sh
+aidectl automations list [--json]
+aidectl automations run <plugin>/<job> [--json] [--no-wait] [--timeout 30m]
+```
+
+Lists the scheduled jobs of the [server plugins](/docs/plugins/overview/) on a server or
+[desktop host](/docs/self-hosting/desktop-host/) and runs one now. `list` prints each job as
+`plugin/job`, its schedule (`daily 07:00`, `every 5m`, `on a new daily note`), its next run (`off`
+when the plugin is off, `runner offline` when its runner isn't running) and its last run (`ok`,
+`failed`, or `missed` with the day it gave up on). `run briefing/morning` waits until the run ends
+and prints how it went and the notes it wrote; `--no-wait` returns once it's queued. A run earlier
+than the job's time counts as that day's run for a start-of-day job (the morning briefing, the
+Recall reminder, the benefit scout), so the scheduled one doesn't run again; for the rest (the
+evening recap, Gmail's day, open loops, Catch-up, Recall cards) it's an extra run, and the
+scheduled one still runs at its time. A run now
+always does the work afresh: GitHub searches and reads notifications again, and the benefit scout
+rescans a week it already scanned. Over the network `run` needs a token with `automations:run`,
+which connecting Claude in Settings never grants, so an agent can't start a job unless you mint one
+with it (`aide plugin-token claude --scope "notes:read:*" --scope automations:run`). It exits 1
+when the run failed, 4 when the plugin is off, the job only reacts to events or it's already
+running, and 5 when there's no such job or the vault isn't served by a server or host.
+
 ### event
 
 ```sh

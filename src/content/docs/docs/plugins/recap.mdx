@@ -5,7 +5,7 @@ sidebar:
     order: 14
 ---
 
-import { Steps } from "@astrojs/starlight/components";
+import { Steps, Badge } from "@astrojs/starlight/components";
 import PluginFacts from "#components/PluginFacts.astro";
 import PluginSettings from "#components/PluginSettings.astro";
 
@@ -29,7 +29,7 @@ At 21:30 (or the time you set) the plugin:
 4. Writes it under `## 🌙 Evening recap` in its own section of the day note, `briefings/{date}`, the same note the [morning briefing](/docs/plugins/briefing/) uses.
 5. Posts "🌙 Evening recap ready" to the Feed, without a notification.
 
-If the AI call fails, the plugin tries again every 10 minutes until the next evening. An evening missed while the computer was off or asleep is made up if it wakes within 3 hours.
+If the AI call fails, the plugin tries again every 10 minutes until the next evening. An evening missed while the computer was off or asleep is made up if it wakes within 3 hours. <Badge text="Next release" /> From the next release it's made up whenever the computer wakes before midnight.
 
 ## Before you start
 
@@ -84,7 +84,7 @@ Without either key, the recap reads `loops/open`, and today's daily alone when t
 
 - Check that the plugin is on and that **Settings › AI** isn't **Rules (no AI)**.
 - The recap doesn't notify you by default. Look in the Feed or in the day note.
-- The host must be running at 21:30, or wake within 3 hours of it.
+- The host must be running at 21:30, or wake within 3 hours of it (<Badge text="Next release" /> before midnight from the next release).
 
 ### The recap doesn't mention my open loops
 

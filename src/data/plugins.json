@@ -13,9 +13,24 @@
                 "locales": {
                     "ko": {
                         "description": "어제 끝내지 못한 할 일을 오늘 데일리 노트로 이월해요. 템플릿의 {{slot todo-carry.open}}으로 사용해요. 설정 → 할 일 → 이월에서 끄기, 이동([>]), 취소선(이월)을 선택해요.",
+                        "jobs.carry.does": "어제 못 끝낸 할 일을 오늘 데일리 노트로 옮겨요.",
+                        "jobs.carry.title": "할 일 넘기기",
                         "name": "할 일 이월"
                     }
-                }
+                },
+                "jobs": [
+                    {
+                        "id": "carry",
+                        "title": "Carry todos",
+                        "does": "Carries yesterday's open todos into today's daily note.",
+                        "on": "a new daily note",
+                        "writes": [
+                            {
+                                "slot": "todo-carry.open"
+                            }
+                        ]
+                    }
+                ]
             },
             "scopes": [
                 "events:read:aide.notes",
@@ -50,11 +65,34 @@
                 "locales": {
                     "ko": {
                         "description": "앱에 Google 캘린더를 표시하고 데일리 노트에 오늘 일정을 써요. 일정 전 알림과 AI 준비 노트를 보내고 회의 노트에 일정 정보를 채워요.",
+                        "jobs.reminders.does": "일정마다 미리 알림과 AI 준비 내용을 보내요.",
+                        "jobs.reminders.title": "일정 알림",
+                        "jobs.sync.does": "Google 캘린더와 데일리 노트의 오늘 일정을 맞춰요.",
+                        "jobs.sync.title": "캘린더 동기화",
                         "name": "캘린더",
                         "settings.signInLink.help": "휴대폰이나 다른 컴퓨터에서만: Google로 로그인한 뒤 브라우저가 멈춘 주소(http://127.0.0.1로 시작)를 붙여 넣어 주세요.",
                         "settings.signInLink.title": "로그인 링크"
                     }
-                }
+                },
+                "jobs": [
+                    {
+                        "id": "sync",
+                        "title": "Sync calendars",
+                        "does": "Syncs Google calendars and today's agenda in the daily note.",
+                        "every": "5m",
+                        "writes": [
+                            {
+                                "slot": "gcal.today"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "reminders",
+                        "title": "Event reminders",
+                        "does": "Pushes a reminder and AI prep before each event.",
+                        "every": "1m"
+                    }
+                ]
             },
             "scopes": [
                 "events:read:aide.notes",
@@ -111,6 +149,8 @@
                 "locales": {
                     "ko": {
                         "description": "노트를 git 저장소와 동기화해요. 겹치는 수정은 AIDE 쪽을 남기고 파일 버전을 conflicts/에 보관해요.",
+                        "jobs.sync.does": "노트를 git 저장소에 반영하고 그쪽에서 고친 내용을 가져와요.",
+                        "jobs.sync.title": "git과 동기화",
                         "name": "문서 동기화",
                         "settings.interval.options": [
                             "30초",
@@ -128,7 +168,16 @@
                         "settings.paused.help": "동기화를 멈춰요. 저널 경로를 옮길 때 사용할 수 있어요.",
                         "settings.paused.title": "일시 정지"
                     }
-                }
+                },
+                "jobs": [
+                    {
+                        "id": "sync",
+                        "title": "Sync with git",
+                        "does": "Mirrors notes to the git repository and imports edits made there.",
+                        "setting": "interval",
+                        "every": "1m"
+                    }
+                ]
             },
             "scopes": [
                 "events:read:aide.notes",
@@ -210,6 +259,8 @@
                     },
                     "ko": {
                         "description": "날씨, 오늘 일정, 할 일 제안 최대 3개, 건강과 어제의 기록을 브리핑 노트에 써요.",
+                        "jobs.morning.does": "오늘 데일리 노트에 브리핑을 써요.",
+                        "jobs.morning.title": "아침 브리핑",
                         "name": "아침 브리핑",
                         "settings.at.title": "시간",
                         "settings.location.help": "날씨를 볼 위도, 경도예요(Open-Meteo, 키 없이). 예: 37.57, 126.98. 비우면 날씨를 빼요.",
@@ -229,7 +280,23 @@
                         "settings.work.help": "GitHub, Linear, Jira에서 열려 있는 항목(work/now 노트)을 넣어요.",
                         "settings.work.title": "업무 항목"
                     }
-                }
+                },
+                "jobs": [
+                    {
+                        "id": "morning",
+                        "title": "Morning briefing",
+                        "does": "Writes the briefing into today's daily note.",
+                        "at": "07:00",
+                        "setting": "at",
+                        "missed": "day",
+                        "early": "covers",
+                        "writes": [
+                            {
+                                "slot": "briefing.morning"
+                            }
+                        ]
+                    }
+                ]
             },
             "scopes": [
                 "notes:write:daily",
@@ -301,6 +368,8 @@
                     },
                     "ko": {
                         "description": "오늘 노트와 열린 이슈를 보고 진척, 밀린 일, 내일로 넘길 일을 브리핑 노트에 정리해요.",
+                        "jobs.evening.does": "오늘 데일리 노트에 하루 회고를 써요.",
+                        "jobs.evening.title": "저녁 회고",
                         "name": "저녁 정리",
                         "settings.at.title": "시간",
                         "settings.note.help": "{date}가 들어간 노트 경로예요. daily는 데일리 노트에 써요.",
@@ -316,7 +385,22 @@
                         ],
                         "settings.push.title": "알림"
                     }
-                }
+                },
+                "jobs": [
+                    {
+                        "id": "evening",
+                        "title": "Evening recap",
+                        "does": "Writes the day's recap into today's daily note.",
+                        "at": "21:30",
+                        "setting": "at",
+                        "missed": "day",
+                        "writes": [
+                            {
+                                "slot": "recap.evening"
+                            }
+                        ]
+                    }
+                ]
             },
             "scopes": [
                 "notes:write:daily",
@@ -364,6 +448,8 @@
                     },
                     "ko": {
                         "description": "오늘 데일리 노트를 바탕으로 열린 이슈의 완료 여부, 다음 행동과 검토 날짜를 갱신해요. 항목을 삭제하지 않아요.",
+                        "jobs.loops.does": "오늘 데일리 노트를 보고 열린 일 노트를 고쳐요.",
+                        "jobs.loops.title": "열린 일 정리",
                         "name": "열린 이슈",
                         "settings.at.title": "시간",
                         "settings.note.title": "열린 이슈 노트",
@@ -371,7 +457,22 @@
                         "settings.prompt.help": "사용 언어에 맞는 기본 프롬프트가 채워져 있어요. 자유롭게 수정해도 응답 형식은 유지돼요. 비우면 기본값으로 돌아가요.",
                         "settings.prompt.title": "프롬프트"
                     }
-                }
+                },
+                "jobs": [
+                    {
+                        "id": "loops",
+                        "title": "Update open loops",
+                        "does": "Updates the open-loops note from today's daily note.",
+                        "at": "21:15",
+                        "setting": "at",
+                        "missed": "day",
+                        "writes": [
+                            {
+                                "note": "loops/open"
+                            }
+                        ]
+                    }
+                ]
             },
             "scopes": [
                 "notes:write:loops",
@@ -413,13 +514,28 @@
                     },
                     "ko": {
                         "description": "생활 프로필 노트를 한국의 생애주기별 혜택과 정책 소식에 맞춰 보고, 행동할 만한 내용을 매주 브리핑으로 전해요.",
+                        "jobs.weekly.does": "생활 프로필을 혜택 목록과 맞춰 볼 만한 것을 알려 줘요.",
+                        "jobs.weekly.title": "주간 혜택 브리핑",
                         "name": "생활 혜택",
                         "settings.profileNote.title": "프로필 노트",
                         "settings.prompt.default": "한국의 지원 혜택과 정책 뉴스를 주 1회 살피는 스카우트예요. 제공된 카탈로그와 뉴스 후보를 주인의 생활 프로필에 비춰 평가해 주세요. 양보다 확신을 우선하고, 지금 행동할 가치가 있는 것만 브리핑에 담아 주세요. 상황이 바뀌면 유용할 뉴스는 관심 목록에, 무관한 내용·홍보·중복은 빼 주세요.\n기한이 임박한 항목과 현재 집중하는 일을 우선해 주세요. 혜택의 신청법·기한·예상액은 제공된 값만 사용하고, 카탈로그 기준이므로 공식 링크에서 확인해야 한다고 알려 주세요. 자격이나 금액을 검증했다고 말하지 마세요.\n알림 하나 분량의 마크다운으로 🎯 지금 챙길 것 / 📋 검토할 것을 정리하고 빈 항목은 생략해 주세요. 수치나 사실을 만들지 마세요. 관심 목록에는 나중에 필요한 이유와 어떤 생활 변화가 생기면 유효한지 적어 주세요.\n",
                         "settings.prompt.help": "사용 언어에 맞는 기본 프롬프트가 채워져 있어요. 자유롭게 수정해도 응답 형식은 유지돼요. 비우면 기본값으로 돌아가요.",
                         "settings.prompt.title": "프롬프트"
                     }
-                }
+                },
+                "jobs": [
+                    {
+                        "id": "weekly",
+                        "title": "Weekly benefits briefing",
+                        "does": "Matches your life profile against the benefits catalog and publishes what is worth acting on.",
+                        "at": "09:00",
+                        "days": [
+                            "mon"
+                        ],
+                        "missed": "72h",
+                        "early": "covers"
+                    }
+                ]
             },
             "scopes": [
                 "notes:read:profile",
@@ -484,6 +600,10 @@
                 "locales": {
                     "ko": {
                         "description": "매일 밤 새로 쓴 내용을 카드로 만들어 Recall 인박스에 넣고, 아침마다 오늘 복습할 카드 수를 알려요.",
+                        "jobs.generate.does": "새로 쓴 내용을 복습 카드로 만들어 받은 편지함에 넣어요.",
+                        "jobs.generate.title": "복습 카드 만들기",
+                        "jobs.reminder.does": "복습할 카드가 있으면 알려 줘요.",
+                        "jobs.reminder.title": "복습 알림",
                         "name": "Recall",
                         "settings.at.title": "리마인더 시간",
                         "settings.generateAt.title": "카드 생성 시간",
@@ -501,7 +621,26 @@
                         "settings.sources.help": "새 글을 카드로 만들 폴더예요. 기본값: topics, daily",
                         "settings.sources.title": "카드로 만들 폴더"
                     }
-                }
+                },
+                "jobs": [
+                    {
+                        "id": "reminder",
+                        "title": "Recall reminder",
+                        "does": "Reminds you of the cards waiting for review.",
+                        "at": "08:00",
+                        "setting": "at",
+                        "missed": "3h",
+                        "early": "covers"
+                    },
+                    {
+                        "id": "generate",
+                        "title": "Make recall cards",
+                        "does": "Turns what you newly wrote into cards in the Recall inbox.",
+                        "at": "22:30",
+                        "setting": "generateAt",
+                        "missed": "day"
+                    }
+                ]
             },
             "scopes": [
                 "notes:read:*",
@@ -563,6 +702,10 @@
                 "locales": {
                     "ko": {
                         "description": "메일을 읽고 답장이 필요한 메일, 답장을 기다리는 메일, 나머지 메일 수를 매일 노트에 정리하고, 답장할 메일마다 할 일을 제안해요. 급한 메일은 알림으로 보내요. 메일을 보내지는 않아요.",
+                        "jobs.follow.does": "급한 메일이 오면 바로 알려 줘요.",
+                        "jobs.follow.title": "급한 메일 확인",
+                        "jobs.today.does": "답장이 필요한 메일과 기다리는 메일을 데일리 노트에 써요.",
+                        "jobs.today.title": "오늘의 메일",
                         "name": "Gmail",
                         "settings.at.title": "시간",
                         "settings.followUpDays.title": "답장 대기 기준(일)",
@@ -572,7 +715,28 @@
                         "settings.signInLink.title": "로그인 링크",
                         "settings.urgent.title": "급한 메일 알림"
                     }
-                }
+                },
+                "jobs": [
+                    {
+                        "id": "follow",
+                        "title": "Watch for urgent mail",
+                        "does": "Pushes urgent mail as it arrives.",
+                        "every": "5m"
+                    },
+                    {
+                        "id": "today",
+                        "title": "Mail of the day",
+                        "does": "Writes what asks for a reply and what you're waiting on in the day note.",
+                        "at": "18:00",
+                        "setting": "at",
+                        "missed": "day",
+                        "writes": [
+                            {
+                                "slot": "gmail.today"
+                            }
+                        ]
+                    }
+                ]
             },
             "scopes": [
                 "notes:write:daily",
@@ -662,6 +826,8 @@
                     },
                     "ko": {
                         "description": "매일 밤 Claude Code와 Codex 세션 및 git 기록을 데일리·주간·주제 노트에 정리하고 catchup/candidates에 새 주제를 제안해요.",
+                        "jobs.catchup.does": "오늘의 에이전트 세션과 git 기록을 데일리, 주간, 주제 노트에 써요.",
+                        "jobs.catchup.title": "하루 정리",
                         "name": "지난 작업 정리",
                         "settings.agent.help": "세션을 읽으려고 홈 폴더에서 실행해요. Claude Code와 Grok은 파일 읽기 도구만, Codex는 읽기 전용 샌드박스로 실행해요. Antigravity는 도구를 끌 수 없어서 Antigravity가 묻지 않고 쓰도록 허용된 도구는 모두 써요.",
                         "settings.agent.options": [
@@ -686,7 +852,22 @@
                         "settings.topicsFolder.help": "주제 노트가 있는 폴더예요. 기본값은 topics예요. 이 경로의 읽기·쓰기 권한이 필요해요.",
                         "settings.topicsFolder.title": "주제 폴더"
                     }
-                }
+                },
+                "jobs": [
+                    {
+                        "id": "catchup",
+                        "title": "Catch up the day",
+                        "does": "Writes the day's agent sessions and git history into your daily, weekly and topic notes.",
+                        "at": "23:59",
+                        "setting": "at",
+                        "missed": "20h",
+                        "writes": [
+                            {
+                                "slot": "catchup.candidates"
+                            }
+                        ]
+                    }
+                ]
             },
             "scopes": [
                 "notes:write:daily",
@@ -785,6 +966,8 @@
                     },
                     "ko": {
                         "description": "Slack의 Save to AIDE 단축키로 메시지의 전체 스레드를 채널별 폴더의 노트에 저장하고 요약과 할 일을 덧붙여요.",
+                        "jobs.save.does": "메시지의 스레드 전체를 요약과 함께 노트에 넣어요.",
+                        "jobs.save.title": "스레드 저장",
                         "name": "Slack",
                         "settings.appToken.help": "Basic Information › App-Level Tokens에서 connections:write로 만든 토큰이에요. xapp-로 시작해요.",
                         "settings.appToken.link": "Slack 앱 만들기",
@@ -809,7 +992,23 @@
                         "settings.users.help": "나 외에 저장을 허용할 Slack 멤버 ID(U…)예요.",
                         "settings.users.title": "추가 허용 사용자"
                     }
-                }
+                },
+                "jobs": [
+                    {
+                        "id": "save",
+                        "title": "Save a thread",
+                        "does": "Puts a message's whole thread into a note with a summary.",
+                        "on": "Slack's Save to AIDE shortcut",
+                        "writes": [
+                            {
+                                "slot": "slack.thread"
+                            },
+                            {
+                                "slot": "slack.summary"
+                            }
+                        ]
+                    }
+                ]
             },
             "scopes": [
                 "notes:read:*",
@@ -876,6 +1075,8 @@
                 "locales": {
                     "ko": {
                         "description": "Discord 봇이 팔로우한 채널의 메시지, 멘션, DM을 피드로 가져와요. 🔖 반응을 달면 메시지를 노트로 저장해요.",
+                        "jobs.messages.does": "팔로우한 채널, 멘션, DM을 피드로 가져와요.",
+                        "jobs.messages.title": "메시지 가져오기",
                         "name": "Discord",
                         "settings.botToken.help": "애플리케이션 › Bot › Reset Token에서 받아요. 같은 페이지에서 Message Content Intent를 켜고 봇을 서버에 초대하세요.",
                         "settings.botToken.link": "Discord 개발자 포털",
@@ -891,7 +1092,15 @@
                         "settings.users.help": "저장 반응이 인정되고, 봇에게 보낸 DM이 피드에 오는 사용자 ID예요.",
                         "settings.users.title": "허용할 사용자"
                     }
-                }
+                },
+                "jobs": [
+                    {
+                        "id": "messages",
+                        "title": "Bring messages",
+                        "does": "Brings followed channels, mentions and DMs to your Feed.",
+                        "on": "a Discord message"
+                    }
+                ]
             },
             "scopes": [
                 "notes:read:*",
@@ -999,6 +1208,8 @@
                 "locales": {
                     "ko": {
                         "description": "이 컴퓨터의 Slack 피드(Slack › 내 채널 팔로우)와 이 컴퓨터의 Claude Code·Codex 세션을 살펴 놓치기 쉬운 내용을 알려요. 적절한 때 리마인더를 보내고 함께 일하는 사람의 노트를 관리하며 할 일을 제안해요.",
+                        "jobs.radar.does": "Slack과 에이전트 세션을 읽고 중요한 것을 알려 줘요.",
+                        "jobs.radar.title": "둘러보기",
                         "name": "레이더",
                         "settings.agent.help": "이 컴퓨터의 Claude Code·Codex·Grok·Antigravity(각자 끌 수 있는 도구는 모두 끄고) 또는 서버의 AI를 써요. 자동은 먼저 사용 가능한 모델이에요.",
                         "settings.agent.options": [
@@ -1033,7 +1244,23 @@
                         "settings.until.help": "이 시간까지 살펴봐요. 기본 08:00–20:00예요.",
                         "settings.until.title": "종료"
                     }
-                }
+                },
+                "jobs": [
+                    {
+                        "id": "radar",
+                        "title": "Look around",
+                        "does": "Reads Slack and agent sessions and tells you what matters.",
+                        "every": "1m",
+                        "writes": [
+                            {
+                                "slot": "radar.now"
+                            },
+                            {
+                                "slot": "radar.day"
+                            }
+                        ]
+                    }
+                ]
             },
             "scopes": [
                 "notes:read:*",
@@ -1086,6 +1313,8 @@
                 "locales": {
                     "ko": {
                         "description": "GitHub의 할당된 작업, 리뷰 요청, 멘션을 피드와 work/now에 모아요.",
+                        "jobs.sync.does": "GitHub 알림을 피드로 가져오고 work/now의 할당과 리뷰 요청을 새로 고쳐요.",
+                        "jobs.sync.title": "알림과 열린 작업",
                         "name": "GitHub",
                         "settings.apiToken.help": "repo와 notifications 권한이 있는 클래식 개인 액세스 토큰이에요.",
                         "settings.apiToken.link": "토큰 만들기",
@@ -1095,7 +1324,15 @@
                         "settings.repos.help": "owner/repo 또는 owner/*로 범위를 좁힐 수 있어요.",
                         "settings.repos.title": "저장소"
                     }
-                }
+                },
+                "jobs": [
+                    {
+                        "id": "sync",
+                        "title": "Notifications and open work",
+                        "does": "Brings GitHub notifications to your Feed and refreshes your assignments and review requests in work/now.",
+                        "every": "2m"
+                    }
+                ]
             },
             "scopes": [
                 "notes:write:work",
@@ -1137,13 +1374,23 @@
                 "locales": {
                     "ko": {
                         "description": "Linear의 할당된 작업과 알림을 피드와 work/now에 모아요.",
+                        "jobs.sync.does": "Linear 할당과 알림을 새로 고쳐요.",
+                        "jobs.sync.title": "열린 작업",
                         "name": "Linear",
                         "settings.apiKey.link": "API 키 만들기",
                         "settings.apiKey.title": "API 키",
                         "settings.teams.help": "ENG 같은 팀 키로 범위를 좁힐 수 있어요.",
                         "settings.teams.title": "팀"
                     }
-                }
+                },
+                "jobs": [
+                    {
+                        "id": "sync",
+                        "title": "Open work",
+                        "does": "Refreshes your Linear assignments and notifications.",
+                        "every": "5m"
+                    }
+                ]
             },
             "scopes": [
                 "notes:write:work",
@@ -1197,6 +1444,8 @@
                 "locales": {
                     "ko": {
                         "description": "Jira의 열린 작업과 마감일을 피드와 work/now에 모아요.",
+                        "jobs.sync.does": "Jira 작업과 마감을 새로 고쳐요.",
+                        "jobs.sync.title": "열린 작업",
                         "name": "Jira",
                         "settings.apiToken.link": "API 토큰 만들기",
                         "settings.apiToken.title": "API 토큰",
@@ -1206,7 +1455,15 @@
                         "settings.site.help": "acme.atlassian.net 같은 Jira Cloud 호스트예요.",
                         "settings.site.title": "사이트"
                     }
-                }
+                },
+                "jobs": [
+                    {
+                        "id": "sync",
+                        "title": "Open work",
+                        "does": "Refreshes your Jira work and deadlines.",
+                        "every": "5m"
+                    }
+                ]
             },
             "scopes": [
                 "notes:write:work",

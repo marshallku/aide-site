@@ -5,7 +5,7 @@ sidebar:
     order: 21
 ---
 
-import { Aside, Steps } from "@astrojs/starlight/components";
+import { Aside, Badge, Steps } from "@astrojs/starlight/components";
 import PluginFacts from "#components/PluginFacts.astro";
 import PluginSettings from "#components/PluginSettings.astro";
 
@@ -79,6 +79,8 @@ Every minute, Radar takes in new Slack messages and delivers reminders that are 
 
 A reminder that falls outside From–Until waits until From. One that's past its deadline is marked
 missed in the day's note instead of being told late.
+
+<Badge text="Next release" /> **Run now** in **Automations** looks at once instead of waiting for its interval.
 
 ## Before you start
 
