@@ -1,0 +1,55 @@
+---
+title: Automations
+description: See everything that runs by itself in one list, how each run went, and start one now.
+sidebar:
+    order: 18
+---
+
+import { Badge } from "@astrojs/starlight/components";
+
+<Badge text="Next release" /> **Automations** lists everything AIDE runs by itself on a schedule
+or when something happens: the server's plugins, the plugins on this device, your
+[triggers](/docs/guides/triggers/) and the [assistant's](/docs/guides/assistant/) morning and
+evening check-ins. Each one shows when it runs next and how its last run went, and you can start it
+now: after a run failed, after the computer slept through its time, or just to have it earlier.
+
+## Open it
+
+- **On the Mac, iPad and Linux**: **Automations** is the last section of the sidebar, and the command
+  palette's **Go to Automations** opens it too.
+- **On every device**: **Settings › Automations**. On the Mac, iPhone and iPad it's after
+  **Assistant**; on Linux it's after **Recently deleted**.
+- **On the iPhone**: the command palette on Scratch has **Automations** too.
+
+When a run failed or was missed, a warning mark appears on the sidebar's Automations button and on
+the **Automations** row in Settings, until a later run goes well.
+
+## What each row shows
+
+The rows are grouped by when they run: **Morning**, **Daytime**, **Evening**, **All day** (every few
+minutes) and **On events**. Each row shows:
+
+- Its name and what it does.
+- When it runs and where: on the server, on **This computer**, or by the assistant.
+- The next run.
+- The last run: done, failed with the reason, missed, or running now.
+- What happens when its time is missed, such as "If missed, it runs within 3 hours" or "If missed,
+  it waits for the next time".
+- **Runs** opens the earlier runs, with how long each took and which notes it wrote.
+
+A vault kept only on this device has no server, so the list says so and shows what runs on this
+device.
+
+## Run one now
+
+Press **Run now** on a row, or **Run again** when its last run failed or was missed. The row shows
+the run as it goes and then how it ended; a failed run says why on its row. A server job you start
+before its time either counts as the day's run, and the row says **Done for today** (**Done for this week** for a weekly job), or, for a job
+about the day so far such as the evening recap, runs as an extra and the row says when it runs at
+its time, such as "Runs again at 21:30". Some rows have no button: a trigger that waits for an
+event, the assistant's check-ins, and anything switched off or already running. When a run can't
+start, the list says why, for example that a trigger is switched off.
+
+A server job you start this way runs on the server, the same as
+`aidectl automations run <plugin>/<job>` (see [aidectl](/docs/developers/aidectl/#automations)).
+A plugin schedule or trigger runs on this device.

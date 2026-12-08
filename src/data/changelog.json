@@ -31,6 +31,19 @@
                     }
                 },
                 {
+                    "id": "automations",
+                    "title": {
+                        "en": "Automations",
+                        "ko": "자동 실행"
+                    },
+                    "manual": "guides/automations",
+                    "kind": "new",
+                    "text": {
+                        "en": "Everything that runs by itself, when it runs next and how it last went, with Run now.",
+                        "ko": "알아서 실행되는 모든 작업과 다음 실행 시간, 지난 실행 결과를 보여주고 지금 실행할 수 있어요."
+                    }
+                },
+                {
                     "id": "focus",
                     "title": {
                         "en": "Today's focus",
