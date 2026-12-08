@@ -282,6 +282,19 @@ bubble. It's the app's one assistant, whichever AIDE window is in front, and it 
 **Show on the desktop** is on or off. AIDE has to be running; the iPhone and iPad have no bar to
 show it in, and the Mac App Store build has no local API for a bar to read.
 
+<Badge text="Next release" /> On the Mac, AIDE's own menu bar icon is that bar: its glyph shows
+what the assistant is doing (thinking, listening, something to say), with how many things wait for
+you beside it, and its menu starts with the speech bubble and its buttons (**Open conversation**,
+**Done** and **Tomorrow** for a nudge, **Add** for found todos, **Dismiss**). **Settings › Assistant ›
+Count in the Dock icon** (on by default) puts the same count on AIDE's Dock icon. This works in the
+Mac App Store build too. Linux has no menu bar or Dock of its own, so there your bar (below) shows it.
+
+<Badge text="Next release" /> To keep the character off the desktop altogether, turn on **Settings ›
+Assistant › Only in the bar** (Mac and Linux). The character then doesn't come out even to speak:
+the bubbles wait in the bar (on the Mac the menu bar icon, which stays shown while this is on) and
+**Open conversation** opens it in the window's right panel. It turns **Show on the desktop** off,
+and turning that on turns this off.
+
 [`aidectl assistant watch`](/docs/developers/aidectl/#assistant) prints a line now and another each
 time something changes, and keeps going while AIDE quits and starts again, so a bar can run it once
 and leave it. It shows the bubble's title (cut at 30 characters), else how many proposals wait, else

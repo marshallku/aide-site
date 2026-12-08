@@ -604,7 +604,7 @@
                     "id": "catchup",
                     "title": {
                         "en": "Catch-up",
-                        "ko": "Catch-up"
+                        "ko": "지난 작업 정리"
                     },
                     "manual": "plugins/catchup",
                     "kind": "new",
@@ -617,7 +617,7 @@
                     "id": "loops",
                     "title": {
                         "en": "Open loops",
-                        "ko": "Open loops"
+                        "ko": "열린 이슈"
                     },
                     "manual": "plugins/loops",
                     "kind": "new",
@@ -630,7 +630,7 @@
                     "id": "benefits",
                     "title": {
                         "en": "Benefits",
-                        "ko": "Benefits"
+                        "ko": "생활 혜택"
                     },
                     "manual": "plugins/benefits",
                     "kind": "new",
@@ -890,7 +890,7 @@
                     "id": "docs-sync",
                     "title": {
                         "en": "Docs sync",
-                        "ko": "Docs sync"
+                        "ko": "문서 동기화"
                     },
                     "manual": "plugins/docs-sync",
                     "kind": "new",
