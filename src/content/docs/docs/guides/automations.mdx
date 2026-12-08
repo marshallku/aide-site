@@ -40,6 +40,25 @@ minutes) and **On events**. Each row shows:
 A vault kept only on this device has no server, so the list says so and shows what runs on this
 device.
 
+## In your daily note
+
+<Badge text="Next release" /> A server job that writes a section of your daily note, such as the
+morning [briefing](/docs/plugins/briefing/), shows a small chip where that section starts in today's
+note (and in a later day's). The chip says how the job stands for that day: **Runs at 07:00**,
+**Hasn't run yet**, **Running…**, **Done at 07:02**, **Failed** with the reason, or **Missed at
+07:00**.
+
+When the job hasn't filled today's section, for example because the computer was asleep at its
+time, press **Fill this note** on the chip: the job runs now, the chip shows it running, and the
+section fills in when it's done. After a run the button reads **Run again**, or **Try again** after
+a failure. A job about the day so far, like the evening recap, still runs at its time after you
+fill the note early, so its chip says **Runs again at 21:30**. A later day's chip only says when the
+job will run.
+
+On the Mac and Linux the chip is just an icon until you point at it. To hide the chips, turn off
+**Settings › Appearance › Show automations in daily notes**. A vault kept only on this device has no
+chips, and neither do the plugin schedules on this device.
+
 ## Run one now
 
 Press **Run now** on a row, or **Run again** when its last run failed or was missed. The row shows
