@@ -63,7 +63,8 @@
                 "notes:write:meetings",
                 "notes:read:*",
                 "events:publish:calendar",
-                "ai:run"
+                "ai:run",
+                "calendar:read"
             ]
         },
         {
@@ -235,7 +236,8 @@
                 "notes:write:briefings",
                 "notes:read:*",
                 "ai:run",
-                "events:publish:briefing"
+                "events:publish:briefing",
+                "calendar:read"
             ]
         },
         {

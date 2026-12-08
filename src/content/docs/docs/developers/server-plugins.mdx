@@ -5,7 +5,7 @@ sidebar:
     order: 5
 ---
 
-import { Aside, Steps } from "@astrojs/starlight/components";
+import { Aside, Badge, Steps } from "@astrojs/starlight/components";
 
 A server plugin is any program, in any language, that holds a plugin token and talks to the AIDE server over its
 HTTP API. It can register settings the owner fills in from the app, react to note changes, write blocks into notes,
@@ -65,6 +65,7 @@ plugins (`briefing`, `gcal`, `slack`…) if those run against the same server.
 | `events:publish:<topic-prefix\|*>` | Posting events to those topics. `*` covers every topic except the reserved `aide.*` ones                        |
 | `events:read:<topic-prefix\|*>`    | Reading those topics with `GET /plugins/self/events`. A system topic must be named: `events:read:aide.notes`   |
 | `ai:run`                           | `POST /ai/run`: asking the owner's AI model                                                                    |
+| `calendar:read`                    | Reading the calendars the vault's desktop host shares <Badge text="Next release" />                          |
 
 Prefixes match whole segments: a path prefix on `/` (`daily` covers `daily/2026-10-22`, not `daily-log`) and a topic
 prefix on `.` (`leftovers` covers `leftovers.daily`). A note outside the plugin's read scope answers `404`, as if it

@@ -5,7 +5,7 @@ sidebar:
     order: 11
 ---
 
-import { Aside, Steps } from "@astrojs/starlight/components";
+import { Aside, Badge, Steps } from "@astrojs/starlight/components";
 import PluginFacts from "#components/PluginFacts.astro";
 import PluginSettings from "#components/PluginSettings.astro";
 
@@ -26,6 +26,8 @@ The Google Calendar plugin brings your Google calendars into AIDE: they show in 
 ```
 
 A day with nothing reads `- No events`. The list is written when the daily is created and kept current on every sync, so an event added or moved during the day shows up within 5 minutes.
+
+When your desktop host shares its calendars ([Share with my devices](/docs/guides/calendar/)), the agenda lists them too, an event in both once, as the Calendar section does. Until you sign in to Google, the agenda lists the shared calendars alone. <Badge text="Next release" />
 
 **Reminds you before events.** Every minute it checks the calendars that have reminders on. When a timed event starts within your reminder time (10 minutes by default), it posts a reminder to the Feed, titled like "In 10 minutes: Design review", with the time, the place, a link to the event and its video-call link. Reminders always notify you. All-day events get no reminder. Each event is reminded once.
 
@@ -146,6 +148,8 @@ A reminder that came due while the computer slept is skipped on waking: it would
 ### The daily agenda says "Some calendars could not be read"
 
 One calendar failed for that day while the others worked. It's usually a calendar you lost access to; turn its switch off in **Calendars…**.
+
+It also says so when your host's shared calendars couldn't be read, or don't reach that day. <Badge text="Next release" />
 
 ## Privacy
 

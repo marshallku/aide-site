@@ -55,6 +55,45 @@ These calendars are read-only and stay on the computer.
 </TabItem>
 </Tabs>
 
+## One calendar from every source <Badge text="Next release" />
+
+Every device shows the union of this device's calendars and the server's, in the Calendar section,
+**Todos › Today**, meetings, the agenda and reminders. Each calendar is labelled by where it comes from:
+
+| Label | Where it's from |
+|---|---|
+| **Google** | Google Calendar, through the [Calendar plugin](/docs/plugins/gcal/) on the server |
+| The host's name | The calendars the vault's desktop host shares (see below) |
+| **This Mac**, **This iPhone**, **This iPad** | The system calendars of this device, once you allow access |
+| **Subscriptions** | The web calendars and `.ics` files you added to this device |
+
+An event that two calendars have (the same title and time) shows once. When one source can't be read, the others still
+show, and the [assistant](/docs/guides/assistant/) doesn't take the day as free. A host's all-day event stays on its days
+on a device in another time zone. Everything here works in every mode: with a server, with notes kept on the device, and
+on Linux.
+
+### Settings › Calendars <Badge text="Next release" />
+
+On the iPhone, iPad, Mac and Linux, **Settings › Calendars** has:
+
+- **Allow access to this device's calendars**: reads the system calendars (Apple platforms) and turns
+  on the device's own reminders.
+- **Subscriptions**: **Web address** adds a read-only calendar by `https://` or `webcal://` address, refreshed when
+  the calendar is read 15 minutes or more after the last try (a hosting Mac also every 15 minutes). **Import .ics
+  file…** keeps a copy of a file; **Replace…** updates that copy. Remove a subscription from its row.
+
+### Share with my devices <Badge text="Next release" />
+
+A Mac or Linux computer that hosts your vault can share the calendars it shows: turn on **Settings ›
+Calendars › Share with my devices** (on by default). Your phones and tablets, and the morning
+[briefing](/docs/plugins/briefing/), then see those calendars too.
+
+- Only your own signed-in devices, and plugins that were granted the `calendar:read` scope, can read
+  them. See [Tokens and scopes](/docs/developers/server-plugins/#tokens-and-scopes).
+- Turning it off withdraws the share. The host renews the share while it runs, and a share that wasn't
+  renewed for 24 hours stops being served.
+- When a day isn't covered by the shared calendars, the briefing says so.
+
 ## Views
 
 Choose a view at the top: **Schedule**, **Day**, **Week** or **Month**. AIDE remembers the one you
@@ -129,9 +168,15 @@ The prep uses the AI set in **Settings › AI** on the server ([AI and models](/
 The [assistant](/docs/guides/assistant/#speaking-first) can also check before meetings, on your
 computer; with both turned on, you may hear about a meeting twice.
 
-### Reminders without a server
+### Where each kind reminds <Badge text="Next release" />
 
-Calendars read from the device or from `.ics` files can be reminded by AIDE too, off until you turn
+- **Google calendars** remind from the server, even when no app is open.
+- **This device's calendars** remind when **Remind before events** in their own section is on.
+- **A host's shared calendars** remind on the host.
+
+### This device's reminders
+
+Calendars read from the device or from `.ics` files can be reminded by AIDE too, in every mode, off until you turn
 **Remind before events** on in the same list (with **When**; there's no AI prep). The device's own
 calendar app may alert for the same events: with both on, you get both.
 

@@ -5,7 +5,7 @@ sidebar:
     order: 5
 ---
 
-import { Aside, Steps } from "@astrojs/starlight/components";
+import { Aside, Badge, Steps } from "@astrojs/starlight/components";
 
 서버 플러그인은 플러그인 토큰을 가지고 AIDE 서버의 HTTP API로 통신하는 프로그램이에요. 언어는 무엇이든 괜찮아요.
 소유자가 앱에서 채우는 설정을 등록하고, 노트 변경에 반응하고, 노트에 블록을 쓰고, 피드에 글을 올리고, 소유자의
@@ -65,6 +65,7 @@ aide plugin-token leftovers --off \
 | `events:publish:<topic-prefix\|*>` | 그 토픽에 이벤트 게시하기. `*`는 예약된 `aide.*` 토픽을 뺀 모든 토픽이에요                               |
 | `events:read:<topic-prefix\|*>`    | `GET /plugins/self/events`로 그 토픽 읽기. 시스템 토픽은 이름을 지정해야 해요: `events:read:aide.notes`  |
 | `ai:run`                           | `POST /ai/run`: 소유자의 AI 모델에 묻기                                                                  |
+| `calendar:read`                    | 보관소의 데스크톱 호스트가 공유하는 캘린더 읽기 <Badge text="다음 릴리스" /> |
 
 접두사는 구간 단위로 일치해요. 경로 접두사는 `/` 기준(`daily`는 `daily/2026-10-22`를 포함하지만 `daily-log`는
 포함하지 않아요), 토픽 접두사는 `.` 기준(`leftovers`는 `leftovers.daily`를 포함해요)이에요. 플러그인의 읽기 범위
