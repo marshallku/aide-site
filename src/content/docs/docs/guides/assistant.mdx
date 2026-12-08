@@ -274,6 +274,105 @@ stays where it is, with its bubble on the right.
 On Linux the character floats over other windows on Hyprland, KDE and other wlroots desktops when
 gtk4-layer-shell is installed; elsewhere it's a small ordinary window. Closing AIDE's last window quits AIDE, and the character goes with it; your shells keep running while **Keep shells running after AIDE quits** is on (the default).
 
+## Show the assistant in your bar
+
+<Badge text="Next release" /> On the Mac and Linux, a status bar or menu bar can show the assistant too: what it's doing, how many
+proposals wait, and the speech bubble's title. Clicks on it open the conversation or see to the
+bubble. It's the app's one assistant, whichever AIDE window is in front, and it shows whether
+**Show on the desktop** is on or off. AIDE has to be running; the iPhone and iPad have no bar to
+show it in, and the Mac App Store build has no local API for a bar to read.
+
+[`aidectl assistant watch`](/docs/developers/aidectl/#assistant) prints a line now and another each
+time something changes, and keeps going while AIDE quits and starts again, so a bar can run it once
+and leave it. It shows the bubble's title (cut at 30 characters), else how many proposals wait, else
+`idle`, `thinking` or `listening`, and `offline` while AIDE isn't running.
+
+### Waybar
+
+```json
+"custom/assistant": {
+    "exec": "aidectl assistant watch --waybar",
+    "return-type": "json",
+    "format": "{icon} {}",
+    "format-icons": {
+        "idle": "○",
+        "thinking": "◔",
+        "listening": "●",
+        "waiting": "◆",
+        "told": "✉",
+        "offline": "·"
+    },
+    "on-click": "aidectl assistant open",
+    "on-click-right": "aidectl assistant dismiss",
+    "on-click-middle": "aidectl assistant poke"
+}
+```
+
+With no `interval`, Waybar keeps the command running and updates on each line. The tooltip has the
+bubble's title and text ("1 of 3" when more wait). The icon follows `alt`, the first of `offline`,
+`listening`, `told`, `thinking`, `waiting` and `idle` that applies, and `class` holds every one that
+applies, for your style sheet:
+
+```css
+#custom-assistant.told { color: @warning_color; }
+#custom-assistant.offline { opacity: 0.5; }
+```
+
+### eww
+
+```lisp
+(deflisten assistant :initial "" "aidectl assistant watch")
+(deflisten assistant-tip :initial "" "aidectl assistant watch --format '{title} {body}'")
+
+(defwidget assistant []
+  (eventbox :onclick "aidectl assistant open"
+            :onrightclick "aidectl assistant dismiss"
+    (label :text assistant :tooltip assistant-tip)))
+```
+
+### polybar
+
+```ini
+[module/assistant]
+type = custom/script
+exec = aidectl assistant watch --format "{state} {title}"
+tail = true
+click-left = aidectl assistant open
+click-right = aidectl assistant dismiss
+```
+
+### SketchyBar
+
+In `sketchybarrc`, an item and one background reader that sets its label:
+
+```sh
+sketchybar --add item assistant right \
+           --set assistant click_script="aidectl assistant open"
+
+aidectl assistant watch --format $'{state}\t{title}' | while IFS=$'\t' read -r state title; do
+    sketchybar --set assistant label="${title:-$state}"
+done &
+```
+
+### SwiftBar
+
+A streamable plugin, for example `assistant.sh` in your plugin folder. SwiftBar doesn't read your
+shell's `PATH`, so give the full path that `command -v aidectl` prints:
+
+```sh
+#!/bin/bash
+# <swiftbar.type>streamable</swiftbar.type>
+AIDECTL=/opt/homebrew/bin/aidectl
+"$AIDECTL" assistant watch --format $'{state}\t{title}\t{body}' | while IFS=$'\t' read -r state title body; do
+    echo "~~~"
+    echo "${title:-$state}"
+    echo "---"
+    [ -n "$body" ] && echo "$body"
+    echo "Open conversation | bash=$AIDECTL param1=assistant param2=open terminal=false"
+    echo "Dismiss | bash=$AIDECTL param1=assistant param2=dismiss terminal=false"
+done
+```
+
 ## Voice
 
 You can say a message instead of typing it:

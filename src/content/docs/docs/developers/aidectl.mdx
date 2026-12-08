@@ -473,6 +473,44 @@ environment (or `AIDE_PERF_LOG=<file>`, which also writes each measurement to th
 line); otherwise `perf` says it isn't measuring. `reset` forgets what was measured, so you can
 change something and measure again.
 
+### assistant
+
+```sh
+aidectl assistant status [--json | --waybar | --format T]
+aidectl assistant watch [--json | --waybar | --format T]
+aidectl assistant open [--key K]
+aidectl assistant poke
+aidectl assistant dismiss [--key K]
+aidectl assistant act done|tomorrow|add [--key K]
+```
+
+<Badge text="Next release" /> The AIDE app's assistant on the Mac and Linux, for a bar or a script
+([Show the assistant in your bar](/docs/guides/assistant/#show-the-assistant-in-your-bar)). It talks
+to the app with the vault of the window in front, or the one `--vault` names; it needs the app
+running, not a server.
+
+`status` prints one line; `watch` prints one now and another each time it changes. While AIDE isn't
+running, both print `offline`, and `watch` tries again (after 1 second at first, then up to 30
+seconds apart) until you stop it, so it lasts across AIDE's restarts. Without a flag the line is the
+bubble's title (cut at 30 characters), else how many proposals wait, else the state: `idle`,
+`thinking` or `listening`.
+
+- `--json` prints the app's answer: `state`, `waiting` (proposals still to decide), `told` (bubbles
+  still to see to), `open` (the character's conversation is open), `character`, `bubble` (`key`,
+  `kind` `nudge`, `ask` or `told`, `title`, `body` and the `actions` it has, or `null`) and `rev`.
+  Without the app it's `{"state":"offline"}`.
+- `--waybar` prints one line of JSON for a Waybar custom module: `text` as above, `tooltip` the
+  bubble's title and text with "1 of N" when more wait (else the state and how many wait), `alt` the
+  first of `offline`, `listening`, `told`, `thinking`, `waiting` and `idle` that applies (for
+  `format-icons`), and `class` every one that applies.
+- `--format` sets your own line with `{state}`, `{waiting}`, `{told}`, `{title}` and `{body}`.
+
+`open` opens the conversation: the character's when it's on the desktop, else the right panel of the
+window in front. `poke` makes the character wiggle. `dismiss` sees to the bubble, and `act` presses
+its **Done**, **Tomorrow** or **Add**. Without `--key` they take the bubble shown now. For `dismiss` and
+`act`, a key that's no longer the bubble shown is refused (exit 1), so a click on an old bubble never
+takes a new one.
+
 ### terminal
 
 ```sh

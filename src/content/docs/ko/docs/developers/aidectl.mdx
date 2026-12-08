@@ -461,6 +461,39 @@ Mac과 Linux에서 AIDE 앱이 기다리게 하는 일에 걸린 시간을 보�
 파일에 JSON 줄로도 쓰는 `AIDE_PERF_LOG=<파일>`)을 두고 실행했을 때만 재고, 아니면 `perf`가 재지 않는다고 알려 줘요.
 `reset`은 잰 값을 지워서, 무언가를 바꾸고 다시 잴 수 있어요.
 
+### assistant
+
+```sh
+aidectl assistant status [--json | --waybar | --format T]
+aidectl assistant watch [--json | --waybar | --format T]
+aidectl assistant open [--key K]
+aidectl assistant poke
+aidectl assistant dismiss [--key K]
+aidectl assistant act done|tomorrow|add [--key K]
+```
+
+<Badge text="다음 릴리스" /> Mac과 Linux에서 AIDE 앱의 어시스턴트를 바나 스크립트에서 다뤄요
+([바에 어시스턴트 표시하기](/ko/docs/guides/assistant/#바에-어시스턴트-표시하기)). 앞에 있는 창의 볼트, 또는
+`--vault`로 지정한 볼트를 연 앱과 이야기해요. 서버가 아니라 실행 중인 앱이 필요해요.
+
+`status`는 한 줄을 출력하고, `watch`는 지금 한 줄, 그리고 바뀔 때마다 한 줄씩 출력해요. AIDE가 실행 중이 아니면
+둘 다 `offline`을 출력하고, `watch`는 멈출 때까지 다시 시도해요(처음에는 1초 뒤, 그다음엔 최대 30초 간격). 그래서
+AIDE를 다시 실행해도 계속 이어져요. 플래그가 없으면 말풍선의 제목(30자에서 잘라요)을, 없으면 기다리는 제안 수를,
+그것도 없으면 상태(`idle`, `thinking`, `listening`)를 출력해요.
+
+- `--json`은 앱의 응답을 출력해요: `state`, `waiting`(아직 결정하지 않은 제안), `told`(아직 처리하지 않은 말풍선),
+  `open`(캐릭터의 대화가 열려 있는지), `character`, `bubble`(`key`, `kind`(`nudge`, `ask`, `told`), `title`,
+  `body`, 가진 `actions`, 또는 `null`), `rev`. 앱이 없으면 `{"state":"offline"}`이에요.
+- `--waybar`는 Waybar 사용자 모듈용 JSON 한 줄을 출력해요: `text`는 위와 같고, `tooltip`은 말풍선의 제목과
+  내용(더 기다리면 "1 of N", 말풍선이 없으면 상태와 기다리는 수), `alt`는 `offline`, `listening`, `told`,
+  `thinking`, `waiting`, `idle` 중 처음으로 해당하는 것(`format-icons`용), `class`는 해당하는 것 모두예요.
+- `--format`으로 `{state}`, `{waiting}`, `{told}`, `{title}`, `{body}`를 넣은 줄을 직접 정해요.
+
+`open`은 대화를 열어요. 캐릭터가 데스크톱에 있으면 캐릭터의 대화를, 아니면 앞에 있는 창의 오른쪽 패널을 열어요.
+`poke`는 캐릭터를 꼼지락거리게 해요. `dismiss`는 말풍선을 처리하고, `act`는 말풍선의 **완료**, **내일**,
+**추가**를 눌러요. `--key`가 없으면 지금 보이는 말풍선에 해요. `dismiss`와 `act`에서는 더 이상 보이는 말풍선이
+아닌 키를 거절해요(종료 코드 1). 그래서 예전 말풍선을 클릭해도 새 말풍선이 처리되지 않아요.
+
 ### terminal
 
 ```sh

@@ -253,6 +253,103 @@ Mac과 Linux에서 **설정 › 어시스턴트 › 데스크톱에 표시**(기
 Linux에서는 gtk4-layer-shell이 설치되어 있으면 Hyprland, KDE, 그 밖의 wlroots 데스크톱에서 캐릭터가 다른 창
 위에 떠요. 그 밖의 환경에서는 작은 일반 창으로 보여요. AIDE의 마지막 창을 닫으면 AIDE가 종료되고 캐릭터도 함께 사라져요. **AIDE를 종료해도 셸 계속 실행**이 켜져 있으면(기본값) 셸은 계속 실행돼요.
 
+## 바에 어시스턴트 표시하기
+
+<Badge text="다음 릴리스" /> Mac과 Linux에서는 상태 바나 메뉴 막대에도 어시스턴트를 보여 줄 수 있어요. 무엇을 하고 있는지, 제안이 몇 개
+기다리는지, 말풍선의 제목이 보여요. 클릭하면 대화를 열거나 말풍선을 처리해요. 앞에 있는 AIDE 창이 어느 것이든
+앱의 어시스턴트는 하나이고, **데스크톱에 표시**를 켜든 끄든 보여요. AIDE가 실행 중이어야 해요. iPhone과 iPad에는
+보여 줄 바가 없고, Mac App Store 빌드에는 바가 읽을 로컬 API가 없어요.
+
+[`aidectl assistant watch`](/ko/docs/developers/aidectl/#assistant)는 지금 한 줄, 그리고 무언가 바뀔 때마다 한
+줄씩 출력하고, AIDE가 종료됐다가 다시 실행돼도 계속 돌아요. 그래서 바는 한 번 실행해 두기만 하면 돼요. 말풍선의
+제목(30자에서 잘라요)을, 없으면 기다리는 제안 수를, 그것도 없으면 `idle`, `thinking`, `listening`을 보여 주고,
+AIDE가 실행 중이 아니면 `offline`을 보여 줘요.
+
+### Waybar
+
+```json
+"custom/assistant": {
+    "exec": "aidectl assistant watch --waybar",
+    "return-type": "json",
+    "format": "{icon} {}",
+    "format-icons": {
+        "idle": "○",
+        "thinking": "◔",
+        "listening": "●",
+        "waiting": "◆",
+        "told": "✉",
+        "offline": "·"
+    },
+    "on-click": "aidectl assistant open",
+    "on-click-right": "aidectl assistant dismiss",
+    "on-click-middle": "aidectl assistant poke"
+}
+```
+
+`interval`이 없으면 Waybar는 명령을 계속 실행해 두고 줄이 올 때마다 갱신해요. 툴팁에는 말풍선의 제목과 내용이
+보여요(더 기다리면 "1 of 3"). 아이콘은 `alt`를 따라요. `offline`, `listening`, `told`, `thinking`, `waiting`,
+`idle` 중 처음으로 해당하는 것이에요. `class`에는 해당하는 것이 모두 들어 있어서 스타일 시트에 쓸 수 있어요.
+
+```css
+#custom-assistant.told { color: @warning_color; }
+#custom-assistant.offline { opacity: 0.5; }
+```
+
+### eww
+
+```lisp
+(deflisten assistant :initial "" "aidectl assistant watch")
+(deflisten assistant-tip :initial "" "aidectl assistant watch --format '{title} {body}'")
+
+(defwidget assistant []
+  (eventbox :onclick "aidectl assistant open"
+            :onrightclick "aidectl assistant dismiss"
+    (label :text assistant :tooltip assistant-tip)))
+```
+
+### polybar
+
+```ini
+[module/assistant]
+type = custom/script
+exec = aidectl assistant watch --format "{state} {title}"
+tail = true
+click-left = aidectl assistant open
+click-right = aidectl assistant dismiss
+```
+
+### SketchyBar
+
+`sketchybarrc`에 아이템 하나와, 그 라벨을 바꾸는 백그라운드 리더를 둬요.
+
+```sh
+sketchybar --add item assistant right \
+           --set assistant click_script="aidectl assistant open"
+
+aidectl assistant watch --format $'{state}\t{title}' | while IFS=$'\t' read -r state title; do
+    sketchybar --set assistant label="${title:-$state}"
+done &
+```
+
+### SwiftBar
+
+스트리밍 플러그인이에요. 예를 들어 플러그인 폴더에 `assistant.sh`로 둬요. SwiftBar는 셸의 `PATH`를 읽지 않으니
+`command -v aidectl`이 출력하는 전체 경로를 적어요.
+
+```sh
+#!/bin/bash
+# <swiftbar.type>streamable</swiftbar.type>
+AIDECTL=/opt/homebrew/bin/aidectl
+"$AIDECTL" assistant watch --format $'{state}\t{title}\t{body}' | while IFS=$'\t' read -r state title body; do
+    echo "~~~"
+    echo "${title:-$state}"
+    echo "---"
+    [ -n "$body" ] && echo "$body"
+    echo "대화 열기 | bash=$AIDECTL param1=assistant param2=open terminal=false"
+    echo "닫기 | bash=$AIDECTL param1=assistant param2=dismiss terminal=false"
+done
+```
+
 ## 음성
 
 메시지를 입력하는 대신 말로 할 수 있어요.
