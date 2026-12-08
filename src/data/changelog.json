@@ -1,0 +1,931 @@
+{
+    "note": "AIDE's feature catalogue, as scripts/sync-from-aide.mjs last read it.",
+    "releases": [
+        {
+            "version": "next",
+            "items": [
+                {
+                    "id": "plan-day",
+                    "title": {
+                        "en": "Plan your day",
+                        "ko": "하루 계획하기"
+                    },
+                    "manual": "guides/assistant",
+                    "kind": "new",
+                    "text": {
+                        "en": "Picks what today holds from your todos and calendar when you start the day.",
+                        "ko": "하루를 시작할 때 할 일과 캘린더에서 오늘 할 일을 골라 줘요."
+                    }
+                },
+                {
+                    "id": "health",
+                    "title": {
+                        "en": "Health",
+                        "ko": "건강"
+                    },
+                    "manual": "guides/periodic-notes",
+                    "kind": "new",
+                    "text": {
+                        "en": "Last night's sleep, your steps and workouts go into the daily note from Apple Health.",
+                        "ko": "지난밤 수면, 걸음 수, 운동이 Apple 건강에서 데일리 노트로 들어와요."
+                    }
+                },
+                {
+                    "id": "focus",
+                    "title": {
+                        "en": "Today's focus",
+                        "ko": "오늘의 집중"
+                    },
+                    "manual": "guides/todos",
+                    "kind": "new",
+                    "text": {
+                        "en": "Mark the few todos that matter most today; they stay at the top of Today.",
+                        "ko": "오늘 가장 중요한 할 일 몇 개를 표시하면 오늘 맨 위에 계속 보여요."
+                    }
+                },
+                {
+                    "id": "attention",
+                    "title": {
+                        "en": "Attention",
+                        "ko": "살펴볼 것"
+                    },
+                    "manual": "guides/todos",
+                    "kind": "new",
+                    "text": {
+                        "en": "What needs you, what's stuck, what's urgent and what got done today, in one list you can clear.",
+                        "ko": "나를 기다리는 일, 멈춘 일, 급한 일, 오늘 끝낸 일을 한 목록에서 보고 정리해요."
+                    }
+                },
+                {
+                    "id": "auto-someday",
+                    "title": {
+                        "en": "Move to Someday by itself",
+                        "ko": "자동으로 언젠가로 옮기기"
+                    },
+                    "manual": "guides/todos",
+                    "kind": "new",
+                    "text": {
+                        "en": "Old todos with no date move to Someday on their own, so your list stays short.",
+                        "ko": "날짜 없는 오래된 할 일이 알아서 언젠가로 옮겨져서 목록이 짧게 유지돼요."
+                    }
+                },
+                {
+                    "id": "periodic-notes",
+                    "title": {
+                        "en": "Daily notes",
+                        "ko": "데일리 노트"
+                    },
+                    "manual": "guides/periodic-notes",
+                    "kind": "changed",
+                    "text": {
+                        "en": "The assistant's text in your daily note folds into one Assistant log row.",
+                        "ko": "데일리 노트의 어시스턴트 글은 어시스턴트 기록 한 줄로 접혀요."
+                    }
+                },
+                {
+                    "id": "speak-first",
+                    "title": {
+                        "en": "Morning plan and evening recap",
+                        "ko": "아침 계획과 저녁 정리"
+                    },
+                    "manual": "guides/assistant",
+                    "kind": "changed",
+                    "text": {
+                        "en": "A Mac hosting your vault speaks first even with no window open.",
+                        "ko": "보관함을 호스팅하는 Mac은 창이 하나도 없어도 먼저 말을 걸어요."
+                    }
+                },
+                {
+                    "id": "character",
+                    "title": {
+                        "en": "Character on the desktop",
+                        "ko": "데스크톱 캐릭터"
+                    },
+                    "manual": "guides/assistant",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Rest the pointer on the character and it moves to the other side of the screen; its bubble opens where there's room.",
+                        "ko": "캐릭터 위에 포인터를 잠시 두면 화면 반대편으로 비켜 가고, 말풍선은 자리가 있는 쪽에 열려요."
+                    }
+                },
+                {
+                    "id": "board",
+                    "title": {
+                        "en": "Agent board",
+                        "ko": "에이전트 보드"
+                    },
+                    "manual": "guides/agent-board",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Agents in AIDE's terminal keep their card up to date as they work.",
+                        "ko": "AIDE 터미널의 에이전트가 일하면서 자기 카드를 최신으로 유지해요."
+                    }
+                },
+                {
+                    "id": "meetings",
+                    "title": {
+                        "en": "Meetings",
+                        "ko": "회의"
+                    },
+                    "manual": "guides/meetings",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Recognition expects the names and terms from your notes.",
+                        "ko": "음성 인식이 노트에 있는 이름과 용어를 알아들어요."
+                    }
+                },
+                {
+                    "id": "meetings",
+                    "title": {
+                        "en": "Meetings",
+                        "ko": "회의"
+                    },
+                    "manual": "guides/meetings",
+                    "kind": "changed",
+                    "text": {
+                        "en": "A meeting's summary follows your own meeting template.",
+                        "ko": "회의 요약이 내 회의 템플릿을 따라요."
+                    }
+                },
+                {
+                    "id": "terminal",
+                    "title": {
+                        "en": "Terminal",
+                        "ko": "터미널"
+                    },
+                    "manual": "guides/terminal",
+                    "kind": "changed",
+                    "text": {
+                        "en": "An iPad with a keyboard runs the terminal prefix on the paired computer's pane.",
+                        "ko": "키보드를 연결한 iPad에서 터미널 프리픽스로 페어링한 컴퓨터의 패널을 다뤄요."
+                    }
+                },
+                {
+                    "id": "host-vault",
+                    "title": {
+                        "en": "Host this vault",
+                        "ko": "이 보관소 호스팅"
+                    },
+                    "manual": "self-hosting/desktop-host",
+                    "kind": "changed",
+                    "text": {
+                        "en": "A desktop hosting its own vault keeps everything it had on that computer, such as the browser and triggers.",
+                        "ko": "자기 보관함을 호스팅하는 데스크톱은 그 컴퓨터에 있던 브라우저와 트리거 같은 기능을 그대로 유지해요."
+                    }
+                },
+                {
+                    "id": "keyboard-shortcuts",
+                    "title": {
+                        "en": "Keyboard shortcuts",
+                        "ko": "키보드 단축키"
+                    },
+                    "manual": "guides/shortcuts",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Settings › Keyboard on an iPad with a keyboard.",
+                        "ko": "키보드를 연결한 iPad에도 설정 › 키보드가 생겼어요."
+                    }
+                }
+            ]
+        },
+        {
+            "version": "1.0.28",
+            "items": [
+                {
+                    "id": "todo-reminders",
+                    "title": {
+                        "en": "Todo reminders",
+                        "ko": "할 일 알림"
+                    },
+                    "manual": "guides/todos",
+                    "kind": "new",
+                    "text": {
+                        "en": "A notification when a todo with a time is about to start.",
+                        "ko": "시간이 정해진 할 일이 시작될 때 알림을 받아요."
+                    }
+                },
+                {
+                    "id": "diary",
+                    "title": {
+                        "en": "Diary",
+                        "ko": "일기"
+                    },
+                    "manual": "guides/periodic-notes",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Diary opens the whole day: a morning note, the day's events and todos.",
+                        "ko": "일기가 하루 전체를 보여 줘요. 아침 메모, 그날의 일정과 할 일까지요."
+                    }
+                },
+                {
+                    "id": "terminal",
+                    "title": {
+                        "en": "Terminal",
+                        "ko": "터미널"
+                    },
+                    "manual": "guides/terminal",
+                    "kind": "changed",
+                    "text": {
+                        "en": "An iPad's terminal has the Mac's side panels: tabs, agents and notifications.",
+                        "ko": "iPad의 터미널에 Mac의 옆 패널이 생겨요. 탭, 에이전트, 알림을 볼 수 있어요."
+                    }
+                }
+            ]
+        },
+        {
+            "version": "1.0.27",
+            "items": [
+                {
+                    "id": "terminal",
+                    "title": {
+                        "en": "Terminal",
+                        "ko": "터미널"
+                    },
+                    "manual": "guides/terminal",
+                    "kind": "changed",
+                    "text": {
+                        "en": "On an iPad, the terminal draws every pane of a split and the Mac's status bar.",
+                        "ko": "iPad의 터미널이 분할된 모든 창과 Mac의 상태 막대를 그려요."
+                    }
+                }
+            ]
+        },
+        {
+            "version": "1.0.26",
+            "items": [
+                {
+                    "id": "todos",
+                    "title": {
+                        "en": "Todos",
+                        "ko": "할 일"
+                    },
+                    "manual": "guides/todos",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Todo groups fold, and show five at a time until you ask for more.",
+                        "ko": "할 일 그룹을 접을 수 있고, 더 보기 전까지는 다섯 개씩 보여요."
+                    }
+                },
+                {
+                    "id": "todos",
+                    "title": {
+                        "en": "Todos",
+                        "ko": "할 일"
+                    },
+                    "manual": "guides/todos",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Agents' work is drawn as cards, apart from your own todos.",
+                        "ko": "에이전트의 일은 카드로 그려져 내 할 일과 구분돼요."
+                    }
+                }
+            ]
+        },
+        {
+            "version": "1.0.18",
+            "items": [
+                {
+                    "id": "diary",
+                    "title": {
+                        "en": "Diary",
+                        "ko": "일기"
+                    },
+                    "manual": "guides/periodic-notes",
+                    "kind": "new",
+                    "text": {
+                        "en": "In the evening, a few questions about your day; your answers become the day's diary.",
+                        "ko": "저녁에 하루에 대한 질문 몇 가지를 받고, 답이 그날의 일기가 돼요."
+                    }
+                }
+            ]
+        },
+        {
+            "version": "1.0.17",
+            "items": [
+                {
+                    "id": "local-agents",
+                    "title": {
+                        "en": "Agents on this computer",
+                        "ko": "이 컴퓨터의 에이전트"
+                    },
+                    "manual": "guides/agent-board",
+                    "kind": "new",
+                    "text": {
+                        "en": "Claude Code, Codex and other agents here can read and write your notes and the board.",
+                        "ko": "이 컴퓨터의 Claude Code, Codex 같은 에이전트가 노트와 보드를 읽고 쓸 수 있어요."
+                    }
+                }
+            ]
+        },
+        {
+            "version": "1.0.12",
+            "items": [
+                {
+                    "id": "board",
+                    "title": {
+                        "en": "Agent board",
+                        "ko": "에이전트 보드"
+                    },
+                    "manual": "guides/agent-board",
+                    "kind": "new",
+                    "text": {
+                        "en": "Cards for work you hand to coding agents, which they move from To do to Done.",
+                        "ko": "코딩 에이전트에게 맡긴 일을 카드로 두고, 에이전트가 할 일에서 완료까지 옮겨요."
+                    }
+                }
+            ]
+        },
+        {
+            "version": "1.0.11",
+            "items": [
+                {
+                    "id": "voice-prompt",
+                    "title": {
+                        "en": "Voice prompt",
+                        "ko": "음성 프롬프트"
+                    },
+                    "manual": "guides/voice-prompts",
+                    "kind": "new",
+                    "text": {
+                        "en": "Say a prompt instead of typing it; it's typed into the agent you're working with.",
+                        "ko": "프롬프트를 입력하는 대신 말하면, 작업 중인 에이전트에 입력돼요."
+                    }
+                },
+                {
+                    "id": "browser",
+                    "title": {
+                        "en": "Browser",
+                        "ko": "브라우저"
+                    },
+                    "manual": "guides/browser",
+                    "kind": "new",
+                    "text": {
+                        "en": "A browser inside AIDE that you and your agents share.",
+                        "ko": "나와 에이전트가 함께 쓰는 AIDE 안의 브라우저예요."
+                    }
+                },
+                {
+                    "id": "triggers",
+                    "title": {
+                        "en": "Triggers",
+                        "ko": "트리거"
+                    },
+                    "manual": "guides/triggers",
+                    "kind": "new",
+                    "text": {
+                        "en": "Run your own commands when something happens in AIDE or on a schedule.",
+                        "ko": "AIDE에서 무슨 일이 생기거나 정한 시간이 되면 내 명령을 실행해요."
+                    }
+                },
+                {
+                    "id": "discord",
+                    "title": {
+                        "en": "Discord",
+                        "ko": "Discord"
+                    },
+                    "manual": "plugins/discord",
+                    "kind": "new",
+                    "text": {
+                        "en": "Messages from the channels you follow, mentions and DMs, in the feed.",
+                        "ko": "팔로우하는 채널의 메시지, 멘션과 DM을 피드에서 봐요."
+                    }
+                }
+            ]
+        },
+        {
+            "version": "1.0.6",
+            "items": [
+                {
+                    "id": "git",
+                    "title": {
+                        "en": "Git",
+                        "ko": "Git"
+                    },
+                    "manual": "plugins/git",
+                    "kind": "new",
+                    "text": {
+                        "en": "Commits your vault to its git repository every few minutes, and pulls and pushes it with its remote.",
+                        "ko": "몇 분마다 볼트를 git 저장소에 커밋하고, 원격과 pull·push해요."
+                    }
+                }
+            ]
+        },
+        {
+            "version": "1.0.4",
+            "items": [
+                {
+                    "id": "simple-todos",
+                    "title": {
+                        "en": "Simple todos, done for you",
+                        "ko": "간단한 할 일 대신 처리"
+                    },
+                    "manual": "guides/assistant",
+                    "kind": "new",
+                    "text": {
+                        "en": "The assistant takes simple todos off your hands with Claude Code and tells you afterwards.",
+                        "ko": "어시스턴트가 Claude Code로 간단한 할 일을 대신 처리하고 나중에 알려 줘요."
+                    }
+                }
+            ]
+        },
+        {
+            "version": "1.0.0",
+            "items": [
+                {
+                    "id": "scratch",
+                    "title": {
+                        "en": "Scratch",
+                        "ko": "스크래치"
+                    },
+                    "manual": "guides/scratch",
+                    "kind": "new",
+                    "text": {
+                        "en": "Jot down whatever comes to mind and file it later.",
+                        "ko": "떠오르는 건 뭐든 적어 두고 나중에 정리해요."
+                    }
+                },
+                {
+                    "id": "quick-capture",
+                    "title": {
+                        "en": "Quick Capture",
+                        "ko": "빠른 메모"
+                    },
+                    "manual": "guides/scratch",
+                    "kind": "new",
+                    "text": {
+                        "en": "A small window over any app, from a shortcut or the menu bar, saves what you type to Scratch.",
+                        "ko": "단축키나 메뉴 막대로 어느 앱 위에서든 작은 창을 열어, 입력한 걸 Scratch에 저장해요."
+                    }
+                },
+                {
+                    "id": "organize",
+                    "title": {
+                        "en": "Organize",
+                        "ko": "정리"
+                    },
+                    "manual": "guides/scratch",
+                    "kind": "new",
+                    "text": {
+                        "en": "Proposes a home in your wiki for each scratch note; nothing moves until you press Apply.",
+                        "ko": "Scratch 노트마다 위키 안의 자리를 제안하고, 적용을 누르기 전에는 아무것도 옮기지 않아요."
+                    }
+                },
+                {
+                    "id": "wiki",
+                    "title": {
+                        "en": "Wiki",
+                        "ko": "위키"
+                    },
+                    "manual": "guides/editor",
+                    "kind": "new",
+                    "text": {
+                        "en": "Notes that link to each other with [[links]], with backlinks to see where a note is mentioned.",
+                        "ko": "[[링크]]로 서로 이어지는 노트예요. 백링크로 어디서 언급됐는지 볼 수 있어요."
+                    }
+                },
+                {
+                    "id": "graph",
+                    "title": {
+                        "en": "Search, graph and review",
+                        "ko": "검색, 그래프와 복습"
+                    },
+                    "manual": "guides/search-graph-review",
+                    "kind": "new",
+                    "text": {
+                        "en": "Find any note, see how notes connect, and go back over what you wrote.",
+                        "ko": "노트를 찾고, 노트가 어떻게 이어지는지 보고, 쓴 것을 다시 훑어봐요."
+                    }
+                },
+                {
+                    "id": "vaults",
+                    "title": {
+                        "en": "Vaults",
+                        "ko": "보관소"
+                    },
+                    "manual": "guides/vaults",
+                    "kind": "new",
+                    "text": {
+                        "en": "Open an Obsidian vault or keep several vaults, and get deleted notes back.",
+                        "ko": "Obsidian 볼트를 열거나 볼트를 여러 개 두고, 지운 노트를 되살려요."
+                    }
+                },
+                {
+                    "id": "periodic-notes",
+                    "title": {
+                        "en": "Daily notes",
+                        "ko": "데일리 노트"
+                    },
+                    "manual": "guides/periodic-notes",
+                    "kind": "new",
+                    "text": {
+                        "en": "A note for each day (and week or month, if you like) to keep the day's log in one place.",
+                        "ko": "하루마다(원하면 주와 달마다도) 노트가 하나씩 생겨서 그날의 기록을 한곳에 모아요."
+                    }
+                },
+                {
+                    "id": "recall",
+                    "title": {
+                        "en": "Recall",
+                        "ko": "Recall"
+                    },
+                    "manual": "plugins/recall",
+                    "kind": "new",
+                    "text": {
+                        "en": "Brings back notes you wrote a while ago, spaced out so they stick.",
+                        "ko": "예전에 쓴 노트를 간격을 두고 다시 보여 줘서 오래 기억하게 해요."
+                    }
+                },
+                {
+                    "id": "assistant",
+                    "title": {
+                        "en": "Assistant",
+                        "ko": "어시스턴트"
+                    },
+                    "manual": "guides/assistant",
+                    "kind": "new",
+                    "text": {
+                        "en": "Ask about your notes, todos and calendar, and take or drop the changes it proposes.",
+                        "ko": "노트, 할 일, 캘린더에 대해 물어보고, 어시스턴트가 제안한 변경을 적용하거나 버려요."
+                    }
+                },
+                {
+                    "id": "ai",
+                    "title": {
+                        "en": "AI",
+                        "ko": "AI"
+                    },
+                    "manual": "guides/ai",
+                    "kind": "new",
+                    "text": {
+                        "en": "Choose where AIDE's models come from, see what is sent, and what keeps working with no AI.",
+                        "ko": "AIDE가 쓸 모델을 어디서 가져올지 고르고, 무엇이 보내지는지, AI 없이도 무엇이 되는지 봐요."
+                    }
+                },
+                {
+                    "id": "speak-first",
+                    "title": {
+                        "en": "Morning plan and evening recap",
+                        "ko": "아침 계획과 저녁 정리"
+                    },
+                    "manual": "guides/assistant",
+                    "kind": "new",
+                    "text": {
+                        "en": "The assistant speaks first: a plan in the morning, and in the evening what got done.",
+                        "ko": "어시스턴트가 먼저 말을 걸어요. 아침에는 계획을, 저녁에는 한 일을 알려 줘요."
+                    }
+                },
+                {
+                    "id": "briefing",
+                    "title": {
+                        "en": "Morning briefing",
+                        "ko": "아침 브리핑"
+                    },
+                    "manual": "plugins/briefing",
+                    "kind": "new",
+                    "text": {
+                        "en": "A written briefing of the day's todos, events and news, waiting in your daily note.",
+                        "ko": "그날의 할 일, 일정, 소식을 정리한 브리핑이 데일리 노트에 미리 와 있어요."
+                    }
+                },
+                {
+                    "id": "recap",
+                    "title": {
+                        "en": "Evening recap note",
+                        "ko": "저녁 정리 노트"
+                    },
+                    "manual": "plugins/recap",
+                    "kind": "new",
+                    "text": {
+                        "en": "At the end of the day, what got done and what's left is written into your daily note.",
+                        "ko": "하루가 끝나면 한 일과 남은 일이 데일리 노트에 적혀요."
+                    }
+                },
+                {
+                    "id": "catchup",
+                    "title": {
+                        "en": "Catch-up",
+                        "ko": "Catch-up"
+                    },
+                    "manual": "plugins/catchup",
+                    "kind": "new",
+                    "text": {
+                        "en": "Each night your coding sessions and git history become what you did, decided and learned in your notes.",
+                        "ko": "매일 밤 코딩 세션과 git 기록을 읽어, 한 일과 결정, 배운 것을 노트에 적어요."
+                    }
+                },
+                {
+                    "id": "loops",
+                    "title": {
+                        "en": "Open loops",
+                        "ko": "Open loops"
+                    },
+                    "manual": "plugins/loops",
+                    "kind": "new",
+                    "text": {
+                        "en": "Every evening your open-loops note is brought up to date from the day's note, never dropping an item.",
+                        "ko": "매일 저녁 그날의 노트로 열린 고리 노트를 갱신하고, 항목은 하나도 빠뜨리지 않아요."
+                    }
+                },
+                {
+                    "id": "benefits",
+                    "title": {
+                        "en": "Benefits",
+                        "ko": "Benefits"
+                    },
+                    "manual": "plugins/benefits",
+                    "kind": "new",
+                    "text": {
+                        "en": "Every Monday, Korean benefits and policy news that match your life profile note.",
+                        "ko": "매주 월요일, 내 생애 프로필 노트에 맞는 지원 혜택과 정책 소식을 받아요."
+                    }
+                },
+                {
+                    "id": "character",
+                    "title": {
+                        "en": "Character on the desktop",
+                        "ko": "데스크톱 캐릭터"
+                    },
+                    "manual": "guides/assistant",
+                    "kind": "new",
+                    "text": {
+                        "en": "The assistant's character sits on your desktop and speaks up in a speech bubble.",
+                        "ko": "어시스턴트 캐릭터가 데스크톱에 머물면서 말풍선으로 말을 걸어요."
+                    }
+                },
+                {
+                    "id": "todos",
+                    "title": {
+                        "en": "Todos",
+                        "ko": "할 일"
+                    },
+                    "manual": "guides/todos",
+                    "kind": "new",
+                    "text": {
+                        "en": "Every todo from every note in one list, by day, with Today on top.",
+                        "ko": "모든 노트의 할 일을 하루 단위로 한 목록에 모으고, 오늘을 맨 위에 보여 줘요."
+                    }
+                },
+                {
+                    "id": "focus-timer",
+                    "title": {
+                        "en": "Focus timer",
+                        "ko": "집중 타이머"
+                    },
+                    "manual": "guides/todos",
+                    "kind": "new",
+                    "text": {
+                        "en": "Start a timer on a todo to work on just that; with Pomodoro on, a break follows each focus.",
+                        "ko": "할 일에 타이머를 켜고 그것만 해요. 뽀모도로를 켜면 집중이 끝날 때마다 쉬는 시간이 이어져요."
+                    }
+                },
+                {
+                    "id": "todo-carry",
+                    "title": {
+                        "en": "Carry open todos",
+                        "ko": "미완료 할 일 이월"
+                    },
+                    "manual": "plugins/todo-carry",
+                    "kind": "new",
+                    "text": {
+                        "en": "Unfinished todos move to today's note each morning, so nothing is left behind.",
+                        "ko": "끝내지 못한 할 일이 아침마다 오늘 노트로 옮겨져서 놓치는 일이 없어요."
+                    }
+                },
+                {
+                    "id": "meetings",
+                    "title": {
+                        "en": "Meetings",
+                        "ko": "회의"
+                    },
+                    "manual": "guides/meetings",
+                    "kind": "new",
+                    "text": {
+                        "en": "Record a meeting and get a transcript, a summary and its action items in a note.",
+                        "ko": "회의를 녹음하면 녹취록, 요약, 할 일이 노트에 정리돼요."
+                    }
+                },
+                {
+                    "id": "terminal",
+                    "title": {
+                        "en": "Terminal",
+                        "ko": "터미널"
+                    },
+                    "manual": "guides/terminal",
+                    "kind": "new",
+                    "text": {
+                        "en": "Tabs, splits and spaces for your shell and coding agents, in AIDE.",
+                        "ko": "셸과 코딩 에이전트를 위한 탭, 분할, 스페이스를 AIDE 안에서 써요."
+                    }
+                },
+                {
+                    "id": "calendar",
+                    "title": {
+                        "en": "Calendar",
+                        "ko": "캘린더"
+                    },
+                    "manual": "guides/calendar",
+                    "kind": "new",
+                    "text": {
+                        "en": "Your events beside your todos, with a reminder before each one if you like.",
+                        "ko": "일정을 할 일 옆에서 보고, 원하면 일정마다 미리 알림을 받아요."
+                    }
+                },
+                {
+                    "id": "gcal",
+                    "title": {
+                        "en": "Google Calendar",
+                        "ko": "Google Calendar"
+                    },
+                    "manual": "plugins/gcal",
+                    "kind": "new",
+                    "text": {
+                        "en": "Brings your Google Calendar events into AIDE.",
+                        "ko": "Google Calendar 일정을 AIDE로 가져와요."
+                    }
+                },
+                {
+                    "id": "feed",
+                    "title": {
+                        "en": "Feed",
+                        "ko": "피드"
+                    },
+                    "manual": "guides/feed",
+                    "kind": "new",
+                    "text": {
+                        "en": "What your plugins found for you, in one place to read and act on.",
+                        "ko": "플러그인이 찾아 준 것을 한곳에서 읽고 처리해요."
+                    }
+                },
+                {
+                    "id": "slack",
+                    "title": {
+                        "en": "Slack",
+                        "ko": "Slack"
+                    },
+                    "manual": "plugins/slack",
+                    "kind": "new",
+                    "text": {
+                        "en": "Messages and mentions from Slack, in the feed.",
+                        "ko": "Slack의 메시지와 멘션을 피드에서 봐요."
+                    }
+                },
+                {
+                    "id": "radar",
+                    "title": {
+                        "en": "Radar",
+                        "ko": "레이더"
+                    },
+                    "manual": "plugins/radar",
+                    "kind": "new",
+                    "text": {
+                        "en": "Reads Slack and your coding sessions and proposes todos for what you were asked to do.",
+                        "ko": "Slack과 코딩 세션을 읽고, 부탁받은 일을 할 일로 제안해요."
+                    }
+                },
+                {
+                    "id": "gmail",
+                    "title": {
+                        "en": "Gmail",
+                        "ko": "Gmail"
+                    },
+                    "manual": "plugins/gmail",
+                    "kind": "new",
+                    "text": {
+                        "en": "Mail that needs you, in the feed.",
+                        "ko": "답해야 할 메일을 피드에서 봐요."
+                    }
+                },
+                {
+                    "id": "github",
+                    "title": {
+                        "en": "GitHub",
+                        "ko": "GitHub"
+                    },
+                    "manual": "plugins/github",
+                    "kind": "new",
+                    "text": {
+                        "en": "Issues and pull requests assigned to you, review requests and mentions, in the feed.",
+                        "ko": "내게 할당된 이슈와 풀 리퀘스트, 리뷰 요청과 멘션을 피드에서 봐요."
+                    }
+                },
+                {
+                    "id": "jira",
+                    "title": {
+                        "en": "Jira",
+                        "ko": "Jira"
+                    },
+                    "manual": "plugins/jira",
+                    "kind": "new",
+                    "text": {
+                        "en": "Your open Jira work and its deadlines, in the feed.",
+                        "ko": "진행 중인 Jira 작업과 마감일을 피드에서 봐요."
+                    }
+                },
+                {
+                    "id": "linear",
+                    "title": {
+                        "en": "Linear issues",
+                        "ko": "Linear 이슈"
+                    },
+                    "manual": "plugins/linear",
+                    "kind": "new",
+                    "text": {
+                        "en": "Linear issues assigned to you and the comments on them, in the feed.",
+                        "ko": "내게 할당된 Linear 이슈와 댓글을 피드에서 봐요."
+                    }
+                },
+                {
+                    "id": "device-plugins",
+                    "title": {
+                        "en": "Community plugins",
+                        "ko": "커뮤니티 플러그인"
+                    },
+                    "manual": "plugins/device-plugins",
+                    "kind": "new",
+                    "text": {
+                        "en": "Add plugins made by others: new tabs, commands and tools.",
+                        "ko": "다른 사람이 만든 플러그인으로 탭, 명령, 도구를 더해요."
+                    }
+                },
+                {
+                    "id": "host-vault",
+                    "title": {
+                        "en": "Host this vault",
+                        "ko": "이 보관소 호스팅"
+                    },
+                    "manual": "self-hosting/desktop-host",
+                    "kind": "new",
+                    "text": {
+                        "en": "Share these notes with your phone and other computers, from this computer.",
+                        "ko": "이 컴퓨터에서 노트를 휴대폰과 다른 컴퓨터와 함께 써요."
+                    }
+                },
+                {
+                    "id": "pair",
+                    "title": {
+                        "en": "Connect to your computer",
+                        "ko": "컴퓨터에 연결"
+                    },
+                    "manual": "getting-started/connect-devices",
+                    "kind": "new",
+                    "text": {
+                        "en": "Pair with the computer that hosts your notes to get them, its plugins and its terminal here.",
+                        "ko": "노트를 호스팅하는 컴퓨터와 페어링하면 노트, 플러그인, 터미널을 여기서 써요."
+                    }
+                },
+                {
+                    "id": "siri-shortcuts",
+                    "title": {
+                        "en": "Siri and Shortcuts",
+                        "ko": "Siri와 단축어"
+                    },
+                    "manual": "guides/scratch",
+                    "kind": "new",
+                    "text": {
+                        "en": "Jot down, add a todo or talk to the assistant from Siri or the Shortcuts app.",
+                        "ko": "Siri나 단축어 앱에서 메모하고, 할 일을 추가하고, 어시스턴트와 대화해요."
+                    }
+                },
+                {
+                    "id": "docs-sync",
+                    "title": {
+                        "en": "Docs sync",
+                        "ko": "Docs sync"
+                    },
+                    "manual": "plugins/docs-sync",
+                    "kind": "new",
+                    "text": {
+                        "en": "Keeps your notes and a git repository of Markdown files in step, both ways.",
+                        "ko": "노트와 Markdown 파일 git 저장소를 양방향으로 맞춰 둬요."
+                    }
+                },
+                {
+                    "id": "appearance",
+                    "title": {
+                        "en": "Appearance",
+                        "ko": "화면 스타일"
+                    },
+                    "manual": "guides/appearance",
+                    "kind": "new",
+                    "text": {
+                        "en": "Light or dark, themes, accent colours, fonts, a wallpaper and AIDE's language.",
+                        "ko": "라이트나 다크, 테마, 강조 색, 글꼴, 배경화면과 AIDE의 언어를 골라요."
+                    }
+                },
+                {
+                    "id": "keyboard-shortcuts",
+                    "title": {
+                        "en": "Keyboard shortcuts",
+                        "ko": "키보드 단축키"
+                    },
+                    "manual": "guides/shortcuts",
+                    "kind": "new",
+                    "text": {
+                        "en": "Every shortcut in one place, and keys you can change to your own.",
+                        "ko": "모든 단축키를 한곳에서 보고, 원하는 키로 바꿔요."
+                    }
+                }
+            ]
+        }
+    ]
+}

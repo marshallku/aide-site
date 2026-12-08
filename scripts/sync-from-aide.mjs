@@ -1,6 +1,7 @@
 // Copies what the site shares with AIDE from a checkout of the (private) AIDE repo, so the build
 // itself never needs it: the design tokens as CSS, the app mark, the icon set, the assistant's
-// characters and the plugins' manifests the manual documents, and the public plugin index's list. Run it when AIDE changes:
+// characters, the plugins' manifests the manual documents, the feature catalogue the Changelog lists,
+// and the public plugin index's list. Run it when AIDE changes:
 // `AIDE_REPO=~/dev/aide node scripts/sync-from-aide.mjs`.
 //
 // `--check` copies nothing: it exits 1 when the plugins' manifests differ from src/data/plugins.json,
@@ -10,6 +11,7 @@ import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSyn
 import { homedir } from "node:os";
 import { join, resolve } from "node:path";
 
+import { changelogJson } from "./lib/changelog.mjs";
 import { faviconSvg } from "./lib/favicon.mjs";
 import { changedPlugins, pluginsJson } from "./lib/plugins.mjs";
 import { tokensCss } from "./lib/tokens.mjs";
@@ -96,6 +98,10 @@ for (const id of ["mochi", "piyo"]) {
 copyFileSync(join(AIDE, "design/characters/rig.mjs"), join(ROOT, "src/scripts/rig.mjs"));
 
 writeFileSync(PLUGINS, pluginsJson(AIDE));
+writeFileSync(
+    join(ROOT, "src/data/changelog.json"),
+    changelogJson(JSON.parse(read("core/features.json")), JSON.parse(read("i18n/strings.json"))),
+);
 
 // The public plugin index the apps install from: each plugin it lists gets a page at /plugins/<id>/
 // (the iPhone app's universal link to it, App Review 4.7).

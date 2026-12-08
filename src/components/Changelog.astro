@@ -1,0 +1,38 @@
+---
+// Every release, newest first, with the features it first shipped and the changes it made, from
+// AIDE's feature catalogue (src/data/changelog.json). A release's heading is `#vX.Y.Z`, the anchor an
+// update's release notes link to; the coming release's is `#next`.
+import { Badge } from "@astrojs/starlight/components";
+
+import { toLocale } from "#lib/plugins";
+import changelog from "#data/changelog.json";
+
+const locale = toLocale(Astro.currentLocale);
+const prefix = locale === "ko" ? "/ko/docs" : "/docs";
+
+const LABELS = {
+    en: { next: "Next release", new: "New", changed: "Updated" },
+    ko: { next: "다음 릴리스", new: "새 기능", changed: "바뀜" },
+}[locale];
+---
+
+{changelog.releases.map((release) => (
+    <section class="release">
+        {release.version === "next" ? (
+            <h2 id="next">{LABELS.next}</h2>
+        ) : (
+            <h2 id={`v${release.version}`}>{release.version}</h2>
+        )}
+        <ul>
+            {release.items.map((item) => (
+                <li>
+                    <Badge
+                        text={LABELS[item.kind as "new" | "changed"]}
+                        variant={item.kind === "new" ? "success" : "note"}
+                    />{" "}
+                    <a href={`${prefix}/${item.manual}/`}>{item.title[locale]}</a>: {item.text[locale]}
+                </li>
+            ))}
+        </ul>
+    </section>
+))}

@@ -37,6 +37,7 @@ export default defineConfig({
                 group("Plugins", "플러그인", "plugins"),
                 group("Self-hosting", "직접 호스팅", "self-hosting"),
                 group("Developers", "개발자", "developers"),
+                { slug: "docs/changelog" },
             ],
         }),
     ],
