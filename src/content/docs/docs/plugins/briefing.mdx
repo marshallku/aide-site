@@ -36,7 +36,7 @@ Material that can't be read is skipped: without a weather location there's no we
 ## Before you start
 
 - A [desktop host](/docs/self-hosting/desktop-host/) or your own server.
-- An AI in **Settings › AI**: **Anthropic API key** or **My gateway**. The briefing has no AI-free form.
+- An AI in **Settings › AI**: **Anthropic API key** or **My gateway**. <Badge text="Next release" /> Only a [template](#settings) without `{{ai}}` works without one.
 - Optional, for the schedule: the [Google Calendar](/docs/plugins/gcal/#set-it-up) plugin signed in to Google. The briefing reads the calendar through that plugin's sign-in, and never refreshes or saves its token. Setups with their own Google files (the `credentials` and `tokenFile` keys below, or the files earlier versions of Google Calendar read) keep working.
 - Optional, for the weather: the place's latitude and longitude. Open-Meteo covers anywhere; earlier versions needed a KMA neighborhood (Korea only) or a forecast URL in `plugins.json`.
 
@@ -54,7 +54,7 @@ Material that can't be read is skipped: without a weather location there's no we
 
 ## Settings
 
-<PluginSettings id="briefing" defaults={{ at: "07:00", push: "Always (force)", note: "briefings/{date}", location: "" }} />
+<PluginSettings id="briefing" defaults={{ at: "07:00", push: "Always (force)", note: "briefings/{date}", location: "", template: "" }} />
 
 **Notification.** Until you choose, the briefing notifies you every morning, as `force` does. The choices read **Automatic**, **Always** and **Never**, and the picker shows the default, **Always**. Choose **Never** (`never`) to read it in the Feed only. **Automatic** lets the Feed's sorting decide whether it's worth a notification.
 
@@ -67,6 +67,22 @@ Material that can't be read is skipped: without a weather location there's no we
 **Prompt.** Your own instructions replace the built-in ones entirely. The plugin still adds the date and all the gathered material after them, so write what you want done with it, for example "Three bullet points: weather, the first meeting, one todo."
 
 The field comes filled in with the built-in prompt, in the language plugins write in, so you change it rather than start from nothing. The plugin keeps its answer rules after your text (Markdown for its own section, only the material given), whatever the prompt says. **Reset to default**, or clearing the field, brings back the built-in prompt. See [Prompts](/docs/plugins/overview/#prompts).
+
+**Template.** <Badge text="Next release" /> A note that shapes the briefing, for example `templates/briefing`. Its text is written as it is, with these replaced:
+
+- `{{ai}}`: the briefing your AI writes from all the material. Without it, the AI isn't asked at all.
+- `{{source <name>}}`: one piece of material as it is, without the AI: `work`, `weather`, `calendar` (each of the three days under its date), `todos`, `yesterday` or `health`.
+- `{{date}}`: the day, as `2026-10-22`.
+
+```markdown
+## ☀️ Morning
+{{ai}}
+
+### Today's events
+{{source calendar}}
+```
+
+Empty, the briefing is `## ☀️ Morning briefing` over `{{ai}}`. A name the briefing doesn't know, or a template note that doesn't exist, stops that morning's briefing, and [Automations](/docs/guides/automations/) shows it as failed with the reason. With **Work items** off, `{{source work}}` is one of those.
 
 ### Local keys
 

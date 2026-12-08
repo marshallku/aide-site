@@ -240,6 +240,12 @@
                         "default": "true"
                     },
                     {
+                        "key": "template",
+                        "title": "Template",
+                        "type": "string",
+                        "help": "A note that shapes the briefing: {{ai}} for the written briefing, {{source calendar}} (work, weather, calendar, todos, yesterday, health) for one source as it is, {{date}}. Empty: a heading over the briefing."
+                    },
+                    {
                         "key": "prompt",
                         "title": "Prompt",
                         "type": "text",
@@ -277,6 +283,8 @@
                             "알림 안 함"
                         ],
                         "settings.push.title": "알림",
+                        "settings.template.help": "브리핑 모양을 정하는 노트예요. {{ai}}는 AI가 쓴 브리핑, {{source calendar}}(work, weather, calendar, todos, yesterday, health)는 그 자료를 그대로, {{date}}는 날짜예요. 비우면 제목 아래 브리핑을 써요.",
+                        "settings.template.title": "템플릿",
                         "settings.work.help": "GitHub, Linear, Jira에서 열려 있는 항목(work/now 노트)을 넣어요.",
                         "settings.work.title": "업무 항목"
                     }
