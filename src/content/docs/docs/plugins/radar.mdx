@@ -51,12 +51,41 @@ Each look, your model can do any of these, or nothing:
 | **Fact**  | A line about a person in their note, `people/<name>`, with when it stops being true                           | 10 a look        |
 | **Todo**  | A proposal waiting among your todos, which you accept or dismiss. Never added on its own                       | 5 a look         |
 | **Note**  | A line under `## Radar` in a note under **May add to**                                                         | 3 a look         |
+| **Reply** | <Badge text="Next release" /> A reply to a Slack message, proposed in [Attention](/docs/guides/todos/#attention) for you to edit and send. Never sent on its own | 3 a look |
+| **Run**   | <Badge text="Next release" /> A prompt for a coding agent, proposed in Attention for you to edit and copy | 2 a look |
 | **Now**   | A short picture of what's going on, in `radar/now`, which [the assistant](/docs/guides/assistant/) reads       | —                |
 
 Every item must cite the Slack message or session it came from in that look; anything that cites
 nothing is dropped. Radar adds the Slack links itself, so a link is never made up. A message that's
 corrected later gives new items, and what was based on the old text is withdrawn: its reminders are
 dropped and its facts are taken out of the person's note.
+
+### Replies and runs
+
+<Badge text="Next release" />
+
+When a message asks you something a short answer settles, and what you'd say is already clear (a
+time you agreed on, a yes you decided), Radar proposes the reply instead of telling you about it. When
+a message asks for work you'd hand to a coding agent, it proposes the prompt, in the folder of the
+session it belongs with.
+
+Each one waits in **Attention › Needs you** as a card: the message it answers, quoted, then the reply
+or prompt, which you can edit.
+
+- **Send** posts the reply exactly as you left it, in the message's thread, as you, through the
+  [Slack plugin](/docs/plugins/slack/#send-radars-replies). It needs the `chat:write` permission;
+  without it, the card says how to add it and offers **Copy** instead.
+- **Copy** puts the text on the clipboard. A run is only ever copied.
+- **Dismiss** sets it aside. It also takes back a reply you sent that the Slack plugin hasn't picked
+  up yet (its computer is asleep, say); one that waits over an hour isn't sent, and the row says so.
+
+Nothing is sent without your tap, and a reply sends once, whichever device you tap it on. If Slack
+refuses, the row says why and you can send again. If Slack doesn't answer, the row says **Maybe sent:
+check in Slack** and it isn't sent again by itself. Once sent, the row moves to **Done today** and
+opens the reply in Slack. A proposal you don't decide on goes away after a day; one whose message is
+edited is taken back.
+
+The proposals are kept in the note `radar/proposals`.
 
 **Where it shows up:**
 
@@ -178,6 +207,8 @@ doesn't match what Radar expects is ignored whole, and Radar looks again next ti
   names) to your model's provider: Anthropic for Claude Code, OpenAI for Codex, or, with **Model** set
   to `server`, the server and its AI provider.
 - What it writes are notes and therefore go to the server and your other devices: facts in people
-  notes, the day's lines with their links, `radar/now`, todo proposals and lines added to notes.
+  notes, the day's lines with their links, `radar/now`, todo proposals, lines added to notes, and <Badge text="Next release" /> `radar/proposals`, with
+  the messages it proposes replies to, quoted.
+- A reply goes to Slack only when you choose **Send**.
 - What it tells you goes out as push notifications.
 - **Never read** folders are neither read nor written.

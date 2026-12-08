@@ -5,7 +5,7 @@ sidebar:
     order: 20
 ---
 
-import { Aside, Steps } from "@astrojs/starlight/components";
+import { Aside, Badge, Steps } from "@astrojs/starlight/components";
 import PluginFacts from "#components/PluginFacts.astro";
 import PluginSettings from "#components/PluginSettings.astro";
 
@@ -99,6 +99,16 @@ When the plugin was disconnected for more than 2 minutes (the computer asleep, A
 back what it missed, at most the last 24 hours: each followed conversation's new messages, the
 replies to their threads, and the replies to the threads active in the last 3 days (up to 200). What
 it couldn't check is noted in the feed, so Radar knows.
+
+### Send radar's replies
+
+<Badge text="Next release" />
+
+When [Radar](/docs/plugins/radar/#replies-and-runs) proposes a reply and you choose **Send** in
+Attention, this plugin posts it once, exactly as you left it, in the message's thread, as you. It
+never posts anything you didn't send. This needs the user token's `chat:write` permission: apps
+created from **Create the Slack app** after this release have it. For an older app, see [Send isn't
+offered](#send-isnt-offered).
 
 ## Before you start
 
@@ -225,6 +235,15 @@ The reason follows. `channel_not_found` or `not_in_channel` means the token's ac
 conversation. `thread_too_long` means Slack won't return the whole thread. Other reasons (network,
 the server) were retried 6 times; try again later.
 
+### Send isn't offered
+
+<Badge text="Next release" />
+
+Radar's reply cards offer **Copy** instead of **Send** while your user token can't post. On Slack,
+open your app's **OAuth & Permissions**, add `chat:write` under **User Token Scopes**, then
+**Reinstall to &lt;your workspace&gt;** and **Allow**. Copy the new **User OAuth Token** and choose
+**Replace** next to **User token** in AIDE. Within a minute the cards offer **Send**.
+
 ### Radar sees no Slack messages
 
 - Turn on **Follow my channels**, on the same computer Radar runs on.
@@ -238,7 +257,8 @@ the server) were retried 6 times; try again later.
 
 - The plugin connects from your computer to Slack. Nothing connects in.
 - It reads Slack with your user token, so it can read what your account can. It doesn't post, except
-  its private replies to your own shortcut.
+  its private replies to your own shortcut and <Badge text="Next release" /> the Radar replies you
+  choose **Send** on.
 - A saved thread becomes a note, stored and synced like any other note. If **Summarize** is on, the
   thread's text goes to the AI you set up.
 - With **Follow my channels**, your channels' messages are kept in a feed on this computer for 14

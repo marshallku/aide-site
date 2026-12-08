@@ -915,7 +915,7 @@
                         "help": "Basic Information › App-Level Tokens, with connections:write; starts with xapp-",
                         "link": {
                             "title": "Create the Slack app",
-                            "url": "https://api.slack.com/apps?new_app=1&manifest_json=%7B%22display_information%22%3A%7B%22name%22%3A%22AIDE%22%7D%2C%22features%22%3A%7B%22shortcuts%22%3A%5B%7B%22name%22%3A%22Save+to+AIDE%22%2C%22type%22%3A%22message%22%2C%22callback_id%22%3A%22aide_save%22%2C%22description%22%3A%22The+whole+thread+into+a+note%22%7D%5D%7D%2C%22oauth_config%22%3A%7B%22scopes%22%3A%7B%22user%22%3A%5B%22channels%3Ahistory%22%2C%22groups%3Ahistory%22%2C%22im%3Ahistory%22%2C%22mpim%3Ahistory%22%2C%22channels%3Aread%22%2C%22groups%3Aread%22%2C%22im%3Aread%22%2C%22mpim%3Aread%22%2C%22users%3Aread%22%5D%7D%7D%2C%22settings%22%3A%7B%22event_subscriptions%22%3A%7B%22user_events%22%3A%5B%22message.channels%22%2C%22message.groups%22%2C%22message.im%22%2C%22message.mpim%22%5D%7D%2C%22interactivity%22%3A%7B%22is_enabled%22%3Atrue%7D%2C%22socket_mode_enabled%22%3Atrue%7D%7D"
+                            "url": "https://api.slack.com/apps?new_app=1&manifest_json=%7B%22display_information%22%3A%7B%22name%22%3A%22AIDE%22%7D%2C%22features%22%3A%7B%22shortcuts%22%3A%5B%7B%22name%22%3A%22Save+to+AIDE%22%2C%22type%22%3A%22message%22%2C%22callback_id%22%3A%22aide_save%22%2C%22description%22%3A%22The+whole+thread+into+a+note%22%7D%5D%7D%2C%22oauth_config%22%3A%7B%22scopes%22%3A%7B%22user%22%3A%5B%22channels%3Ahistory%22%2C%22groups%3Ahistory%22%2C%22im%3Ahistory%22%2C%22mpim%3Ahistory%22%2C%22channels%3Aread%22%2C%22groups%3Aread%22%2C%22im%3Aread%22%2C%22mpim%3Aread%22%2C%22users%3Aread%22%2C%22chat%3Awrite%22%5D%7D%7D%2C%22settings%22%3A%7B%22event_subscriptions%22%3A%7B%22user_events%22%3A%5B%22message.channels%22%2C%22message.groups%22%2C%22message.im%22%2C%22message.mpim%22%5D%7D%2C%22interactivity%22%3A%7B%22is_enabled%22%3Atrue%7D%2C%22socket_mode_enabled%22%3Atrue%7D%7D"
                         }
                     },
                     {
@@ -1129,7 +1129,8 @@
                     "radar.now",
                     "radar.day",
                     "radar.status",
-                    "radar.facts"
+                    "radar.facts",
+                    "radar.proposals"
                 ],
                 "settings": [
                     {
