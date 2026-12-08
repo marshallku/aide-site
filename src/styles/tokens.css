@@ -39,6 +39,7 @@
     --fill: #e2e2e4;
     --card-fill: #e8e8eb;
     --card-fill-grouped: #ffffff;
+    --notch: #000000;
     --separator: #d4d4d6;
     --text: #1c1c1e;
     --text-secondary: #636366;
@@ -63,6 +64,7 @@
     --fill: #38383a;
     --card-fill: #323235;
     --card-fill-grouped: #1c1c1e;
+    --notch: #000000;
     --separator: #3d3d40;
     --text: #f2f2f7;
     --text-secondary: #a1a1a6;
@@ -88,6 +90,7 @@
         --fill: #38383a;
         --card-fill: #323235;
         --card-fill-grouped: #1c1c1e;
+        --notch: #000000;
         --separator: #3d3d40;
         --text: #f2f2f7;
         --text-secondary: #a1a1a6;
