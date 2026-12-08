@@ -370,6 +370,25 @@ Your Focus is the short list of todos you pick to get done today, in your order.
 - **Done** ends the pass at any time and says what it did, such as "3 in Focus · 4 moved · 2 for someday · 1 dropped", adding "Over your limit of 5" when the Focus is over your limit. When no card is left, it says **Nothing left to plan.**
 - On the Mac and the iPad it's a sheet listing every card, and on Linux a dialog. On the iPhone it shows one card at a time (**2 of 9**), with **Skip** to leave a card for now.
 
+### Attention
+
+<Badge text="Next release" />
+
+**Attention** gathers what needs you right now into one list, so you don't have to check the terminal, the board and Todos one by one. It's a section of the ribbon on the Mac, Linux and the iPad, and a view of the right panel there; on the iPhone it's the last tab at the top of **Todos**. It shows only what is already known, and reads again every 30 seconds.
+
+- **Needs you**: agents waiting for you (longest waiting first, with what they ask, such as "Allow Bash: cargo test?"), [agent cards](#agent-cards) closed with steps still open, agents that finished while you weren't looking, and unread notices. An agent's notices sit on its own row, so each thing to decide shows once.
+- **Stuck**: `#waiting` todos waiting more than 7 days, and [old todos](#how-old-a-todo-is).
+- **Urgent**: overdue todos, then those due today.
+- **Done today**: what was checked off today.
+
+Each row says why it's there, such as "Overdue since 2026-12-06" or "Waiting for 10 days".
+
+- **Open** (click, or <kbd>Return</kbd>) shows the agent's pane, the card, or the todo in its note, and marks its notices read.
+- **Snooze** (the clock, or <kbd>S</kbd>) hides the row for an hour (an agent or a notice) or a day (a todo or a card).
+- **Done** (the check, or <kbd>D</kbd>) hides the row until it changes, checks a todo off in its note, and reads the row's notices.
+
+Hidden rows are counted under the list ("2 hidden"). Snoozes are kept on this device. The number of **Needs you** rows is the badge on **Attention** in the ribbon, and on the **Todos** tab on the iPhone.
+
 ### Reminders
 
 An open todo with a time block (`09:00 Standup`, or `09:00 - 10:00 Standup`) sends you a notification at its start, on the day Todos and the Calendar show it: its scheduled day (⏳), else its due day (📅), else its daily note's day. A todo with none of these (in an ordinary note, with no date) doesn't remind. The notification's title is the todo's title, and it says when the todo starts ("09:00, in 15 minutes" when it comes early). Clicking it opens Todos.
