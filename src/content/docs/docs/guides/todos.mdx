@@ -377,11 +377,11 @@ Your Focus is the short list of todos you pick to get done today, in your order.
 **Attention** gathers what needs you right now into one list, so you don't have to check the terminal, the board and Todos one by one. It's a section of the ribbon on the Mac, Linux and the iPad, and a view of the right panel there; on the iPhone it's the last tab at the top of **Todos**. It shows only what is already known, and reads again every 30 seconds.
 
 - **Needs you**: agents waiting for you (longest waiting first, with what they ask, such as "Allow Bash: cargo test?"), [agent cards](#agent-cards) closed with steps still open, agents that finished while you weren't looking, and unread notices. An agent's notices sit on its own row, so each thing to decide shows once.
-- **Stuck**: `#waiting` todos waiting more than 7 days, and [old todos](#how-old-a-todo-is).
+- **Stuck**: agents still working but with no new step for 30 minutes (the quietest first, with how long and what they were last doing, such as "No new step for 45m · Running cargo test"; change the time with **Agent stuck after** in [Settings › Todos](#settings--todos)), `#waiting` todos waiting 7 days or more (the oldest first), and [old todos](#how-old-a-todo-is).
 - **Urgent**: overdue todos, then those due today.
 - **Done today**: what was checked off today.
 
-Each row says why it's there, such as "Overdue since 2026-12-06" or "Waiting for 10 days".
+Each row says why it's there, such as "Overdue since 2026-12-06" or "Waiting since 2026-11-27 · 10 days" (a waiting todo counts from the day it was added, or from its daily note's date).
 
 - **Open** (click, or <kbd>Return</kbd>) shows the agent's pane, the card, or the todo in its note, and marks its notices read.
 - **Snooze** (the clock, or <kbd>S</kbd>) hides the row for an hour (an agent or a notice) or a day (a todo or a card).
@@ -491,6 +491,7 @@ The same menu also has **Group by** and **Order by** (on Linux, the **Group and 
 | **Agent board** | on or off | on |
 | **Reminders** | **Remind at a todo's time** on or off; **When**: **At the start**, **5**, **10**, **15**, **30 min before**, **1 hour before** | on, at the start |
 | **Focus limit** <Badge text="Next release" /> | 0 (**No limit**) to 20: how many picks [today's Focus](#todays-focus) holds before **Today** warns | 5 |
+| **Agent stuck after** <Badge text="Next release" /> | 0 (**Off**), or 5 to 240 minutes: how long a working agent can go without a new step before [Attention](#attention) lists it under **Stuck** | 30 min |
 
 **Except on that day's daily** leaves out the date when you complete a todo in the daily note of that same day, where the note's date already says when.
 
