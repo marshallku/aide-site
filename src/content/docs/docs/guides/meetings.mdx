@@ -24,6 +24,27 @@ that day's daily note.
   **New meeting** in the Wiki's **More** menu on the iPhone, or **New meeting** in the command
   palette on Linux. This makes a meeting starting now, opens it and starts recording.
 
+### Record with one click <Badge text="Next release" />
+
+**Record** (the record button) is always there: in the window's title bar on the Mac, the iPad
+and Linux, where the recording pill shows while a meeting records, and on the **Calendar** tab and
+**Today** on the iPhone. One click records:
+
+- the event on your calendar that's under way or starts within 10 minutes (a meeting with a video
+  link or other people invited comes first), in that event's meeting note;
+- otherwise a new meeting starting now.
+
+Hover over Record to see which event it takes. **File › New Meeting**
+(<kbd>⇧</kbd><kbd>⌘</kbd><kbd>R</kbd>) and **New meeting** in the command palette do the same; on
+Linux the shortcut is <kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>R</kbd>.
+
+**The offer to record.** Two minutes before a meeting on your calendar (an event with a video
+link or other people invited), AIDE asks **'Standup' starts in 2 min** with **Record** and
+**Dismiss**: as a bar at the top of the window on the Mac and Linux, and as a notification with a
+**Record** action on the iPhone and iPad. Either answer is final for that meeting. Nothing is
+offered while a meeting records, and the recording notice still comes first. Turn it off in
+**Settings › Meetings › Offer to record meetings**.
+
 Meeting notes live under `meetings/`, named after the day and the title, for example
 `meetings/2026-10-17-design-review`. You can rename or move the note: AIDE finds a meeting by an id
 in its frontmatter, not by its path.
