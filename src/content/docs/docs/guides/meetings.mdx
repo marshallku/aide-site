@@ -170,6 +170,19 @@ The note then gets:
   engine that didn't say) it's corrected as before.
 - **Proposed action items**, waiting for you.
 
+### Keeping it cheap <Badge text="Next release" />
+
+The transcript goes to the model without its fillers ("um", "uh", "음", a word said twice in a row);
+the times and who said each line stay. **Tokens** also says about how many tokens the transcript
+took and how many were left without fillers ("transcript about 13500, 11200 without fillers").
+
+With Claude Code or the Anthropic API, a long meeting (over about 8,000 tokens) is summed up in parts
+by Haiku, and your chosen model puts the parts together: the note says "Summed up with Claude Code
+(sonnet), its parts with haiku". Each part's answer is kept with the recording, so a run that
+stopped partway, or **Process again** before anything changed, doesn't pay for the parts again. On
+the Anthropic API the start every part shares (the meeting's context) is cached. Other backends sum
+it up as before.
+
 ### Summary template <Badge text="Next release" />
 
 The summary's sections come from a note, `templates/meeting` by default. Each `##` heading in it is
