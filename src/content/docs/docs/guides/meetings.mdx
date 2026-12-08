@@ -45,6 +45,23 @@ link or other people invited), AIDE asks **'Standup' starts in 2 min** with **Re
 offered while a meeting records, and the recording notice still comes first. Turn it off in
 **Settings › Meetings › Offer to record meetings**.
 
+### Record from outside AIDE <Badge text="Next release" />
+
+- **Mac menu bar:** the AIDE icon's menu starts with **Record meeting** (or **Record 'Standup'**
+  when it takes an event), which does what **File › New Meeting** does. While a meeting records, the
+  icon shows the elapsed time and the menu has **Recording 'Standup' · 12:04** (opens its note),
+  **Pause recording** or **Resume recording**, and **Stop recording**. The icon shows while
+  recording even when **Show AIDE in the menu bar** is off.
+- **iPhone and iPad control:** add **Record meeting** to Control Center, the Lock Screen or the
+  Action button. It opens AIDE and records as **Record** does; while a meeting records it opens that
+  meeting's note.
+- **Siri and Shortcuts** (iPhone, iPad): "Record a meeting in AIDE" does what the control does.
+  "Stop recording in AIDE" stops the recording without opening AIDE and says which meeting stopped
+  ("Stopped recording 'Standup'.", or "Nothing is recording.").
+
+Linux has no menu bar icon, controls or Shortcuts: use Record, <kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>R</kbd>
+or the command palette.
+
 Meeting notes live under `meetings/`, named after the day and the title, for example
 `meetings/2026-10-17-design-review`. You can rename or move the note: AIDE finds a meeting by an id
 in its frontmatter, not by its path.
