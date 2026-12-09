@@ -5,7 +5,7 @@ sidebar:
     order: 9
 ---
 
-import { Aside } from "@astrojs/starlight/components";
+import { Aside, Badge } from "@astrojs/starlight/components";
 
 The assistant plans your day with you. You tell it what you want ("Plan my day", "I lost the
 afternoon, what can move?"), and it answers with a short reply and concrete changes to your todos:
@@ -180,6 +180,8 @@ graph on screen and watch it play as the answer comes ([Watching the assistant w
 
 The assistant can start the conversation on its own, under **Settings › Assistant › Speak first**
 (needs **Keep conversations**). Times are `HH:MM`; leave a field empty to turn that one off.
+
+**Preset** <Badge text="Next release" /> at the top sets the first six at once: **Quiet** (it speaks only when you talk to it), **Daily plan** (the morning plan, Plan my day and the evening question, nothing in between) or **Proactive** (everything below, how AIDE starts). Change one yourself and it shows **Custom**; a dot marks each setting that differs from the default, and **Reset to default** brings back Proactive.
 
 | Setting | Default | What it does |
 |---|---|---|
