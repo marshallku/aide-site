@@ -5,7 +5,7 @@ sidebar:
     order: 21
 ---
 
-import { Aside, Steps } from "@astrojs/starlight/components";
+import { Aside, Badge, Steps } from "@astrojs/starlight/components";
 import PluginFacts from "#components/PluginFacts.astro";
 import PluginSettings from "#components/PluginSettings.astro";
 
@@ -82,6 +82,13 @@ refuses, the row says why and you can send again. If Slack doesn't answer, the r
 check in Slack** and it isn't sent again by itself. Once sent, the row moves to **Done today** and
 opens the reply in Slack. A proposal you don't decide on goes away after a day; one whose message is
 edited is taken back.
+
+<Badge text="Next release" /> Replies don't only come from Radar: the [Gmail
+plugin](/docs/plugins/gmail/#reply-drafts) drafts replies to mail that asks for one, and the [GitHub
+plugin](/docs/plugins/github/#replies-to-mentions) to comments that mention you. They wait in the same
+cards, with the button saying what happens: **Save draft** puts the reply in your Gmail drafts (you
+send it from Gmail), **Comment** posts it on the issue or pull request as you. When the plugin isn't
+allowed to, the card says how to allow it and offers **Copy**.
 
 The proposals are kept in the note `radar/proposals`.
 

@@ -5,7 +5,7 @@ sidebar:
     order: 21
 ---
 
-import { Aside, Steps } from "@astrojs/starlight/components";
+import { Aside, Badge, Steps } from "@astrojs/starlight/components";
 import PluginFacts from "#components/PluginFacts.astro";
 import PluginSettings from "#components/PluginSettings.astro";
 
@@ -77,6 +77,12 @@ Slack 메시지도, 내 세션도 "알려 줘"라고 하지 않았어요. 레이
 이유가 나오고 다시 보낼 수 있어요. Slack이 답하지 않으면 **보냈을 수도 있어요: Slack에서 확인하세요**라고 나오고,
 저절로 다시 보내지 않아요. 보낸 답장은 **오늘 끝남**으로 옮겨 가고, 열면 Slack에서 그 답장을 보여 줘요. 정하지
 않은 제안은 하루 뒤에 사라지고, 메시지가 고쳐지면 거둬들여요.
+
+<Badge text="다음 릴리스" /> 답장은 레이더에서만 오지 않아요. [Gmail 플러그인](/ko/docs/plugins/gmail/#답장-초안)은
+답장이 필요한 메일에, [GitHub 플러그인](/ko/docs/plugins/github/#멘션에-답글-달기)은 나를 멘션한 댓글에 답장을
+써서 같은 카드로 올려요. 버튼이 무엇을 하는지 말해 줘요. **초안 저장**은 답장을 Gmail 임시보관함에 넣고(보내기는
+Gmail에서 해요), **코멘트**는 그 이슈나 풀 리퀘스트에 내 이름으로 올려요. 플러그인에 권한이 없으면 카드에 권한을
+주는 방법이 나오고 **복사**를 쓸 수 있어요.
 
 제안은 `radar/proposals` 노트에 남아요.
 

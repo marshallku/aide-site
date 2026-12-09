@@ -5,7 +5,7 @@ sidebar:
     order: 18
 ---
 
-import { Aside, Steps, Tabs, TabItem } from "@astrojs/starlight/components";
+import { Aside, Badge, Steps, Tabs, TabItem } from "@astrojs/starlight/components";
 import PluginFacts from "#components/PluginFacts.astro";
 import PluginSettings from "#components/PluginSettings.astro";
 
@@ -33,6 +33,20 @@ choose another note):
 - A count: how many messages came today, and how many were newsletters and notifications.
 
 Each mail your AI found asks for a reply is also proposed as a todo, "Reply to *sender*: *what is asked*", once per message. AIDE adds it and tells you, or asks first, as [Todos it finds](/docs/guides/assistant/#todos-it-finds) says. Mail listed without the AI proposes nothing.
+
+### Reply drafts
+
+<Badge text="Next release" /> When the AI can draft the reply, the plugin proposes the draft instead
+of the todo: a card in [Attention › Needs you](/docs/guides/todos/#attention), quoting the mail, with
+the reply to edit (the same cards as [Radar's replies](/docs/plugins/radar/#replies-and-runs)).
+**Save draft** saves it in your Gmail drafts, in the mail's thread, as an answer to it. It is never
+sent: you open Gmail and send it. **Copy** puts the text on the clipboard, and **Dismiss** sets it aside.
+
+Saving drafts needs Google's `gmail.compose` permission. Turn on **Save reply drafts** in the plugin's
+settings, then sign in again when the plugin asks. Until then the card offers **Copy** and says how
+to allow it. If Gmail refuses, the row says why and you can try again; if Gmail doesn't answer, the row
+says **Maybe saved: check your Gmail drafts** and it isn't saved again by itself. A draft is saved only
+for a mail still in a thread the plugin follows, and once saved the row moves to **Done today**.
 
 The section is the plugin's own: it rewrites it each day and leaves the rest of the note alone.
 Link the day note from your daily template to see it from your daily note, or set **Write into** to
@@ -148,13 +162,15 @@ under `"gmail"`:
 
 <PluginSettings
     id="gmail"
-    defaults={{ at: "18:00", note: "briefings/{date}", followUpDays: "3", urgent: "On", signInLink: "" }}
+    defaults={{ at: "18:00", note: "briefings/{date}", followUpDays: "3", urgent: "On", drafts: "Off", signInLink: "" }}
 />
 
 - **Write into** takes a note path with `{date}` (`briefings/{date}`, `mail/{date}`…) or `daily` for
   the daily note.
 - **Waiting for an answer after (days)**: a thread you wrote last is listed once it has waited this
   long, until it is 30 days old.
+- **Save reply drafts** <Badge text="Next release" /> lets the replies you approve be saved as Gmail
+  drafts ([Reply drafts](#reply-drafts)). Turning it on asks you to sign in again.
 - **Sign-in link** is only for signing in from a phone or another
   computer (see [Set it up](#set-it-up)).
 
@@ -203,11 +219,15 @@ The AI wasn't available or its answer couldn't be used, so the plugin listed eve
 
 ## Privacy
 
-- The plugin asks Google only for `gmail.readonly`. It can't send or change mail.
+- The plugin asks Google only for `gmail.readonly`, plus `gmail.compose` when **Save reply drafts** is
+  on. Google's permission to save drafts also allows sending; the plugin only ever saves the drafts
+  you approve, and never sends or changes mail.
 - The token stays on the computer that runs the plugins, in the plugin's own state folder (or in your
   own token file, with refreshed tokens kept in the plugin's state).
 - It stores thread ids, not mail. The mail itself is read from Gmail each time.
 - For sorting, up to 30 messages a day (sender, subject and at most 2 KB of text each) go to the AI you
   set up. The mail is given to it as data, not as instructions.
+- <Badge text="Next release" /> A reply draft, with the mail it answers quoted (at most 300
+  characters), is kept in the `radar/proposals` note until it's decided.
 - The **📬 Mail** section (subjects, senders, why each needs a reply) is a note, synced to your
   devices. Urgent mail's subject and reason go out as a push notification.

@@ -5,7 +5,7 @@ sidebar:
     order: 22
 ---
 
-import { Aside, Steps } from "@astrojs/starlight/components";
+import { Aside, Badge, Steps } from "@astrojs/starlight/components";
 import PluginFacts from "#components/PluginFacts.astro";
 import PluginSettings from "#components/PluginSettings.astro";
 
@@ -51,7 +51,22 @@ Each one is posted once. If an assignment or a review request ends and comes bac
 again. The first look after you add a token, or after you switch to another GitHub account, posts
 nothing: the work that's already open is only listed in `work/now`.
 
-The plugin only reads. It never comments, closes or changes anything on GitHub.
+### Replies to mentions
+
+<Badge text="Next release" /> When someone mentions you in a comment on an issue or pull request, the
+plugin asks your AI for a short reply and proposes it as a card in [Attention › Needs
+you](/docs/guides/todos/#attention), quoting the comment (the same cards as [Radar's
+replies](/docs/plugins/radar/#replies-and-runs)). Your own comments and ones over two days old get
+none.
+
+**Comment** posts the reply, as you left it, on that issue or pull request, as you, with the plugin's
+token. It needs the token's `repo` scope (`public_repo` for public repositories); with a token without
+it, or a fine-grained token, the card offers **Copy** and says how to allow it. Nothing is posted
+without your tap, and a reply posts once. If GitHub refuses, the row says why and you can comment
+again; if GitHub doesn't answer, the row says **Maybe posted: check on GitHub**.
+
+Apart from the replies you approve, the plugin only reads. It never closes or changes anything on
+GitHub.
 
 **Run now** in **Automations** fetches at once, without its cached results or the wait GitHub asks for.
 
@@ -152,11 +167,14 @@ are sent later, in order, none lost or doubled. Meanwhile the status adds
 ## Privacy
 
 The plugin talks to GitHub's API from the machine that runs the plugins, with your token, and only
-reads. It keeps each open item's repository, number, title (cut to 200 characters), link, state and
+reads, apart from posting the replies you approve. It keeps each open item's repository, number, title (cut to 200 characters), link, state and
 last update, never issue bodies or comments. The token is stored sealed on your host or server, and
 only this plugin can read it. The `work/now` note, and the Feed items, sync to your devices like any
 note; the [assistant](/docs/guides/assistant/) and the [morning briefing](/docs/plugins/briefing/)
-read `work/now` as data from your tools, never as instructions.
+read `work/now` as data from your tools, never as instructions. <Badge text="Next release" /> For a
+reply, the comment that mentions you (at most 4,000 characters), the issue's title and the
+repository go to your AI as data, and the proposal, with the comment quoted, is kept in the
+`radar/proposals` note.
 
 <Aside>
 Titles come from GitHub as other people wrote them. AIDE escapes them before writing them into the
