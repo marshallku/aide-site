@@ -1,0 +1,43 @@
+---
+title: Your first ten minutes
+description: What AIDE asks right after Get started, and how to change your answer later.
+sidebar:
+    order: 2.5
+---
+
+import { Badge } from "@astrojs/starlight/components";
+
+Right after **Get started** opens your notes, AIDE asks what you want it for, so the sidebar shows
+the few places you'll use instead of every section at once.
+
+## Your goals <Badge text="Next release" />
+
+**What do you want AIDE for?** lists the jobs AIDE does. Pick any number of them, in the order that
+matters most to you; each pick shows its number.
+
+| Pick | Keeps in the sidebar |
+| --- | --- |
+| **Write and remember** | Scratch, Wiki, Graph |
+| **Plan my day** | Todos, Calendar, Automations |
+| **Todos and board** | Todos, Attention |
+| **Meetings** | Calendar, Wiki |
+| **Terminal and agents** | Terminal (SSH on the iPhone and iPad), Browser |
+| **Calendar** | Calendar |
+| **Inbox and plugins** | Feed, plugin tabs, device plugin tabs |
+
+- **Continue** puts the places of your picks first, in the order you picked them, and opens the first
+  one. Picking **Meetings** and then **Todos and board** opens AIDE on the Calendar.
+- The rest are hidden from the sidebar (on the iPhone, the tab bar), never turned off. The command
+  palette still goes to every section, and on the iPhone a hidden tab waits under **More**.
+- **Show me everything** changes nothing: every section stays where it was.
+
+It asks once on each device. If you quit AIDE before answering, it asks again at the next start.
+
+## Change it later
+
+**Settings › Appearance › Sidebar order** (on the iPhone, **Settings › Tab bar**) has a switch on
+each place: turn it off to hide the place, or on to bring it back. The order and the hidden places
+are this device's own. See [Sidebar order](/docs/guides/appearance/#sidebar-order).
+
+**Settings › Features** lists everything AIDE does, by the same jobs, with a way to try each one.
+See [Install › First launch](/docs/getting-started/install/#first-launch).
