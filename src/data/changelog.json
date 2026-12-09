@@ -2,7 +2,7 @@
     "note": "AIDE's feature catalogue, as scripts/sync-from-aide.mjs last read it.",
     "releases": [
         {
-            "version": "next",
+            "version": "1.0.29",
             "items": [
                 {
                     "id": "plan-day",
