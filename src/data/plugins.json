@@ -240,10 +240,52 @@
                         "default": "true"
                     },
                     {
+                        "key": "jira",
+                        "title": "Jira work",
+                        "type": "bool",
+                        "help": "Adds Jira's section of work/now on its own, as {{source jira}}; Work items then leaves it out.",
+                        "default": "false"
+                    },
+                    {
+                        "key": "github",
+                        "title": "GitHub work",
+                        "type": "bool",
+                        "help": "Adds GitHub's section of work/now on its own, as {{source github}}; Work items then leaves it out.",
+                        "default": "false"
+                    },
+                    {
+                        "key": "linear",
+                        "title": "Linear work",
+                        "type": "bool",
+                        "help": "Adds Linear's section of work/now on its own, as {{source linear}}; Work items then leaves it out.",
+                        "default": "false"
+                    },
+                    {
+                        "key": "slack",
+                        "title": "Slack mentions",
+                        "type": "bool",
+                        "help": "Adds mentions and DMs from the last two days you haven't answered, from this computer's Slack feed (Slack › Follow my channels), as {{source slack}}.",
+                        "default": "false"
+                    },
+                    {
+                        "key": "gmail",
+                        "title": "Mail needing a reply",
+                        "type": "bool",
+                        "help": "Adds the mail Gmail's Mail of the day last found needing a reply (today's or yesterday's), as {{source gmail}}.",
+                        "default": "false"
+                    },
+                    {
+                        "key": "radar",
+                        "title": "Radar now",
+                        "type": "bool",
+                        "help": "Adds the note radar/now as radar last wrote it, as {{source radar}}.",
+                        "default": "false"
+                    },
+                    {
                         "key": "template",
                         "title": "Template",
                         "type": "string",
-                        "help": "A note that shapes the briefing: {{ai}} for the written briefing, {{source calendar}} (work, weather, calendar, todos, yesterday, health) for one source as it is, {{date}}. Empty: a heading over the briefing."
+                        "help": "A note that shapes the briefing: {{ai}} for the written briefing, {{source calendar}} (work, jira, github, linear, slack, gmail, radar, weather, calendar, todos, yesterday, health; the ones turned on) for one source as it is, {{date}}. Empty: a heading over the briefing."
                     },
                     {
                         "key": "prompt",
@@ -269,6 +311,14 @@
                         "jobs.morning.title": "아침 브리핑",
                         "name": "아침 브리핑",
                         "settings.at.title": "시간",
+                        "settings.github.help": "work/now의 GitHub 부분을 따로 {{source github}}로 넣어요. 업무 항목에서는 빠져요.",
+                        "settings.github.title": "GitHub 업무",
+                        "settings.gmail.help": "Gmail의 오늘의 메일이 마지막으로 찾은 답장할 메일(오늘이나 어제 것)을 {{source gmail}}로 넣어요.",
+                        "settings.gmail.title": "답장할 메일",
+                        "settings.jira.help": "work/now의 Jira 부분을 따로 {{source jira}}로 넣어요. 업무 항목에서는 빠져요.",
+                        "settings.jira.title": "Jira 업무",
+                        "settings.linear.help": "work/now의 Linear 부분을 따로 {{source linear}}로 넣어요. 업무 항목에서는 빠져요.",
+                        "settings.linear.title": "Linear 업무",
                         "settings.location.help": "날씨를 볼 위도, 경도예요(Open-Meteo, 키 없이). 예: 37.57, 126.98. 비우면 날씨를 빼요.",
                         "settings.location.title": "날씨 위치",
                         "settings.note.help": "{date}가 들어간 노트 경로예요. daily는 데일리 노트에 써요.",
@@ -283,7 +333,11 @@
                             "알림 안 함"
                         ],
                         "settings.push.title": "알림",
-                        "settings.template.help": "브리핑 모양을 정하는 노트예요. {{ai}}는 AI가 쓴 브리핑, {{source calendar}}(work, weather, calendar, todos, yesterday, health)는 그 자료를 그대로, {{date}}는 날짜예요. 비우면 제목 아래 브리핑을 써요.",
+                        "settings.radar.help": "레이더가 마지막으로 쓴 radar/now 노트를 {{source radar}}로 넣어요.",
+                        "settings.radar.title": "지금의 레이더",
+                        "settings.slack.help": "이 컴퓨터의 Slack 피드(Slack › 내 채널 팔로우)에서 최근 이틀 동안 답하지 않은 멘션과 DM을 {{source slack}}으로 넣어요.",
+                        "settings.slack.title": "Slack 멘션",
+                        "settings.template.help": "브리핑 모양을 정하는 노트예요. {{ai}}는 AI가 쓴 브리핑, {{source calendar}}(work, jira, github, linear, slack, gmail, radar, weather, calendar, todos, yesterday, health 중 켠 것)는 그 자료를 그대로, {{date}}는 날짜예요. 비우면 제목 아래 브리핑을 써요.",
                         "settings.template.title": "템플릿",
                         "settings.work.help": "GitHub, Linear, Jira에서 열려 있는 항목(work/now 노트)을 넣어요.",
                         "settings.work.title": "업무 항목"

@@ -5,7 +5,7 @@ sidebar:
     order: 13
 ---
 
-import { Aside, Steps } from "@astrojs/starlight/components";
+import { Aside, Badge, Steps } from "@astrojs/starlight/components";
 import PluginFacts from "#components/PluginFacts.astro";
 import PluginSettings from "#components/PluginSettings.astro";
 
@@ -62,6 +62,15 @@ Material that can't be read is skipped: without a weather location there's no we
 
 **Work items** (on by default) adds the GitHub, Linear and Jira sections of the `work/now` note to the material, cut to 6 KiB. What you wrote in the note around them isn't included. The briefing runs on the server, so a device's **Never read** setting in **Settings › Assistant** doesn't apply to it: turn **Work items** off to keep `work/now` out of the briefing.
 
+<Badge text="Next release" /> **Jira work**, **GitHub work**, **Linear work**, **Slack mentions**, **Mail needing a reply** and **Radar now** (all off by default) each add what another plugin already keeps. The briefing reads it from AIDE and never asks the service itself:
+
+- **Jira work**, **GitHub work** and **Linear work**: that tool's section of `work/now`, as `{{source jira}}`, `{{source github}}` or `{{source linear}}`. **Work items** then leaves that tool out, so your AI reads it once.
+- **Slack mentions**: mentions and DMs from the last two days you haven't answered in the same thread (or, outside a thread, the same DM), newest first, at most 20. They come from [Slack](/docs/plugins/slack/)'s **Follow my channels** on the computer the plugins run on; without it there are none.
+- **Mail needing a reply**: what [Gmail](/docs/plugins/gmail/)'s mail of the day last found needing a reply, from today's or yesterday's run. At 07:00 that's yesterday evening's.
+- **Radar now**: the note `radar/now` as [Radar](/docs/plugins/radar/) last wrote it.
+
+Each one you turn on is also material your AI reads. Slack's messages otherwise stay on that computer: turned on, they go to your AI, and with `{{source slack}}` into the note.
+
 **Write into.** `daily` puts the briefing into today's daily note, in its own section at the end (or where your template puts `{{slot briefing.morning}}`). Any other value is a note path, with `{date}` replaced by the day in `YYYY-MM-DD`.
 
 **Prompt.** Your own instructions replace the built-in ones entirely. The plugin still adds the date and all the gathered material after them, so write what you want done with it, for example "Three bullet points: weather, the first meeting, one todo."
@@ -71,7 +80,7 @@ The field comes filled in with the built-in prompt, in the language plugins writ
 **Template.** A note that shapes the briefing, for example `templates/briefing`. Its text is written as it is, with these replaced:
 
 - `{{ai}}`: the briefing your AI writes from all the material. Without it, the AI isn't asked at all.
-- `{{source <name>}}`: one piece of material as it is, without the AI: `work`, `weather`, `calendar` (each of the three days under its date), `todos`, `yesterday` or `health`.
+- `{{source <name>}}`: one piece of material as it is, without the AI: `work`, `weather`, `calendar` (each of the three days under its date), `todos`, `yesterday` or `health`. <Badge text="Next release" /> Also `jira`, `github`, `linear`, `slack`, `gmail` and `radar` when turned on above.
 - `{{date}}`: the day, as `2026-10-22`.
 
 ```markdown
@@ -82,7 +91,7 @@ The field comes filled in with the built-in prompt, in the language plugins writ
 {{source calendar}}
 ```
 
-Empty, the briefing is `## ☀️ Morning briefing` over `{{ai}}`. A name the briefing doesn't know, or a template note that doesn't exist, stops that morning's briefing, and [Automations](/docs/guides/automations/) shows it as failed with the reason. With **Work items** off, `{{source work}}` is one of those.
+Empty, the briefing is `## ☀️ Morning briefing` over `{{ai}}`. A name the briefing doesn't know, or a template note that doesn't exist, stops that morning's briefing, and [Automations](/docs/guides/automations/) shows it as failed with the reason. With **Work items** off, `{{source work}}` is one of those, as is a source above you haven't turned on.
 
 ### Local keys
 
@@ -138,4 +147,4 @@ Plugins write in the language of **Settings › Language** (Korean, or English f
 
 ## Privacy
 
-The weather request goes from the machine that runs the plugins to Open-Meteo (or the KMA website, or your `weatherUrl`), carrying only the location. Google is read with read-only calendar access; a hosting computer's shared calendars are read on the host. The gathered material (forecast, three days of events, your open todos, yesterday's daily note, your three newest health files) goes to the AI you set in **Settings › AI**, cut to 6 KiB per part. With **Share Health with the assistant** off, the Health section of the daily notes stays out, here and in the evening recap; the health files you named are still sent. The briefing is stored as a note on your host or server.
+The weather request goes from the machine that runs the plugins to Open-Meteo (or the KMA website, or your `weatherUrl`), carrying only the location. Google is read with read-only calendar access; a hosting computer's shared calendars are read on the host. The gathered material (forecast, three days of events, your open todos, yesterday's daily note, your three newest health files, and whichever of Jira, GitHub and Linear work, unanswered Slack mentions, mail needing a reply and Radar now you turned on) goes to the AI you set in **Settings › AI**, cut to 6 KiB per part. With **Share Health with the assistant** off, the Health section of the daily notes stays out, here and in the evening recap; the health files you named are still sent. The briefing is stored as a note on your host or server.

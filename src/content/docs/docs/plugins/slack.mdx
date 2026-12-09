@@ -88,7 +88,9 @@ that fails is tried again a minute later, up to 6 times. If it still fails, or S
 
 With **Follow my channels** on, every message said in the channels you're in, with its edits and
 deletions, goes into a feed kept **on this computer only**, for 14 days. Nothing of it is sent to the
-AIDE server. [Radar](/docs/plugins/radar/) reads this feed to tell you what you'd miss.
+AIDE server. [Radar](/docs/plugins/radar/) reads this feed to tell you what you'd miss. If you turn on
+**Slack mentions** in the [briefing](/docs/plugins/briefing/), it also reads the mentions and DMs you
+haven't answered from it, and those go to the AI and, with `{{source slack}}`, into the note.
 
 - **Only these channels** limits it to the channels you name; empty means every channel you're in.
 - **Never these channels** leaves channels out.
@@ -258,5 +260,7 @@ open your app's **OAuth & Permissions**, add `chat:write` under **User Token Sco
 - A saved thread becomes a note, stored and synced like any other note. If **Summarize** is on, the
   thread's text goes to the AI you set up.
 - With **Follow my channels**, your channels' messages are kept in a feed on this computer for 14
-  days and read only by Radar. They never go to the AIDE server.
+  days, read by Radar and, if you turn on its **Slack mentions**, by the briefing. The feed itself never
+  goes to the AIDE server; the briefing sends only your unanswered mentions and DMs (at most 20) to the AI,
+  and with `{{source slack}}` writes them into a note, stored and synced like any other note.
 - The tokens are sealed on the server, readable only by this plugin, and never shown in the apps.
