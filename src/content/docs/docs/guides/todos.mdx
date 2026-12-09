@@ -385,6 +385,19 @@ Each row says why it's there, such as "Overdue since 2026-12-06" or "Waiting sin
 
 Hidden rows are counted under the list ("2 hidden"). Snoozes are kept on this device. The number of **Needs you** rows is the badge on **Attention** in the ribbon, and on the **Todos** tab on the iPhone.
 
+### Wrap up the day
+
+<Badge text="Next release" /> **Wrap up the day** closes the day in one short pass, with no model. Open it from **Today**'s header (on the iPhone, from the **More** menu in **Todos**' bar). It reads [Attention](#attention) again and walks two lists:
+
+- **Focus**: the picks of [today's Focus](#todays-focus) you haven't finished, in their order. For each choose **Done** (checks it off), **Tomorrow** (moves it to tomorrow, as in Plan today) or **Someday**.
+- **Needs you**: what still waits for you in Attention, apart from Radar's proposals, which keep waiting there. For each choose **Open**, **Snooze** or **Done**, as in Attention. **Open** leaves the pass for the pane, card or note.
+
+A step you leave alone stays as it is. When nothing is left, it says **Nothing left to wrap up.**
+
+**Done** ends the pass. Everything checked off today (Attention's **Done today**) goes into today's daily note as a **Done today** list, one line per todo or card, with "Done by Claude" and the like when an agent closed it. The list is AIDE's own section of the note (`<!-- aide:slot tasks.done -->`): wrapping up again later replaces it, and with nothing done today nothing is written. Then one line sums the pass up, such as "4 done today · 2 moved · 1 for someday".
+
+On the Mac and the iPad it's a sheet listing every step, and on Linux a dialog. On the iPhone it shows one step at a time, with **Skip** to leave a step for now.
+
 ### Reminders
 
 An open todo with a time block (`09:00 Standup`, or `09:00 - 10:00 Standup`) sends you a notification at its start, on the day Todos and the Calendar show it: its scheduled day (⏳), else its due day (📅), else its daily note's day. A todo with none of these (in an ordinary note, with no date) doesn't remind. The notification's title is the todo's title, and it says when the todo starts ("09:00, in 15 minutes" when it comes early). Clicking it opens Todos.
