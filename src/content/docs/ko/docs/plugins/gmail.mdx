@@ -5,7 +5,7 @@ sidebar:
     order: 18
 ---
 
-import { Aside, Steps, Tabs, TabItem, Badge } from "@astrojs/starlight/components";
+import { Aside, Steps, Tabs, TabItem } from "@astrojs/starlight/components";
 import PluginFacts from "#components/PluginFacts.astro";
 import PluginSettings from "#components/PluginSettings.astro";
 
@@ -40,7 +40,7 @@ AI가 답장이 필요하다고 고른 메일마다 "*보낸 사람*에게 답�
 
 **토큰이 망가지면** 하루에 한 번 알려 줘요. **Gmail을 다시 연결해 주세요** 항목이 푸시 알림으로 와요. 플러그인은 거부된 토큰을 치워 두고 설정 아래에 **Google로 로그인** 버튼을 다시 보여 줘요. 내 `tokenFile`의 토큰이면 예외예요([Gmail을 다시 연결해 주세요](#gmail을-다시-연결해-주세요) 참고).
 
-18:00에 컴퓨터가 잠자기 상태였다면 6시간 안에 깨어날 때 그날의 섹션을 써요. <Badge text="다음 릴리스" /> 다음 릴리스부터는 자정 전에 깨어나면 언제든 써요.
+18:00에 컴퓨터가 잠자기 상태였다면 자정 전에 깨어날 때 그날의 섹션을 써요.
 
 ## 시작하기 전에
 
@@ -153,7 +153,7 @@ ls ~/.local/lib/aide/
 
 ### 18:00에 아무것도 오지 않았어요
 
-- 플러그인이 **활성화됨**인지, 18:00에 호스트가 실행 중이었거나 6시간 안에 깨어났는지 확인하세요(<Badge text="다음 릴리스" /> 다음 릴리스부터는 자정 전).
+- 플러그인이 **활성화됨**인지, 18:00에 호스트가 실행 중이었거나 자정 전에 깨어났는지 확인하세요.
 - 플러그인 설정 아래의 상태를 보세요. "메일을 읽으려면(읽기 전용) 로그인해
   주세요…"라면 아직 로그인을 기다리고 있어요.
 

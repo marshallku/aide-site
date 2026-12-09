@@ -5,7 +5,7 @@ sidebar:
     order: 19
 ---
 
-import { Aside, Badge, Steps } from "@astrojs/starlight/components";
+import { Aside, Steps } from "@astrojs/starlight/components";
 import PluginFacts from "#components/PluginFacts.astro";
 import PluginSettings from "#components/PluginSettings.astro";
 
@@ -15,8 +15,6 @@ decided and learned into entries in your daily, weekly and topic notes. It's for
 work in Claude Code or Codex.
 
 <PluginFacts id="catchup" />
-
-<Badge text="Next release" /> The `notes:write:logs` scope above and the **Day's log in its own note** setting below come with the next release.
 
 ## What it does
 
@@ -42,7 +40,7 @@ The agent reads, for the days since the last run:
 The agent never writes to your notes. It answers with a list of changes, and the plugin applies them:
 
 - **Appends to the daily note** of the day the work happened, under a **Notes** heading.
-  <Badge text="Next release" /> With **Day's log in its own note** on (the default), it writes to
+  With **Day's log in its own note** on (the default), it writes to
   `logs/<date>` instead and leaves one link to it under the daily note's **Notes**. With it off, or
   when its token was made before the log existed and can't write `logs/`, it writes into the daily note,
   marked as the plugin's, and the editor folds it into an **Assistant log** row
@@ -64,7 +62,7 @@ example `2026-10-20–2026-10-21: updated 4 notes, 1 new topic candidates`). Not
 **Reliable.** The agent's answer is saved before anything is applied, and each change is marked done
 as it's applied. A crash or a restart carries on where it stopped without asking the agent again. The
 window moves on only when everything is applied. If the agent fails three times in a night, the
-plugin posts **Couldn't catch up** with the reason and tries the same window again the next night. <Badge text="Next release" /> To try again the same night, run
+plugin posts **Couldn't catch up** with the reason and tries the same window again the next night. To try again the same night, run
 `aidectl automations run catchup/catchup`.
 
 If the computer was asleep at 23:59, it runs when it wakes, up to 20 hours later. The first run
@@ -105,8 +103,6 @@ different.
 </Steps>
 
 ## Settings
-
-<Badge text="Next release" /> **Day's log in its own note** comes with the next release.
 
 <PluginSettings
     id="catchup"

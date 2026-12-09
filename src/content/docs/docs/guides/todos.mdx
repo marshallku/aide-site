@@ -5,7 +5,7 @@ sidebar:
     order: 4
 ---
 
-import { Badge, LinkCard } from "@astrojs/starlight/components";
+import { LinkCard } from "@astrojs/starlight/components";
 
 A todo in AIDE is a checkbox line in a note, so there's no separate todo database: `- [ ] Call the bank` in any note is a todo, and the Todos screen gathers every open one from all your notes. Checking it off anywhere changes that line in its note.
 
@@ -43,10 +43,10 @@ AIDE reads the fields of the Obsidian Tasks plugin (emoji) and of Dataview (`[ke
 | by | — | `[by:: aide]`: who added it (`aide` for the assistant, radar and the Claude app through AIDE) |
 | project | — | `[project:: AIDE app]`: what it's part of. Up to 60 letters, digits, spaces, `-`, `_`, `.` and `/`; no brackets, `:`, `#` or `@` |
 | source | — | `[source:: https://…]`: where it came from, such as a Slack message, a mail thread or an issue. Only `http://` and `https://` links |
-| agent | — | `[agent:: claude]`: which coding agent works on an [agent card](#agent-cards). its name as aide-mux knows it (up to 20 of `a`–`z`, `0`–`9` and `-`), `agent` for one with no name. Next release: any name is kept as written (`gemini`, `agy`) and shows that agent's name and mark; until then any name other than `claude`, `codex` and `grok` reads as `agent` |
+| agent | — | `[agent:: claude]`: which coding agent works on an [agent card](#agent-cards). its name as aide-mux knows it (up to 20 of `a`–`z`, `0`–`9` and `-`), `agent` for one with no name. Any name is kept as written (`gemini`, `agy`) and shows that agent's name and mark |
 | card | — | `[card:: k7f2q]`: an agent card's id, 5 to 12 of `a`–`z` and `0`–`9` |
 | updated | — | `[updated:: 2026-11-10T14:03Z]`: when the card was last written, in UTC to the minute |
-| focus <Badge text="Next release" /> | — | `[focus:: 1]`: its place in [today's Focus](#todays-focus), 1 to 999 |
+| focus | — | `[focus:: 1]`: its place in [today's Focus](#todays-focus), 1 to 999 |
 
 The editor highlights these fields as you type. Off the line you're editing, a todo's time block is tinted, its estimate shows as a timer chip and `[by:: aide]` as an **AI** chip, so what the assistant added stands out; put the cursor on the line to see them as written. Completing a todo with a recurrence rule creates its next occurrence: see [Recurring todos](#recurring-todos).
 
@@ -82,8 +82,8 @@ Off the line you're editing, a todo reads the same way it will on every screen:
 
 - Its chips come **after the title**, at the end of the line as on the Todos screen and the board, always in the same order: its priority, the time block, due, scheduled, start, estimate, the agent working on it, its progress, its project, where it came from, a meeting it came from and its repeat rule.
 - What doesn't help you decide is hidden: the **created**, **done** and **cancelled** dates (the checkbox already says it's done), who added it (`[by:: …]`), and an agent card's id and last update. Put the cursor on the line to see everything as written.
-- **Priority** is the first chip, an icon alone: <Badge text="Next release" /> two chevrons up in red for highest, one chevron up for high, an equals sign for medium, one chevron down for low and two chevrons down for lowest. An agent working on it shows that agent's mark, as in the [terminal](/docs/guides/terminal/#agents-in-the-right-panel). On the Mac and Linux, hover it to see its name, such as **Priority: High**; a screen reader reads that name everywhere. Normal priority shows nothing, and the checkbox looks the same whatever the priority. You change it on the line, or add it with **+**.
-- A todo with subtasks shows its **progress**, such as **2/4**: the subtasks done out of the subtasks directly under it, cancelled ones left out. An [agent card](#agent-cards) shows its agent (**Claude**, **Codex**, **Grok** or **Agent**) too. A card's project isn't shown in that project's own board note.
+- **Priority** is the first chip, an icon alone: two chevrons up in red for highest, one chevron up for high, an equals sign for medium, one chevron down for low and two chevrons down for lowest. An agent working on it shows that agent's mark, as in the [terminal](/docs/guides/terminal/#agents-in-the-right-panel). On the Mac and Linux, hover it to see its name, such as **Priority: High**; a screen reader reads that name everywhere. Normal priority shows nothing, and the checkbox looks the same whatever the priority. You change it on the line, or add it with **+**.
+- A todo with subtasks shows its **progress**, such as **2/4**: the subtasks done out of the subtasks directly under it, cancelled ones left out. An [agent card](#agent-cards) shows its agent's name and mark too. A card's project isn't shown in that project's own board note.
 - A long todo shows **two lines at most**: its title ends in **…** where its chips still fit, so you always see them. Click **…**, put the cursor on the todo, select across it, or find a word in it, and it shows in full; while reading, click it. Links in it stay links.
 - A todo's [memo](#memos) folds to its first line, smaller and muted, with **+3 lines** (or however many) after it. Put the cursor on the todo or in the memo, or click **+3 lines**, to see it all.
 - None of this happens in code (fenced or indented), the frontmatter or HTML: a todo-shaped line there shows exactly as written.
@@ -178,7 +178,7 @@ The **Todos** screen shows the number of open todos and switches between **Today
 
 **Today** is the day in order:
 
-- <Badge text="Next release" /> **Focus**: what you picked to get done today. See [Today's Focus](#todays-focus).
+- **Focus**: what you picked to get done today. See [Today's Focus](#todays-focus).
 - **All day**: today's all-day calendar events.
 - **Schedule**: today's timed calendar events (read-only) together with today's time-blocked todos, by start time.
 - **Overdue**: todos whose due or scheduled date has passed.
@@ -294,7 +294,7 @@ A todo's open subtasks ride on it instead of being cards of their own, and a car
 
 Each project is a lane across the columns: projects with an agent card in progress come first, then the others, then **No project**, which starts folded when it holds more than 10. Click a lane's name to fold it. In a column, cards that need you come first, then overdue ones, then by priority, due date and age.
 
-A card shows its title on two lines, then its priority's icon (as on a todo row), its agent (**Claude**, **Codex**, **Grok** or **Agent**) and its progress, such as **2/4**, and one line of what's happening; a card whose agent works in a terminal pane ends with where that pane is (below). While the agent's terminal pane is open in AIDE, the card shows what the pane is doing, the same way everywhere:
+A card shows its title on two lines, then its priority's icon (as on a todo row), its agent's name and mark and its progress, such as **2/4**, and one line of what's happening; a card whose agent works in a terminal pane ends with where that pane is (below). While the agent's terminal pane is open in AIDE, the card shows what the pane is doing, the same way everywhere:
 
 - a filled dot and **Working**, with what it's running (**Bash: Run the tests**);
 - a warning sign and **Needs you: Approve** or **Needs you: Answer**, with what it's asking;
@@ -349,8 +349,6 @@ For a separate timer that logs a daily count, see the [Pomodoro plugin](/docs/pl
 
 ### Today's Focus
 
-<Badge text="Next release" />
-
 Your Focus is the short list of todos you pick to get done today, in your order. A pick is kept on the todo's line as `[focus:: 1]` (its place), so every device shows the same Focus, and it never comes from dates alone.
 
 - **Pick a todo**: on **Today**, open a todo's menu and choose **Add to Focus**. It joins the end of the Focus, and its scheduled date becomes today, as **Move to today** sets it (a due date stays). **Remove from Focus** takes the pick off and leaves the dates.
@@ -361,8 +359,6 @@ Your Focus is the short list of todos you pick to get done today, in your order.
 
 ### Plan today
 
-<Badge text="Next release" />
-
 **Plan today** (the button in **Today**'s header, or the morning's **Plan your day** notification) walks you through what's waiting so you can choose today's Focus. It uses no model. Each card is one todo: one that's overdue, left over from an earlier day, scheduled for today, [old](#old-todos), or sitting in the inbox, with how many days old it is.
 
 - For each card choose **Focus**, **Tomorrow**, **Next week**, **Pick a date…**, **Someday** or **Drop**. The days move the todo as **Move** does; **Drop** marks it cancelled (`[-]`).
@@ -371,8 +367,6 @@ Your Focus is the short list of todos you pick to get done today, in your order.
 - On the Mac and the iPad it's a sheet listing every card, and on Linux a dialog. On the iPhone it shows one card at a time (**2 of 9**), with **Skip** to leave a card for now.
 
 ### Attention
-
-<Badge text="Next release" />
 
 **Attention** gathers what needs you right now into one list, so you don't have to check the terminal, the board and Todos one by one. It's a section of the ribbon on the Mac, Linux and the iPad, and a view of the right panel there; on the iPhone it's the last tab at the top of **Todos**. It shows only what is already known, and reads again every 30 seconds.
 
@@ -436,7 +430,7 @@ Taking an old todo into today is the decision for that day: if it isn't done, it
 
 ### To decide
 
-**All** shows old todos under **To decide**, after today's groups, the oldest first (highest priority first with **Order by › Priority**), each with a chip saying how old it is (<Badge text="Next release" /> "3 days old" under two weeks, then "3 weeks old"). They don't show in the preset's other groups. **Today** says how many wait (**N old todos to decide**). When a vault opens with more than 30 old todos, **All** says so once, with **Tidy up…**; **Not now** hides that for good on this device.
+**All** shows old todos under **To decide**, after today's groups, the oldest first (highest priority first with **Order by › Priority**), each with a chip saying how old it is ("3 days old" under two weeks, then "3 weeks old"). They don't show in the preset's other groups. **Today** says how many wait (**N old todos to decide**). When a vault opens with more than 30 old todos, **All** says so once, with **Tidy up…**; **Not now** hides that for good on this device.
 
 ### Tidy up
 
@@ -445,7 +439,7 @@ Taking an old todo into today is the decision for that day: if it isn't done, it
 - **Old** lists the old todos, oldest first. **No age** lists the open todos in notes without a date that have no created date, by note: nothing tells how old they are, so they're never asked about otherwise. **All open** lists every open todo.
 - Pick todos, then **Today**, **A day…**, **Someday** or **Drop**. Drop marks them cancelled (`[-]`) where they are. A todo that changed meanwhile is left as it is, and AIDE says how many.
 - **Look alike** groups open todos whose titles read the same (case and spaces aside). Open a group to see each one as it's written, with its memo and note, and **Keep** the one to keep: the others are dropped. Recurring todos are never grouped.
-- <Badge text="Next release" /> **Clear the backlog…** sends every old todo with no date (no due, scheduled or start date) to Someday at once. It first says how many and names the first five, then adds your someday tag to each. It never drops one. **Undo** takes off only the tag it added; a todo you changed since is left as it is.
+- **Clear the backlog…** sends every old todo with no date (no due, scheduled or start date) to Someday at once. It first says how many and names the first five, then adds your someday tag to each. It never drops one. **Undo** takes off only the tag it added; a todo you changed since is left as it is.
 - **Ask the assistant** hands the old todos to the [assistant](/docs/guides/assistant/), which proposes a decision for each: today, a day, someday or drop. Nothing changes until you take a proposal.
 
 ### The weekly tidy
@@ -487,12 +481,12 @@ The same menu also has **Group by** and **Order by** (on Linux, the **Group and 
 | **Ask about old todos** | on or off, and after how many days (3 to 90) | on, 14 days |
 | **Old todos when carrying** | **Leave them where they are**, **Keep carrying** | Leave them where they are |
 | **Someday tag** | a tag name, without `#` | `someday` |
-| **Move to Someday by itself** <Badge text="Next release" /> | on or off, and after how many days (7 to 365): an old todo with no date gets the someday tag once it's that old, when Todos opens (once a day for each device and workspace), while **Ask about old todos** is on | off (56 days when turned on) |
+| **Move to Someday by itself** | on or off, and after how many days (7 to 365): an old todo with no date gets the someday tag once it's that old, when Todos opens (once a day for each device and workspace), while **Ask about old todos** is on | off (56 days when turned on) |
 | **Weekly tidy** | **The day before the week starts**, **Off**, or a day of the week | The day before the week starts |
 | **Agent board** | on or off | on |
 | **Reminders** | **Remind at a todo's time** on or off; **When**: **At the start**, **5**, **10**, **15**, **30 min before**, **1 hour before** | on, at the start |
-| **Focus limit** <Badge text="Next release" /> | 0 (**No limit**) to 20: how many picks [today's Focus](#todays-focus) holds before **Today** warns | 5 |
-| **Agent stuck after** <Badge text="Next release" /> | 0 (**Off**), or 5 to 240 minutes: how long a working agent can go without a new step before [Attention](#attention) lists it under **Stuck** | 30 min |
+| **Focus limit** | 0 (**No limit**) to 20: how many picks [today's Focus](#todays-focus) holds before **Today** warns | 5 |
+| **Agent stuck after** | 0 (**Off**), or 5 to 240 minutes: how long a working agent can go without a new step before [Attention](#attention) lists it under **Stuck** | 30 min |
 
 **Except on that day's daily** leaves out the date when you complete a todo in the daily note of that same day, where the note's date already says when.
 

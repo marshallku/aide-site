@@ -5,7 +5,7 @@ sidebar:
     order: 13
 ---
 
-import { Aside, Badge, Steps } from "@astrojs/starlight/components";
+import { Aside, Steps } from "@astrojs/starlight/components";
 
 AIDE on the Mac and Linux has the same shortcuts, with <kbd>⌘</kbd> on the Mac where Linux uses
 <kbd>Ctrl</kbd>. On the Mac each one is also in the menu bar, and every command is in the command
@@ -37,7 +37,7 @@ You can change any of them, turn them off and add your own in **Settings › Key
 | Show or hide the right panel | <kbd>⌥</kbd><kbd>⌘</kbd><kbd>\\</kbd> | <kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>\\</kbd> |
 | Browse community plugins | <kbd>⇧</kbd><kbd>⌘</kbd><kbd>P</kbd> | <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>P</kbd> |
 | Show or hide the assistant on the desktop | <kbd>⌥</kbd><kbd>⌘</kbd><kbd>A</kbd> | <kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>A</kbd> |
-| New meeting (and start recording) | <kbd>⇧</kbd><kbd>⌘</kbd><kbd>R</kbd> | <kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>R</kbd> <Badge text="Next release" /> |
+| New meeting (and start recording) | <kbd>⇧</kbd><kbd>⌘</kbd><kbd>R</kbd> | <kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>R</kbd> |
 
 The section numbers follow the sidebar from the top. On the Mac: <kbd>⌘</kbd><kbd>1</kbd> Scratch,
 <kbd>⌘</kbd><kbd>2</kbd> Wiki, <kbd>⌘</kbd><kbd>3</kbd> Todos, <kbd>⌘</kbd><kbd>4</kbd> Graph, then
@@ -123,7 +123,7 @@ On the Mac, a global shortcut opens a small window over any app to jot something
 | Move through the command list (after <kbd>/</kbd>) | <kbd>↑</kbd> <kbd>↓</kbd> |
 | Pick a command | <kbd>Tab</kbd> or <kbd>Return</kbd> |
 
-The menu bar icon (**Show AIDE in the menu bar**) has **Quick capture…** too. <Badge text="Next release" /> It also
+The menu bar icon (**Show AIDE in the menu bar**) has **Quick capture…** too. It also
 records a meeting: see [Meetings](/docs/guides/meetings/).
 
 On Linux, bind a shortcut in your desktop or compositor to `aidectl capture`, which adds its text
@@ -258,7 +258,7 @@ While a terminal has the keyboard, the prefix doesn't reach the program: the sta
   composition the terminal is holding; a key that types Hangul or kana there cancels the prefix and
   goes to the program.
 - Clicking outside the terminal, or leaving the window, lets go of it too.
-- <Badge text="Next release" /> On an iPad with a keyboard, the prefix works in **Terminal** too, on the paired
+- On an iPad with a keyboard, the prefix works in **Terminal** too, on the paired
   computer's pane on screen, and **Settings › Keyboard › Terminal prefix** sets it. The keys for what the iPad can't do
   there do nothing: marks, copy mode, the switcher key's lock, history in an editor, the agent jumps, resuming a
   conversation, listing tabs, the panel and new worktrees.
@@ -312,7 +312,7 @@ shortcuts that loses one keeps the other, and AIDE says nothing: Linux's **Back*
 
 On the Mac, the menu bar shows each action's shortcut as you set it.
 
-<Badge text="Next release" /> On an iPad with a keyboard, **Settings › Keyboard** lists the
+On an iPad with a keyboard, **Settings › Keyboard** lists the
 actions in the iPad's menu bar with the Mac's shortcuts. Tap a shortcut, then press the new one, with <kbd>⌘</kbd>, on the keyboard
 (<kbd>Esc</kbd> keeps the old one). The iPad's menu bar shows them as you set them. The terminal's
 actions act on the pane on screen in **Terminal**. **Open Quickly…** has no <kbd>⌘</kbd><kbd>O</kbd>
@@ -475,8 +475,7 @@ window has now, with their titles (see [aidectl](/docs/developers/aidectl/#actio
 | `voice-prompt` | Say a prompt (on Linux, stops the one under way) |
 | `voice-prompt/start`, `voice-prompt/stop` | Start a voice prompt, Stop the voice prompt (Linux) |
 | `voice-prompt/last` | Show the last voice prompt |
-| `feature-tour` | What AIDE can do (Linux) |
-| `features` | <Badge text="Next release" /> Features (replaces `feature-tour`) |
+| `features` | Features |
 | `terminal/new-tab` | New terminal tab |
 | `terminal/split-right`, `terminal/split-down` | Split right, Split down |
 | `terminal/next-pane`, `terminal/previous-pane` | Next pane, Previous pane |

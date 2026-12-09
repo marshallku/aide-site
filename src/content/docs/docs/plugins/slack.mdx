@@ -5,7 +5,7 @@ sidebar:
     order: 20
 ---
 
-import { Aside, Badge, Steps } from "@astrojs/starlight/components";
+import { Aside, Steps } from "@astrojs/starlight/components";
 import PluginFacts from "#components/PluginFacts.astro";
 import PluginSettings from "#components/PluginSettings.astro";
 
@@ -101,8 +101,6 @@ replies to their threads, and the replies to the threads active in the last 3 da
 it couldn't check is noted in the feed, so Radar knows.
 
 ### Send radar's replies
-
-<Badge text="Next release" />
 
 When [Radar](/docs/plugins/radar/#replies-and-runs) proposes a reply and you choose **Send** in
 Attention, this plugin posts it once, exactly as you left it, in the message's thread, as you. It
@@ -237,8 +235,6 @@ the server) were retried 6 times; try again later.
 
 ### Send isn't offered
 
-<Badge text="Next release" />
-
 Radar's reply cards offer **Copy** instead of **Send** while your user token can't post. On Slack,
 open your app's **OAuth & Permissions**, add `chat:write` under **User Token Scopes**, then
 **Reinstall to &lt;your workspace&gt;** and **Allow**. Copy the new **User OAuth Token** and choose
@@ -257,7 +253,7 @@ open your app's **OAuth & Permissions**, add `chat:write` under **User Token Sco
 
 - The plugin connects from your computer to Slack. Nothing connects in.
 - It reads Slack with your user token, so it can read what your account can. It doesn't post, except
-  its private replies to your own shortcut and <Badge text="Next release" /> the Radar replies you
+  its private replies to your own shortcut and the Radar replies you
   choose **Send** on.
 - A saved thread becomes a note, stored and synced like any other note. If **Summarize** is on, the
   thread's text goes to the AI you set up.

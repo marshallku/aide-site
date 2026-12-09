@@ -5,7 +5,7 @@ sidebar:
     order: 9
 ---
 
-import { Aside, Badge } from "@astrojs/starlight/components";
+import { Aside } from "@astrojs/starlight/components";
 
 The assistant plans your day with you. You tell it what you want ("Plan my day", "I lost the
 afternoon, what can move?"), and it answers with a short reply and concrete changes to your todos:
@@ -46,7 +46,7 @@ Each message goes to the model with a picture of your day, built on your device:
 - today's calendar events, the time now, your workday (default 09:00–18:00) and the free time in it
   (gaps under 10 minutes left out), and how many minutes today's todos still ask for;
 - your memory and goals notes (below), and what you finished this week;
-- <Badge text="Next release" /> while **Share Health with the assistant** is on, on any device, one line
+- while **Share Health with the assistant** is on, on any device, one line
   summing up today's and yesterday's sleep, steps, exercise and workouts from the
   [Health](/docs/guides/periodic-notes/#health) section of your daily notes (not when either note is
   under **Never read**);
@@ -184,11 +184,11 @@ The assistant can start the conversation on its own, under **Settings › Assist
 | Setting | Default | What it does |
 |---|---|---|
 | **Morning plan** | 08:30 | Plans your day from your todos and calendar. Made up for 3 hours if AIDE wasn't open. |
-| **Plan my day in the morning** <Badge text="Next release" /> | On | At the morning plan's time (08:30 when the plan is off), if you have open todos and nothing in [today's Focus](/docs/guides/todos/#todays-focus): "Plan your day". Clicking it opens [Plan today](/docs/guides/todos/#plan-today). Made up for 3 hours; during quiet hours it runs but doesn't notify you. No model involved. |
+| **Plan my day in the morning** | On | At the morning plan's time (08:30 when the plan is off), if you have open todos and nothing in [today's Focus](/docs/guides/todos/#todays-focus): "Plan your day". Clicking it opens [Plan today](/docs/guides/todos/#plan-today). Made up for 3 hours; during quiet hours it runs but doesn't notify you. No model involved. |
 | **Evening recap** | 21:00 | What got done, what's left, what should move to tomorrow. Made up for 3 hours. |
 | **Before meetings** | 15 minutes | Checks your todos and calendar before each timed event and tells you only when there's something to say. Off, 5, 10, 15, 30 or 60 minutes. |
 | **When a time block passes** | On | Within an hour after a todo's time block ends while it's still open: "A time block passed", with **Done** and **Tomorrow**. No model involved. |
-| **Ask about my day in the evening** <Badge text="Next release" /> | On | At the evening recap's time (21:00 when the recap is off), if today's [Diary](/docs/guides/periodic-notes/#diary) has no mood, energy, **Joy**, **Reset** or **Tomorrow** yet: "How was your day?". Clicking it opens the Diary page. Made up for 3 hours; during quiet hours it runs but doesn't notify you. No model involved. |
+| **Ask about my day in the evening** | On | At the evening recap's time (21:00 when the recap is off), if today's [Diary](/docs/guides/periodic-notes/#diary) has no mood, energy, **Joy**, **Reset** or **Tomorrow** yet: "How was your day?". Clicking it opens the Diary page. Made up for 3 hours; during quiet hours it runs but doesn't notify you. No model involved. |
 | **Quiet from** / **Quiet until** | 22:00 / 07:00 | Meeting checks and nudges hold off; the morning, the evening, and the weekly tidy still run but say nothing aloud. |
 
 **Weekly tidy**: once a week, on the day **Settings › Todos › Weekly tidy** names, at the evening recap's time (21:00 when the recap is off), when you have [old todos](/docs/guides/todos/#old-todos), the assistant proposes a decision for each: today, a day, someday or drop. Its notification is **Weekly tidy**. The assistant also sees old todos in every conversation, each with its age.
@@ -197,7 +197,7 @@ The assistant can start the conversation on its own, under **Settings › Assist
   clicking it opens Todos with the assistant. At most six meeting checks and nudges a day.
 - It runs while AIDE is open on the Mac or Linux, and while AIDE is in front on the iPhone. Each
   occurrence runs once across your devices.
-- <Badge text="Next release" /> A Mac that [hosts your vault](/docs/self-hosting/desktop-host/) keeps speaking
+- A Mac that [hosts your vault](/docs/self-hosting/desktop-host/) keeps speaking
   first with no window open (closing the last window doesn't quit AIDE then; after **Quit AIDE** it
   still serves the vault but doesn't speak first). It also sends the morning plan, the evening recap,
   meeting checks, Plan your day and the Diary question to your iPhone and iPad as notifications: tapping
@@ -224,7 +224,7 @@ Calendar events aren't turned into todos: they're already in the plan.
 
 ### Simple todos, done for you
 
-The assistant can take simple todos off your hands and tell you afterwards. Choose how in **Settings › Assistant › Simple todos** (or in **What AIDE can do**); it's **Off** until you do. It runs on the Mac (not the App Store build) and on Linux, with [Claude Code](#where-the-model-comes-from) installed there, whatever model the assistant otherwise uses, and needs **Keep conversations**. Turn it on on one device.
+The assistant can take simple todos off your hands and tell you afterwards. Choose how in **Settings › Assistant › Simple todos**; it's **Off** until you do. It runs on the Mac (not the App Store build) and on Linux, with [Claude Code](#where-the-model-comes-from) installed there, whatever model the assistant otherwise uses, and needs **Keep conversations**. Turn it on on one device.
 
 | Choice | What it may do |
 |---|---|
@@ -264,14 +264,14 @@ What the assistant says first also shows in a speech bubble beside the character
 conversation** (and **Done** and **Tomorrow** for a nudge), so you see it even with system
 notifications off. With **Show on the desktop** off, the character comes out only for a bubble.
 
-<Badge text="Next release" /> If the character covers something you need, rest the pointer on it for
+If the character covers something you need, rest the pointer on it for
 a second: it moves to the same spot on the other side of the screen (from near the middle, to its
 starting corner over there) and stays there until you do it again. A quick click still opens it, and
 it never moves while it's open, listening, called with the voice shortcut or showing a bubble. Its bubble opens on the side with room: to the right of a character in the left half of the
 screen, otherwise to its left. On Linux only the floating character moves; the ordinary window
 stays where it is, with its bubble on the right.
 
-<Badge text="Next release" /> To keep the character at the top of the screen instead, set **Settings ›
+To keep the character at the top of the screen instead, set **Settings ›
 Assistant › Where** to **Top centre** (Mac and Linux). On a Mac with a notch it sits in a black
 island around the notch, the character on its left and how many things wait for you on its right;
 on other screens, and on Linux, it's a small pill under the menu bar or your bar. What it says drops
@@ -284,20 +284,20 @@ gtk4-layer-shell is installed; elsewhere it's a small ordinary window. Closing A
 
 ## Show the assistant in your bar
 
-<Badge text="Next release" /> On the Mac and Linux, a status bar or menu bar can show the assistant too: what it's doing, how many
+On the Mac and Linux, a status bar or menu bar can show the assistant too: what it's doing, how many
 proposals wait, and the speech bubble's title. Clicks on it open the conversation or see to the
 bubble. It's the app's one assistant, whichever AIDE window is in front, and it shows whether
 **Show on the desktop** is on or off. AIDE has to be running; the iPhone and iPad have no bar to
 show it in, and the Mac App Store build has no local API for a bar to read.
 
-<Badge text="Next release" /> On the Mac, AIDE's own menu bar icon is that bar: its glyph shows
+On the Mac, AIDE's own menu bar icon is that bar: its glyph shows
 what the assistant is doing (thinking, listening, something to say), with how many things wait for
 you beside it, and its menu starts with the speech bubble and its buttons (**Open conversation**,
 **Done** and **Tomorrow** for a nudge, **Add** for found todos, **Dismiss**). **Settings › Assistant ›
 Count in the Dock icon** (on by default) puts the same count on AIDE's Dock icon. This works in the
 Mac App Store build too. Linux has no menu bar or Dock of its own, so there your bar (below) shows it.
 
-<Badge text="Next release" /> To keep the character off the desktop altogether, turn on **Settings ›
+To keep the character off the desktop altogether, turn on **Settings ›
 Assistant › Only in the bar** (Mac and Linux). The character then doesn't come out even to speak:
 the bubbles wait in the bar (on the Mac the menu bar icon, which stays shown while this is on) and
 **Open conversation** opens it in the window's right panel. It turns **Show on the desktop** off,

@@ -5,7 +5,7 @@ sidebar:
     order: 13
 ---
 
-import { Aside, Badge, Steps } from "@astrojs/starlight/components";
+import { Aside, Steps } from "@astrojs/starlight/components";
 import PluginFacts from "#components/PluginFacts.astro";
 import PluginSettings from "#components/PluginSettings.astro";
 
@@ -20,7 +20,7 @@ At 07:00 (or the time you set) the plugin:
 1. Creates today's daily note if it doesn't exist yet, so the plugins that fill a new daily, such as [Todo carry](/docs/plugins/todo-carry/) and [Google Calendar](/docs/plugins/gcal/)'s agenda, have run by the time you look.
 2. Gathers the day's material:
     - **Weather**: the next three days' forecast from Open-Meteo for the **Weather location** you set, anywhere, without an API key. A Korea Meteorological Administration (KMA) neighborhood or a forecast URL set in `plugins.json` still works instead (see [Local keys](#local-keys)).
-    - **Schedule**: today's events and the next two days', from your Google calendars. <Badge text="Next release" /> When a Mac or Linux desktop hosts the vault, also the calendars it [shares with your devices](/docs/guides/calendar/); a day those don't cover says so instead of looking free.
+    - **Schedule**: today's events and the next two days', from your Google calendars. When a Mac or Linux desktop hosts the vault, also the calendars it [shares with your devices](/docs/guides/calendar/); a day those don't cover says so instead of looking free.
     - **Open todos**: your open top-level todos, for the AI to pick from.
     - **Yesterday**: yesterday's daily note.
     - **Health**: the three newest files in a folder of health exports, if you name one. It's your own opt-in, read whether or not [Share Health with the assistant](/docs/guides/periodic-notes/#health) is on.
@@ -29,14 +29,14 @@ At 07:00 (or the time you set) the plugin:
 4. Writes it under `## ☀️ Morning briefing` in its own section of the day note, `briefings/{date}` (for example `briefings/2026-10-22`, titled "2026-10-22 (Thu) briefing"). Running again the same day replaces that section, and only that section.
 5. Posts "☀️ Today's briefing" to the Feed, with the briefing as its text, and notifies you.
 
-Material that can't be read is skipped: without a weather location there's no weather paragraph; without a Google sign-in there's no schedule. If the AI call fails, the plugin tries again every 10 minutes until it succeeds or the next morning comes. A morning missed while the computer was off or asleep is made up if it wakes within 3 hours. <Badge text="Next release" /> From the next release it's made up whenever the computer wakes that same day.
+Material that can't be read is skipped: without a weather location there's no weather paragraph; without a Google sign-in there's no schedule. If the AI call fails, the plugin tries again every 10 minutes until it succeeds or the next morning comes. A morning missed while the computer was off or asleep is made up whenever the computer wakes that same day.
 
-<Badge text="Next release" /> **Run now** in **Automations** writes the briefing at once; before its time it counts as that day's briefing, so the scheduled one doesn't come.
+**Run now** in **Automations** writes the briefing at once; before its time it counts as that day's briefing, so the scheduled one doesn't come.
 
 ## Before you start
 
 - A [desktop host](/docs/self-hosting/desktop-host/) or your own server.
-- An AI in **Settings › AI**: **Anthropic API key** or **My gateway**. <Badge text="Next release" /> Only a [template](#settings) without `{{ai}}` works without one.
+- An AI in **Settings › AI**: **Anthropic API key** or **My gateway**. Only a [template](#settings) without `{{ai}}` works without one.
 - Optional, for the schedule: the [Google Calendar](/docs/plugins/gcal/#set-it-up) plugin signed in to Google. The briefing reads the calendar through that plugin's sign-in, and never refreshes or saves its token. Setups with their own Google files (the `credentials` and `tokenFile` keys below, or the files earlier versions of Google Calendar read) keep working.
 - Optional, for the weather: the place's latitude and longitude. Open-Meteo covers anywhere; earlier versions needed a KMA neighborhood (Korea only) or a forecast URL in `plugins.json`.
 
@@ -68,7 +68,7 @@ Material that can't be read is skipped: without a weather location there's no we
 
 The field comes filled in with the built-in prompt, in the language plugins write in, so you change it rather than start from nothing. The plugin keeps its answer rules after your text (Markdown for its own section, only the material given), whatever the prompt says. **Reset to default**, or clearing the field, brings back the built-in prompt. See [Prompts](/docs/plugins/overview/#prompts).
 
-**Template.** <Badge text="Next release" /> A note that shapes the briefing, for example `templates/briefing`. Its text is written as it is, with these replaced:
+**Template.** A note that shapes the briefing, for example `templates/briefing`. Its text is written as it is, with these replaced:
 
 - `{{ai}}`: the briefing your AI writes from all the material. Without it, the AI isn't asked at all.
 - `{{source <name>}}`: one piece of material as it is, without the AI: `work`, `weather`, `calendar` (each of the three days under its date), `todos`, `yesterday` or `health`.
@@ -121,7 +121,7 @@ The schedule comes from the calendars ticked in Google Calendar's own list, not 
 ### The briefing didn't arrive
 
 - Check that the plugin is on and that **Settings › AI** isn't **Rules (no AI)**.
-- The host must be running at the briefing time, or wake within 3 hours of it. A Mac that stays asleep all morning skips that day. <Badge text="Next release" /> From the next release, waking any time that day is enough.
+- The host must be running at the briefing time, or wake later that same day. A Mac that stays asleep until midnight skips that day.
 - Look in the host log (its path is under **Log** in Settings › Host) for `daily task failed`, followed by the reason.
 
 ### The weather paragraph is missing or says the forecast failed
@@ -138,4 +138,4 @@ Plugins write in the language of **Settings › Language** (Korean, or English f
 
 ## Privacy
 
-The weather request goes from the machine that runs the plugins to Open-Meteo (or the KMA website, or your `weatherUrl`), carrying only the location. Google is read with read-only calendar access; a hosting computer's shared calendars are read on the host. The gathered material (forecast, three days of events, your open todos, yesterday's daily note, your three newest health files) goes to the AI you set in **Settings › AI**, cut to 6 KiB per part. <Badge text="Next release" /> With **Share Health with the assistant** off, the Health section of the daily notes stays out, here and in the evening recap; the health files you named are still sent. The briefing is stored as a note on your host or server.
+The weather request goes from the machine that runs the plugins to Open-Meteo (or the KMA website, or your `weatherUrl`), carrying only the location. Google is read with read-only calendar access; a hosting computer's shared calendars are read on the host. The gathered material (forecast, three days of events, your open todos, yesterday's daily note, your three newest health files) goes to the AI you set in **Settings › AI**, cut to 6 KiB per part. With **Share Health with the assistant** off, the Health section of the daily notes stays out, here and in the evening recap; the health files you named are still sent. The briefing is stored as a note on your host or server.

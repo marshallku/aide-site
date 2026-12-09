@@ -5,7 +5,7 @@ sidebar:
     order: 4
 ---
 
-import { Aside, Badge } from "@astrojs/starlight/components";
+import { Aside } from "@astrojs/starlight/components";
 
 AIDE is built so you own the whole chain: your notes are files on your own computer or server, and AI runs
 on a provider you pick or not at all. This page lists what leaves your devices, to whom, and how to keep
@@ -20,7 +20,7 @@ it from leaving.
 - **Meeting audio.** A meeting is recorded and transcribed on the device that records it. The audio never
   leaves that device. What was said reaches the meeting note as text. See [Meetings](/docs/guides/meetings/).
 - **Your device's calendars.** On the Mac and iPhone, the Calendar reads your calendars on the device and
-  doesn't upload them to the server. <Badge text="Next release" /> A Mac or Linux desktop hosting its vault
+  doesn't upload them to the server. A Mac or Linux desktop hosting its vault
   keeps the calendars it shows on the host, for your own signed-in devices and plugins granted `calendar:read` (the morning briefing, the Calendar
   plugin's agenda), while
   **Share with my devices** is on; see [Calendar](/docs/guides/calendar/).
@@ -40,7 +40,7 @@ provider behind it:
 | Organize | The scratch notes you select, and your wiki's page names | When you choose **Propose** |
 | Feed triage | Each new event's title and up to 2 KB of its body, and up to 200 of your wiki's terms as your interests | As events arrive |
 | The assistant | Your open todos, today's calendar events and free time, its memory and goals notes, and the notes it asks to read | Each time you send it a message, or it speaks first |
-| The assistant's Health line <Badge text="Next release" /> | One line summing up today's and yesterday's sleep, steps, exercise and workouts from the daily notes' [Health](/docs/guides/periodic-notes/#health) blocks, while the vault's **Share Health with the assistant** is on | With each message to the assistant, on any device, and when it speaks first |
+| The assistant's Health line | One line summing up today's and yesterday's sleep, steps, exercise and workouts from the daily notes' [Health](/docs/guides/periodic-notes/#health) blocks, while the vault's **Share Health with the assistant** is on | With each message to the assistant, on any device, and when it speaks first |
 | Meetings | The transcript, the glossary and the notes linked to the meeting | When a recording is summed up |
 | Server plugins | What each plugin gathers: the briefing's calendar and todos, the recap's daily note, Gmail threads that may need a reply, a Slack thread you save, and so on | At the plugin's schedule, or when it reacts |
 

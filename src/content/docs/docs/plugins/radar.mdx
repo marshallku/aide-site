@@ -5,7 +5,7 @@ sidebar:
     order: 21
 ---
 
-import { Aside, Badge, Steps } from "@astrojs/starlight/components";
+import { Aside, Steps } from "@astrojs/starlight/components";
 import PluginFacts from "#components/PluginFacts.astro";
 import PluginSettings from "#components/PluginSettings.astro";
 
@@ -51,8 +51,8 @@ Each look, your model can do any of these, or nothing:
 | **Fact**  | A line about a person in their note, `people/<name>`, with when it stops being true                           | 10 a look        |
 | **Todo**  | A proposal waiting among your todos, which you accept or dismiss. Never added on its own                       | 5 a look         |
 | **Note**  | A line under `## Radar` in a note under **May add to**                                                         | 3 a look         |
-| **Reply** | <Badge text="Next release" /> A reply to a Slack message, proposed in [Attention](/docs/guides/todos/#attention) for you to edit and send. Never sent on its own | 3 a look |
-| **Run**   | <Badge text="Next release" /> A prompt for a coding agent, proposed in Attention for you to edit and copy | 2 a look |
+| **Reply** | A reply to a Slack message, proposed in [Attention](/docs/guides/todos/#attention) for you to edit and send. Never sent on its own | 3 a look |
+| **Run**   | A prompt for a coding agent, proposed in Attention for you to edit and copy | 2 a look |
 | **Now**   | A short picture of what's going on, in `radar/now`, which [the assistant](/docs/guides/assistant/) reads       | —                |
 
 Every item must cite the Slack message or session it came from in that look; anything that cites
@@ -61,8 +61,6 @@ corrected later gives new items, and what was based on the old text is withdrawn
 dropped and its facts are taken out of the person's note.
 
 ### Replies and runs
-
-<Badge text="Next release" />
 
 When a message asks you something a short answer settles, and what you'd say is already clear (a
 time you agreed on, a yes you decided), Radar proposes the reply instead of telling you about it. When
@@ -109,7 +107,7 @@ Every minute, Radar takes in new Slack messages and delivers reminders that are 
 A reminder that falls outside From–Until waits until From. One that's past its deadline is marked
 missed in the day's note instead of being told late.
 
-<Badge text="Next release" /> **Run now** in **Automations** looks at once instead of waiting for its interval.
+**Run now** in **Automations** looks at once instead of waiting for its interval.
 
 ## Before you start
 
@@ -207,7 +205,7 @@ doesn't match what Radar expects is ignored whole, and Radar looks again next ti
   names) to your model's provider: Anthropic for Claude Code, OpenAI for Codex, or, with **Model** set
   to `server`, the server and its AI provider.
 - What it writes are notes and therefore go to the server and your other devices: facts in people
-  notes, the day's lines with their links, `radar/now`, todo proposals, lines added to notes, and <Badge text="Next release" /> `radar/proposals`, with
+  notes, the day's lines with their links, `radar/now`, todo proposals, lines added to notes, and `radar/proposals`, with
   the messages it proposes replies to, quoted.
 - A reply goes to Slack only when you choose **Send**.
 - What it tells you goes out as push notifications.

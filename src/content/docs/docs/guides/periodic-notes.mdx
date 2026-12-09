@@ -5,7 +5,7 @@ sidebar:
     order: 2
 ---
 
-import { Aside, Badge } from "@astrojs/starlight/components";
+import { Aside } from "@astrojs/starlight/components";
 
 Periodic notes are one note per day, week, month, quarter or year, made from a template the first time you open them. They're where AIDE puts the day's todos, your calendar agenda and what plugins write about a day.
 
@@ -143,7 +143,7 @@ To reach the day note from your daily note, link it in the daily template. With 
 
 ## Assistant log
 
-<Badge text="Next release" /> What assistants write about your day stays out of the way of what you wrote.
+What assistants write about your day stays out of the way of what you wrote.
 
 - **[Catch-up](/docs/plugins/catchup/)** writes the day's summary into its own note, `logs/` followed
   by the date (`logs/2026-12-07`), and leaves one link to it under the daily note's **Notes** (unless you
@@ -184,7 +184,7 @@ You fill it in these ways:
 - **In the evening**: from the time set in **Settings › Assistant › Speak first › Evening recap** until the day ends, a **Diary** card sits at the top of the Assistant (on the Mac, iPhone and Linux). A card you opened in the evening stays on that day, so saving it after midnight still writes to the evening's note. Pick a mood and an energy, write any of the three lines, then **Save**, or **Skip** for today. The card folds to **Diary saved** or **Skipped**; **Edit** opens it again with what the note now holds. It works without **Keep conversations** and without a model. Leaving **Evening recap** empty turns the card off.
 - **With Shortcuts** on the iPhone and Mac: **Log mood and energy in AIDE** asks for both, and **Add to Today's Diary in AIDE** adds a line under them. On the iPhone they run in the background without opening AIDE; on the Mac they open AIDE to write. **Add to Today's Diary in AIDE** writes the line with the time you added it, like `- 14:05 Called Mom`, so it shows in the Diary page's **Log**.
 - **On the Diary page**: the book button beside **New conversation** in the Assistant opens the whole day, at any time of day, in a sheet on the iPhone, iPad and Mac and a dialog on Linux:
-    - <Badge text="Next release" /> **Sleep**: last night from the day's [Health](#health) section, like `Asleep 23:24–06:58 · 7h 14m · In bed 23:10–07:05`, on every device. Shown only when there is one.
+    - **Sleep**: last night from the day's [Health](#health) section, like `Asleep 23:24–06:58 · 7h 14m · In bed 23:10–07:05`, on every device. Shown only when there is one.
     - **Morning note**: one line on how the day starts.
     - **Today**: the day's events and todos as **Todos › Today** plans them. They're read from your calendar and todos when the page shows and never copied into the note.
     - **Log**: type a line and **Add**. It's written at once with the time, as `- 09:30 Coffee with Mina`, in your Settings timezone. Added lines stay as written: to change or remove one, edit the daily note.
@@ -199,7 +199,7 @@ Only the fields you give change: a mood logged by a Shortcut in the afternoon st
 
 ## Health
 
-<Badge text="Next release" /> On the iPhone, and an iPad with the Health app, AIDE can write how you slept and moved into your daily notes, so the Diary page and the assistant know it without you typing it.
+On the iPhone, and an iPad with the Health app, AIDE can write how you slept and moved into your daily notes, so the Diary page and the assistant know it without you typing it.
 
 Turn on **Settings › Assistant › Health**. It's off until you do. AIDE first says what it will read; pick **Read and share** or **Read only** (see below), and Health's own sheet opens, where you pick what AIDE may read. AIDE only reads Health; it never writes to it.
 

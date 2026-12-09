@@ -1,15 +1,15 @@
 ---
 title: Meetings
-description: Make a meeting note, record it, have it written down on your device, and turn it into a summary and approved action items.
+description: Make a meeting note, record it, have it written down on your device, and turn it into a summary and the action items you add as todos.
 sidebar:
     order: 10
 ---
 
-import { Aside, Badge } from "@astrojs/starlight/components";
+import { Aside } from "@astrojs/starlight/components";
 
 A meeting in AIDE is a note. You make it from a calendar event or on the spot, record the meeting
 into it, and AIDE writes down what was said on your device, sums it up with your assistant's model,
-and proposes action items that become todos once you approve them. The meeting also gets a line in
+and proposes action items that become todos once you add them. The meeting also gets a line in
 that day's daily note.
 
 ## Make a meeting note
@@ -24,7 +24,7 @@ that day's daily note.
   **New meeting** in the Wiki's **More** menu on the iPhone, or **New meeting** in the command
   palette on Linux. This makes a meeting starting now, opens it and starts recording.
 
-### Record with one click <Badge text="Next release" />
+### Record with one click
 
 **Record** (the record button) is always there: in the window's title bar on the Mac, the iPad
 and Linux, where the recording pill shows while a meeting records, and on the **Calendar** tab and
@@ -45,7 +45,7 @@ link or other people invited), AIDE asks **'Standup' starts in 2 min** with **Re
 offered while a meeting records, and the recording notice still comes first. Turn it off in
 **Settings › Meetings › Offer to record meetings**.
 
-### Record from outside AIDE <Badge text="Next release" />
+### Record from outside AIDE
 
 - **Mac menu bar:** under the assistant, the AIDE icon's menu has **Record meeting** (or **Record
   'Standup'** when it takes an event), which does what **File › New Meeting** does. While a meeting records, the
@@ -73,7 +73,7 @@ A meeting note has these sections:
 | **Context** | Links to the notes the meeting is about; for a Google event, what the calendar knows. |
 | **Notes** | Yours. Write anything here (or anywhere outside the generated parts). |
 | **Summary** | The summary and decisions, once it's summed up. |
-| **Actions** | The action items you approved, as todos. |
+| **Actions** | The action items you added, as todos. |
 | **Transcript** | What was said, as written down, with its corrections. |
 
 The generated parts are kept in their own blocks, and AIDE rewrites only those, so your own writing
@@ -86,7 +86,7 @@ On a meeting note, choose **Record**. A bar over the note shows the elapsed time
 level meter, with **Pause**/**Resume** and **Stop**. While a meeting records, every window shows a
 small pill with its title and time that opens the note.
 
-<Badge text="Next release" /> Before the first recording on a device, AIDE asks **Record this meeting?**:
+Before the first recording on a device, AIDE asks **Record this meeting?**:
 let everyone know it's being recorded and record only where that's allowed. The notice also says
 which backend the transcript goes to for the summary (never the audio); with **Automatic**, that it
 goes to the assistant's first ready one. It comes first wherever you start: a meeting note, an event's **Record** or **New meeting**. **Cancel**
@@ -126,7 +126,7 @@ Each meeting has a word list (`meeting-glossary` in its frontmatter): attendees,
 notes, and names from the event's title and description. The recognizer is told to expect those
 words. Add your own to the list to help with names and jargon.
 
-<Badge text="Next release" /> The recognizer also expects words from your vault: the attendees,
+The recognizer also expects words from your vault: the attendees,
 the meeting's word list, the linked notes' titles, people's names and aliases, your tags and short
 note titles, up to 200 (notes the assistant can't read are left out). When the engine says how
 sure it was of each word, the transcript keeps that too.
@@ -135,7 +135,7 @@ When it can't write a meeting down (no engine for the language, permission refus
 speech model not downloaded), the note says **Not written down yet** with the reason and
 **Retry**. On Linux, get the speech model under **Settings › Assistant › Voice**.
 
-### Who spoke <Badge text="Next release" />
+### Who spoke
 
 On the Mac and Linux, when a recording has both the microphone and what the computer plays, AIDE
 tells the two sides of a call apart by which was loud when each word was said: your lines start with
@@ -158,19 +158,19 @@ calendar's context and the transcript; a long meeting is summed up in parts.
 The note then gets:
 
 - **Summary**: a few bullets, where it was summed up ("Summed up with Claude Code (sonnet)"), and
-  **Decisions**, each with the time it came up. <Badge text="Next release" /> These are the default
+  **Decisions**, each with the time it came up. These are the default
   template's sections; your own summary template (below) sets others. Under where it was
   summed up, **Tokens** gives the input and output tokens the backend used, or "unknown" when it
   doesn't report them.
 - **Corrections**: words the model thinks were misheard, based on the attendees and your notes,
-  shown in the transcript as the corrected word with what was heard. <Badge text="Next release" />
+  shown in the transcript as the corrected word with what was heard.
   When every word of a recording has that confidence, only the words the recognizer wasn't sure of
   go to the model, each with a few words around it and the vault's words that sound like it, in a
   request of their own; its tokens are added to **Tokens**. Otherwise (an older recording, or an
   engine that didn't say) it's corrected as before.
 - **Proposed action items**, waiting for you.
 
-### Keeping it cheap <Badge text="Next release" />
+### Keeping it cheap
 
 The transcript goes to the model without its fillers ("um", "uh", "음", a word said twice in a row);
 the times and who said each line stay. **Tokens** also says about how many tokens the transcript
@@ -183,7 +183,7 @@ stopped partway, or **Process again** before anything changed, doesn't pay for t
 the Anthropic API the start every part shares (the meeting's context) is cached. Other backends sum
 it up as before.
 
-### Summary template <Badge text="Next release" />
+### Summary template
 
 The summary's sections come from a note, `templates/meeting` by default. Each `##` heading in it is
 a section, in that order, and the lines under the heading tell the model what goes there; the first
@@ -200,17 +200,14 @@ If the transcript or the context changes afterwards, the note says **Changed sin
 up.** with **Process again**. A failure says **Not summed up** with the reason and **Process
 again**.
 
-## Approve action items
+## Add action items
 
 Under a summed-up meeting, each proposed action item shows its text, who it's for and when it came
-up, with **Approve** and **Dismiss**, and **Approve all** when there are several.
+up, with **Add** and **Dismiss**, and **Add all** when there are several. Each item has **Who** and
+**Due (YYYY-MM-DD)**, filled in when the model heard them; change either before adding it.
 
-- **Approve** adds a todo to the **Actions** section, such as `- [ ] Send the report [meeting:: a1]`,
-  so it shows in [Todos](/docs/guides/todos/) like any other.
-
-<Badge text="Next release" /> The buttons become **Add** and **Add all**, and each item has **Who**
-and **Due (YYYY-MM-DD)**, filled in when the model heard them; change either before adding it. The
-todo keeps them, such as `- [ ] Send the report @Kim 📅 2026-10-20 [meeting:: a1]` (a name with a
+**Add** puts a todo in the **Actions** section, so it shows in [Todos](/docs/guides/todos/) like any
+other. The todo keeps who and when, such as `- [ ] Send the report @Kim 📅 2026-10-20 [meeting:: a1]` (a name with a
 space becomes `@Kim_Min`; a link to a person's note stays a link), and shows under **Today** when
 it's due today. **Add all** adds every item in one go with what you typed; a due date that isn't a
 real date keeps **Add**, or **Add all**, from adding anything until you fix it.

@@ -5,7 +5,7 @@ sidebar:
     order: 20
 ---
 
-import { Aside, Badge, Steps } from "@astrojs/starlight/components";
+import { Aside, Steps } from "@astrojs/starlight/components";
 import PluginFacts from "#components/PluginFacts.astro";
 import PluginSettings from "#components/PluginSettings.astro";
 
@@ -97,8 +97,6 @@ The team agreed to move the launch to Thursday so QA can finish the payment test
 읽어요. 확인하지 못한 것은 피드에 적어 두어 레이더가 알 수 있게 해요.
 
 ### 레이더의 답장 보내기
-
-<Badge text="다음 릴리스" />
 
 [레이더](/ko/docs/plugins/radar/#답장과-실행)가 제안한 답장에서 살펴볼 것의 **보내기**를 고르면, 이 플러그인이
 남겨 둔 그대로의 답장을 그 메시지의 스레드에 내 이름으로 한 번 올려요. 내가 보내지 않은 것은 절대 올리지 않아요.
@@ -227,8 +225,6 @@ Slack은 플러그인이 연결되어 있을 때만 닿을 수 있어요. 플러
 
 ### 보내기가 안 보여요
 
-<Badge text="다음 릴리스" />
-
 사용자 토큰이 글을 올릴 수 없는 동안 레이더의 답장 카드에는 **보내기** 대신 **복사**가 나와요. Slack에서 앱의
 **OAuth & Permissions**를 열고 **User Token Scopes**에 `chat:write`를 추가한 뒤 **Reinstall to &lt;워크스페이스&gt;**,
 **Allow**를 골라요. 새 **User OAuth Token**을 복사해 AIDE의 **사용자 토큰** 옆 **바꾸기**로 넣으면, 1분 안에
@@ -246,7 +242,7 @@ Slack은 플러그인이 연결되어 있을 때만 닿을 수 있어요. 플러
 
 - 플러그인은 내 컴퓨터에서 Slack으로 연결해요. 안으로 들어오는 연결은 없어요.
 - 내 사용자 토큰으로 Slack을 읽기 때문에 내 계정이 읽을 수 있는 것을 읽을 수 있어요. 내 단축키에 대한 비공개
-  답과 <Badge text="다음 릴리스" /> 내가 **보내기**를 고른 레이더 답장 말고는 글을 올리지 않아요.
+  답과 내가 **보내기**를 고른 레이더 답장 말고는 글을 올리지 않아요.
 - 저장한 스레드는 노트가 되어 다른 노트처럼 저장되고 동기화돼요. **요약**이 켜져 있으면 스레드 본문이 설정한 AI로
   가요.
 - **내 채널 팔로우**를 켜면 내 채널의 메시지가 이 컴퓨터의 피드에 14일 동안 보관되고 레이더만 읽어요. AIDE

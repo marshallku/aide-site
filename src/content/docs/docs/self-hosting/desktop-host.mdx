@@ -5,7 +5,7 @@ sidebar:
     order: 1
 ---
 
-import { Aside, Badge, Steps } from "@astrojs/starlight/components";
+import { Aside, Steps } from "@astrojs/starlight/components";
 
 Hosting turns a vault on your Mac or Linux computer into a server of its own. You get what local mode
 leaves out (server plugins, the Feed, AI with your own key, Claude Code and other MCP apps reading your notes through `aidectl mcp`), your notes stay
@@ -28,7 +28,7 @@ The notes themselves stay where they were: files in your vault's folder. While t
 host is the only program that writes to it, and the app, `aidectl` and the plugins all go through the
 host.
 
-<Badge text="Next release" /> Hosting takes nothing away from the computer that hosts: its window keeps
+Hosting takes nothing away from the computer that hosts: its window keeps
 [Git](/docs/plugins/git/), [Triggers](/docs/guides/triggers/) (a note's changes included) and what
 `aidectl` reaches in the app (`aidectl action`, `trigger`, `event`, `status-item`, `status-bar`,
 `browser` and `perf`), as with the vault open on this computer only.
@@ -227,8 +227,7 @@ passed on yet), Stop hosting refuses and says why. **Stop anyway** stops it and 
 - **Mac and Linux only.** The iPhone connects to a host but can't be one.
 - **The computer must be on.** The host runs only while you're logged in and the computer is awake.
   Devices away from it can't reach your notes while it sleeps.
-- **No iPhone push notifications.** A host has no Apple push key, so an iPhone connected to it gets no
-  pushes. The Mac and Linux apps fetch their notifications themselves. <Badge text="Next release" /> A
+- **iPhone pushes go through a relay.** A host has no Apple push key of its own. The Mac and Linux apps fetch their notifications themselves. A
   host sends iPhone and iPad pushes through the official push relay by default, which passes each title and body to
   Apple and keeps neither. On Linux, start AIDE with `AIDE_PUSH_RELAY_URL=off` to send none. Turning off
   **Also push "need to know"** (**Settings › Notifications** on the Mac) or **Also notify "need to know"**

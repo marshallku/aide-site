@@ -5,7 +5,7 @@ sidebar:
     order: 3
 ---
 
-import { Aside, Badge } from "@astrojs/starlight/components";
+import { Aside } from "@astrojs/starlight/components";
 
 Mac이나 Linux의 AIDE 앱은 보관소를 열어 두는 동안 그 보관소의 노트를 Unix 소켓으로 제공해요. 같은 컴퓨터에서 실행하는 프로그램이라면 서버도 토큰도 없이 평범한 HTTP로 노트를 읽고 쓸 수 있고, 서버가 주는 것과 같은 응답을 받아요. [`aidectl`](/ko/docs/developers/aidectl/)도 이 위에서 만들어졌어요. 이 페이지는 직접 호출하고 싶을 때를 위한 거예요.
 
@@ -44,7 +44,7 @@ URL의 호스트 이름은 상관없어요. 이 페이지에서는 `http://aide/
 
 [데스크톱 호스트](/ko/docs/self-hosting/desktop-host/)가 보관소를 제공하면, 그 소켓은 같은 폴더에 `host-<same name>.sock`이라는 이름으로 있어요. 이 소켓은 아래 경로 대신 서버 API 전체를 제공하고, 역시 토큰 없이 나로 동작하며, `GET /me`는 제공하는 폴더를 `"host"` 아래에 알려 줘요. 노트를 다룰 때 `aidectl`은 호스트의 소켓을 먼저 시도하고, 그다음 앱의 소켓, 마지막으로 폴더를 직접 열어요. 앱 명령(`aidectl action`, `browser` 등)은 앱의 소켓을 써요.
 
-<Badge text="다음 릴리스" /> 호스팅 중인 보관소를 보여 주는 앱 창도 평소 이름으로 앱의 소켓을 제공하고, `GET /me`의 `mode`는 `"hosted"`예요. 이 소켓에는 앱의 경로(동작, 브라우저, 트리거, 상태 항목, 터미널 상태 표시줄과 레이아웃, 반응성)만 있고 노트 경로는 없어요(`404`). 노트는 호스트의 소켓으로 읽고 써요.
+호스팅 중인 보관소를 보여 주는 앱 창도 평소 이름으로 앱의 소켓을 제공하고, `GET /me`의 `mode`는 `"hosted"`예요. 이 소켓에는 앱의 경로(동작, 브라우저, 트리거, 상태 항목, 터미널 상태 표시줄과 레이아웃, 반응성)만 있고 노트 경로는 없어요(`404`). 노트는 호스트의 소켓으로 읽고 써요.
 
 ## 경로
 

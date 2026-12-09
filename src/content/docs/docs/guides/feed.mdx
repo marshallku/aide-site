@@ -5,7 +5,7 @@ sidebar:
     order: 7
 ---
 
-import { Aside, Badge } from "@astrojs/starlight/components";
+import { Aside } from "@astrojs/starlight/components";
 
 The Feed is one list of everything your plugins and connected services want to tell you, sorted by
 how much it needs you. It is a server feature: it works when your notes are on a desktop host or your
@@ -100,9 +100,8 @@ Clicking a notification opens that event, even after you've marked the Feed seen
 
 <Aside type="note" title="Where notifications arrive">
 The Mac and Linux apps fetch notifications from your server themselves while they run. The iPhone
-needs Apple's push service, which reaches the app through a push relay. No public relay is running
-yet, so the iPhone doesn't get Feed notifications for now. <Badge text="Next release" /> The server uses
-the official relay by default, so the iPhone gets them.
+needs Apple's push service, which reaches the app through a push relay. The server uses the official
+relay by default, so the iPhone gets them too.
 </Aside>
 
 The assistant's own reminders (its morning plan, meeting checks and nudges) are separate. They have

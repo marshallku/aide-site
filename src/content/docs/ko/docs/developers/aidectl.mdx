@@ -5,7 +5,7 @@ sidebar:
     order: 1
 ---
 
-import { Aside, Badge } from "@astrojs/starlight/components";
+import { Aside } from "@astrojs/starlight/components";
 
 `aidectl`은 터미널, 스크립트, 에디터, 상태 표시줄에서 AIDE 노트를 읽고 써요. AIDE의 노트 규칙을 그대로 따르기 때문에, 보지 못한 편집을 덮어쓰는 일은 없어요. 특정 작업 방식은 정해 두지 않았어요. `get`, `put`, `append`, `toggle`을 직접 조합해서 쓰면 돼요.
 
@@ -193,7 +193,7 @@ aidectl todo add "Reply to Kim" --source https://acme.slack.com/archives/C1/p1 -
 
 제목은 필드가 없는 한 줄로 200자까지예요(날짜, 우선순위, 반복 규칙, 시간 블록, `[key:: value]`는 안 되고 `#태그`와 `@이름`은 괜찮아요). 메모는 12줄, 1000자까지예요. 그 밖에는 아무것도 쓰지 않고 2로 끝나요.
 
-<Badge text="다음 릴리스" /> 할 일이 들어간 곳을 `<note>:<line>`(`daily/2026-12-07:14`)으로 출력해요. `board adopt`에 그대로 넘길 수 있어요. [보드](/ko/docs/guides/agent-board/)가 켜진 AIDE 터미널 페인에서 코딩 에이전트가 실행하면, 할 일 대신 `board add`처럼 에이전트 자신의 카드를 더해요. `--memo`는 카드 노트, `--source`는 참조가 되고, 카드는 페인에 연결되며 카드 ID를 출력해요. 이때 `--due`, `--today`, `--inbox`는 2로 끝나요. 내가 할 일이라면 `--for-owner`를 붙여요. 그러면 위처럼 일일 노트에, `--inbox`면 인박스에 들어가요.
+할 일이 들어간 곳을 `<note>:<line>`(`daily/2026-12-07:14`)으로 출력해요. `board adopt`에 그대로 넘길 수 있어요. [보드](/ko/docs/guides/agent-board/)가 켜진 AIDE 터미널 페인에서 코딩 에이전트가 실행하면, 할 일 대신 `board add`처럼 에이전트 자신의 카드를 더해요. `--memo`는 카드 노트, `--source`는 참조가 되고, 카드는 페인에 연결되며 카드 ID를 출력해요. 이때 `--due`, `--today`, `--inbox`는 2로 끝나요. 내가 할 일이라면 `--for-owner`를 붙여요. 그러면 위처럼 일일 노트에, `--inbox`면 인박스에 들어가요.
 
 ### board
 
@@ -226,7 +226,7 @@ aidectl board start <card> --worktree [--repo DIR] [--branch B] [--from REF] [--
 - `add`는 표준 출력에 카드 id를 출력한 뒤, 표준 오류에 카드 링크 `aide://card/<vault>/<card>`를 한 줄로 출력해요. 그래서 `card=$(aidectl board add …)`는 여전히 id만 받아요. `show`는 마지막 줄에 링크를 출력하고(`link aide://card/…`), `--json`이면 `show`와 `list` 모두 `link`로 알려 줘요. 에이전트는 이 링크로 카드를 알려 줘요. 터미널 페인에서 클릭하면 보드에서 카드가 열리고, `aidectl open`은 다른 카드 링크처럼 열어요(그 페인, 없으면 보드).
 - `--json`이면 `show`와 `list`가 각 카드의 `column`을 [보드](/ko/docs/guides/todos/#보드)가 그리는 대로 알려 줘요: `todo`, `doing`, `waiting`, `done`(어느 열에도 없으면 비어 있어요). `list --done`은 대신 보드의 **완료** 열을 보여 줘요. 이번 주에 끝낸 카드와, 아래에 열린 단계가 남은 완료되거나 취소된 카드예요(`open`이 몇 개인지 알려 줘요).
 - `link`(AIDE 터미널 페인 안에서)는 그 페인을 카드에 연결해요.
-- <Badge text="다음 릴리스" /> AIDE 터미널 페인 안에서는 `<card>`를 빼면 `plan`, `step`, `move`, `note`, `done`, `show`가 페인의 에이전트에 연결된 카드(`add`, `adopt`, `link`로 연결한 것)를 써요: `aidectl board step 1 done`. 페인의 지금 에이전트에 연결된 카드가 없으면 아무것도 쓰지 않고 종료 코드 2로 끝나요.
+- AIDE 터미널 페인 안에서는 `<card>`를 빼면 `plan`, `step`, `move`, `note`, `done`, `show`가 페인의 에이전트에 연결된 카드(`add`, `adopt`, `link`로 연결한 것)를 써요: `aidectl board step 1 done`. 페인의 지금 에이전트에 연결된 카드가 없으면 아무것도 쓰지 않고 종료 코드 2로 끝나요.
 - `start <card> --worktree`는 카드만의 브랜치 `<project>/<card>-<title>`(`--branch`로 다른 이름)을 실행한 곳의 저장소(`--repo`로 다른 저장소) 옆 git 워크트리에 만들고, 거기서 일하는 [터미널 스페이스](/ko/docs/guides/terminal/#워크트리)를 열어요. 보드의 **워크트리에서 시작…**과 같아요. 스페이스, 워크트리 폴더, 브랜치, 첫 페인을 출력해요. `--show`가 없으면 화면은 그대로예요. 아무것도 연결하지 않아요. 그 스페이스에서 시작한 에이전트가 스스로 연결해요.
 - 카드를 위해 시작한 스페이스에서는 모든 셸에 `AIDE_BOARD_CARD`(`<vault>/<card>`)가 있어요. 거기서 `add`는 카드를 새로 더하는 대신 `--step`, `--note`, `--doing`을 그 카드에 넣고 그 카드의 id를 출력해요(`--new`면 그래도 새로 더해요). 카드 없이 실행한 `link`는 페인을 그 카드에 연결해요. 다른 보관소의 카드는 쓰지 않아요.
 - `adopt`는 앱의 **에이전트에게 맡기기**처럼 내 할 일 하나를 카드로 만들어요. 그 노트의 그 줄(`show`가 출력하는 것처럼 1부터 세요)에 있는 할 일이 메모와 하위 할 일과 함께 `board` 폴더 아래 그 프로젝트의 노트로 옮겨지고, 원래 있던 줄은 `[>]`가 돼요. `--text`(`todos`가 출력하는 할 일의 텍스트)가 지금 그 줄과 같아야 하고, 다르면 아무것도 하지 않아요(종료 코드 5). `--project`는 옮기면서 프로젝트를 정하고, `--agent`는 에이전트를 정해요. 없으면 페인의 에이전트, 그것도 없으면 `agent`예요. 카드 ID를 출력하고, 터미널 페인 안이면 그 페인을 연결해요. 열린 할 일의 하위 할 일은 부모와 함께 가야 하고(종료 코드 6), 반복하는 할 일이나 카드는 맡길 수 없어요(종료 코드 2). 앱에서 맡긴 카드는 에이전트가 맡기 전까지 에이전트가 `agent`예요.
@@ -384,8 +384,6 @@ AIDE 앱의 [트리거](/ko/docs/guides/triggers/)를 보여 주고, 하나를 �
 
 ### automations
 
-<Badge text="다음 릴리스" />
-
 ```sh
 aidectl automations list [--json]
 aidectl automations run <plugin>/<job> [--json] [--no-wait] [--timeout 30m]
@@ -495,7 +493,7 @@ aidectl assistant dismiss [--key K]
 aidectl assistant act done|tomorrow|add [--key K]
 ```
 
-<Badge text="다음 릴리스" /> Mac과 Linux에서 AIDE 앱의 어시스턴트를 바나 스크립트에서 다뤄요
+Mac과 Linux에서 AIDE 앱의 어시스턴트를 바나 스크립트에서 다뤄요
 ([바에 어시스턴트 표시하기](/ko/docs/guides/assistant/#바에-어시스턴트-표시하기)). 앞에 있는 창의 볼트, 또는
 `--vault`로 지정한 볼트를 연 앱과 이야기해요. 서버가 아니라 실행 중인 앱이 필요해요.
 

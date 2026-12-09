@@ -5,7 +5,7 @@ sidebar:
     order: 4
 ---
 
-import { Aside, Badge, Steps, Tabs, TabItem } from "@astrojs/starlight/components";
+import { Aside, Steps, Tabs, TabItem } from "@astrojs/starlight/components";
 
 컴퓨터 한 대가 보관소를 호스팅하거나 내 서버를 운영하고 있다면, 쓰고 있는 다른 기기들을 거기에 페어링해서
 같은 노트로 작업할 수 있어요. 페어링은 기기마다 한 번만 하면 돼요. 그다음부터는 기기가 알아서 연결해요.
@@ -162,8 +162,8 @@ import { Aside, Badge, Steps, Tabs, TabItem } from "@astrojs/starlight/component
 
 - **Mac과 Linux**는 서버나 호스트에서 직접 알림을 가져와요. 따로 필요한 건 없어요.
 - **iPhone** 알림은 Apple의 푸시 서비스를 거쳐요. 서버는 푸시 릴레이(앱을 직접 빌드한 경우에는 자체 APNs
-  키)를 통해 이 서비스에 닿아요. 아직 공개된 푸시 릴레이가 없어서 지금은 iPhone에 푸시 알림이 오지 않아요.
-  이벤트는 앱을 열면 피드에 있어요. <Badge text="다음 릴리스" /> 서버나 보관소를 호스팅하는 컴퓨터는 기본으로
+  키)를 통해 이 서비스에 닿아요.
+  서버나 보관소를 호스팅하는 컴퓨터는 기본으로
   공식 푸시 릴레이를 써서 iPhone과 iPad에 알림이 와요. `AIDE_PUSH_RELAY_URL=off`(호스트는 `--push-relay off`)로
   끌 수 있어요.
 

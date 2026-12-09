@@ -5,7 +5,7 @@ sidebar:
     order: 18
 ---
 
-import { Aside, Steps, Tabs, TabItem, Badge } from "@astrojs/starlight/components";
+import { Aside, Steps, Tabs, TabItem } from "@astrojs/starlight/components";
 import PluginFacts from "#components/PluginFacts.astro";
 import PluginSettings from "#components/PluginSettings.astro";
 
@@ -45,8 +45,8 @@ mail** to stop that.
 
 **A broken token** is said once a day: a pushed **Reconnect Gmail** item. The plugin also sets the refused token aside and shows **Sign in with Google** again under its settings, unless the token is your own `tokenFile` (see [Reconnect Gmail](#reconnect-gmail)).
 
-If the computer was asleep at 18:00, the day's section is written when it wakes, if that's within 6
-hours. <Badge text="Next release" /> From the next release, any time before midnight.
+If the computer was asleep at 18:00, the day's section is written when it wakes, if that's before
+midnight.
 
 ## Before you start
 
@@ -162,7 +162,7 @@ under `"gmail"`:
 
 ### Nothing arrived at 18:00
 
-- Check the plugin is **Enabled**, and that the host was running at 18:00 or woke within 6 hours (<Badge text="Next release" /> before midnight from the next release).
+- Check the plugin is **Enabled**, and that the host was running at 18:00 or woke before midnight.
 - Look at the plugin's status under its settings. "Sign in to read your
   mail…" means it's still waiting for you to sign in.
 

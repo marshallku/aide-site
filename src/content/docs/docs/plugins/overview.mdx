@@ -5,7 +5,7 @@ sidebar:
     order: 1
 ---
 
-import { Aside, Badge } from "@astrojs/starlight/components";
+import { Aside } from "@astrojs/starlight/components";
 
 Plugins add work AIDE does for you: a morning briefing, your Google calendars, a git mirror of your notes, a weekly scan for benefits. Some run beside your AIDE server around the clock; others run inside the app on one device.
 
@@ -43,9 +43,7 @@ a few seconds.
 
 ### When a computer sleeps
 
-A daily plugin that was due while the computer slept runs within a minute of waking, if it wakes inside the plugin's catch-up window: 3 hours for the briefing, the recap and open loops, and 72 hours for the weekly benefit scout. A calendar reminder that came due during sleep is skipped, because it would arrive too late to help.
-
-<Badge text="Next release" /> From the next release each scheduled job has its own rule for a missed time: the briefing, the recap, open loops and Gmail's day section are made up any time the same day, the Recall reminder within 3 hours, Catch-up within 20 hours and the benefit scout within 72 hours. A time the rule gives up on shows as missed. `aidectl automations list` shows every job of a server or desktop host with its next run and how its last runs went, and `aidectl automations run <plugin>/<job>` runs one now. A run earlier than its time counts as that day's run for a start-of-day job such as the morning briefing; for an end-of-day job such as the evening recap it's an extra run, and the scheduled one still runs. See [aidectl](/docs/developers/aidectl/#automations).
+Each scheduled job has its own rule for a missed time: the briefing, the recap, open loops and Gmail's day section are made up any time the same day, the Recall reminder within 3 hours, Catch-up within 20 hours and the benefit scout within 72 hours. A time the rule gives up on shows as missed. `aidectl automations list` shows every job of a server or desktop host with its next run and how its last runs went, and `aidectl automations run <plugin>/<job>` runs one now. A run earlier than its time counts as that day's run for a start-of-day job such as the morning briefing; for an end-of-day job such as the evening recap it's an extra run, and the scheduled one still runs. See [aidectl](/docs/developers/aidectl/#automations). A calendar reminder that came due during sleep is skipped, because it would arrive too late to help.
 
 ## Turn a plugin on
 
