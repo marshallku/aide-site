@@ -18,6 +18,19 @@
                     }
                 },
                 {
+                    "id": "diary",
+                    "title": {
+                        "en": "Diary",
+                        "ko": "일기"
+                    },
+                    "manual": "guides/periodic-notes",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Today's brief asks for the morning note and the day's comment, and a Log to Diary control and the Today widget add a line to the day's log.",
+                        "ko": "오늘 요약에서 아침 메모와 하루 소감을 바로 적고, 일기에 기록 제어와 오늘 위젯으로 하루 기록에 한 줄을 더해요."
+                    }
+                },
+                {
                     "id": "attention",
                     "title": {
                         "en": "Attention",
