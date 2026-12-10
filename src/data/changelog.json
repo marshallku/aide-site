@@ -5,6 +5,32 @@
             "version": "next",
             "items": [
                 {
+                    "id": "first-steps",
+                    "title": {
+                        "en": "First steps",
+                        "ko": "첫 단계"
+                    },
+                    "manual": "getting-started/first-ten-minutes",
+                    "kind": "new",
+                    "text": {
+                        "en": "A short checklist for the jobs you picked, each step ticked once you've really done it.",
+                        "ko": "고른 일에 맞춘 짧은 체크리스트예요. 실제로 해낸 단계마다 체크돼요."
+                    }
+                },
+                {
+                    "id": "attention",
+                    "title": {
+                        "en": "Attention",
+                        "ko": "살펴볼 것"
+                    },
+                    "manual": "guides/todos",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Snooze fits each list: an hour for Needs you, a day for To review and Urgent, and Stuck until it changes.",
+                        "ko": "미루기가 목록마다 달라요. 확인 필요는 한 시간, 검토할 것과 급함은 하루, 멈춤은 바뀔 때까지예요."
+                    }
+                },
+                {
                     "id": "todo-reminders",
                     "title": {
                         "en": "Todo reminders",
@@ -18,6 +44,58 @@
                     }
                 },
                 {
+                    "id": "terminal",
+                    "title": {
+                        "en": "Terminal",
+                        "ko": "터미널"
+                    },
+                    "manual": "guides/terminal",
+                    "kind": "changed",
+                    "text": {
+                        "en": "The Agents row says when an agent looks done or asks you; turn it off under Settings › Terminal › Say when an agent looks done.",
+                        "ko": "에이전트가 끝난 듯하거나 무언가 물어보면 에이전트 행에 알려 줘요. 설정 › 터미널 › 에이전트가 끝난 듯하면 알려 주기에서 꺼요."
+                    }
+                },
+                {
+                    "id": "terminal",
+                    "title": {
+                        "en": "Terminal",
+                        "ko": "터미널"
+                    },
+                    "manual": "guides/terminal",
+                    "kind": "changed",
+                    "text": {
+                        "en": "A trackpad or mouse drives the iPad terminal as on the Mac: click a pane, drag to select, scroll back.",
+                        "ko": "iPad 터미널도 Mac처럼 트랙패드나 마우스로 다뤄요. 클릭으로 패널을 고르고, 드래그로 선택하고, 스크롤로 지난 출력을 봐요."
+                    }
+                },
+                {
+                    "id": "terminal",
+                    "title": {
+                        "en": "Terminal",
+                        "ko": "터미널"
+                    },
+                    "manual": "guides/terminal",
+                    "kind": "changed",
+                    "text": {
+                        "en": "The Agents list follows the panes: every agent running in a pane is listed, and one you quit leaves.",
+                        "ko": "에이전트 목록이 패널을 따라가요. 패널에서 실행 중인 에이전트는 모두 나오고, 종료한 에이전트는 빠져요."
+                    }
+                },
+                {
+                    "id": "terminal",
+                    "title": {
+                        "en": "Terminal",
+                        "ko": "터미널"
+                    },
+                    "manual": "guides/terminal",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Settings › Terminal › Row shows puts the context gauge, todo progress or nothing on each Agents row.",
+                        "ko": "설정 › 터미널 › 행 오른쪽에서 에이전트 행마다 컨텍스트 게이지나 할 일 진행을 보여 주거나 비워 둬요."
+                    }
+                },
+                {
                     "id": "radar",
                     "title": {
                         "en": "Radar",
@@ -28,6 +106,198 @@
                     "text": {
                         "en": "Radar learns from what you take and drop: a kind you keep dropping is asked about or turned off. See and change it under Settings › What Radar does.",
                         "ko": "레이더가 받아들이거나 버린 것에서 배워요. 계속 버리는 종류는 먼저 묻거나 꺼요. 설정 › 레이더가 하는 일에서 보고 바꿀 수 있어요."
+                    }
+                }
+            ]
+        },
+        {
+            "version": "1.0.32",
+            "items": [
+                {
+                    "id": "today-brief",
+                    "title": {
+                        "en": "Today's brief",
+                        "ko": "오늘 요약"
+                    },
+                    "manual": "guides/todos",
+                    "kind": "new",
+                    "text": {
+                        "en": "Today opens with what's next: the next event or block, your sleep and steps, how many todos are overdue and the Diary when it's due.",
+                        "ko": "오늘 화면이 다음 일정이나 블록, 수면과 걸음 수, 밀린 할 일 수, 쓸 때가 된 일기로 시작해요."
+                    }
+                },
+                {
+                    "id": "wrap-up",
+                    "title": {
+                        "en": "Wrap up the day",
+                        "ko": "하루 마무리"
+                    },
+                    "manual": "guides/todos",
+                    "kind": "new",
+                    "text": {
+                        "en": "An evening pass over today's Focus and what still needs you, then the day's done list goes into your daily note.",
+                        "ko": "저녁에 오늘의 집중 목록과 아직 확인이 필요한 일을 훑고, 오늘 끝낸 일을 데일리 노트에 적어요."
+                    }
+                },
+                {
+                    "id": "assistant",
+                    "title": {
+                        "en": "Assistant",
+                        "ko": "어시스턴트"
+                    },
+                    "manual": "guides/assistant",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Ask \"when did I last…\" and the assistant answers from the fields you log in daily notes.",
+                        "ko": "\"마지막으로 …한 게 언제야?\"라고 물으면 어시스턴트가 데일리 노트에 기록한 필드에서 답해요."
+                    }
+                },
+                {
+                    "id": "speak-first",
+                    "title": {
+                        "en": "Morning plan and evening recap",
+                        "ko": "아침 계획과 저녁 정리"
+                    },
+                    "manual": "guides/assistant",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Speak first starts from a Preset: Quiet, Daily plan or Proactive.",
+                        "ko": "먼저 말하기를 조용함, 하루 계획, 먼저 말하기 프리셋에서 시작할 수 있어요."
+                    }
+                },
+                {
+                    "id": "briefing",
+                    "title": {
+                        "en": "Morning briefing",
+                        "ko": "아침 브리핑"
+                    },
+                    "manual": "plugins/briefing",
+                    "kind": "changed",
+                    "text": {
+                        "en": "The briefing can also read Jira, GitHub, Linear, Slack, Gmail and Radar, each off until you turn it on.",
+                        "ko": "브리핑이 Jira, GitHub, Linear, Slack, Gmail, 레이더도 읽을 수 있어요. 각각 켜기 전에는 꺼져 있어요."
+                    }
+                },
+                {
+                    "id": "todos",
+                    "title": {
+                        "en": "Todos",
+                        "ko": "할 일"
+                    },
+                    "manual": "guides/todos",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Settings › Todos starts from a Preset: Simple, Planner or Board-first; a dot marks each row you changed.",
+                        "ko": "설정 › 할 일을 단순, 플래너, 보드 중심 프리셋에서 시작할 수 있고, 바꾼 행에는 점이 붙어요."
+                    }
+                },
+                {
+                    "id": "attention",
+                    "title": {
+                        "en": "Attention",
+                        "ko": "살펴볼 것"
+                    },
+                    "manual": "guides/todos",
+                    "kind": "changed",
+                    "text": {
+                        "en": "To review holds cards an agent finished with a pull request or commit: Accept one, or Send back your words to its agent.",
+                        "ko": "검토할 것에 에이전트가 풀 리퀘스트나 커밋으로 끝낸 카드가 모여요. 수락하거나, 돌려보내기로 내 말을 에이전트에게 전해요."
+                    }
+                },
+                {
+                    "id": "meetings",
+                    "title": {
+                        "en": "Meetings",
+                        "ko": "회의"
+                    },
+                    "manual": "guides/meetings",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Recording says where the audio and transcript go, and Copy notice copies a line for the meeting's chat.",
+                        "ko": "녹음할 때 오디오와 녹취록이 어디로 가는지 알려 주고, 안내 복사로 회의 채팅에 붙일 한 줄을 복사해요."
+                    }
+                },
+                {
+                    "id": "terminal",
+                    "title": {
+                        "en": "Terminal",
+                        "ko": "터미널"
+                    },
+                    "manual": "guides/terminal",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Eleven more coding agents are recognised, such as Amp, goose, Kiro and Cline.",
+                        "ko": "Amp, goose, Kiro, Cline 등 코딩 에이전트 11개를 더 알아봐요."
+                    }
+                },
+                {
+                    "id": "terminal",
+                    "title": {
+                        "en": "Terminal",
+                        "ko": "터미널"
+                    },
+                    "manual": "guides/terminal",
+                    "kind": "changed",
+                    "text": {
+                        "en": "macOS keeps the terminal's Local Network permission across updates.",
+                        "ko": "업데이트한 뒤에도 macOS가 터미널의 로컬 네트워크 권한을 유지해요."
+                    }
+                },
+                {
+                    "id": "radar",
+                    "title": {
+                        "en": "Radar",
+                        "ko": "레이더"
+                    },
+                    "manual": "plugins/radar",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Radar also proposes Gmail reply drafts and GitHub comments, and Start runs a proposed agent run; only your own press acts.",
+                        "ko": "레이더가 Gmail 답장 초안과 GitHub 코멘트도 제안하고, 시작을 누르면 제안된 에이전트 실행이 시작돼요. 내가 직접 누른 것만 실행돼요."
+                    }
+                },
+                {
+                    "id": "appearance",
+                    "title": {
+                        "en": "Appearance",
+                        "ko": "화면 스타일"
+                    },
+                    "manual": "guides/appearance",
+                    "kind": "changed",
+                    "text": {
+                        "en": "After Get started, AIDE asks what you want it for and keeps those sections in the sidebar; Sidebar order has a Show switch for each.",
+                        "ko": "시작하기를 마치면 AIDE를 어디에 쓸지 묻고 그 섹션만 사이드바에 남겨요. 사이드바 순서에서 섹션마다 표시를 켜고 꺼요."
+                    }
+                }
+            ]
+        },
+        {
+            "version": "1.0.31",
+            "items": [
+                {
+                    "id": "ai",
+                    "title": {
+                        "en": "AI",
+                        "ko": "AI"
+                    },
+                    "manual": "guides/ai",
+                    "kind": "changed",
+                    "text": {
+                        "en": "The haiku model is Claude Haiku 5.5.",
+                        "ko": "haiku 모델이 Claude Haiku 5.5예요."
+                    }
+                },
+                {
+                    "id": "terminal",
+                    "title": {
+                        "en": "Terminal",
+                        "ko": "터미널"
+                    },
+                    "manual": "guides/terminal",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Codex started from npm shows its mark and in Agents at once.",
+                        "ko": "npm으로 실행한 Codex도 바로 마크와 함께 에이전트 목록에 나와요."
                     }
                 }
             ]
@@ -114,6 +384,32 @@
                     }
                 },
                 {
+                    "id": "features-hub",
+                    "title": {
+                        "en": "Features",
+                        "ko": "기능"
+                    },
+                    "manual": "getting-started/install",
+                    "kind": "new",
+                    "text": {
+                        "en": "Every feature by what it's for: whether it's on, how to start it, and what's new since your last update.",
+                        "ko": "모든 기능을 쓰임새별로 모아, 켜져 있는지, 어떻게 시작하는지, 지난 업데이트 뒤로 무엇이 새로운지 보여 줘요."
+                    }
+                },
+                {
+                    "id": "settings-search",
+                    "title": {
+                        "en": "Search settings",
+                        "ko": "설정 검색"
+                    },
+                    "manual": "getting-started/install",
+                    "kind": "new",
+                    "text": {
+                        "en": "Settings sits in nine plainly named groups, and a search finds a setting by any word you'd use for it.",
+                        "ko": "설정이 이름이 쉬운 아홉 묶음으로 나뉘어 있고, 떠오르는 낱말로 검색하면 그 설정을 찾아 줘요."
+                    }
+                },
+                {
                     "id": "periodic-notes",
                     "title": {
                         "en": "Daily notes",
@@ -140,6 +436,19 @@
                     }
                 },
                 {
+                    "id": "briefing",
+                    "title": {
+                        "en": "Morning briefing",
+                        "ko": "아침 브리핑"
+                    },
+                    "manual": "plugins/briefing",
+                    "kind": "changed",
+                    "text": {
+                        "en": "A note named in the briefing's Template setting lays out its sources and the model's answer.",
+                        "ko": "브리핑의 템플릿 설정에 적은 노트대로 소스와 모델의 답을 배치해요."
+                    }
+                },
+                {
                     "id": "character",
                     "title": {
                         "en": "Character on the desktop",
@@ -150,6 +459,58 @@
                     "text": {
                         "en": "Rest the pointer on the character and it moves to the other side of the screen; its bubble opens where there's room.",
                         "ko": "캐릭터 위에 포인터를 잠시 두면 화면 반대편으로 비켜 가고, 말풍선은 자리가 있는 쪽에 열려요."
+                    }
+                },
+                {
+                    "id": "character",
+                    "title": {
+                        "en": "Character on the desktop",
+                        "ko": "데스크톱 캐릭터"
+                    },
+                    "manual": "guides/assistant",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Settings › Assistant › Where puts the character at the top centre, around a Mac's notch.",
+                        "ko": "설정 › 어시스턴트 › 위치에서 캐릭터를 위쪽 가운데, Mac의 노치 둘레에 둘 수 있어요."
+                    }
+                },
+                {
+                    "id": "character",
+                    "title": {
+                        "en": "Character on the desktop",
+                        "ko": "데스크톱 캐릭터"
+                    },
+                    "manual": "guides/assistant",
+                    "kind": "changed",
+                    "text": {
+                        "en": "The Mac menu bar icon shows what the assistant is doing, and Only in the bar keeps it there.",
+                        "ko": "Mac 메뉴 막대 아이콘이 어시스턴트가 하는 일을 보여 주고, 바에만 표시를 켜면 거기에만 있어요."
+                    }
+                },
+                {
+                    "id": "character",
+                    "title": {
+                        "en": "Character on the desktop",
+                        "ko": "데스크톱 캐릭터"
+                    },
+                    "manual": "guides/assistant",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Waybar and other bars show the assistant through aidectl assistant.",
+                        "ko": "Waybar 같은 바도 aidectl assistant로 어시스턴트를 보여 줘요."
+                    }
+                },
+                {
+                    "id": "todos",
+                    "title": {
+                        "en": "Todos",
+                        "ko": "할 일"
+                    },
+                    "manual": "guides/todos",
+                    "kind": "changed",
+                    "text": {
+                        "en": "An empty Todos, Wiki, Feed or Terminal says what it's for and offers the first thing to do.",
+                        "ko": "비어 있는 할 일, 위키, 피드, 터미널이 무엇을 하는 곳인지 알려 주고 처음 할 일을 권해요."
                     }
                 },
                 {
@@ -192,6 +553,58 @@
                     }
                 },
                 {
+                    "id": "meetings",
+                    "title": {
+                        "en": "Meetings",
+                        "ko": "회의"
+                    },
+                    "manual": "guides/meetings",
+                    "kind": "changed",
+                    "text": {
+                        "en": "On a Mac or Linux, transcript lines say Me or Them, and Them can take an attendee's name.",
+                        "ko": "Mac과 Linux에서는 녹취록 줄에 나와 상대가 표시되고, 상대에 참석자 이름을 붙일 수 있어요."
+                    }
+                },
+                {
+                    "id": "meetings",
+                    "title": {
+                        "en": "Meetings",
+                        "ko": "회의"
+                    },
+                    "manual": "guides/meetings",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Summaries spend fewer tokens and say how many they took.",
+                        "ko": "요약에 드는 토큰이 줄었고, 몇 토큰을 썼는지 알려 줘요."
+                    }
+                },
+                {
+                    "id": "meetings",
+                    "title": {
+                        "en": "Meetings",
+                        "ko": "회의"
+                    },
+                    "manual": "guides/meetings",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Record in the header records the meeting under way or about to start, and the Mac and Linux offer it as one begins.",
+                        "ko": "헤더의 녹음이 지금 하거나 곧 시작할 회의를 녹음하고, Mac과 Linux는 회의가 시작될 때 녹음을 권해요."
+                    }
+                },
+                {
+                    "id": "meetings",
+                    "title": {
+                        "en": "Meetings",
+                        "ko": "회의"
+                    },
+                    "manual": "guides/meetings",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Record from Control Center, the Lock Screen and Shortcuts on an iPhone or iPad, or from the Mac menu bar.",
+                        "ko": "iPhone과 iPad에서는 제어 센터, 잠금 화면, 단축어로, Mac에서는 메뉴 막대에서 녹음해요."
+                    }
+                },
+                {
                     "id": "terminal",
                     "title": {
                         "en": "Terminal",
@@ -202,6 +615,58 @@
                     "text": {
                         "en": "An iPad with a keyboard runs the terminal prefix on the paired computer's pane.",
                         "ko": "키보드를 연결한 iPad에서 터미널 프리픽스로 페어링한 컴퓨터의 패널을 다뤄요."
+                    }
+                },
+                {
+                    "id": "terminal",
+                    "title": {
+                        "en": "Terminal",
+                        "ko": "터미널"
+                    },
+                    "manual": "guides/terminal",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Agents show their own mark, such as Claude's or Codex's, in tabs, lists and Board cards.",
+                        "ko": "탭, 목록, 보드 카드에 Claude, Codex처럼 에이전트마다 고유한 마크가 보여요."
+                    }
+                },
+                {
+                    "id": "terminal",
+                    "title": {
+                        "en": "Terminal",
+                        "ko": "터미널"
+                    },
+                    "manual": "guides/terminal",
+                    "kind": "changed",
+                    "text": {
+                        "en": "An iPad's menu bar has the Mac's Terminal menu for the paired computer.",
+                        "ko": "iPad 메뉴 막대에 페어링한 컴퓨터를 다루는 Mac의 터미널 메뉴가 있어요."
+                    }
+                },
+                {
+                    "id": "calendar",
+                    "title": {
+                        "en": "Calendar",
+                        "ko": "캘린더"
+                    },
+                    "manual": "guides/calendar",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Every device shows its own calendars beside the server's; on Apple, Settings › Calendars adds a web calendar or an .ics.",
+                        "ko": "모든 기기가 자기 캘린더를 서버의 캘린더와 함께 보여 줘요. Apple 기기에서는 설정 › 캘린더에서 웹 캘린더나 .ics를 추가해요."
+                    }
+                },
+                {
+                    "id": "radar",
+                    "title": {
+                        "en": "Radar",
+                        "ko": "레이더"
+                    },
+                    "manual": "plugins/radar",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Radar proposes Slack replies and agent runs as cards in Attention's Needs you; edit the draft, then Send.",
+                        "ko": "레이더가 Slack 답장과 에이전트 실행을 살펴볼 것의 확인 필요에 카드로 제안해요. 초안을 고친 뒤 보내기를 눌러요."
                     }
                 },
                 {
