@@ -47,6 +47,7 @@ AIDE reads the fields of the Obsidian Tasks plugin (emoji) and of Dataview (`[ke
 | card | — | `[card:: k7f2q]`: an agent card's id, 5 to 12 of `a`–`z` and `0`–`9` |
 | updated | — | `[updated:: 2026-11-10T14:03Z]`: when the card was last written, in UTC to the minute |
 | focus | — | `[focus:: 1]`: its place in [today's Focus](#todays-focus), 1 to 999 |
+| place <Badge text="Next release" /> | `📍home` arriving, `📍-home` leaving | `[place:: home]`: where an iPhone [reminds you](#places), a place's name from **Settings › Todos › Places** |
 
 The editor highlights these fields as you type. Off the line you're editing, a todo's time block is tinted, its estimate shows as a timer chip and `[by:: aide]` as an **AI** chip, so what the assistant added stands out; put the cursor on the line to see them as written. Completing a todo with a recurrence rule creates its next occurrence: see [Recurring todos](#recurring-todos).
 
@@ -423,8 +424,20 @@ An open todo with a time block (`09:00 Standup`, or `09:00 - 10:00 Standup`) sen
 - **Done** checks the todo off and **Tomorrow** moves it to tomorrow, as on the Todos screen, without opening AIDE. On a Mac that hosts its vault with no window open, AIDE opens a window first so the vault can start. A todo you already changed since is left alone. When the change isn't written, for that or any other reason, a notification says so, and clicking it opens Todos.
 - A todo that's done, moved, edited or deleted doesn't ring at its old time on a device once AIDE there has caught up; a device where AIDE stays closed may still ring once.
 - Turn them off, or have them come 5, 10, 15, 30 or 60 minutes early, under **Settings › Todos › Reminders** (**Remind at a todo's time**, **When**). The setting is per device.
-- **iPhone, iPad and Mac:** AIDE schedules the next seven days' reminders (up to 25, soonest first) with the system and keeps them current while it's open, so they arrive with AIDE closed. On the Mac they're kept while a window on that vault is open.
+- **iPhone, iPad and Mac:** AIDE schedules the next seven days' reminders (up to 25, soonest first; <Badge text="Next release" /> 20 on the iPhone and iPad, which keep room for [places](#places)) with the system and keeps them current while it's open, so they arrive with AIDE closed. On the Mac they're kept while a window on that vault is open.
 - **Linux:** AIDE reminds you while it runs. A reminder that came due within the last ten minutes, while AIDE was starting, still arrives once. When Done or Tomorrow isn't written, AIDE opens Todos and says so there instead of sending a notification.
+
+#### Places
+
+<Badge text="Next release" /> A todo can remind you where you are instead of when: `📍home` rings on your iPhone when you arrive home, `📍-home` when you leave.
+
+1. Name your places under **Settings › Todos › Places**: **Add place…**, a name (letters, digits, `_` and `-`, such as `home` or `office`), the coordinates as a map's pin copies them (`37.5665, 126.978`, or **Use current location** on the iPhone) and a radius from 100 to 2000 m (150 by default). A vault keeps up to 20 places, and every device shows the same ones. Tap a place to change it; swipe or right-click it to remove it.
+2. Put the field on a todo, or pick it from the todo's menu: **Place › Arriving at home**, **Leaving home** or **No place**. The menu shows once there's a place. The todo shows a chip with the place's name, or **Leaving home** for one that rings on leaving.
+
+- Only the iPhone rings. The iPad, the Mac and Linux show and set the field, and don't remind.
+- The iPhone watches the nearest 10 places with open todos (one for arriving, one for leaving), all of a place's todos in one notification ("Arriving at home"). A todo scheduled or starting on a later day waits for that day, and a done one stops ringing.
+- It asks to use your location **While Using the App** once, the first time there's a place to watch. AIDE reads where you are only while it's open, to pick the nearest places; iOS watches them with AIDE closed. Without the permission, place reminders don't ring.
+- A place reminder rings once. While the todo stays open, it's watched again the next time you open AIDE or a note changes.
 
 ### The assistant's proposals
 
@@ -529,6 +542,7 @@ Change one of those settings yourself and **Preset** shows **Custom**. A dot bef
 | **Weekly tidy** | **The day before the week starts**, **Off**, or a day of the week | The day before the week starts |
 | **Agent board** | on or off | on |
 | **Reminders** | **Remind at a todo's time** on or off; **When**: **At the start**, **5**, **10**, **15**, **30 min before**, **1 hour before** | on, at the start |
+| **Places** <Badge text="Next release" /> | up to 20 named places, each with its coordinates and a radius of 100 to 2000 m, for [place reminders](#places) | none |
 | **Focus limit** | 0 (**No limit**) to 20: how many picks [today's Focus](#todays-focus) holds before **Today** warns | 5 |
 | **Agent stuck after** | 0 (**Off**), or 5 to 240 minutes: how long a working agent can go without a new step before [Attention](#attention) lists it under **Stuck** | 30 min |
 

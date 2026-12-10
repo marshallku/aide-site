@@ -2,6 +2,24 @@
     "note": "AIDE's feature catalogue, as scripts/sync-from-aide.mjs last read it.",
     "releases": [
         {
+            "version": "next",
+            "items": [
+                {
+                    "id": "todo-reminders",
+                    "title": {
+                        "en": "Todo reminders",
+                        "ko": "할 일 알림"
+                    },
+                    "manual": "guides/todos",
+                    "kind": "changed",
+                    "text": {
+                        "en": "A todo with 📍 and a place from Settings › Todos › Places rings on an iPhone when you arrive there or leave.",
+                        "ko": "📍와 설정 › 할 일 › 장소의 장소가 붙은 할 일은 그곳에 도착하거나 떠날 때 iPhone에서 울려요."
+                    }
+                }
+            ]
+        },
+        {
             "version": "1.0.29",
             "items": [
                 {
