@@ -134,6 +134,14 @@ three short queries, the way AIDE's search does, and the conversation says **Sea
 note or anything under Never read. It can then read the notes it found without asking, and answer or
 propose from them. Speaking first never searches.
 
+<Badge text="Next release" /> It can also look things up in the fields you log in your daily notes,
+lines like `mood:: good`, `run:: 5 km` or `[weight:: 70]`, and the frontmatter. Ask "when did I last
+run?", "how did I sleep this week?" or "what was my mood this month?" and it looks up to three
+fields over up to 92 days each; the conversation says **Looked in your daily notes for run::, …**. It
+sees each day's value, newest first, and when none matches, the field names those days have, so it
+can try the name you use. Days under Never read are skipped, and while **Share Health with the
+assistant** is off, no Health field (sleep, steps and the rest) is looked up.
+
 **Never read** (**Settings › Assistant**, folders separated by commas, such as `private/, health/`)
 keeps whole folders out: their todos are left out of what the assistant sees, and a note it asks
 for there isn't sent. The setting belongs to each device's assistant. It doesn't limit the
