@@ -1391,13 +1391,15 @@ the Mac, <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>A</kbd> on Linux). The same list is
 **Todos › Board** under **Agents**, on the iPhone too (see [The Board](/docs/guides/todos/#the-board)).
 
 It covers the agents in every space and on every computer the window is connected to, grouped as
-**Needs you**, **Done**, **Stalled**, **Working**, **Waiting**, **Idle** and **Agent left**. Each row
-shows:
+**Needs you**, **Done**, **Stalled**, **Working**, **Waiting** and **Idle**.
+<Badge text="Next release" /> Every agent running in a pane is listed, with a card or without, and
+one you quit leaves the list as soon as its pane is back at the shell, and the tab loses its mark;
+the card it worked on stays on the board. Each row shows:
 
 - the agent, and the [card](/docs/guides/agent-board/) its pane works on with its steps, such as
   **Fix login · 2/5**;
 - what it asks while it needs you, such as **Approve: Bash: make test**, else what it's doing. A card
-  an agent moved to **Waiting** with a question shows that question, even after the agent has quit;
+  an agent moved to **Waiting** with a question shows that question;
 - **No progress for 12m** when an agent has been working for 10 minutes without writing anything to
   its conversation (or, for an agent AIDE reads only from its screen, printing anything): it may be
   stuck, or running something long;
