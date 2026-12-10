@@ -1287,6 +1287,12 @@ it printed, with a small gauge of its context when AIDE knows it.
   the command palette does the same for the agent in the focused pane.
 - Click a row to go to that agent: its tab is selected, its pane gets the keyboard and the window
   comes forward. Looking at it this way turns **Done** into **Waiting**.
+- <Badge text="Next release" /> When an agent stops, a small model reads the end of its turn once and
+  the row says whether it **Looks done**, **Asks you** (a question or a choice for you) or **Stopped
+  early** (an error, a limit, or work it says is left), and the tab shows **✓**, **?** or **…** beside
+  the agent's mark. Hover either for the reason in a few words. It goes away once the agent works
+  again. This needs an Anthropic API key or Claude Code: see
+  **Say when an agent looks done** in [Settings › Terminal › Agents](#settings--terminal--agents).
 - With none, the list says **No agents running**.
 - Click a space's or host's heading to fold it; a folded heading still
   shows how many of its agents need you (▲), are done (✓) and are working (●). Going to a space opens
@@ -1529,6 +1535,7 @@ one reaches the server, and the last change wins. **Desktop notifications** is t
 | **Watch for coding agents** | On | Off, AIDE doesn't look for agents at all: the list stays empty, and there are no marks, status item or notifications (`agents`). |
 | **Keep a work graph** | On | What each agent reads, edits and runs, for the right panel's [Work graph](#work-graph), kept 30 days on the computer the terminal server runs on (`graph`). Off, nothing is read or kept. |
 | **Give agents AIDE's context** | On | Claude Code and Codex started in a pane learn about your board and notes for that session (`agent_context`). See [AIDE's context for agents](#aides-context-for-agents). |
+| **Say when an agent looks done** <Badge text="Next release" /> | On | When an agent's turn ends, a small model reads its last message (or the pane's last 40 lines) and the linked card's title once, and the [Agents list](#the-agents-list) and the tab say whether it looks done, asks you or stopped early (`agent_judge`). That text goes only to Haiku through your own Anthropic API key, else through Claude Code run with its tools off, never to the AIDE server. With neither set up, nothing is sent and nothing new shows. Only the computer running the terminal server asks; an iPad or iPhone shows what it said. |
 | **Desktop notifications** | On | Shows notifications outside AIDE too: agents' (as the switches below choose) and your own from [`aidectl notify`](/docs/developers/aidectl/#notify), from this computer and from computers opened with **Open remote AIDE…**. This one is this app's own, not the server's (Linux: `desktop_notifications` under `[terminal]`). Off, each computer's terminal server still keeps its notifications, and this computer's are in the notification center. |
 | **Notify when an agent finishes** | On | A notification when an agent's turn ends (`notify_done`). Off, it still shows as **Done**. It then chooses only what goes to the desktop and your phone: the notification center keeps it. |
 | **Notify when an agent needs you** | On | A notification when an agent asks you something (`notify_blocked`). Desktop and phone only, as above. |
