@@ -178,6 +178,7 @@ The **Todos** screen shows the number of open todos and switches between **Today
 
 **Today** is the day in order:
 
+- **Brief** <Badge text="Next release" />: what's on now or next, the morning briefing, your sleep and steps, and the Diary when it's due. See [Today's brief](#todays-brief).
 - **Focus**: what you picked to get done today. See [Today's Focus](#todays-focus).
 - **All day**: today's all-day calendar events.
 - **Schedule**: today's timed calendar events (read-only) together with today's time-blocked todos, by start time.
@@ -346,6 +347,23 @@ pomodoro did:
   shortcut.
 
 For a separate timer that logs a daily count, see the [Pomodoro plugin](/docs/plugins/pomodoro/).
+
+### Today's brief
+
+<Badge text="Next release" /> A short card leads **Today**. It shows only what has something to say, and hides when nothing does (or while a filter is on).
+
+- **Now or next**: the calendar event or time-blocked todo on now, such as "Now, until 11:00", or else the next one to start, such as "At 10:00–11:00". All-day events don't count.
+- **Morning briefing**: the first three lines of the briefing the [assistant](/docs/guides/assistant/) wrote into today's daily note.
+- **Sleep, steps and overdue**: last night's sleep and today's steps from the daily note's Health section, and how many todos are overdue, such as "Slept 7h12m · 1,200 steps · 1 overdue".
+- **Diary**: before noon, **Write this morning's note** while today's Diary has no morning note; from the assistant's evening, **Review your day** until you save or skip the day's review. Either opens the Diary page. With the Diary's prompts off in **Settings › Assistant**, neither shows.
+
+The card follows the clock while **Today** is open and reads the daily note again each minute.
+
+#### The Today widget
+
+On the iPhone and iPad, add the **Today** widget to the Home Screen (small or medium) or the Lock Screen. It shows what's on now or next with its time, and how many todos are open and overdue. Tapping it opens **Todos › Today**. A Mac on macOS 14 or later can put the iPhone's widget on its desktop.
+
+The widget shows the day as AIDE last saw it on **Today**, and moves on to the next event or block by itself through the day. On a new day it says **Open AIDE to see today** until you open AIDE.
 
 ### Today's Focus
 
