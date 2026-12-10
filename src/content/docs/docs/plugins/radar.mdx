@@ -52,7 +52,7 @@ Each look, your model can do any of these, or nothing:
 | **Todo**  | A proposal waiting among your todos, which you accept or dismiss. Never added on its own                       | 5 a look         |
 | **Note**  | A line under `## Radar` in a note under **May add to**                                                         | 3 a look         |
 | **Reply** | A reply to a Slack message, proposed in [Attention](/docs/guides/todos/#attention) for you to edit and send. Never sent on its own | 3 a look |
-| **Run**   | A prompt for a coding agent, proposed in Attention for you to edit and copy | 2 a look |
+| **Run**   | A prompt for a coding agent, proposed in Attention for you to edit, then start or copy | 2 a look |
 | **Now**   | A short picture of what's going on, in `radar/now`, which [the assistant](/docs/guides/assistant/) reads       | —                |
 
 Every item must cite the Slack message or session it came from in that look; anything that cites
@@ -73,7 +73,7 @@ or prompt, which you can edit.
 - **Send** posts the reply exactly as you left it, in the message's thread, as you, through the
   [Slack plugin](/docs/plugins/slack/#send-radars-replies). It needs the `chat:write` permission;
   without it, the card says how to add it and offers **Copy** instead.
-- **Copy** puts the text on the clipboard. A run is only ever copied.
+- **Copy** puts the text on the clipboard.
 - **Dismiss** sets it aside. It also takes back a reply you sent that the Slack plugin hasn't picked
   up yet (its computer is asleep, say); one that waits over an hour isn't sent, and the row says so.
 
@@ -89,6 +89,18 @@ plugin](/docs/plugins/github/#replies-to-mentions) to comments that mention you.
 cards, with the button saying what happens: **Save draft** puts the reply in your Gmail drafts (you
 send it from Gmail), **Comment** posts it on the issue or pull request as you. When the plugin isn't
 allowed to, the card says how to allow it and offers **Copy**.
+
+<Badge text="Next release" /> **Start** starts a run: the prompt, as you left it, goes to a coding
+agent in a new terminal space in the run's folder, on a new card in **Doing** on your
+[board](/docs/guides/agent-board/), titled by the prompt's first line. The agent is the one of the
+session the run came from, else Radar's **Agent** when it's Claude Code or Codex, else Claude Code.
+Radar starts it on the computer it runs on, where AIDE's terminal is running, and only a run it
+proposed there, in that folder. When it can't (AIDE isn't open on that computer, or the terminal
+is too old), the card offers **Copy** instead. On the iPhone and iPad, Start goes to the computer
+that hosts your vault. If the terminal refuses, the row says why, the space closes, the card is
+cancelled, and you can start it again; if it doesn't answer, the row says **Maybe started: check the
+terminal** and it isn't started again by itself. Once started, the row moves to **Done today** and
+opens the card.
 
 The proposals are kept in the note `radar/proposals`.
 
