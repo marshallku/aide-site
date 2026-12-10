@@ -96,6 +96,19 @@
                     }
                 },
                 {
+                    "id": "terminal",
+                    "title": {
+                        "en": "Terminal",
+                        "ko": "터미널"
+                    },
+                    "manual": "guides/terminal",
+                    "kind": "changed",
+                    "text": {
+                        "en": "The terminal switcher grows with the window: more rows and a larger preview on a big screen.",
+                        "ko": "터미널 스위처가 창 크기에 맞춰 커져요. 큰 화면에서는 행이 더 많이 보이고 미리 보기도 넓어져요."
+                    }
+                },
+                {
                     "id": "radar",
                     "title": {
                         "en": "Radar",
