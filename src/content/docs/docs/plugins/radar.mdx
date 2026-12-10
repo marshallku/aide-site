@@ -227,5 +227,9 @@ doesn't match what Radar expects is ignored whole, and Radar looks again next ti
   notes, the day's lines with their links, `radar/now`, todo proposals, lines added to notes, and `radar/proposals`, with
   the messages it proposes replies to, quoted.
 - A reply goes to Slack only when you choose **Send**.
+- <Badge text="Next release" /> Only you approve: **Send**, **Save draft**, **Comment** and **Start** count
+  only when you tap them in an AIDE app (or use `aidectl` with your own sign-in). A plugin or an agent
+  with a plugin token can write `radar/proposals`, but the server refuses its write if it approves a
+  proposal or changes one you approved, so it can't send a reply or start a run.
 - What it tells you goes out as push notifications.
 - **Never read** folders are neither read nor written.
