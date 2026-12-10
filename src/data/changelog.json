@@ -122,6 +122,19 @@
                     }
                 },
                 {
+                    "id": "terminal",
+                    "title": {
+                        "en": "Terminal",
+                        "ko": "터미널"
+                    },
+                    "manual": "guides/terminal",
+                    "kind": "changed",
+                    "text": {
+                        "en": "An iPad opens several AIDE windows, each with its own terminal: File › New Window (⇧⌘N) or New Terminal Window (⌥⇧⌘N).",
+                        "ko": "iPad에서 AIDE 창을 여러 개 열고 창마다 터미널을 따로 쓸 수 있어요: 파일 › 새 창(⇧⌘N) 또는 새 터미널 창(⌥⇧⌘N)."
+                    }
+                },
+                {
                     "id": "radar",
                     "title": {
                         "en": "Radar",
