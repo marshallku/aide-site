@@ -104,6 +104,27 @@ opens the card.
 
 The proposals are kept in the note `radar/proposals`.
 
+### What it learns
+
+<Badge text="Next release" /> Radar learns from what you take and drop. For each source (Slack, your
+sessions, Gmail, GitHub) and each kind of thing it offers, it keeps the last 30 days of your
+decisions: a reply or run you sent or started counts as taken, one you dismissed as dropped; a todo
+the assistant added counts as taken, one you dropped or undid as dropped. The last five decide:
+
+- Five dropped in a row turn that kind **Off**: Radar stops offering it.
+- A todo you dropped at least three of those five times is **asked about first**: the assistant asks
+  before adding it, whatever **Todos it finds** is set to, and **Plan my day** doesn't add it on its
+  own.
+- Otherwise it goes back to what it does by default.
+
+To see what it learned and decide yourself, open **Settings › Plan my day and assistant › What Radar does** (on the Mac, Linux,
+iPad and iPhone). Each kind shows what Radar does and how many you took and dropped. Pick **As
+learned** to follow Radar, or **On its own**, **Ask me first** or **Off** to decide; your choice wins.
+A reply or a run is never sent or started on its own: they offer only **Ask me first** and **Off**.
+Gmail replies turned off mean no drafts (Radar suggests a "Reply to…" todo instead); GitHub replies
+turned off mean nothing is offered for mentions. What Radar learned is kept in the note
+`radar/learning`, your choices in its frontmatter.
+
 **Where it shows up:**
 
 - On the Mac and Linux, tells and reminders come out in the desktop character's bubble, titled
@@ -206,6 +227,9 @@ the other takes over if the first stops for 15 minutes.
 
 Lower **Tell at most (a day)**, add the noisy channels to Slack's **Never these channels**, or say what
 to ignore in **Your instructions**.
+
+<Badge text="Next release" /> To stop one kind altogether (say, facts from Slack), set it to **Off** in
+**Settings › Plan my day and assistant › What Radar does**.
 
 ### A fact about someone is wrong
 

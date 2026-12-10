@@ -16,6 +16,19 @@
                         "en": "A todo with 📍 and a place from Settings › Todos › Places rings on an iPhone when you arrive there or leave.",
                         "ko": "📍와 설정 › 할 일 › 장소의 장소가 붙은 할 일은 그곳에 도착하거나 떠날 때 iPhone에서 울려요."
                     }
+                },
+                {
+                    "id": "radar",
+                    "title": {
+                        "en": "Radar",
+                        "ko": "레이더"
+                    },
+                    "manual": "plugins/radar",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Radar learns from what you take and drop: a kind you keep dropping is asked about or turned off. See and change it under Settings › What Radar does.",
+                        "ko": "레이더가 받아들이거나 버린 것에서 배워요. 계속 버리는 종류는 먼저 묻거나 꺼요. 설정 › 레이더가 하는 일에서 보고 바꿀 수 있어요."
+                    }
                 }
             ]
         },
