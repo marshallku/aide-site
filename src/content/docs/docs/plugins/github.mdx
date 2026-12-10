@@ -5,7 +5,7 @@ sidebar:
     order: 22
 ---
 
-import { Aside, Badge, Steps } from "@astrojs/starlight/components";
+import { Aside, Steps } from "@astrojs/starlight/components";
 import PluginFacts from "#components/PluginFacts.astro";
 import PluginSettings from "#components/PluginSettings.astro";
 
@@ -53,7 +53,7 @@ nothing: the work that's already open is only listed in `work/now`.
 
 ### Replies to mentions
 
-<Badge text="Next release" /> When someone mentions you in a comment on an issue or pull request, the
+When someone mentions you in a comment on an issue or pull request, the
 plugin asks your AI for a short reply and proposes it as a card in [Attention › Needs
 you](/docs/guides/todos/#attention), quoting the comment (the same cards as [Radar's
 replies](/docs/plugins/radar/#replies-and-runs)). Your own comments and ones over two days old get
@@ -171,7 +171,7 @@ reads, apart from posting the replies you approve. It keeps each open item's rep
 last update, never issue bodies or comments. The token is stored sealed on your host or server, and
 only this plugin can read it. The `work/now` note, and the Feed items, sync to your devices like any
 note; the [assistant](/docs/guides/assistant/) and the [morning briefing](/docs/plugins/briefing/)
-read `work/now` as data from your tools, never as instructions. <Badge text="Next release" /> For a
+read `work/now` as data from your tools, never as instructions. For a
 reply, the comment that mentions you (at most 4,000 characters), the issue's title and the
 repository go to your AI as data, and the proposal, with the comment quoted, is kept in the
 `radar/proposals` note.

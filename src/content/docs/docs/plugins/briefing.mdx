@@ -5,7 +5,7 @@ sidebar:
     order: 13
 ---
 
-import { Aside, Badge, Steps } from "@astrojs/starlight/components";
+import { Aside, Steps } from "@astrojs/starlight/components";
 import PluginFacts from "#components/PluginFacts.astro";
 import PluginSettings from "#components/PluginSettings.astro";
 
@@ -62,7 +62,7 @@ Material that can't be read is skipped: without a weather location there's no we
 
 **Work items** (on by default) adds the GitHub, Linear and Jira sections of the `work/now` note to the material, cut to 6 KiB. What you wrote in the note around them isn't included. The briefing runs on the server, so a device's **Never read** setting in **Settings › Assistant** doesn't apply to it: turn **Work items** off to keep `work/now` out of the briefing.
 
-<Badge text="Next release" /> **Jira work**, **GitHub work**, **Linear work**, **Slack mentions**, **Mail needing a reply** and **Radar now** (all off by default) each add what another plugin already keeps. The briefing reads it from AIDE and never asks the service itself:
+**Jira work**, **GitHub work**, **Linear work**, **Slack mentions**, **Mail needing a reply** and **Radar now** (all off by default) each add what another plugin already keeps. The briefing reads it from AIDE and never asks the service itself:
 
 - **Jira work**, **GitHub work** and **Linear work**: that tool's section of `work/now`, as `{{source jira}}`, `{{source github}}` or `{{source linear}}`. **Work items** then leaves that tool out, so your AI reads it once.
 - **Slack mentions**: mentions and DMs from the last two days you haven't answered in the same thread (or, outside a thread, the same DM), newest first, at most 20. They come from [Slack](/docs/plugins/slack/)'s **Follow my channels** on the computer the plugins run on; without it there are none.
@@ -80,7 +80,7 @@ The field comes filled in with the built-in prompt, in the language plugins writ
 **Template.** A note that shapes the briefing, for example `templates/briefing`. Its text is written as it is, with these replaced:
 
 - `{{ai}}`: the briefing your AI writes from all the material. Without it, the AI isn't asked at all.
-- `{{source <name>}}`: one piece of material as it is, without the AI: `work`, `weather`, `calendar` (each of the three days under its date), `todos`, `yesterday` or `health`. <Badge text="Next release" /> Also `jira`, `github`, `linear`, `slack`, `gmail` and `radar` when turned on above.
+- `{{source <name>}}`: one piece of material as it is, without the AI: `work`, `weather`, `calendar` (each of the three days under its date), `todos`, `yesterday` or `health`. Also `jira`, `github`, `linear`, `slack`, `gmail` and `radar` when turned on above.
 - `{{date}}`: the day, as `2026-10-22`.
 
 ```markdown

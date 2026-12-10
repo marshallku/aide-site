@@ -5,7 +5,7 @@ sidebar:
     order: 10
 ---
 
-import { Aside, Badge } from "@astrojs/starlight/components";
+import { Aside } from "@astrojs/starlight/components";
 
 A meeting in AIDE is a note. You make it from a calendar event or on the spot, record the meeting
 into it, and AIDE writes down what was said on your device, sums it up with your assistant's model,
@@ -93,12 +93,12 @@ goes to the assistant's first ready one. It comes first wherever you start: a me
 records nothing and makes no note.
 To see it before every recording, turn on **Settings › Meetings › Remind me before every recording**.
 
-<Badge text="Next release" /> The notice spells out where everything goes: the audio stays on this
+The notice spells out where everything goes: the audio stays on this
 device, it's written down on this device (Apple's speech recognition on the Mac, iPhone and iPad,
 whisper.cpp on Linux), and only the transcript goes to the backend that sums it up.
 **Settings › Meetings** says the same.
 
-<Badge text="Next release" /> To tell the people in the meeting, choose **Copy notice** in the
+To tell the people in the meeting, choose **Copy notice** in the
 recording bar and paste it into the meeting's chat. It reads: "I'm recording this meeting for my
 notes. The audio stays on my device; its transcript goes to Claude Code to be summed up." (with
 your backend's name, or "an AI model" on **Automatic**). AIDE doesn't remind you again while it

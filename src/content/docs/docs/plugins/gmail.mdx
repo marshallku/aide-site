@@ -5,7 +5,7 @@ sidebar:
     order: 18
 ---
 
-import { Aside, Badge, Steps, Tabs, TabItem } from "@astrojs/starlight/components";
+import { Aside, Steps, Tabs, TabItem } from "@astrojs/starlight/components";
 import PluginFacts from "#components/PluginFacts.astro";
 import PluginSettings from "#components/PluginSettings.astro";
 
@@ -36,7 +36,7 @@ Each mail your AI found asks for a reply is also proposed as a todo, "Reply to *
 
 ### Reply drafts
 
-<Badge text="Next release" /> When the AI can draft the reply, the plugin proposes the draft instead
+When the AI can draft the reply, the plugin proposes the draft instead
 of the todo: a card in [Attention › Needs you](/docs/guides/todos/#attention), quoting the mail, with
 the reply to edit (the same cards as [Radar's replies](/docs/plugins/radar/#replies-and-runs)).
 **Save draft** saves it in your Gmail drafts, in the mail's thread, as an answer to it. It is never
@@ -169,7 +169,7 @@ under `"gmail"`:
   the daily note.
 - **Waiting for an answer after (days)**: a thread you wrote last is listed once it has waited this
   long, until it is 30 days old.
-- **Save reply drafts** <Badge text="Next release" /> lets the replies you approve be saved as Gmail
+- **Save reply drafts** lets the replies you approve be saved as Gmail
   drafts ([Reply drafts](#reply-drafts)). Turning it on asks you to sign in again.
 - **Sign-in link** is only for signing in from a phone or another
   computer (see [Set it up](#set-it-up)).
@@ -227,7 +227,7 @@ The AI wasn't available or its answer couldn't be used, so the plugin listed eve
 - It stores thread ids, not mail. The mail itself is read from Gmail each time.
 - For sorting, up to 30 messages a day (sender, subject and at most 2 KB of text each) go to the AI you
   set up. The mail is given to it as data, not as instructions.
-- <Badge text="Next release" /> A reply draft, with the mail it answers quoted (at most 300
+- A reply draft, with the mail it answers quoted (at most 300
   characters), is kept in the `radar/proposals` note until it's decided.
 - The **📬 Mail** section (subjects, senders, why each needs a reply) is a note, synced to your
   devices. Urgent mail's subject and reason go out as a push notification.

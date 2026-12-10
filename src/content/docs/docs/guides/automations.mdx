@@ -5,8 +5,6 @@ sidebar:
     order: 18
 ---
 
-import { Badge } from "@astrojs/starlight/components";
-
 **Automations** lists everything AIDE runs by itself on a schedule
 or when something happens: the server's plugins, the plugins on this device, your
 [triggers](/docs/guides/triggers/) and the [assistant's](/docs/guides/assistant/) morning and
@@ -73,7 +71,7 @@ A server job you start this way runs on the server, the same as
 `aidectl automations run <plugin>/<job>` (see [aidectl](/docs/developers/aidectl/#automations)).
 A plugin schedule or trigger runs on this device.
 
-## What other plugins already know <Badge text="Next release" />
+## What other plugins already know
 
 A job that writes from sources, such as the morning [briefing](/docs/plugins/briefing/#settings),
 can also read what your other plugins already keep: your open work in Jira, GitHub and Linear, the

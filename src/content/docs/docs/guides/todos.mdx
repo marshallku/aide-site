@@ -179,7 +179,7 @@ The **Todos** screen shows the number of open todos and switches between **Today
 
 **Today** is the day in order:
 
-- **Brief** <Badge text="Next release" />: what's on now or next, the morning briefing, your sleep and steps, and the Diary when it's due. See [Today's brief](#todays-brief).
+- **Brief**: what's on now or next, the morning briefing, your sleep and steps, and the Diary when it's due. See [Today's brief](#todays-brief).
 - **Focus**: what you picked to get done today. See [Today's Focus](#todays-focus).
 - **All day**: today's all-day calendar events.
 - **Schedule**: today's timed calendar events (read-only) together with today's time-blocked todos, by start time.
@@ -351,7 +351,7 @@ For a separate timer that logs a daily count, see the [Pomodoro plugin](/docs/pl
 
 ### Today's brief
 
-<Badge text="Next release" /> A short card leads **Today**. It shows only what has something to say, and hides when nothing does (or while a filter is on).
+A short card leads **Today**. It shows only what has something to say, and hides when nothing does (or while a filter is on).
 
 - **Now or next**: the calendar event or time-blocked todo on now, such as "Now, until 11:00", or else the next one to start, such as "At 10:00–11:00". All-day events don't count.
 - **Morning briefing**: the first three lines of the briefing the [assistant](/docs/guides/assistant/) wrote into today's daily note.
@@ -391,7 +391,7 @@ Your Focus is the short list of todos you pick to get done today, in your order.
 
 - **Needs you**: agents waiting for you (longest waiting first, with what they ask, such as "Allow Bash: cargo test?"), [agent cards](#agent-cards) closed with steps still open, agents that finished while you weren't looking, and unread notices. <Badge text="Next release" /> A finished agent that a small model says [asks you something](/docs/guides/terminal/#the-agents-list) comes right after the agents waiting for you, reading **Asks you** and why. An agent's notices sit on its own row, so each thing to decide shows once.
 - **Proposals** from [Radar](/docs/plugins/radar/#replies-and-runs) also wait in **Needs you**: a reply to a Slack message or a prompt for a coding agent, with the message quoted. Edit the text, then **Send** (a reply), **Copy** or **Dismiss**. A reply sent today moves to **Done today**; one the Slack plugin hasn't picked up within 5 minutes moves to **Stuck**. Open shows the message in Slack. Snooze and Done don't apply to them.
-- **To review** <Badge text="Next release" />: [agent cards](#agent-cards) an agent closed with a ref, such as a pull request or a commit, while the board's **Done** column still keeps them (the oldest first, such as "Done by Claude · owner/repo#7"). The refs are links. **Accept** marks the card reviewed on this device; accepted today, it moves to **Done today**. To ask for changes, type them under "What should Claude change?" and press **Send back**: the words go to the agent in the card's pane, and the card moves back to **Doing**. That works while the agent still runs in the card's pane: on the Mac and Linux in this window's terminal, in a tab or <Badge text="Next release" /> in a space the window isn't showing; on the iPhone and iPad on the host they're attached to. Only when the agent is gone, its pane closed or the agent quit, does the row say the agent has left its pane, and you open the card to follow up. A new ref on the card brings it back, and Snooze hides it for a day.
+- **To review**: [agent cards](#agent-cards) an agent closed with a ref, such as a pull request or a commit, while the board's **Done** column still keeps them (the oldest first, such as "Done by Claude · owner/repo#7"). The refs are links. **Accept** marks the card reviewed on this device; accepted today, it moves to **Done today**. To ask for changes, type them under "What should Claude change?" and press **Send back**: the words go to the agent in the card's pane, and the card moves back to **Doing**. That works while the agent still runs in the card's pane: on the Mac and Linux in this window's terminal, in a tab or <Badge text="Next release" /> in a space the window isn't showing; on the iPhone and iPad on the host they're attached to. Only when the agent is gone, its pane closed or the agent quit, does the row say the agent has left its pane, and you open the card to follow up. A new ref on the card brings it back, and Snooze hides it for a day.
 - **Stuck**: agents still working but with no new step for 30 minutes (the quietest first, with how long and what they were last doing, such as "No new step for 45m · Running cargo test"; change the time with **Agent stuck after** in [Settings › Todos](#settings--todos)), `#waiting` todos waiting 7 days or more (the oldest first), and [old todos](#how-old-a-todo-is).
 - **Urgent**: overdue todos, then those due today.
 - **Done today**: what was checked off today.
@@ -406,7 +406,7 @@ Hidden rows are counted under the list ("2 hidden"). Snoozes are kept on this de
 
 ### Wrap up the day
 
-<Badge text="Next release" /> **Wrap up the day** closes the day in one short pass, with no model. Open it from **Today**'s header (on the iPhone, from the **More** menu in **Todos**' bar). It reads [Attention](#attention) again and walks two lists:
+**Wrap up the day** closes the day in one short pass, with no model. Open it from **Today**'s header (on the iPhone, from the **More** menu in **Todos**' bar). It reads [Attention](#attention) again and walks two lists:
 
 - **Focus**: the picks of [today's Focus](#todays-focus) you haven't finished, in their order. For each choose **Done** (checks it off), **Tomorrow** (moves it to tomorrow, as in Plan today) or **Someday**.
 - **Needs you**: what still waits for you in Attention, apart from Radar's proposals, which keep waiting there. For each choose **Open**, **Snooze** or **Done**, as in Attention. **Open** leaves the pass for the pane, card or note.
@@ -515,7 +515,7 @@ The same menu also has **Group by** and **Order by** (on Linux, the **Group and 
 
 ## Settings › Todos
 
-### Presets <Badge text="Next release" />
+### Presets
 
 **Preset**, at the top, sets several of the settings below at once, on the Mac, Linux, iPad and iPhone:
 

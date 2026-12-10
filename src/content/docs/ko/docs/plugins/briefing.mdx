@@ -5,7 +5,7 @@ sidebar:
     order: 13
 ---
 
-import { Aside, Badge, Steps } from "@astrojs/starlight/components";
+import { Aside, Steps } from "@astrojs/starlight/components";
 import PluginFacts from "#components/PluginFacts.astro";
 import PluginSettings from "#components/PluginSettings.astro";
 
@@ -62,7 +62,7 @@ import PluginSettings from "#components/PluginSettings.astro";
 
 **업무 항목**(기본값 켬)은 `work/now` 노트의 GitHub, Linear, Jira 섹션을 6 KiB로 잘라 자료에 넣어요. 그 주변에 직접 쓴 내용은 넣지 않아요. 브리핑은 서버에서 돌아가서 기기의 **설정 › 어시스턴트 › 읽지 않을 폴더**가 적용되지 않아요. `work/now`를 브리핑에서 빼려면 **업무 항목**을 끄세요.
 
-<Badge text="다음 릴리스" /> **Jira 업무**, **GitHub 업무**, **Linear 업무**, **Slack 멘션**, **답장할 메일**, **지금의 레이더**(모두 기본값 끔)는 다른 플러그인이 이미 갖고 있는 것을 하나씩 더해요. 브리핑은 AIDE에서 읽고, 서비스에 직접 묻지 않아요.
+**Jira 업무**, **GitHub 업무**, **Linear 업무**, **Slack 멘션**, **답장할 메일**, **지금의 레이더**(모두 기본값 끔)는 다른 플러그인이 이미 갖고 있는 것을 하나씩 더해요. 브리핑은 AIDE에서 읽고, 서비스에 직접 묻지 않아요.
 
 - **Jira 업무**, **GitHub 업무**, **Linear 업무**: `work/now`에서 그 도구의 섹션이에요. `{{source jira}}`, `{{source github}}`, `{{source linear}}`로 써요. 이때 **업무 항목**에서는 그 도구가 빠져서 AI가 한 번만 읽어요.
 - **Slack 멘션**: 최근 이틀 동안 같은 스레드에서(스레드 밖이면 같은 DM에서) 답하지 않은 멘션과 DM이에요. 최신순으로 최대 20개예요. 플러그인이 도는 컴퓨터에서 [Slack](/ko/docs/plugins/slack/)의 **내 채널 팔로우**가 모은 것이라, 그게 꺼져 있으면 없어요.
@@ -80,7 +80,7 @@ import PluginSettings from "#components/PluginSettings.astro";
 **템플릿.** 브리핑의 모양을 정하는 노트예요. 예: `templates/briefing`. 노트의 글을 그대로 쓰고, 다음은 바꿔 넣어요.
 
 - `{{ai}}`: AI가 모든 자료로 쓴 브리핑. 없으면 AI에게 묻지 않아요.
-- `{{source <이름>}}`: AI 없이 자료 하나를 그대로. `work`, `weather`, `calendar`(사흘 각각 날짜 아래), `todos`, `yesterday`, `health` 중 하나예요. <Badge text="다음 릴리스" /> 위에서 켠 `jira`, `github`, `linear`, `slack`, `gmail`, `radar`도 쓸 수 있어요.
+- `{{source <이름>}}`: AI 없이 자료 하나를 그대로. `work`, `weather`, `calendar`(사흘 각각 날짜 아래), `todos`, `yesterday`, `health` 중 하나예요. 위에서 켠 `jira`, `github`, `linear`, `slack`, `gmail`, `radar`도 쓸 수 있어요.
 - `{{date}}`: 그날 날짜, `2026-10-22` 형식.
 
 ```markdown
