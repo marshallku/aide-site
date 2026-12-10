@@ -33,6 +33,35 @@ matters most to you; each pick shows its number.
 
 It asks once on each device. If you quit AIDE before answering, it asks again at the next start.
 
+## First steps <Badge text="Next release" />
+
+After **Continue**, a **First steps** card sits on the place AIDE opened on (on the iPhone, the
+first tab). It lists up to five things to do for your picks, first pick first:
+
+| Pick | Steps |
+| --- | --- |
+| **Write and remember** | Write a note, Link two notes, Open today's note |
+| **Plan my day** | Open today's note, Add a todo, Connect a calendar |
+| **Todos and board** | Add a todo, Finish a todo, Open today's note |
+| **Meetings** | Connect a calendar, Record a meeting, Write a note |
+| **Terminal and agents** | Run an agent in a terminal pane, Write a note, Add a todo |
+| **Calendar** | Connect a calendar, Open today's note, Add a todo |
+| **Inbox and plugins** | Add a todo, Write a note, Open today's note |
+
+**Show me everything** gives the card Write a note, Add a todo, Finish a todo, Connect a calendar
+and Link two notes. A step this device can't do is left out (an agent runs only on the Mac outside
+the App Store and on Linux).
+
+- Each step ticks itself when it's true in your vault or on this device: a note with text, a link
+  `[[like this]]`, today's note, a task line, a done task, a note with `meeting` in its frontmatter,
+  a calendar AIDE reads, an agent in a terminal pane. Coming back to the place looks again; a tick
+  stays.
+- **Try it** opens the place for a step that isn't done yet.
+- The card goes away once every step is done, or when you choose **Hide**.
+- **Settings › Features › Show first steps** brings it back and goes to that place.
+
+The card is this device's own. If you set AIDE up before this release, Show first steps starts one.
+
 ## Change it later
 
 **Settings › Appearance › Sidebar order** (on the iPhone, **Settings › Tab bar**) has a switch on
