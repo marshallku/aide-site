@@ -1358,13 +1358,16 @@ Linux) goes to the field while the keyboard is in the list; in a pane it still f
 filter is per window and isn't kept when you close it. With nothing left, the list says **No
 matches**.
 
+<Badge text="Next release" /> The list's titles are in the full text colour and its quieter parts (what an agent is doing, the gauge, a stale row) in the secondary one, never faded further. While the window lets the desktop or a wallpaper show through, the list keeps a near-opaque backing of the window's colour, so its text still reads against any desktop or image, in light and dark.
+
 The other settings there (on Linux, the keys under `[terminal.layout]`):
 
 | Setting | Default | What it does |
 |---|---|---|
 | **Fold quiet spaces** (`fold_quiet`) | On | Off lists the quiet spaces like the others. |
+| <Badge text="Next release" /> **Row shows** (`row_metric`) | Context | What each row shows on its right: **Context**, the agent's context gauge; **Todo progress**, its card's steps done, as a small bar and `2/5` (the steps in words on hover; nothing for a card without steps); **Nothing**, neither. On the iPhone, **Settings › Terminal** has this one setting, for the AIDE sessions drawer. |
 | **Rows** (`row_lines`, `auto_lines`) | Auto | **Auto** draws a row on up to three lines (its title, what it's doing, its card), and on one line while the list is longer than the panel; the selected tab's row and an agent waiting for your answer keep theirs. **One line**, **Two lines** or **Three lines** draw a row on at most that many lines, however long the list. A one-line row shows the context gauge whenever its context is known. A `row_lines` set in `config.toml` from before stays a fixed count. |
-| **Row format** (`row_format`) | the title | A template for a row's title over `glyph`, `title`, `action`, `card`, `context` and `space`, written as the status bar's **Tab format** is. One that doesn't read shows its line and column under the field and is kept as you wrote it, while the list uses the title. |
+| **Row format** (`row_format`) | the title | A template for a row's title over `glyph`, `title`, `action`, `card`, `context`, `todos` (<Badge text="Next release" />) and `space`, written as the status bar's **Tab format** is. One that doesn't read shows its line and column under the field and is kept as you wrote it, while the list uses the title. |
 
 On Linux, a setting you put back to its default in Settings is taken out of `config.toml`, so a later
 version's default reaches it; a value you write into the file yourself stays until you change it.
