@@ -5,7 +5,7 @@ sidebar:
     order: 14
 ---
 
-import { Aside } from "@astrojs/starlight/components";
+import { Aside, Badge } from "@astrojs/starlight/components";
 
 On the Mac and Linux, AIDE has a terminal of its own, so you can keep a shell next to your notes. On
 the iPhone, which has no local shell, the SSH section opens terminals to your servers instead.
@@ -258,7 +258,8 @@ Wherever a row names an agent (the tabs list, this view, the agent
 overview, agents by project, the switcher, and **AIDE sessions** on the iPhone and iPad), it shows
 that agent's own mark in the quiet text colour: Claude, Codex, Gemini, Antigravity, Grok, Cursor,
 Copilot, opencode or Qwen, and a robot for any other. Hover it on the Mac and Linux to see the
-agent's name.
+agent's name. <Badge text="Next release" /> pi, Amp, goose, Kiro, Kimi, Cline, Kilo and Qoder have their
+own marks too.
 
 - Its name and state, what it asks or is doing, and how full its context is, such as
   **Context 62%** (in the warning colour from 80%).
@@ -1228,6 +1229,12 @@ aren't looking at it. You can also say a prompt to it: see [Voice prompts](/docs
 
 AIDE recognises the program in front in a pane by its name: Claude Code (`claude`), Codex (`codex`),
 and `agy`, `grok`, `aider`, `cursor`, `gemini`, `opencode`, `droid`, `copilot`, `qwen` and `crush`.
+
+<Badge text="Next release" /> It also knows pi (`pi`), Amp (`amp`), goose (`goose`), Kiro CLI
+(`kiro-cli`), Kimi Code (`kimi`), Cline (`cline`), Auggie (`auggie`), Kilo (`kilo`), Qoder
+(`qodercli`), Continue (`cn`) and Letta Code (`letta`), and Cursor's agent by `cursor-agent`. An agent
+installed with npm, pnpm, Bun or Python is recognised too: Gemini, Qwen, Copilot and the others that
+run on Node are found by the command you started them with, not as `node`.
 Claude Code's state comes from the session file it keeps; every other agent's is read from what's on
 its screen. For Claude Code and Codex, AIDE also reads their own logs for the step they're on (the
 command they run, the file they edit) and how full their context is. Nothing is sent anywhere to do

@@ -5,7 +5,7 @@ sidebar:
     order: 14
 ---
 
-import { Aside } from "@astrojs/starlight/components";
+import { Aside, Badge } from "@astrojs/starlight/components";
 
 Mac과 Linux의 AIDE에는 자체 터미널이 있어서, 노트 옆에 셸을 띄워 둘 수 있어요. 로컬 셸이 없는 iPhone에서는
 대신 SSH 섹션에서 서버로 터미널을 열어요.
@@ -241,7 +241,8 @@ Mac과 Linux의 AIDE에는 자체 터미널이 있어서, 노트 옆에 셸을 �
 에이전트가 나오는 행(탭 목록, 이 보기, 에이전트 개요, 프로젝트별 에이전트, 전환기,
 iPhone과 iPad의 **AIDE 세션**)에는 그 에이전트의 로고가 차분한 글자색으로 보여요. Claude, Codex, Gemini,
 Antigravity, Grok, Cursor, Copilot, opencode, Qwen이고, 그 밖의 에이전트는 로봇 모양이에요. Mac과 Linux에서는
-로고에 포인터를 올리면 에이전트 이름이 보여요.
+로고에 포인터를 올리면 에이전트 이름이 보여요. <Badge text="다음 릴리스" /> pi, Amp, goose, Kiro, Kimi, Cline,
+Kilo, Qoder도 각자의 로고로 보여요.
 
 - 이름과 상태, 묻는 것이나 하고 있는 일, 그리고 **컨텍스트 62%**처럼 컨텍스트가 얼마나 찼는지 보여 줘요(80%부터
   경고 색).
@@ -1121,7 +1122,12 @@ AIDE는 페인에서 코딩 에이전트가 실행되면 그걸 알아보고, �
 있어요. [음성 프롬프트](/ko/docs/guides/voice-prompts/)를 보세요.
 
 AIDE는 페인 앞에 있는 프로그램을 이름으로 알아봐요. Claude Code(`claude`), Codex(`codex`), 그리고 `agy`, `grok`, `aider`,
-`cursor`, `gemini`, `opencode`, `droid`, `copilot`, `qwen`, `crush`예요. Claude Code의 상태는 Claude Code가 남기는 세션
+`cursor`, `gemini`, `opencode`, `droid`, `copilot`, `qwen`, `crush`예요.
+
+<Badge text="다음 릴리스" /> pi(`pi`), Amp(`amp`), goose(`goose`), Kiro CLI(`kiro-cli`), Kimi Code(`kimi`),
+Cline(`cline`), Auggie(`auggie`), Kilo(`kilo`), Qoder(`qodercli`), Continue(`cn`), Letta Code(`letta`)도
+알아보고, Cursor의 에이전트는 `cursor-agent`로도 알아봐요. npm, pnpm, Bun, Python으로 설치한 에이전트도 알아봐요.
+Gemini, Qwen, Copilot처럼 Node에서 실행되는 에이전트는 `node`가 아니라 실행한 명령어로 알아봐요. Claude Code의 상태는 Claude Code가 남기는 세션
 파일에서, 다른 에이전트의 상태는 화면에 보이는 내용에서 읽어요. Claude Code와 Codex는 각자의 기록에서 지금 하고 있는
 단계(실행하는 명령, 편집하는 파일)와 컨텍스트가 얼마나 찼는지도 읽어요. 이 일로 어디에도 보내는 건 없고, 프로그램을
 실행하지도 않아요.
