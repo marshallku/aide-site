@@ -782,6 +782,9 @@ left it, still running, with its screen and scrollback.
   agent mid-turn or a build, keep running in the same process with the same screen and scrollback:
   their output pauses for a moment, usually well under a second, and nothing restarts. Nothing is
   shown when that works.
+- <Badge text="Next release" /> On the Mac, the updated terminal server runs from inside AIDE, as when AIDE
+  starts it, so permissions you gave it, such as Local Network, stay given: macOS doesn't ask again
+  after each update. The first update to this release may still ask once.
 - If the update doesn't take, the old server keeps running with your shells, and a bar over the tabs
   says **This version's terminal server couldn't take over** with the reason, and that the old
   version keeps running, with **Try again** and a close that puts the bar away until you quit AIDE.
