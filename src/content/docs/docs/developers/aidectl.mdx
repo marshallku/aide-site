@@ -39,7 +39,7 @@ It takes the first of these that names a target:
 Each source names a vault or a server, not both; one that names both stops with a usage error. A server's token comes from `AIDE_TOKEN`, else from `token=` in the config file.
 
 **Inside an AIDE terminal pane**, `aidectl` needs no flag and no token: it uses the notes of the window the pane belongs to, with your rights there. A coding agent in a pane keeps the board of the vault it works in. On a window that shows a server, the app passes the requests on with its own sign-in.
-- In a pane, anything that goes wrong is an error that says what to do; `aidectl` never falls back to the window in front or the config file there. A window that hasn't said where its notes are yet (open before this release) needs to be focused once. A session shown by two copies of the same vault asks for `--vault`.
+- In a pane, anything that goes wrong is an error that says what to do; `aidectl` never falls back to the window in front or the config file there. A window that hasn't said where its notes are yet (open before 1.0.12) needs to be focused once. A session shown by two copies of the same vault asks for `--vault`.
 - Outside a pane, the AIDE window last in front is next, while its app runs.
 - `aidectl where` prints which notes the next command would reach, and why.
 - A pane runs its own AIDE's `aidectl`: after your shell's startup files run, the pane puts that

@@ -153,6 +153,19 @@
                     }
                 },
                 {
+                    "id": "terminal",
+                    "title": {
+                        "en": "Terminal",
+                        "ko": "터미널"
+                    },
+                    "manual": "guides/terminal",
+                    "kind": "changed",
+                    "text": {
+                        "en": "The Agents list is easier to read: titles in the full text colour, quieter parts no fainter than the secondary one, and a nearly solid backing when the desktop or a wallpaper shows through.",
+                        "ko": "에이전트 목록이 더 잘 읽혀요. 제목은 본문 색으로, 덜 중요한 부분도 보조 색보다 흐리지 않게 보이고, 데스크톱이나 배경화면이 비칠 때는 목록 아래에 거의 불투명한 배경이 깔려요."
+                    }
+                },
+                {
                     "id": "radar",
                     "title": {
                         "en": "Radar",
@@ -163,6 +176,19 @@
                     "text": {
                         "en": "Radar learns from what you take and drop: a kind you keep dropping is asked about or turned off. See and change it under Settings › What Radar does.",
                         "ko": "레이더가 받아들이거나 버린 것에서 배워요. 계속 버리는 종류는 먼저 묻거나 꺼요. 설정 › 레이더가 하는 일에서 보고 바꿀 수 있어요."
+                    }
+                },
+                {
+                    "id": "features-hub",
+                    "title": {
+                        "en": "Features",
+                        "ko": "기능"
+                    },
+                    "manual": "getting-started/install",
+                    "kind": "changed",
+                    "text": {
+                        "en": "First-use tips: one card at a time shows something to try where you are, such as /todo on Scratch or [[ on the Wiki, until you choose Got it or use it.",
+                        "ko": "첫 사용 팁: 지금 있는 곳에서 해 볼 만한 것을 카드로 하나씩 보여 줘요. 스크래치의 /todo나 위키의 [[ 같은 것이고, 알겠어요를 누르거나 직접 해 보면 사라져요."
                     }
                 }
             ]
