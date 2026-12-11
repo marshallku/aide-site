@@ -5,7 +5,7 @@ sidebar:
     order: 4
 ---
 
-import { Aside, Badge } from "@astrojs/starlight/components";
+import { Aside } from "@astrojs/starlight/components";
 
 AIDE is built so you own the whole chain: your notes are files on your own computer or server, and AI runs
 on a provider you pick or not at all. This page lists what leaves your devices, to whom, and how to keep
@@ -43,7 +43,7 @@ provider behind it:
 | The assistant's Health line | One line summing up today's and yesterday's sleep, steps, exercise and workouts from the daily notes' [Health](/docs/guides/periodic-notes/#health) blocks, while the vault's **Share Health with the assistant** is on | With each message to the assistant, on any device, and when it speaks first |
 | Meetings | The transcript, the glossary and the notes linked to the meeting | When a recording is summed up |
 | Server plugins | What each plugin gathers: the briefing's calendar and todos, the recap's daily note, Gmail threads that may need a reply, a Slack thread you save, and so on | At the plugin's schedule, or when it reacts |
-| Whether an agent looks done <Badge text="Next release" /> | A coding agent's last message in a terminal pane, else the pane's last 40 lines (at most 3,000 characters), and the title of the card linked to the pane. Only to Haiku through your Anthropic API key or Claude Code, never the server's AI | Once each time an agent's turn ends, while **Settings › Terminal › Say when an agent looks done** is on |
+| Whether an agent looks done | A coding agent's last message in a terminal pane, else the pane's last 40 lines (at most 3,000 characters), and the title of the card linked to the pane. Only to Haiku through your Anthropic API key or Claude Code, never the server's AI | Once each time an agent's turn ends, while **Settings › Terminal › Say when an agent looks done** is on |
 
 Claude Code and Codex, when the assistant uses them, run with no tools in an empty temporary folder: the
 prompt goes in and the reply comes out. They can't read your files on their own.
@@ -59,7 +59,7 @@ prompt goes in and the reply comes out. They can't read your files on their own.
 - **Read approval.** When the assistant wants a note it isn't allowed by default, it asks first: **The
   assistant wants to read: …** with **Allow** and **Deny**.
 - **Leave plugins off.** Every server plugin is off until you turn it on.
-- <Badge text="Next release" /> **Agents' turns.** Turn off **Settings › Terminal › Say when an agent looks
+- **Agents' turns.** Turn off **Settings › Terminal › Say when an agent looks
   done** and no pane text goes to a model.
 
 ## Tokens and pairing

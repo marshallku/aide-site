@@ -5,7 +5,7 @@ sidebar:
     order: 14
 ---
 
-import { Aside, Badge } from "@astrojs/starlight/components";
+import { Aside } from "@astrojs/starlight/components";
 
 On the Mac and Linux, AIDE has a terminal of its own, so you can keep a shell next to your notes. On
 the iPhone, which has no local shell, the SSH section opens terminals to your servers instead.
@@ -652,7 +652,7 @@ Get back to where you just were, to a pane you marked, or to any tab by a few le
   does; <kbd>←</kbd> and <kbd>→</kbd> switch between **Spaces**, **Agents** and **Tabs** (turn on
   **All spaces** for every space's tabs), <kbd>↑</kbd> and <kbd>↓</kbd> move, <kbd>Return</kbd> goes
   there and <kbd>F2</kbd> renames a space. Under the list, the selected one's last lines show.
-  <Badge text="Next release" /> The list grows with the window, up to a limit: on a large screen it
+  The list grows with the window, up to a limit: on a large screen it
   shows more rows and more of the selected one's last lines, in the same text size.
 - **Spaces**, **Agents** and **Tabs** each show how many they have, or
   how many match what you typed. On **Agents**, with nothing typed, the agents come in groups: **Needs
@@ -1289,7 +1289,7 @@ it printed, with a small gauge of its context when AIDE knows it.
   the command palette does the same for the agent in the focused pane.
 - Click a row to go to that agent: its tab is selected, its pane gets the keyboard and the window
   comes forward. Looking at it this way turns **Done** into **Waiting**.
-- <Badge text="Next release" /> When an agent stops, a small model reads the end of its turn once and
+- When an agent stops, a small model reads the end of its turn once and
   the row says whether it **Looks done**, **Asks you** (a question or a choice for you) or **Stopped
   early** (an error, a limit, or work it says is left), and the tab shows **✓**, **?** or **…** beside
   the agent's mark. Hover either for the reason in a few words. It goes away once the agent works
@@ -1360,16 +1360,16 @@ Linux) goes to the field while the keyboard is in the list; in a pane it still f
 filter is per window and isn't kept when you close it. With nothing left, the list says **No
 matches**.
 
-<Badge text="Next release" /> The list's titles are in the full text colour and its quieter parts (what an agent is doing, the gauge, a stale row) in the secondary one, never faded further. While the window lets the desktop or a wallpaper show through, the list keeps a near-opaque backing of the window's colour, so its text still reads against any desktop or image, in light and dark.
+The list's titles are in the full text colour and its quieter parts (what an agent is doing, the gauge, a stale row) in the secondary one, never faded further. While the window lets the desktop or a wallpaper show through, the list keeps a near-opaque backing of the window's colour, so its text still reads against any desktop or image, in light and dark.
 
 The other settings there (on Linux, the keys under `[terminal.layout]`):
 
 | Setting | Default | What it does |
 |---|---|---|
 | **Fold quiet spaces** (`fold_quiet`) | On | Off lists the quiet spaces like the others. |
-| <Badge text="Next release" /> **Row shows** (`row_metric`) | Context | What each row shows on its right: **Context**, the agent's context gauge; **Todo progress**, its card's steps done, as a small bar and `2/5` (the steps in words on hover; nothing for a card without steps); **Nothing**, neither. On the iPhone, **Settings › Terminal** has this one setting, for the AIDE sessions drawer. |
+| **Row shows** (`row_metric`) | Context | What each row shows on its right: **Context**, the agent's context gauge; **Todo progress**, its card's steps done, as a small bar and `2/5` (the steps in words on hover; nothing for a card without steps); **Nothing**, neither. On the iPhone, **Settings › Terminal** has this one setting, for the AIDE sessions drawer. |
 | **Rows** (`row_lines`, `auto_lines`) | Auto | **Auto** draws a row on up to three lines (its title, what it's doing, its card), and on one line while the list is longer than the panel; the selected tab's row and an agent waiting for your answer keep theirs. **One line**, **Two lines** or **Three lines** draw a row on at most that many lines, however long the list. A one-line row shows the context gauge whenever its context is known. A `row_lines` set in `config.toml` from before stays a fixed count. |
-| **Row format** (`row_format`) | the title | A template for a row's title over `glyph`, `title`, `action`, `card`, `context`, `todos` (<Badge text="Next release" />) and `space`, written as the status bar's **Tab format** is. One that doesn't read shows its line and column under the field and is kept as you wrote it, while the list uses the title. |
+| **Row format** (`row_format`) | the title | A template for a row's title over `glyph`, `title`, `action`, `card`, `context`, `todos` and `space`, written as the status bar's **Tab format** is. One that doesn't read shows its line and column under the field and is kept as you wrote it, while the list uses the title. |
 
 On Linux, a setting you put back to its default in Settings is taken out of `config.toml`, so a later
 version's default reaches it; a value you write into the file yourself stays until you change it.
@@ -1397,7 +1397,7 @@ the Mac, <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>A</kbd> on Linux). The same list is
 
 It covers the agents in every space and on every computer the window is connected to, grouped as
 **Needs you**, **Done**, **Stalled**, **Working**, **Waiting** and **Idle**.
-<Badge text="Next release" /> Every agent running in a pane is listed, with a card or without, and
+Every agent running in a pane is listed, with a card or without, and
 one you quit leaves the list as soon as its pane is back at the shell, and the tab loses its mark;
 the card it worked on stays on the board. Each row shows:
 
@@ -1542,7 +1542,7 @@ one reaches the server, and the last change wins. **Desktop notifications** is t
 | **Watch for coding agents** | On | Off, AIDE doesn't look for agents at all: the list stays empty, and there are no marks, status item or notifications (`agents`). |
 | **Keep a work graph** | On | What each agent reads, edits and runs, for the right panel's [Work graph](#work-graph), kept 30 days on the computer the terminal server runs on (`graph`). Off, nothing is read or kept. |
 | **Give agents AIDE's context** | On | Claude Code and Codex started in a pane learn about your board and notes for that session (`agent_context`). See [AIDE's context for agents](#aides-context-for-agents). |
-| **Say when an agent looks done** <Badge text="Next release" /> | On | When an agent's turn ends, a small model reads its last message (or the pane's last 40 lines) and the linked card's title once, and the [Agents list](#the-agents-list) and the tab say whether it looks done, asks you or stopped early (`agent_judge`). That text goes only to Haiku through your own Anthropic API key, else through Claude Code run with its tools off, never to the AIDE server. With neither set up, nothing is sent and nothing new shows. Only the computer running the terminal server asks; an iPad or iPhone shows what it said. |
+| **Say when an agent looks done** | On | When an agent's turn ends, a small model reads its last message (or the pane's last 40 lines) and the linked card's title once, and the [Agents list](#the-agents-list) and the tab say whether it looks done, asks you or stopped early (`agent_judge`). That text goes only to Haiku through your own Anthropic API key, else through Claude Code run with its tools off, never to the AIDE server. With neither set up, nothing is sent and nothing new shows. Only the computer running the terminal server asks; an iPad or iPhone shows what it said. |
 | **Desktop notifications** | On | Shows notifications outside AIDE too: agents' (as the switches below choose) and your own from [`aidectl notify`](/docs/developers/aidectl/#notify), from this computer and from computers opened with **Open remote AIDE…**. This one is this app's own, not the server's (Linux: `desktop_notifications` under `[terminal]`). Off, each computer's terminal server still keeps its notifications, and this computer's are in the notification center. |
 | **Notify when an agent finishes** | On | A notification when an agent's turn ends (`notify_done`). Off, it still shows as **Done**. It then chooses only what goes to the desktop and your phone: the notification center keeps it. |
 | **Notify when an agent needs you** | On | A notification when an agent asks you something (`notify_blocked`). Desktop and phone only, as above. |
@@ -1844,7 +1844,7 @@ ones its own Terminal shows, over the paired connection, with the same bar as an
   does nothing; press the prefix twice to send it), and Korean or Japanese input still composes. The row of keys above the
   on-screen keyboard (esc, ctrl, tab, the arrows) hides while a keyboard is attached and comes back without one, and
   <kbd>Esc</kbd> or <kbd>⌘</kbd><kbd>.</kbd> closes the switcher.
-- <Badge text="Next release" /> With a trackpad or a mouse, a pane works as on the Mac. A click picks
+- With a trackpad or a mouse, a pane works as on the Mac. A click picks
   the pane; dragging selects text, and **Copy** in the menu or <kbd>⌘</kbd><kbd>C</kbd> copies it. Scrolling
   moves through the pane's history. A double or triple click selects a word or a line. A secondary click
   (two fingers on a trackpad) opens the pane's menu: **Copy**, **Paste** and the other edit actions, and
@@ -1853,12 +1853,12 @@ ones its own Terminal shows, over the paired connection, with the same bar as an
   cursor over the text. A program that asks for the mouse, such as Vim or htop, gets the clicks, drags,
   scrolling and the secondary click instead; hold <kbd>⇧</kbd> to select or scroll in the pane anyway.
   The middle button doesn't reach programs, since iPad pointers have none.
-- <Badge text="Next release" /> An iPad opens more than one AIDE window, as a Mac does: touch and hold
+- An iPad opens more than one AIDE window, as a Mac does: touch and hold
   AIDE's icon and choose **New Window**, or **Show All Windows** to move between them. Each window keeps its
   own section and its own view of the computer's terminal, so two windows can show different spaces and
   tabs, and closing one leaves the other's terminal as it was. They show the same vault. The iPhone keeps
   one window.
-- <Badge text="Next release" /> With a keyboard, **File › New Window** (<kbd>⇧⌘N</kbd>) opens another
+- With a keyboard, **File › New Window** (<kbd>⇧⌘N</kbd>) opens another
   window, and **File › New Terminal Window** (<kbd>⌥⇧⌘N</kbd>) opens one already on **Terminal**, while the
   computer offers its terminal. Both are in the command palette too, and you can change their keys under
   **Settings › Keyboard**. Unlike the Mac's terminal window, the iPad's keeps the rail, so a note or card you

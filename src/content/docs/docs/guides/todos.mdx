@@ -5,7 +5,7 @@ sidebar:
     order: 4
 ---
 
-import { Badge, LinkCard } from "@astrojs/starlight/components";
+import { LinkCard } from "@astrojs/starlight/components";
 
 A todo in AIDE is a checkbox line in a note, so there's no separate todo database: `- [ ] Call the bank` in any note is a todo, and the Todos screen gathers every open one from all your notes. Checking it off anywhere changes that line in its note.
 
@@ -47,7 +47,7 @@ AIDE reads the fields of the Obsidian Tasks plugin (emoji) and of Dataview (`[ke
 | card | — | `[card:: k7f2q]`: an agent card's id, 5 to 12 of `a`–`z` and `0`–`9` |
 | updated | — | `[updated:: 2026-11-10T14:03Z]`: when the card was last written, in UTC to the minute |
 | focus | — | `[focus:: 1]`: its place in [today's Focus](#todays-focus), 1 to 999 |
-| place <Badge text="Next release" /> | `📍home` arriving, `📍-home` leaving | `[place:: home]`: where an iPhone [reminds you](#places), a place's name from **Settings › Todos › Places** |
+| place | `📍home` arriving, `📍-home` leaving | `[place:: home]`: where an iPhone [reminds you](#places), a place's name from **Settings › Todos › Places** |
 
 The editor highlights these fields as you type. Off the line you're editing, a todo's time block is tinted, its estimate shows as a timer chip and `[by:: aide]` as an **AI** chip, so what the assistant added stands out; put the cursor on the line to see them as written. Completing a todo with a recurrence rule creates its next occurrence: see [Recurring todos](#recurring-todos).
 
@@ -357,13 +357,13 @@ A short card leads **Today**. It shows only what has something to say, and hides
 - **Morning briefing**: the first three lines of the briefing the [assistant](/docs/guides/assistant/) wrote into today's daily note.
 - **Sleep, steps and overdue**: last night's sleep and today's steps from the daily note's Health section, and how many todos are overdue, such as "Slept 7h12m · 1,200 steps · 1 overdue".
 - **Diary**: before noon, **Write this morning's note** while today's Diary has no morning note; from the assistant's evening, **Review your day** until you save or skip the day's review. Either opens the Diary page. With the Diary's prompts off in **Settings › Assistant**, neither shows.
-  <Badge text="Next release" /> The morning note is asked on the card itself: type one line under "How does the day start?" and **Save**. Once the evening's review has an answer, the card asks for the day's comment the same way ("One line to close the day"). Both are written to today's [Diary](/docs/guides/periodic-notes/#diary), and the card moves on.
+  The morning note is asked on the card itself: type one line under "How does the day start?" and **Save**. Once the evening's review has an answer, the card asks for the day's comment the same way ("One line to close the day"). Both are written to today's [Diary](/docs/guides/periodic-notes/#diary), and the card moves on.
 
 The card follows the clock while **Today** is open and reads the daily note again each minute.
 
 #### The Today widget
 
-On the iPhone and iPad, add the **Today** widget to the Home Screen (small or medium) or the Lock Screen. It shows what's on now or next with its time, and how many todos are open and overdue. Tapping it opens **Todos › Today**. <Badge text="Next release" /> The medium widget's **Log** opens today's Diary page with its **Log** field ready to type. A Mac on macOS 14 or later can put the iPhone's widget on its desktop.
+On the iPhone and iPad, add the **Today** widget to the Home Screen (small or medium) or the Lock Screen. It shows what's on now or next with its time, and how many todos are open and overdue. Tapping it opens **Todos › Today**. The medium widget's **Log** opens today's Diary page with its **Log** field ready to type. A Mac on macOS 14 or later can put the iPhone's widget on its desktop.
 
 The widget shows the day as AIDE last saw it on **Today**, and moves on to the next event or block by itself through the day. On a new day it says **Open AIDE to see today** until you open AIDE.
 
@@ -390,9 +390,9 @@ Your Focus is the short list of todos you pick to get done today, in your order.
 
 **Attention** gathers what needs you right now into one list, so you don't have to check the terminal, the board and Todos one by one. It's a section of the ribbon on the Mac, Linux and the iPad, and a view of the right panel there; on the iPhone it's the last tab at the top of **Todos**. It shows only what is already known, and reads again every 30 seconds.
 
-- **Needs you**: agents waiting for you (longest waiting first, with what they ask, such as "Allow Bash: cargo test?"), [agent cards](#agent-cards) closed with steps still open, agents that finished while you weren't looking, and unread notices. <Badge text="Next release" /> A finished agent that a small model says [asks you something](/docs/guides/terminal/#the-agents-list) comes right after the agents waiting for you, reading **Asks you** and why. An agent's notices sit on its own row, so each thing to decide shows once.
+- **Needs you**: agents waiting for you (longest waiting first, with what they ask, such as "Allow Bash: cargo test?"), [agent cards](#agent-cards) closed with steps still open, agents that finished while you weren't looking, and unread notices. A finished agent that a small model says [asks you something](/docs/guides/terminal/#the-agents-list) comes right after the agents waiting for you, reading **Asks you** and why. An agent's notices sit on its own row, so each thing to decide shows once.
 - **Proposals** from [Radar](/docs/plugins/radar/#replies-and-runs) also wait in **Needs you**: a reply to a Slack message or a prompt for a coding agent, with the message quoted. Edit the text, then **Send** (a reply), **Copy** or **Dismiss**. A reply sent today moves to **Done today**; one the Slack plugin hasn't picked up within 5 minutes moves to **Stuck**. Open shows the message in Slack. Snooze and Done don't apply to them.
-- **To review**: [agent cards](#agent-cards) an agent closed with a ref, such as a pull request or a commit, while the board's **Done** column still keeps them (the oldest first, such as "Done by Claude · owner/repo#7"). The refs are links. **Accept** marks the card reviewed on this device; accepted today, it moves to **Done today**. To ask for changes, type them under "What should Claude change?" and press **Send back**: the words go to the agent in the card's pane, and the card moves back to **Doing**. That works while the agent still runs in the card's pane: on the Mac and Linux in this window's terminal, in a tab or <Badge text="Next release" /> in a space the window isn't showing; on the iPhone and iPad on the host they're attached to. Only when the agent is gone, its pane closed or the agent quit, does the row say the agent has left its pane, and you open the card to follow up. A new ref on the card brings it back, and Snooze hides it for a day.
+- **To review**: [agent cards](#agent-cards) an agent closed with a ref, such as a pull request or a commit, while the board's **Done** column still keeps them (the oldest first, such as "Done by Claude · owner/repo#7"). The refs are links. **Accept** marks the card reviewed on this device; accepted today, it moves to **Done today**. To ask for changes, type them under "What should Claude change?" and press **Send back**: the words go to the agent in the card's pane, and the card moves back to **Doing**. That works while the agent still runs in the card's pane: on the Mac and Linux in this window's terminal, in a tab or in a space the window isn't showing; on the iPhone and iPad on the host they're attached to. Only when the agent is gone, its pane closed or the agent quit, does the row say the agent has left its pane, and you open the card to follow up. A new ref on the card brings it back, and Snooze hides it for a day.
 - **Stuck**: agents still working but with no new step for 30 minutes (the quietest first, with how long and what they were last doing, such as "No new step for 45m · Running cargo test"; change the time with **Agent stuck after** in [Settings › Todos](#settings--todos)), `#waiting` todos waiting 7 days or more (the oldest first), and [old todos](#how-old-a-todo-is).
 - **Urgent**: overdue todos, then those due today.
 - **Done today**: what was checked off today.
@@ -400,7 +400,7 @@ Your Focus is the short list of todos you pick to get done today, in your order.
 Each row says why it's there, such as "Overdue since 2026-12-06" or "Waiting since 2026-11-27 · 10 days" (a waiting todo counts from the day it was added, or from its daily note's date).
 
 - **Open** (click, or <kbd>Return</kbd>) shows the agent's pane, the card, or the todo in its note, and marks its notices read.
-- **Snooze** (the clock, or <kbd>S</kbd>) hides the row for as long as its group says <Badge text="Next release" />: **Needs you** for an hour, **To review** and **Urgent** for a day, **Stuck** until it changes (at most a week). The clock's tooltip names the time. **Done today** has no Snooze.
+- **Snooze** (the clock, or <kbd>S</kbd>) hides the row for as long as its group says: **Needs you** for an hour, **To review** and **Urgent** for a day, **Stuck** until it changes (at most a week). The clock's tooltip names the time. **Done today** has no Snooze.
 - **Done** (the check, or <kbd>D</kbd>) hides the row until it changes, checks a todo off in its note, and reads the row's notices.
 
 Hidden rows are counted under the list ("2 hidden"). Snoozes are kept on this device. The number of **Needs you** rows is the badge on **Attention** in the ribbon, and on the **Todos** tab on the iPhone.
@@ -425,12 +425,12 @@ An open todo with a time block (`09:00 Standup`, or `09:00 - 10:00 Standup`) sen
 - **Done** checks the todo off and **Tomorrow** moves it to tomorrow, as on the Todos screen, without opening AIDE. On a Mac that hosts its vault with no window open, AIDE opens a window first so the vault can start. A todo you already changed since is left alone. When the change isn't written, for that or any other reason, a notification says so, and clicking it opens Todos.
 - A todo that's done, moved, edited or deleted doesn't ring at its old time on a device once AIDE there has caught up; a device where AIDE stays closed may still ring once.
 - Turn them off, or have them come 5, 10, 15, 30 or 60 minutes early, under **Settings › Todos › Reminders** (**Remind at a todo's time**, **When**). The setting is per device.
-- **iPhone, iPad and Mac:** AIDE schedules the next seven days' reminders (up to 25, soonest first; <Badge text="Next release" /> 20 on the iPhone and iPad, which keep room for [places](#places)) with the system and keeps them current while it's open, so they arrive with AIDE closed. On the Mac they're kept while a window on that vault is open.
+- **iPhone, iPad and Mac:** AIDE schedules the next seven days' reminders (up to 25, soonest first; 20 on the iPhone and iPad, which keep room for [places](#places)) with the system and keeps them current while it's open, so they arrive with AIDE closed. On the Mac they're kept while a window on that vault is open.
 - **Linux:** AIDE reminds you while it runs. A reminder that came due within the last ten minutes, while AIDE was starting, still arrives once. When Done or Tomorrow isn't written, AIDE opens Todos and says so there instead of sending a notification.
 
 #### Places
 
-<Badge text="Next release" /> A todo can remind you where you are instead of when: `📍home` rings on your iPhone when you arrive home, `📍-home` when you leave.
+A todo can remind you where you are instead of when: `📍home` rings on your iPhone when you arrive home, `📍-home` when you leave.
 
 1. Name your places under **Settings › Todos › Places**: **Add place…**, a name (letters, digits, `_` and `-`, such as `home` or `office`), the coordinates as a map's pin copies them (`37.5665, 126.978`, or **Use current location** on the iPhone) and a radius from 100 to 2000 m (150 by default). A vault keeps up to 20 places, and every device shows the same ones. Tap a place to change it; swipe or right-click it to remove it.
 2. Put the field on a todo, or pick it from the todo's menu: **Place › Arriving at home**, **Leaving home** or **No place**. The menu shows once there's a place. The todo shows a chip with the place's name, or **Leaving home** for one that rings on leaving.
@@ -543,7 +543,7 @@ Change one of those settings yourself and **Preset** shows **Custom**. A dot bef
 | **Weekly tidy** | **The day before the week starts**, **Off**, or a day of the week | The day before the week starts |
 | **Agent board** | on or off | on |
 | **Reminders** | **Remind at a todo's time** on or off; **When**: **At the start**, **5**, **10**, **15**, **30 min before**, **1 hour before** | on, at the start |
-| **Places** <Badge text="Next release" /> | up to 20 named places, each with its coordinates and a radius of 100 to 2000 m, for [place reminders](#places) | none |
+| **Places** | up to 20 named places, each with its coordinates and a radius of 100 to 2000 m, for [place reminders](#places) | none |
 | **Focus limit** | 0 (**No limit**) to 20: how many picks [today's Focus](#todays-focus) holds before **Today** warns | 5 |
 | **Agent stuck after** | 0 (**Off**), or 5 to 240 minutes: how long a working agent can go without a new step before [Attention](#attention) lists it under **Stuck** | 30 min |
 

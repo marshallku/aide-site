@@ -5,7 +5,7 @@ sidebar:
     order: 21
 ---
 
-import { Aside, Badge, Steps } from "@astrojs/starlight/components";
+import { Aside, Steps } from "@astrojs/starlight/components";
 import PluginFacts from "#components/PluginFacts.astro";
 import PluginSettings from "#components/PluginSettings.astro";
 
@@ -106,7 +106,7 @@ The proposals are kept in the note `radar/proposals`.
 
 ### What it learns
 
-<Badge text="Next release" /> Radar learns from what you take and drop. For each source (Slack, your
+Radar learns from what you take and drop. For each source (Slack, your
 sessions, Gmail, GitHub) and each kind of thing it offers, it keeps the last 30 days of your
 decisions: a reply or run you sent or started counts as taken, one you dismissed as dropped; a todo
 the assistant added counts as taken, one you dropped or undid as dropped. The last five decide:
@@ -228,7 +228,7 @@ the other takes over if the first stops for 15 minutes.
 Lower **Tell at most (a day)**, add the noisy channels to Slack's **Never these channels**, or say what
 to ignore in **Your instructions**.
 
-<Badge text="Next release" /> To stop one kind altogether (say, facts from Slack), set it to **Off** in
+To stop one kind altogether (say, facts from Slack), set it to **Off** in
 **Settings › Plan my day and assistant › What Radar does**.
 
 ### A fact about someone is wrong
