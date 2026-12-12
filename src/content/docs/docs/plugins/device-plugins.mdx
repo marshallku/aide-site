@@ -5,7 +5,7 @@ sidebar:
     order: 2
 ---
 
-import { Aside, Steps } from "@astrojs/starlight/components";
+import { Aside, Badge, Steps } from "@astrojs/starlight/components";
 
 A device plugin adds something to the AIDE app itself: a tab, a sheet you open on a note, a view in the
 desktop's right panel, a command, or a job that runs at a set time. It runs on the device, inside a
@@ -73,6 +73,8 @@ and `styles.css`).
    address must be `https://` (`http://` works only for this computer itself).
 3. Check the name, version and author. The screen says **Not from an index: unverified**: nobody
    checked these files for you, so install only what you trust.
+   <Badge text="Next release" /> If a plugin with the same id is already installed, the screen says
+   **Replaces the installed** followed by its name and version; installing replaces it.
 4. Turn on the permissions you agree to and choose **Install**.
 
 </Steps>
