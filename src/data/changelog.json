@@ -2,7 +2,7 @@
     "note": "AIDE's feature catalogue, as scripts/sync-from-aide.mjs last read it.",
     "releases": [
         {
-            "version": "next",
+            "version": "1.0.34",
             "items": [
                 {
                     "id": "calendar",
@@ -15,6 +15,19 @@
                     "text": {
                         "en": "A phone or tablet paired with a computer over the network shows the calendars that computer shares.",
                         "ko": "네트워크로 컴퓨터와 연결한 휴대폰이나 태블릿에서도 그 컴퓨터가 공유하는 캘린더가 보여요."
+                    }
+                },
+                {
+                    "id": "device-plugins",
+                    "title": {
+                        "en": "Community plugins",
+                        "ko": "커뮤니티 플러그인"
+                    },
+                    "manual": "plugins/device-plugins",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Adding a plugin from a URL says when it replaces a plugin already installed, with that plugin's name and version.",
+                        "ko": "URL로 플러그인을 추가할 때 이미 설치된 플러그인을 바꾸게 되면 그 플러그인의 이름과 버전을 알려 줘요."
                     }
                 }
             ]
