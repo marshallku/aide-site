@@ -1,13 +1,13 @@
 ---
 title: Notes and the editor
-description: How AIDE's live-preview Markdown editor works, from slash commands and links to embeds, tables, tabs and save conflicts.
+description: How Lever's live-preview Markdown editor works, from slash commands and links to embeds, tables, tabs and save conflicts.
 sidebar:
     order: 1
 ---
 
 import { Aside, Tabs, TabItem } from "@astrojs/starlight/components";
 
-Every note in AIDE is a Markdown file, and you edit it in one live-preview editor that is the same on the iPhone, the Mac and Linux. What you type stays plain Markdown; the editor only styles it and hides the syntax on lines your cursor isn't on.
+Every note in Lever is a Markdown file, and you edit it in one live-preview editor that is the same on the iPhone, the Mac and Linux. What you type stays plain Markdown; the editor only styles it and hides the syntax on lines your cursor isn't on.
 
 ## Writing
 
@@ -41,7 +41,7 @@ The menu also lists each entry's Korean name, so `/할 일` finds **To-do**.
 
 ### Callouts
 
-A quote whose first line is `> [!kind]` draws as a callout with an icon. AIDE draws distinct icons for `note`, `info`, `tip`, `success`, `warning`, `caution`, `danger`, `error`, `question`, `quote`, `todo`, `example` and `bug`; any other kind gets the info icon. The text after `[!kind]` on the first line is the callout's title.
+A quote whose first line is `> [!kind]` draws as a callout with an icon. Lever draws distinct icons for `note`, `info`, `tip`, `success`, `warning`, `caution`, `danger`, `error`, `question`, `quote`, `todo`, `example` and `bug`; any other kind gets the info icon. The text after `[!kind]` on the first line is the callout's title.
 
 ```markdown
 > [!warning] Before you deploy
@@ -57,7 +57,7 @@ A strip above the title stands for the YAML block at the top of a note: the note
 - **+** adds a property, suggesting the keys your notes use, those used with the same type first.
 - Only the property you change is rewritten: comments, order and quotes in the YAML stay as they are. Something the strip can't change (invalid YAML, a key given twice, a nested value) shows in orange and opens the YAML. **N more** lists the rest and **Edit YAML**; moving the cursor into the top of the note shows the raw YAML too.
 
-AIDE reads a few keys itself:
+Lever reads a few keys itself:
 
 - `title`: the note's title. Without it, the title is the first heading, then the first line of text, then the file name.
 - `aliases` (or `alias`): other names a `[[link]]` can use to find the note.
@@ -75,7 +75,7 @@ A table inside a quote or a list stays plain text.
 
 ## Links
 
-AIDE reads both kinds of links Obsidian uses.
+Lever reads both kinds of links Obsidian uses.
 
 - `[[Note]]` finds a note by its file name, then by its title, then by a frontmatter alias. `[[folder/Note]]` names the path.
 - `[[Note|shown text]]` shows the text after `|`.
@@ -87,7 +87,7 @@ Typing `[[` opens a list of your notes ranked by what you type; pick one to inse
 
 The `[[` list also finds notes by their aliases: a row found that way reads "alias — Title" and inserts `[[Note|alias]]`. Press <kbd>Tab</kbd> on a row (or click its **›**; on the iPhone, tap **Headings**) to go on to that note's headings and blocks and insert `[[Note#Heading]]` or `[[Note#^block-id]]`; typing `#` after a name does the same when only one note has it. When no note answers to what you typed and it can name a new note (not a date such as `2026-10-22` or a default daily, weekly or monthly note path, and not a name that would turn into another note's, such as `C++`), the last row is **Link to new note “…”**: it inserts only the link. As with any link to a missing note, clicking it asks first, and **Create note** makes the note.
 
-To turn words you've written into a link, select them and press <kbd>⌘</kbd><kbd>L</kbd> (<kbd>Ctrl</kbd><kbd>L</kbd> on Linux; **Edit › Link to Note…** on the Mac; the **Link to note** button above the keyboard on the iPhone). Pick a note and the words become `[[Note|your words]]`; <kbd>Tab</kbd> goes on to its headings. <kbd>Esc</kbd> leaves the text as it was. Only text on one line, without `#` or link marks, can become a link; for anything else AIDE says so and changes nothing. With nothing selected, it starts a `[[` link at the cursor.
+To turn words you've written into a link, select them and press <kbd>⌘</kbd><kbd>L</kbd> (<kbd>Ctrl</kbd><kbd>L</kbd> on Linux; **Edit › Link to Note…** on the Mac; the **Link to note** button above the keyboard on the iPhone). Pick a note and the words become `[[Note|your words]]`; <kbd>Tab</kbd> goes on to its headings. <kbd>Esc</kbd> leaves the text as it was. Only text on one line, without `#` or link marks, can become a link; for anything else Lever says so and changes nothing. With nothing selected, it starts a `[[` link at the cursor.
 
 Click a rendered link to follow it. <kbd>⌘</kbd>-click (<kbd>Ctrl</kbd>-click on Linux) or a middle-click opens it in a new tab on the desktop. On the line your cursor is on, the link shows as raw text and clicking it just places the cursor.
 
@@ -102,13 +102,13 @@ Rest the pointer on a note link for a moment (on the iPhone, press and hold it) 
 - A link that the new name would send to another note, or make match two notes, gets the longer path of the note it meant and keeps showing what it showed: `[[plugin]]` becomes `[[topics/plugin|plugin]]`.
 - In the moved note, links to images and other files keep pointing at them from its new folder.
 
-When it's done, AIDE says how many links changed in how many notes. A note that changed while the links were being rewritten keeps its old links, and AIDE says how many did. The new path can't be one another note has, and changing only the letter case isn't a rename. A note with agent cards can't move into or out of the board folder; move the cards on the Board instead. Folders can't be renamed yet.
+When it's done, Lever says how many links changed in how many notes. A note that changed while the links were being rewritten keeps its old links, and Lever says how many did. The new path can't be one another note has, and changing only the letter case isn't a rename. A note with agent cards can't move into or out of the board folder; move the cards on the Board instead. Folders can't be renamed yet.
 
 ### Notes inside a note
 
 `![[Note]]` shows another note inside this one, `![[Note#Heading]]` one of its sections and `![[Note#^block-id]]` one block, read-only and kept up to date; click it to open the note. A block that other notes point at shows **↗ 2** (how many) after it; click it to see which.
 
-When a link can't be followed directly, AIDE asks:
+When a link can't be followed directly, Lever asks:
 
 - **Which note?** lists the paths of every note the link matches, when several share its name.
 - **No note at** `<file>` appears when nothing matches. **Create note** makes the note at the file Obsidian would create (the vault's top level, or the path the link spells), titled with the link's name, and opens it.
@@ -120,8 +120,8 @@ Web links (`https://…`) open in your browser. Other schemes (`mailto:`, `file:
 A paragraph, a list item (with what's under it) or a quote can be connected to other notes. On a Mac or Linux, a handle appears beside the block under the pointer or the cursor; on every device the toolbar's **Connect** does the same for the cursor's block. Its menu:
 
 - **Memo**: a `> [!memo]` callout right under the block, for a remark about it. It stays with the block when you extract it.
-- **Extract to a new note**: the block (and its memo) moves to a new note beside this one, which links back with `source:`; here it becomes a link to the new note. If the block changed meanwhile it stays in both notes, and AIDE says so. A block that other notes point at stays where it is: copy its link instead.
-- **Branch to a new note**: grows a new note out of this one and keeps your text here. Name it (the first words are filled in) and AIDE makes it beside this note with a copy of the block, or of every whole block your selection touches, `source:` pointing back and a `branch:` id that ties the two together. Here a `> [!branch] [[New note]]` callout goes under the block, and AIDE draws it as a card with the new note's title and first lines; click the card to open the note in a new tab (on the iPhone, it opens on top). When the editor is wide enough, the card sits in the margin beside its block instead, like a comment; with the sidebar or right panel taking the room, or on the iPhone, it stays under the block. Point at a card to highlight its block. A block can have several branches: the card says **+n more**, click it to list them all. On the Mac it's also **Edit › Branch to a New Note…**, and on the Mac and Linux it's in the command palette. AIDE says **Branched to …** once this note is saved with the link; if the link couldn't be added, it says so and offers **Add link**.
+- **Extract to a new note**: the block (and its memo) moves to a new note beside this one, which links back with `source:`; here it becomes a link to the new note. If the block changed meanwhile it stays in both notes, and Lever says so. A block that other notes point at stays where it is: copy its link instead.
+- **Branch to a new note**: grows a new note out of this one and keeps your text here. Name it (the first words are filled in) and Lever makes it beside this note with a copy of the block, or of every whole block your selection touches, `source:` pointing back and a `branch:` id that ties the two together. Here a `> [!branch] [[New note]]` callout goes under the block, and Lever draws it as a card with the new note's title and first lines; click the card to open the note in a new tab (on the iPhone, it opens on top). When the editor is wide enough, the card sits in the margin beside its block instead, like a comment; with the sidebar or right panel taking the room, or on the iPhone, it stays under the block. Point at a card to highlight its block. A block can have several branches: the card says **+n more**, click it to list them all. On the Mac it's also **Edit › Branch to a New Note…**, and on the Mac and Linux it's in the command palette. Lever says **Branched to …** once this note is saved with the link; if the link couldn't be added, it says so and offers **Add link**.
 - **Link to a note…**: pick a note, and the block shows there under **Linked** (`![[This note#^id]]`), once.
 - **Copy link**: `[[This note#^id]]`, to paste anywhere. On a heading, `[[This note#Heading]]`.
 
@@ -139,11 +139,11 @@ An embed shows a file inside the note, written as `![alt](path)` or Obsidian's `
 
 Each attachment is at most 20 MB, and its contents must match its extension: a PNG renamed to `.jpg` doesn't show. An image can also be an `https://` URL.
 
-`![[name]]` looks for the file at that path, then under `attachments/`, then anywhere in the vault with that name. `![](path)` is relative to the note's folder, then to the vault's top level. An `![[Some note]]` that names a note rather than a file shows as a link to it; AIDE doesn't draw one note inside another.
+`![[name]]` looks for the file at that path, then under `attachments/`, then anywhere in the vault with that name. `![](path)` is relative to the note's folder, then to the vault's top level. An `![[Some note]]` that names a note rather than a file shows as a link to it; Lever doesn't draw one note inside another.
 
 ### Adding a photo
 
-Press **Photo** in the editor's toolbar and pick an image (a file on the Mac and Linux, your photo library on the iPhone). You can also type `/image`, paste an image (a screenshot, say), or drop image files on the note. AIDE re-encodes it as a JPEG of at most 2560 pixels on its long side, which also drops camera metadata such as location, saves it under `attachments/` with a new name, and inserts `![](attachments/…)` at the cursor. A GIF is kept as it is so it still moves.
+Press **Photo** in the editor's toolbar and pick an image (a file on the Mac and Linux, your photo library on the iPhone). You can also type `/image`, paste an image (a screenshot, say), or drop image files on the note. Lever re-encodes it as a JPEG of at most 2560 pixels on its long side, which also drops camera metadata such as location, saves it under `attachments/` with a new name, and inserts `![](attachments/…)` at the cursor. A GIF is kept as it is so it still moves.
 
 SVG and HTML files aren't added through the photo picker: put them in the vault folder yourself and link them.
 
@@ -201,7 +201,7 @@ The command palette also has **New page…**, **Organize scratch notes…**, thi
 
 ## Saving and conflicts
 
-AIDE saves as you type. The status in the note's bar reads **Saved**, **Saving**, **Offline**, **Conflict** or **Error**. Your text is also kept in a draft on the device until it's saved, so quitting or losing the connection doesn't lose it; text typed into an empty tab that couldn't become a note yet waits under **Not sent** in Scratch.
+Lever saves as you type. The status in the note's bar reads **Saved**, **Saving**, **Offline**, **Conflict** or **Error**. Your text is also kept in a draft on the device until it's saved, so quitting or losing the connection doesn't lose it; text typed into an empty tab that couldn't become a note yet waits under **Not sent** in Scratch.
 
 Every save names the version of the note it was based on. If the note changed elsewhere in the meantime (another device, the assistant, a plugin), the save is refused rather than overwriting that change, and a banner appears over the note:
 
@@ -212,4 +212,4 @@ Every save names the version of the note it was based on. If the note changed el
 
 When a note sits in another tab with nothing unsaved and changes elsewhere, the editor simply takes the newer text.
 
-In a folder other apps also edit (an Obsidian vault, say), AIDE never overwrites a change it didn't make. If another app writes a file at the moment AIDE saves it, the other app's text is kept as a separate note under `conflicts/`, named after the note with `-external-` in its name. See [Vaults and your files](/docs/guides/vaults/).
+In a folder other apps also edit (an Obsidian vault, say), Lever never overwrites a change it didn't make. If another app writes a file at the moment Lever saves it, the other app's text is kept as a separate note under `conflicts/`, named after the note with `-external-` in its name. See [Vaults and your files](/docs/guides/vaults/).

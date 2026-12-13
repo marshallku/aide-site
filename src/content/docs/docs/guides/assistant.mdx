@@ -94,7 +94,7 @@ The assistant can propose to:
 - Taking a card twice, here or on another device, applies it once.
 
 Every applied change leaves a small action record at the end of the note it changed (shown as a
-marker in the editor). That record is how AIDE knows a change was applied and how Undo finds it.
+marker in the editor). That record is how Lever knows a change was applied and how Undo finds it.
 
 ### Ask for each change, or apply right away
 
@@ -129,7 +129,7 @@ note and this week's weekly note. For anything else it shows a card, **The assis
 
 It can also search your notes. When you name something only by its
 words ("the deploy checklist Kim sent", "what we decided about pricing"), it searches for up to
-three short queries, the way AIDE's search does, and the conversation says **Searched your notes for
+three short queries, the way Lever's search does, and the conversation says **Searched your notes for
 …**. It sees each match's path, title and the line around it, at most 12 notes, never a conversation
 note or anything under Never read. It can then read the notes it found without asking, and answer or
 propose from them. Speaking first never searches.
@@ -171,7 +171,7 @@ a stronger model for, or to keep a topic apart from your day's planning.
 - On a chat, the model menu picks its model for the backend in use: **Default** (the one in
   **Settings › Assistant**), **opus**, **sonnet** or **haiku** for Claude Code, an Anthropic API key or
   a server, or any name under **Other…**. The choice is kept for that backend only, so a Claude model
-  is never sent to Codex. With **Automatic**, it's the first backend AIDE tries on that device.
+  is never sent to Codex. With **Automatic**, it's the first backend Lever tries on that device.
 - A chat can read and search your notes and propose changes like the assistant. Its proposals stay in
   the chat; Todos and the character show only the assistant's. Nothing speaks first in a chat.
 - A chat keeps all its exchanges in its own note, `assistant/chats/<id>`, on every device, however
@@ -189,11 +189,11 @@ graph on screen and watch it play as the answer comes ([Watching the assistant w
 The assistant can start the conversation on its own, under **Settings › Assistant › Speak first**
 (needs **Keep conversations**). Times are `HH:MM`; leave a field empty to turn that one off.
 
-**Preset** at the top sets the first six at once: **Quiet** (it speaks only when you talk to it), **Daily plan** (the morning plan, Plan my day and the evening question, nothing in between) or **Proactive** (everything below, how AIDE starts). Change one yourself and it shows **Custom**; a dot marks each setting that differs from the default, and **Reset to default** brings back Proactive.
+**Preset** at the top sets the first six at once: **Quiet** (it speaks only when you talk to it), **Daily plan** (the morning plan, Plan my day and the evening question, nothing in between) or **Proactive** (everything below, how Lever starts). Change one yourself and it shows **Custom**; a dot marks each setting that differs from the default, and **Reset to default** brings back Proactive.
 
 | Setting | Default | What it does |
 |---|---|---|
-| **Morning plan** | 08:30 | Plans your day from your todos and calendar. Made up for 3 hours if AIDE wasn't open. |
+| **Morning plan** | 08:30 | Plans your day from your todos and calendar. Made up for 3 hours if Lever wasn't open. |
 | **Plan my day in the morning** | On | At the morning plan's time (08:30 when the plan is off), if you have open todos and nothing in [today's Focus](/docs/guides/todos/#todays-focus): "Plan your day". Clicking it opens [Plan today](/docs/guides/todos/#plan-today). Made up for 3 hours; during quiet hours it runs but doesn't notify you. No model involved. |
 | **Evening recap** | 21:00 | What got done, what's left, what should move to tomorrow. Made up for 3 hours. |
 | **Before meetings** | 15 minutes | Checks your todos and calendar before each timed event and tells you only when there's something to say. Off, 5, 10, 15, 30 or 60 minutes. |
@@ -205,10 +205,10 @@ The assistant can start the conversation on its own, under **Settings › Assist
 
 - It tells you through a notification (**Today's plan**, **This evening**, **Before** a meeting);
   clicking it opens Todos with the assistant. At most six meeting checks and nudges a day.
-- It runs while AIDE is open on the Mac or Linux, and while AIDE is in front on the iPhone. Each
+- It runs while Lever is open on the Mac or Linux, and while Lever is in front on the iPhone. Each
   occurrence runs once across your devices.
 - A Mac that [hosts your vault](/docs/self-hosting/desktop-host/) keeps speaking
-  first with no window open (closing the last window doesn't quit AIDE then; after **Quit AIDE** it
+  first with no window open (closing the last window doesn't quit Lever then; after **Quit Lever** it
   still serves the vault but doesn't speak first). It also sends the morning plan, the evening recap,
   meeting checks, Plan your day and the Diary question to your iPhone and iPad as notifications: tapping
   one opens the conversation, Plan today for Plan your day, or the Diary page for the Diary question. They arrive only while **Settings ›
@@ -217,22 +217,22 @@ The assistant can start the conversation on its own, under **Settings › Assist
   [Privacy](/privacy/)); a host started with another `AIDE_PUSH_RELAY_URL` sends them through that relay instead. To keep them off your iPhone and iPad, turn that setting off.
   Linux keeps telling on its own desktop.
 - Its proposals always wait for you on Todos.
-- When the system has AIDE's notifications turned off, the settings say **System notifications are
+- When the system has Lever's notifications turned off, the settings say **System notifications are
   off** with **Open notification settings**.
 
 ### Todos it finds
 
-What [radar](/docs/plugins/radar/) picks up from Slack and your coding sessions, and mail [Gmail](/docs/plugins/gmail/) finds asks for a reply ("Reply to Kim: sign the contract"), come as new todos. **Settings › Assistant › Speak first › Todos it finds** decides what happens to them on this device, every minute while AIDE is open:
+What [radar](/docs/plugins/radar/) picks up from Slack and your coding sessions, and mail [Gmail](/docs/plugins/gmail/) finds asks for a reply ("Reply to Kim: sign the contract"), come as new todos. **Settings › Assistant › Speak first › Todos it finds** decides what happens to them on this device, every minute while Lever is open:
 
 | Choice | What happens |
 |---|---|
-| **Add and tell me** (default) | They go into today's daily note when nothing stands in the way (no time, no warning, nothing you dropped or undid before), and AIDE says **Added N todos** in a notification and the character's bubble. Each shows as taken in the conversation, with **Undo**. |
-| **Ask first** | AIDE asks **Found N todos** once, with **Add** in the notification and the bubble. |
+| **Add and tell me** (default) | They go into today's daily note when nothing stands in the way (no time, no warning, nothing you dropped or undid before), and Lever says **Added N todos** in a notification and the character's bubble. Each shows as taken in the conversation, with **Undo**. |
+| **Ask first** | Lever asks **Found N todos** once, with **Add** in the notification and the bubble. |
 | **Leave on Todos** | They wait under **Proposed** on Todos, as before; with **Plan on its own** on, radar's are still added by it. |
 
 Calendar events aren't turned into todos: they're already in the plan.
 
-A kind of todo you keep dropping is one Radar [asks about first](/docs/plugins/radar/#what-it-learns): AIDE asks about it whatever you chose here, and **Plan on its own** doesn't add it.
+A kind of todo you keep dropping is one Radar [asks about first](/docs/plugins/radar/#what-it-learns): Lever asks about it whatever you chose here, and **Plan on its own** doesn't add it.
 
 ### Simple todos, done for you
 
@@ -242,22 +242,22 @@ The assistant can take simple todos off your hands and tell you afterwards. Choo
 |---|---|
 | **Off** (default) | Nothing. |
 | **Prepare them, then tell me** | Search and read the web, and draft: what it found or wrote goes under the todo. It never marks a todo done. Your todos go to Claude to work on. |
-| **Do them, then tell me** | Also use whatever your Claude Code may use without asking — your allow rules, plus the rules under **Also allowed** (such as `mcp__slack__send_message`) — to do what a todo asks, like posting the message it names. A todo it finished is marked done. AIDE tells it to do only what each todo asks and never to pay, sign or delete anything, but that is an instruction to the model, not a limit: it can reach what your rules allow. |
+| **Do them, then tell me** | Also use whatever your Claude Code may use without asking — your allow rules, plus the rules under **Also allowed** (such as `mcp__slack__send_message`) — to do what a todo asks, like posting the message it names. A todo it finished is marked done. Lever tells it to do only what each todo asks and never to pay, sign or delete anything, but that is an instruction to the model, not a limit: it can reach what your rules allow. |
 
 Once an hour in your workday (not in quiet hours, and no more once it has told you three times that day), it looks at today's and overdue open todos it hasn't tried, picks at most two it can finish or prepare on its own, and works on them. Anything that needs your judgement, money, signing, deleting or someone else is left alone. Then:
 
-- The todo gets a memo, **AIDE · 14:05 · what it did**, with what it found or drafted under it.
-- The conversation keeps the report, with what it did outside AIDE, and each todo shows as taken with **Undo**. Undo takes the memo (and the done mark) back; what it did outside AIDE stays done.
+- The todo gets a memo, **Lever · 14:05 · what it did**, with what it found or drafted under it.
+- The conversation keeps the report, with what it did outside Lever, and each todo shows as taken with **Undo**. Undo takes the memo (and the done mark) back; what it did outside Lever stays done.
 - A notification and the character's bubble say **Took care of N todos**.
 
-A todo it picked is never handed to it again, even after Undo, and one it said it can't do isn't offered for two weeks. If a run fails or AIDE quits midway, it says **Couldn't finish simple todos** and names the todos it may have worked on, so you can check them. The record of what it picked is the note `assistant/tried`.
+A todo it picked is never handed to it again, even after Undo, and one it said it can't do isn't offered for two weeks. If a run fails or Lever quits midway, it says **Couldn't finish simple todos** and names the todos it may have worked on, so you can check them. The record of what it picked is the note `assistant/tried`.
 
 ## On the desktop
 
 On the Mac and Linux, **Settings › Assistant › Show on the desktop** (off by default) floats the
 assistant's character over every window. Click it for the same conversation as the right panel. It
-steps aside while an AIDE window is in front, unless it's open, listening or has something to say;
-**Also while AIDE is in front** keeps it out there too. You can also show or hide it from the Go
+steps aside while a Lever window is in front, unless it's open, listening or has something to say;
+**Also while Lever is in front** keeps it out there too. You can also show or hide it from the Go
 menu with **Show Assistant on the Desktop** (<kbd>⌥</kbd><kbd>⌘</kbd><kbd>A</kbd>; on Linux
 <kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>A</kbd>).
 
@@ -292,21 +292,21 @@ pointer. **Corner**, the default, puts it back in a bottom corner. The iPhone an
 desktop character, so they don't have this setting.
 
 On Linux the character floats over other windows on Hyprland, KDE and other wlroots desktops when
-gtk4-layer-shell is installed; elsewhere it's a small ordinary window. Closing AIDE's last window quits AIDE, and the character goes with it; your shells keep running while **Keep shells running after AIDE quits** is on (the default).
+gtk4-layer-shell is installed; elsewhere it's a small ordinary window. Closing Lever's last window quits Lever, and the character goes with it; your shells keep running while **Keep shells running after Lever quits** is on (the default).
 
 ## Show the assistant in your bar
 
 On the Mac and Linux, a status bar or menu bar can show the assistant too: what it's doing, how many
 proposals wait, and the speech bubble's title. Clicks on it open the conversation or see to the
-bubble. It's the app's one assistant, whichever AIDE window is in front, and it shows whether
-**Show on the desktop** is on or off. AIDE has to be running; the iPhone and iPad have no bar to
+bubble. It's the app's one assistant, whichever Lever window is in front, and it shows whether
+**Show on the desktop** is on or off. Lever has to be running; the iPhone and iPad have no bar to
 show it in, and the Mac App Store build has no local API for a bar to read.
 
-On the Mac, AIDE's own menu bar icon is that bar: its glyph shows
+On the Mac, Lever's own menu bar icon is that bar: its glyph shows
 what the assistant is doing (thinking, listening, something to say), with how many things wait for
 you beside it, and its menu starts with the speech bubble and its buttons (**Open conversation**,
 **Done** and **Tomorrow** for a nudge, **Add** for found todos, **Dismiss**). **Settings › Assistant ›
-Count in the Dock icon** (on by default) puts the same count on AIDE's Dock icon. This works in the
+Count in the Dock icon** (on by default) puts the same count on Lever's Dock icon. This works in the
 Mac App Store build too. Linux has no menu bar or Dock of its own, so there your bar (below) shows it.
 
 To keep the character off the desktop altogether, turn on **Settings ›
@@ -315,16 +315,16 @@ the bubbles wait in the bar (on the Mac the menu bar icon, which stays shown whi
 **Open conversation** opens it in the window's right panel. It turns **Show on the desktop** off,
 and turning that on turns this off.
 
-[`aidectl assistant watch`](/docs/developers/aidectl/#assistant) prints a line now and another each
-time something changes, and keeps going while AIDE quits and starts again, so a bar can run it once
+[`leverctl assistant watch`](/docs/developers/aidectl/#assistant) prints a line now and another each
+time something changes, and keeps going while Lever quits and starts again, so a bar can run it once
 and leave it. It shows the bubble's title (cut at 30 characters), else how many proposals wait, else
-`idle`, `thinking` or `listening`, and `offline` while AIDE isn't running.
+`idle`, `thinking` or `listening`, and `offline` while Lever isn't running.
 
 ### Waybar
 
 ```json
 "custom/assistant": {
-    "exec": "aidectl assistant watch --waybar",
+    "exec": "leverctl assistant watch --waybar",
     "return-type": "json",
     "format": "{icon} {}",
     "format-icons": {
@@ -335,9 +335,9 @@ and leave it. It shows the bubble's title (cut at 30 characters), else how many 
         "told": "✉",
         "offline": "·"
     },
-    "on-click": "aidectl assistant open",
-    "on-click-right": "aidectl assistant dismiss",
-    "on-click-middle": "aidectl assistant poke"
+    "on-click": "leverctl assistant open",
+    "on-click-right": "leverctl assistant dismiss",
+    "on-click-middle": "leverctl assistant poke"
 }
 ```
 
@@ -354,12 +354,12 @@ applies, for your style sheet:
 ### eww
 
 ```lisp
-(deflisten assistant :initial "" "aidectl assistant watch")
-(deflisten assistant-tip :initial "" "aidectl assistant watch --format '{title} {body}'")
+(deflisten assistant :initial "" "leverctl assistant watch")
+(deflisten assistant-tip :initial "" "leverctl assistant watch --format '{title} {body}'")
 
 (defwidget assistant []
-  (eventbox :onclick "aidectl assistant open"
-            :onrightclick "aidectl assistant dismiss"
+  (eventbox :onclick "leverctl assistant open"
+            :onrightclick "leverctl assistant dismiss"
     (label :text assistant :tooltip assistant-tip)))
 ```
 
@@ -368,10 +368,10 @@ applies, for your style sheet:
 ```ini
 [module/assistant]
 type = custom/script
-exec = aidectl assistant watch --format "{state} {title}"
+exec = leverctl assistant watch --format "{state} {title}"
 tail = true
-click-left = aidectl assistant open
-click-right = aidectl assistant dismiss
+click-left = leverctl assistant open
+click-right = leverctl assistant dismiss
 ```
 
 ### SketchyBar
@@ -380,9 +380,9 @@ In `sketchybarrc`, an item and one background reader that sets its label:
 
 ```sh
 sketchybar --add item assistant right \
-           --set assistant click_script="aidectl assistant open"
+           --set assistant click_script="leverctl assistant open"
 
-aidectl assistant watch --format $'{state}\t{title}' | while IFS=$'\t' read -r state title; do
+leverctl assistant watch --format $'{state}\t{title}' | while IFS=$'\t' read -r state title; do
     sketchybar --set assistant label="${title:-$state}"
 done &
 ```
@@ -390,7 +390,7 @@ done &
 ### SwiftBar
 
 A streamable plugin, for example `assistant.sh` in your plugin folder. SwiftBar doesn't read your
-shell's `PATH`, so give the full path that `command -v aidectl` prints:
+shell's `PATH`, so give the full path that `command -v leverctl` prints:
 
 ```sh
 #!/bin/bash
@@ -420,17 +420,17 @@ You can say a message instead of typing it:
   Settings › Keyboard**).
 - On the Mac and Linux you can also hold the desktop character. On the Mac, **Settings › Assistant ›
   Voice › Hold to talk** sets a shortcut that works in any app (none by default). On Linux,
-  <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>Space</kbd> works in AIDE; for a shortcut anywhere, bind
+  <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>Space</kbd> works in Lever; for a shortcut anywhere, bind
   `aide-desktop --voice` in your desktop's keyboard settings.
-- On the iPhone, say "Talk to AIDE" to Siri or Shortcuts. On the iPhone
-  and iPad you can also add **Talk to AIDE** to Control Center or the Lock Screen: it opens the
+- On the iPhone, say "Talk to Lever" to Siri or Shortcuts. On the iPhone
+  and iPad you can also add **Talk to Lever** to Control Center or the Lock Screen: it opens the
   assistant listening.
 - **Send when I stop** (on by default) sends the words when you stop. Off, or when you already typed
   something, the words go into the composer for you to edit.
 - **Language**: **Automatic**, **English** or **한국어**.
 
 Speech is written down on the device: on the Mac and iPhone by Apple's on-device recognition, on
-Linux by whisper.cpp with a speech model (about 142 MB) that AIDE downloads once you agree. The
+Linux by whisper.cpp with a speech model (about 142 MB) that Lever downloads once you agree. The
 audio is never saved or sent; only the text goes to the assistant, as if you had typed it. When the
 device can't write your language down on its own, there's no mic.
 
@@ -457,9 +457,9 @@ On the iPhone the choices are **Automatic**, **Anthropic API key** and **Server*
 
 **Grok** (the `grok` program) and **Antigravity** (the `agy` program)
 join the list on the Mac and Linux, after Codex in **Automatic**'s order, each with its own default
-model. Each program's path field has a menu, such as **2 found**, listing every copy AIDE found with
+model. Each program's path field has a menu, such as **2 found**, listing every copy Lever found with
 its version; pick one, or **Automatic** for the first. A program that can't turn all its tools off
-is still used, and AIDE says so under its path and in the **Test** result, for example "Codex can't
+is still used, and Lever says so under its path and in the **Test** result, for example "Codex can't
 turn off shell_tool, so it shares your tools." Antigravity always says it: it has no way to turn
 its tools off, so it uses any your Antigravity allows without asking.
 
@@ -485,7 +485,7 @@ files, read notes under Never read.
 
 ## From the Claude app
 
-The Claude app (or another MCP client) connected to AIDE can plan with the same todos. It reads
+The Claude app (or another MCP client) connected to Lever can plan with the same todos. It reads
 them, with your memory and goals, and sends a plan; the plan is kept in that day's `assistant/`
 note and its proposals wait on Todos like the assistant's own, never applied on their own. Its
 timed proposals are checked against your calendar and workday when you take them. See

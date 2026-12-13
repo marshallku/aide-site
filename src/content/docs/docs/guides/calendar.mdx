@@ -1,6 +1,6 @@
 ---
 title: Calendar
-description: See your calendars in AIDE, choose which ones show and remind you, and start a meeting note from any event.
+description: See your calendars in Lever, choose which ones show and remind you, and start a meeting note from any event.
 sidebar:
     order: 8
 ---
@@ -9,7 +9,7 @@ import { Tabs, TabItem } from "@astrojs/starlight/components";
 
 The Calendar section shows your events next to your notes and todos, so you can plan a day in one
 place and start a meeting note from an event. The same events appear under **Todos › Today** and
-feed the [assistant](/docs/guides/assistant/) when it plans your day. AIDE reads calendars; it
+feed the [assistant](/docs/guides/assistant/) when it plans your day. Lever reads calendars; it
 doesn't create or edit events.
 
 Calendar is a section of its own in the sidebar (a tab on the iPhone) while the calendar plugin is
@@ -18,7 +18,7 @@ on. **Go to Calendar** in the command palette opens it (see
 
 ## Where the events come from
 
-Which calendars you see depends on how you run AIDE.
+Which calendars you see depends on how you run Lever.
 
 <Tabs>
 <TabItem label="With a server">
@@ -31,12 +31,12 @@ Every device sees the same calendars and the same choices: which calendars show,
 which ones remind you are saved on the server.
 </TabItem>
 <TabItem label="Mac and iPhone, no server">
-With notes kept on the device and no server, AIDE reads the calendars of the Mac or iPhone itself
+With notes kept on the device and no server, Lever reads the calendars of the Mac or iPhone itself
 (the ones in Apple's Calendar app, including any accounts you added there). The first time, the
-system asks whether AIDE may read them. If you said no, the section shows **Calendar access is off**:
-allow AIDE in System Settings (Settings on the iPhone) › **Privacy & Security** › **Calendars**.
+system asks whether Lever may read them. If you said no, the section shows **Calendar access is off**:
+allow Lever in System Settings (Settings on the iPhone) › **Privacy & Security** › **Calendars**.
 
-These events stay on the device. AIDE shows 60 days back and a year ahead. Which calendars show and
+These events stay on the device. Lever shows 60 days back and a year ahead. Which calendars show and
 their colours are saved on that device only.
 </TabItem>
 <TabItem label="Linux, no server">
@@ -97,7 +97,7 @@ Calendars › Share with my devices** (on by default). Your phones and tablets, 
 
 ## Views
 
-Choose a view at the top: **Schedule**, **Day**, **Week** or **Month**. AIDE remembers the one you
+Choose a view at the top: **Schedule**, **Day**, **Week** or **Month**. Lever remembers the one you
 used last.
 
 - **Schedule** lists the days from the one you're on to the end of what's synced.
@@ -177,14 +177,14 @@ computer; with both turned on, you may hear about a meeting twice.
 
 ### This device's reminders
 
-Calendars read from the device or from `.ics` files can be reminded by AIDE too, in every mode, off until you turn
+Calendars read from the device or from `.ics` files can be reminded by Lever too, in every mode, off until you turn
 **Remind before events** on in the same list (with **When**; there's no AI prep). The device's own
 calendar app may alert for the same events: with both on, you get both.
 
-- **iPhone and Mac:** AIDE schedules the reminders for the next two days as system notifications and
-  keeps them current while it's open, so they arrive with AIDE closed. An event moved while AIDE
+- **iPhone and Mac:** Lever schedules the reminders for the next two days as system notifications and
+  keeps them current while it's open, so they arrive with Lever closed. An event moved while Lever
   was closed may still be reminded at its old time once.
-- **Linux:** AIDE reminds you while it runs, reading the calendar again just before so a moved or
+- **Linux:** Lever reminds you while it runs, reading the calendar again just before so a moved or
   cancelled event isn't announced; a calendar that can't be read then isn't reminded.
 
 Clicking a reminder opens the **Calendar**.

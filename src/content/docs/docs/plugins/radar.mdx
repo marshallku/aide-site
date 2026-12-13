@@ -30,7 +30,7 @@ Neither the Slack message nor your session said "remind me". Radar connected the
   (at most 150), as they read now (edited text, deleted ones left out).
 - **Your sessions**: the Claude Code and Codex sessions you typed in during the last 3 hours on this
   computer. For each (up to 8): its folder, branch and title, the last 8 things you typed and the
-  agent's last words. Sessions started by programs (reviews, scripts, AIDE's own runs) are left out.
+  agent's last words. Sessions started by programs (reviews, scripts, Lever's own runs) are left out.
   Turn off **Read my sessions** to read Slack only.
 - **People**: the people notes of whoever speaks, is mentioned or is named (up to 40), with the facts
   still true about them.
@@ -94,8 +94,8 @@ allowed to, the card says how to allow it and offers **Copy**.
 agent in a new terminal space in the run's folder, on a new card in **Doing** on your
 [board](/docs/guides/agent-board/), titled by the prompt's first line. The agent is the one of the
 session the run came from, else Radar's **Agent** when it's Claude Code or Codex, else Claude Code.
-Radar starts it on the computer it runs on, where AIDE's terminal is running, and only a run it
-proposed there, in that folder. When it can't (AIDE isn't open on that computer, or the terminal
+Radar starts it on the computer it runs on, where Lever's terminal is running, and only a run it
+proposed there, in that folder. When it can't (Lever isn't open on that computer, or the terminal
 is too old), the card offers **Copy** instead. On the iPhone and iPad, Start goes to the computer
 that hosts your vault. If the terminal refuses, the row says why, the space closes, the card is
 cancelled, and you can start it again; if it doesn't answer, the row says **Maybe started: check the
@@ -252,7 +252,7 @@ doesn't match what Radar expects is ignored whole, and Radar looks again next ti
   the messages it proposes replies to, quoted.
 - A reply goes to Slack only when you choose **Send**.
 - Only you approve: **Send**, **Save draft**, **Comment** and **Start** count
-  only when you tap them in an AIDE app (or use `aidectl` with your own sign-in). A plugin or an agent
+  only when you tap them in a Lever app (or use `leverctl` with your own sign-in). A plugin or an agent
   with a plugin token can write `radar/proposals`, but the server refuses its write if it approves a
   proposal or changes one you approved, so it can't send a reply or start a run.
 - What it tells you goes out as push notifications.

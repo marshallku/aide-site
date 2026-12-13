@@ -1,13 +1,13 @@
 ---
 title: Privacy and security
-description: What stays on your devices, what goes to your AI provider and when, and how AIDE protects tokens, secrets and connections.
+description: What stays on your devices, what goes to your AI provider and when, and how Lever protects tokens, secrets and connections.
 sidebar:
     order: 4
 ---
 
 import { Aside } from "@astrojs/starlight/components";
 
-AIDE is built so you own the whole chain: your notes are files on your own computer or server, and AI runs
+Lever is built so you own the whole chain: your notes are files on your own computer or server, and AI runs
 on a provider you pick or not at all. This page lists what leaves your devices, to whom, and how to keep
 it from leaving.
 
@@ -76,7 +76,7 @@ prompt goes in and the reply comes out. They can't read your files on their own.
   the event topics it may publish, and whether it may run AI. They're stored hashed, like device tokens.
 - **The Claude app's token** (**Settings › Claude app**) reads notes, and writes them only if you allow
   it. You can disconnect it, which revokes the token.
-- **The local API** on your computer, which `aidectl` uses, answers only programs running as your own user.
+- **The local API** on your computer, which `leverctl` uses, answers only programs running as your own user.
 
 ## Secrets on the server
 
@@ -104,7 +104,7 @@ Device plugins run inside a sandboxed web view on the iPhone, Mac and Linux.
   writing todos, its own storage, HTTPS to a named host…) and turn on only the ones you agree to. Any call
   outside them fails.
 - **No network by default.** The plugin's page can't load anything from the network. It can reach only the
-  hosts you approved, through AIDE.
+  hosts you approved, through Lever.
 - **Pinned files.** A plugin is identified by a hash of all its files. If a file changes on the device
   afterwards, the plugin is turned off until you install it again.
 
@@ -112,10 +112,10 @@ See [Installing device plugins](/docs/plugins/device-plugins/).
 
 ## Updates
 
-AIDE's releases come from its public GitHub releases. Both `install.sh` and the in-app updater check each
+Lever's releases come from its public GitHub releases. Both `install.sh` and the in-app updater check each
 download against the release's `SHA256SUMS`. The Mac app is signed with a Developer ID and notarized by
 Apple, and the updater also checks that the new app is signed by the same team before swapping it in. If a
-new version doesn't start, AIDE goes back to the previous one.
+new version doesn't start, Lever goes back to the previous one.
 
 <Aside type="note">
 On Linux, the checksum confirms the download is intact. The release isn't signed separately.

@@ -1,13 +1,13 @@
 ---
 title: Installing device plugins
-description: Add, update, roll back and remove the plugins that run inside AIDE on your iPhone, Mac or Linux computer, with only the access you approve.
+description: Add, update, roll back and remove the plugins that run inside Lever on your iPhone, Mac or Linux computer, with only the access you approve.
 sidebar:
     order: 2
 ---
 
 import { Aside, Steps } from "@astrojs/starlight/components";
 
-A device plugin adds something to the AIDE app itself: a tab, a sheet you open on a note, a view in the
+A device plugin adds something to the Lever app itself: a tab, a sheet you open on a note, a view in the
 desktop's right panel, a command, or a job that runs at a set time. It runs on the device, inside a
 sandbox, and can touch only what you allowed when you installed it. No app update and no server are
 needed.
@@ -30,7 +30,7 @@ On the Mac you can also open **Browse Community Plugins** from the toolbar or th
 
 Settings splits plugins the way Obsidian does:
 
-- **Core plugins** come with AIDE and update with it: the [server plugins](/docs/plugins/overview/) and, on
+- **Core plugins** come with Lever and update with it: the [server plugins](/docs/plugins/overview/) and, on
   the iPhone, SSH. On Linux it's the **Core plugins** page.
 - **Community plugins** are the ones you install yourself, from the plugin index or a link: everything on
   this page. On Linux it's the **Community plugins** page. The browse command is called **Browse
@@ -55,7 +55,7 @@ published, and the install screen links its source code. The index can be browse
 
 1. Open **Browse community plugins**. It lists the plugins in the index with what each one asks for. A plugin
    you already have says **Installed**, or **Update** when the index has a newer version.
-2. Choose a plugin. AIDE downloads it and checks every file against the index before showing it.
+2. Choose a plugin. Lever downloads it and checks every file against the index before showing it.
 3. Under **It asks to**, each permission starts on. Turn off what you don't agree to; only what stays on is allowed.
 4. Choose **Install**. The plugin is on right away.
 
@@ -93,7 +93,7 @@ with `not allowed: …`.
 | `todos:write`      | Check off and add todos, in any note                      | Changing only the todo line                                          |
 | `storage`          | Keep its own data on this device                          | 512 KB of its own data, on this device only                          |
 | `net:<host>`       | Connect to `<host>`                                       | HTTPS requests to that one host                                      |
-| `schedule`         | Run at set times while AIDE is open on this computer      | Its scheduled jobs, on the Mac and Linux                             |
+| `schedule`         | Run at set times while Lever is open on this computer      | Its scheduled jobs, on the Mac and Linux                             |
 | `attachments:read` | Read the images and documents your notes show             | Reading embedded images and documents                                |
 | `attachments:write`| Add images and documents to your notes                    | Adding new ones; an existing attachment is never changed             |
 | `sessions:read`    | Read your Claude Code, Codex and Grok sessions on this computer | Listing and reading them, never changing them (Mac and Linux) |
@@ -115,7 +115,7 @@ What a plugin can never do:
   installed on the others: add it on each.
 - **Per workspace.** What you install, approve and turn on is kept for the server account or vault
   you are in. Switching to another vault doesn't bring a plugin's access along.
-- **Scheduled jobs** run only on the Mac and Linux, and only while AIDE is open there. The app checks
+- **Scheduled jobs** run only on the Mac and Linux, and only while Lever is open there. The app checks
   once a minute, at launch and when the computer wakes. A job missed while the app was closed is
   skipped, unless the plugin asked to catch up: then it runs once at launch or wake, if it's at
   most 12 hours late. An iPhone lists a plugin's schedules but never runs them. Work that has to
@@ -166,7 +166,7 @@ the reason. It stays off until you choose **Turn on anyway**; remove it if you d
 
 ### On the iPhone
 
-AIDE on the iPhone, like the Mac App Store build, runs only plugins the public
+Lever on the iPhone, like the Mac App Store build, runs only plugins the public
 index lists, as the App Store asks:
 
 - There's no **Add from a URL** and no **Index** field. With a server, the iPhone reads the public index
@@ -175,8 +175,8 @@ index lists, as the App Store asks:
   settings and data are kept: remove it, or install the index's version. When the index lists a different
   version of it, its screen says so and offers **Update**.
 - A withdrawn plugin has no **Turn on anyway**.
-- Every plugin in the index has a page under [Community plugins](/plugins/). On an iPhone with AIDE, a
-  link to that page, or **Open in AIDE** on it, opens the plugin's install screen.
+- Every plugin in the index has a page under [Community plugins](/plugins/). On an iPhone with Lever, a
+  link to that page, or **Open in Lever** on it, opens the plugin's install screen.
 
 <Aside>
 The index can list an older version of a plugin than the one these pages describe. **Browse
@@ -198,7 +198,7 @@ You installed it with a permission off, and it tried to use it (Kanban shows `no
 
 ### A plugin says Needs reinstall
 
-One of its files on this device changed after you installed it, so AIDE won't run it. Install it
+One of its files on this device changed after you installed it, so Lever won't run it. Install it
 again from **Browse community plugins** or its URL.
 
 ### Plugin stopped, with Start again
@@ -212,11 +212,11 @@ Remove a plugin you no longer use, then install again.
 
 ### Can't reach the plugin index
 
-Check the connection, or the address in **Index**. When the index can't be refreshed, AIDE shows the
+Check the connection, or the address in **Index**. When the index can't be refreshed, Lever shows the
 last copy it fetched and says so.
 
 ### A scheduled job didn't run
 
-Schedules run only while AIDE is open on a Mac or Linux computer. Check the plugin's **Schedules**:
+Schedules run only while Lever is open on a Mac or Linux computer. Check the plugin's **Schedules**:
 if it says you didn't allow it to run at set times, install it again and turn on **Run at set
-times while AIDE is open on this computer**. **Run now** works either way.
+times while Lever is open on this computer**. **Run now** works either way.

@@ -1,6 +1,6 @@
 # aide-site
 
-The homepage and manual of [AIDE](https://aide.marshallku.dev), a personal assistant you own end to end.
+The homepage and manual of [Lever](https://aide.marshallku.dev), a personal assistant you own end to end.
 Astro + Starlight, English at `/` and Korean at `/ko/`.
 
 ```bash
@@ -14,11 +14,11 @@ pnpm check && pnpm test && pnpm format:check
 
 - `src/pages/` — the landing page (`index.astro`, `ko/index.astro`).
 - `src/content/docs/docs/` — the manual in English; `src/content/docs/ko/docs/` — the same pages in Korean.
-- `src/styles/` — fonts, AIDE's design tokens (`tokens.css`, generated) and Starlight's theme.
+- `src/styles/` — fonts, Lever's design tokens (`tokens.css`, generated) and Starlight's theme.
 - `src/assets/aide/`, `src/scripts/rig.mjs`, `public/favicon.svg`, `src/data/source.json` — copied from the
-  AIDE repository by `scripts/sync-from-aide.mjs` (the app mark and icon, icons, the assistant's characters
-  and their renderer). AIDE's source is private, so the copies are committed; run
-  `AIDE_REPO=~/dev/aide node scripts/sync-from-aide.mjs` when AIDE's design changes.
+  Lever repository by `scripts/sync-from-aide.mjs` (the app mark and icon, icons, the assistant's characters
+  and their renderer). Lever's source is private, so the copies are committed; run
+  `AIDE_REPO=~/dev/aide node scripts/sync-from-aide.mjs` when Lever's design changes.
 
 ## Deploying
 

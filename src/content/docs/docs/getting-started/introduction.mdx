@@ -1,14 +1,16 @@
 ---
-title: What is AIDE
-description: AIDE is a personal assistant you own end to end, from the notes editor to the server that runs your plugins and AI.
+title: What is Lever
+description: Lever is a personal assistant you own end to end, from the notes editor to the server that runs your plugins and AI.
 sidebar:
     order: 1
 ---
 
 import { Card, CardGrid, LinkCard, Badge } from "@astrojs/starlight/components";
 
-AIDE is a notes app and a personal assistant that you run yourself. You write in a Markdown editor
-with todos and a scratchpad; AIDE files your scratch notes into your wiki, plans your day with you,
+AIDE is now called Lever. Its command is `leverctl` and its links can start with `lever://`; `aidectl` and `aide://` keep working. `AIDE.app` and the app's folders keep their names.
+
+Lever is a notes app and a personal assistant that you run yourself. You write in a Markdown editor
+with todos and a scratchpad; Lever files your scratch notes into your wiki, plans your day with you,
 and collects what happens elsewhere (calendar, mail, Slack, anything that can post an event) into one
 Feed sorted by what needs you.
 
@@ -18,7 +20,7 @@ Personal assistants built from other people's products break at the seams. One a
 app as its screen, a Git wiki or an Obsidian vault as its memory, and phone shortcuts as its input:
 each piece had its own limits, and every join between them was a place where things got lost.
 
-AIDE owns the whole chain instead: its own apps and its own server. The app is the window; the
+Lever owns the whole chain instead: its own apps and its own server. The app is the window; the
 server is the brain, the memory and the scheduler. Your notes stay plain Markdown files in a folder
 you can open with any other editor, and the AI is the one you bring: your own Anthropic API key, the
 Claude Code or Codex you already have on your computer, or no AI at all.
@@ -60,9 +62,9 @@ Claude Code or Codex you already have on your computer, or no AI at all.
     </Card>
 </CardGrid>
 
-AIDE also comes with a terminal on the desktop ([Terminal and SSH](/docs/guides/terminal/)), where
+Lever also comes with a terminal on the desktop ([Terminal and SSH](/docs/guides/terminal/)), where
 you can say a prompt to a coding agent ([Voice prompts](/docs/guides/voice-prompts/)), a
-command-line tool, `aidectl` ([aidectl](/docs/developers/aidectl/)), and an MCP server so the Claude
+command-line tool, `leverctl` ([leverctl](/docs/developers/aidectl/)), and an MCP server so the Claude
 app can read and write your notes ([MCP and the Claude app](/docs/developers/mcp/)).
 
 ## Three apps
@@ -87,22 +89,22 @@ page. [Install](/docs/getting-started/install/) covers the Mac and Linux.
 
 1. **Local mode.** Notes in a folder on one device, no server. The editor, todos, scratch, wiki,
    calendar, assistant and meetings all work; the Feed, notifications and server plugins don't.
-2. **Desktop host.** Your Mac or Linux computer runs AIDE's server for a vault, with its own
+2. **Desktop host.** Your Mac or Linux computer runs Lever's server for a vault, with its own
    database and plugin runner bundled in the app. Your phone and other computers pair with it.
 3. **Your own server.** The same server on a machine that is always on.
 
-[Ways to run AIDE](/docs/getting-started/ways-to-run/) compares them and helps you choose.
+[Ways to run Lever](/docs/getting-started/ways-to-run/) compares them and helps you choose.
 
-## What AIDE is not
+## What Lever is not
 
 - **Not a cloud service.** Nobody runs a server for you. Without a desktop host or your own server,
-  AIDE is a notes app on one device.
+  Lever is a notes app on one device.
 - **Not on the App Store.** The iPhone app is in a TestFlight beta and isn't publicly available yet.
 - **Not a ready-made server image.** The server's Docker image isn't published yet; the desktop host
   is the way to get server features today.
 - **Not multi-user.** One server belongs to one person. Sharing a vault with other people isn't a
   feature.
-- **Not an AI subscription.** AIDE doesn't sell model access. Bring your own key or CLI, or use the
+- **Not an AI subscription.** Lever doesn't sell model access. Bring your own key or CLI, or use the
   rules that work without AI.
 
-<LinkCard title="Install AIDE" href="/docs/getting-started/install/" description="Homebrew or the install script on the Mac, the install script on Linux." />
+<LinkCard title="Install Lever" href="/docs/getting-started/install/" description="Homebrew or the install script on the Mac, the install script on Linux." />

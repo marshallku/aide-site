@@ -1,6 +1,6 @@
 ---
 title: The Feed
-description: How events from plugins and outside services reach you, how AIDE sorts them, and which ones notify you.
+description: How events from plugins and outside services reach you, how Lever sorts them, and which ones notify you.
 sidebar:
     order: 7
 ---
@@ -9,12 +9,12 @@ import { Aside } from "@astrojs/starlight/components";
 
 The Feed is one list of everything your plugins and connected services want to tell you, sorted by
 how much it needs you. It is a server feature: it works when your notes are on a desktop host or your
-own server, and is hidden when AIDE keeps notes on a device without a server.
+own server, and is hidden when Lever keeps notes on a device without a server.
 
 ## What an event is
 
 An event is a short message with a title, an optional body (Markdown) and an optional link. Every
-event belongs to a **topic**, such as the briefing's or Gmail's, and AIDE keeps events in a log per
+event belongs to a **topic**, such as the briefing's or Gmail's, and Lever keeps events in a log per
 topic. You have a read position in each topic, so the Feed shows what came after the last thing you
 marked seen.
 
@@ -43,7 +43,7 @@ one, the reason it was put in that group.
 
 ### Who decides
 
-AIDE sorts each event once and keeps the verdict, so every device shows the same groups.
+Lever sorts each event once and keeps the verdict, so every device shows the same groups.
 
 - **With AI** (a model set in **Settings › AI** on the server; see [AI and models](/docs/guides/ai/)):
   the model reads each event's title and the start of its body (about 2 KB), along with up to 200

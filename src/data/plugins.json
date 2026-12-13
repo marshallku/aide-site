@@ -109,7 +109,7 @@
             "id": "docs-sync",
             "manifest": {
                 "name": "Docs sync",
-                "description": "Mirrors your notes to your configured git repository and imports edits made there (3-way merge; AIDE wins overlaps, the file's version is kept under conflicts/).",
+                "description": "Mirrors your notes to your configured git repository and imports edits made there (3-way merge; Lever wins overlaps, the file's version is kept under conflicts/).",
                 "version": "0.1.0",
                 "publishes": [
                     "docs.sync"
@@ -143,12 +143,12 @@
                             "",
                             "export"
                         ],
-                        "help": "export: only AIDE writes the files; a file edited there is kept under conflicts/ and replaced."
+                        "help": "export: only Lever writes the files; a file edited there is kept under conflicts/ and replaced."
                     }
                 ],
                 "locales": {
                     "ko": {
-                        "description": "노트를 git 저장소와 동기화해요. 겹치는 수정은 AIDE 쪽을 남기고 파일 버전을 conflicts/에 보관해요.",
+                        "description": "노트를 git 저장소와 동기화해요. 겹치는 수정은 Lever 쪽을 남기고 파일 버전을 conflicts/에 보관해요.",
                         "jobs.sync.does": "노트를 git 저장소에 반영하고 그쪽에서 고친 내용을 가져와요.",
                         "jobs.sync.title": "git과 동기화",
                         "name": "문서 동기화",
@@ -159,7 +159,7 @@
                             "15분"
                         ],
                         "settings.interval.title": "간격",
-                        "settings.mode.help": "내보내기 전용: AIDE만 파일을 써요. 저장소에서 고친 파일은 conflicts/에 보관하고 교체해요.",
+                        "settings.mode.help": "내보내기 전용: Lever만 파일을 써요. 저장소에서 고친 파일은 conflicts/에 보관하고 교체해요.",
                         "settings.mode.options": [
                             "양방향",
                             "내보내기 전용"
@@ -956,7 +956,7 @@
             "id": "slack",
             "manifest": {
                 "name": "Slack",
-                "description": "Slack's Save to AIDE shortcut puts a message's whole thread into a note (one per thread, under a folder per channel), with a summary and its action items.",
+                "description": "Slack's Save to Lever shortcut puts a message's whole thread into a note (one per thread, under a folder per channel), with a summary and its action items.",
                 "version": "0.1.0",
                 "publishes": [
                     "slack"
@@ -980,7 +980,7 @@
                         "help": "Basic Information › App-Level Tokens, with connections:write; starts with xapp-",
                         "link": {
                             "title": "Create the Slack app",
-                            "url": "https://api.slack.com/apps?new_app=1&manifest_json=%7B%22display_information%22%3A%7B%22name%22%3A%22AIDE%22%7D%2C%22features%22%3A%7B%22shortcuts%22%3A%5B%7B%22name%22%3A%22Save+to+AIDE%22%2C%22type%22%3A%22message%22%2C%22callback_id%22%3A%22aide_save%22%2C%22description%22%3A%22The+whole+thread+into+a+note%22%7D%5D%7D%2C%22oauth_config%22%3A%7B%22scopes%22%3A%7B%22user%22%3A%5B%22channels%3Ahistory%22%2C%22groups%3Ahistory%22%2C%22im%3Ahistory%22%2C%22mpim%3Ahistory%22%2C%22channels%3Aread%22%2C%22groups%3Aread%22%2C%22im%3Aread%22%2C%22mpim%3Aread%22%2C%22users%3Aread%22%2C%22chat%3Awrite%22%5D%7D%7D%2C%22settings%22%3A%7B%22event_subscriptions%22%3A%7B%22user_events%22%3A%5B%22message.channels%22%2C%22message.groups%22%2C%22message.im%22%2C%22message.mpim%22%5D%7D%2C%22interactivity%22%3A%7B%22is_enabled%22%3Atrue%7D%2C%22socket_mode_enabled%22%3Atrue%7D%7D"
+                            "url": "https://api.slack.com/apps?new_app=1&manifest_json=%7B%22display_information%22%3A%7B%22name%22%3A%22AIDE%22%7D%2C%22features%22%3A%7B%22shortcuts%22%3A%5B%7B%22name%22%3A%22Save+to+Lever%22%2C%22type%22%3A%22message%22%2C%22callback_id%22%3A%22aide_save%22%2C%22description%22%3A%22The+whole+thread+into+a+note%22%7D%5D%7D%2C%22oauth_config%22%3A%7B%22scopes%22%3A%7B%22user%22%3A%5B%22channels%3Ahistory%22%2C%22groups%3Ahistory%22%2C%22im%3Ahistory%22%2C%22mpim%3Ahistory%22%2C%22channels%3Aread%22%2C%22groups%3Aread%22%2C%22im%3Aread%22%2C%22mpim%3Aread%22%2C%22users%3Aread%22%2C%22chat%3Awrite%22%5D%7D%7D%2C%22settings%22%3A%7B%22event_subscriptions%22%3A%7B%22user_events%22%3A%5B%22message.channels%22%2C%22message.groups%22%2C%22message.im%22%2C%22message.mpim%22%5D%7D%2C%22interactivity%22%3A%7B%22is_enabled%22%3Atrue%7D%2C%22socket_mode_enabled%22%3Atrue%7D%7D"
                         }
                     },
                     {
@@ -1038,7 +1038,7 @@
                         "settings.prompt.title": "Prompt"
                     },
                     "ko": {
-                        "description": "Slack의 Save to AIDE 단축키로 메시지의 전체 스레드를 채널별 폴더의 노트에 저장하고 요약과 할 일을 덧붙여요.",
+                        "description": "Slack의 Save to Lever 단축키로 메시지의 전체 스레드를 채널별 폴더의 노트에 저장하고 요약과 할 일을 덧붙여요.",
                         "jobs.save.does": "메시지의 스레드 전체를 요약과 함께 노트에 넣어요.",
                         "jobs.save.title": "스레드 저장",
                         "name": "Slack",
@@ -1071,7 +1071,7 @@
                         "id": "save",
                         "title": "Save a thread",
                         "does": "Puts a message's whole thread into a note with a summary.",
-                        "on": "Slack's Save to AIDE shortcut",
+                        "on": "Slack's Save to Lever shortcut",
                         "writes": [
                             {
                                 "slot": "slack.thread"
@@ -1554,7 +1554,7 @@
             "name": "Agent sessions",
             "version": "1.0.0",
             "description": "Lists this computer's Claude Code, Codex and Grok sessions, newest first, and makes a note of one the way you ask: from the right panel, or /session in Quick Capture and Scratch.",
-            "author": "AIDE",
+            "author": "Lever",
             "render": "web",
             "tabs": [],
             "panels": [
@@ -1642,7 +1642,7 @@
             "name": "Bookmarks",
             "version": "1.0.0",
             "description": "Saves a link as a note, once per address: tracking parameters and the fragment left out, under bookmarks/ with its title and tags. From its tab, or /bookmark in Quick Capture and Scratch. Nothing is fetched.",
-            "author": "AIDE",
+            "author": "Lever",
             "render": "web",
             "tabs": [
                 {
@@ -1695,7 +1695,7 @@
             "name": "Eisenhower matrix",
             "version": "1.1.0",
             "description": "Open todos sorted into do / schedule / delegate / drop by priority and due date.",
-            "author": "AIDE",
+            "author": "Lever",
             "render": "web",
             "tabs": [
                 {
@@ -1733,7 +1733,7 @@
             "name": "Excalidraw",
             "version": "1.1.0",
             "description": "Draw in your notes. New drawing from a note's plugin menu; Edit on a drawing opens it again. A drawing is an SVG that keeps its scene (drawings/*.excalidraw.svg), so every note reader shows it, with this plugin or without.",
-            "author": "AIDE",
+            "author": "Lever",
             "render": "web",
             "tabs": [],
             "sheets": [
@@ -1776,7 +1776,7 @@
             "name": "Kanban",
             "version": "1.0.0",
             "description": "Boards of cards in lanes, written in notes under boards/ the way Obsidian's Kanban plugin writes them (## lanes, - [ ] cards), so a board opens in both. Drag cards between lanes, add, tick off and remove them.",
-            "author": "AIDE",
+            "author": "Lever",
             "render": "web",
             "tabs": [
                 {
@@ -1814,7 +1814,7 @@
             "name": "Pomodoro",
             "version": "1.3.0",
             "description": "Focus timer drawn with native controls (25/5 by default); counts finished sessions per day, and at 21:00 adds the day's count to the note pomodoro/log.",
-            "author": "AIDE",
+            "author": "Lever",
             "render": "native",
             "tabs": [
                 {
@@ -1875,7 +1875,7 @@
             "name": "Recall",
             "version": "1.3.0",
             "description": "Spaced repetition over cards you write in notes (`front :: back`, `front ::: back` both ways, or a question, a line with ?, and its answer), and over cards the server plugin makes every night from what you newly wrote, which wait in an inbox until you accept them. Schedules each card on the forgetting curve (FSRS) and keeps your reviews in recall/log, so every device and the server's daily reminder agree.",
-            "author": "AIDE",
+            "author": "Lever",
             "render": "web",
             "tabs": [
                 {
@@ -1988,7 +1988,7 @@
             "name": "Word count",
             "version": "1.2.0",
             "description": "Counts the words of the note you're reading: in the desktop's right panel as you go, or from the editor's plugin menu.",
-            "author": "AIDE",
+            "author": "Lever",
             "render": "web",
             "tabs": [],
             "sheets": [

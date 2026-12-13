@@ -7,15 +7,15 @@ sidebar:
 
 import { Aside } from "@astrojs/starlight/components";
 
-Plugins add work AIDE does for you: a morning briefing, your Google calendars, a git mirror of your notes, a weekly scan for benefits. Some run beside your AIDE server around the clock; others run inside the app on one device.
+Plugins add work Lever does for you: a morning briefing, your Google calendars, a git mirror of your notes, a weekly scan for benefits. Some run beside your Lever server around the clock; others run inside the app on one device.
 
 ## Two kinds of plugins
 
 |                   | Server plugins                                                                                     | Device plugins                                                           |
 | ----------------- | -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| Where they run    | Beside your AIDE server or desktop host, whether or not an app is open                            | Inside the AIDE app on one iPhone, Mac or Linux computer, in a sandbox   |
+| Where they run    | Beside your Lever server or desktop host, whether or not an app is open                            | Inside the Lever app on one iPhone, Mac or Linux computer, in a sandbox   |
 | What they're for  | Scheduled and background work: briefings, sync, reminders, reading Google or Slack                 | Screens and tools: a matrix view of todos, a drawing editor, a timer     |
-| Where you find them | They come with AIDE. All twelve are listed in Settings, each off until you turn it on            | You install them from a plugin index or a URL                            |
+| Where you find them | They come with Lever. All twelve are listed in Settings, each off until you turn it on            | You install them from a plugin index or a URL                            |
 | Access            | A token of their own, limited to the scopes listed on each plugin's page                           | The capabilities you approve when you install them                       |
 | Needs a server    | Yes: a [desktop host](/docs/self-hosting/desktop-host/) or [your own server](/docs/self-hosting/own-server/) | No: they work in local mode too                                 |
 
@@ -29,7 +29,7 @@ Most of this page is about server plugins. Device plugins are covered in [Instal
 
 Server plugins run in one process, the plugin runner, next to the server. Each plugin runs separately inside it, with its own token, its own saved state and its own schedule. If one plugin crashes, the runner starts it again after 30 seconds, and the other plugins keep running.
 
-- **On a desktop host** (Mac or Linux), the host starts the runner for you when you [host your vault](/docs/self-hosting/desktop-host/). The runner registers every plugin with the host, each one off until you turn it on. It stops when the host stops. A host only runs while AIDE is open, unless you turn on **Keep running while I'm logged in**.
+- **On a desktop host** (Mac or Linux), the host starts the runner for you when you [host your vault](/docs/self-hosting/desktop-host/). The runner registers every plugin with the host, each one off until you turn it on. It stops when the host stops. A host only runs while Lever is open, unless you turn on **Keep running while I'm logged in**.
 - **On your own server**, the runner is a separate service on a machine that can reach the server. It gets each plugin's token from the server. See [Run your own server](/docs/self-hosting/own-server/).
 
 On a desktop host, plugins are turned on and set up on the hosting computer: a phone paired with it sees them but can't change them. With your own server, any signed-in device can turn plugins on and change their settings. Either way the plugins run beside the server, not on the phone.
@@ -43,7 +43,7 @@ a few seconds.
 
 ### When a computer sleeps
 
-Each scheduled job has its own rule for a missed time: the briefing, the recap, open loops and Gmail's day section are made up any time the same day, the Recall reminder within 3 hours, Catch-up within 20 hours and the benefit scout within 72 hours. A time the rule gives up on shows as missed. `aidectl automations list` shows every job of a server or desktop host with its next run and how its last runs went, and `aidectl automations run <plugin>/<job>` runs one now. A run earlier than its time counts as that day's run for a start-of-day job such as the morning briefing; for an end-of-day job such as the evening recap it's an extra run, and the scheduled one still runs. See [aidectl](/docs/developers/aidectl/#automations). A calendar reminder that came due during sleep is skipped, because it would arrive too late to help.
+Each scheduled job has its own rule for a missed time: the briefing, the recap, open loops and Gmail's day section are made up any time the same day, the Recall reminder within 3 hours, Catch-up within 20 hours and the benefit scout within 72 hours. A time the rule gives up on shows as missed. `leverctl automations list` shows every job of a server or desktop host with its next run and how its last runs went, and `leverctl automations run <plugin>/<job>` runs one now. A run earlier than its time counts as that day's run for a start-of-day job such as the morning briefing; for an end-of-day job such as the evening recap it's an extra run, and the scheduled one still runs. See [leverctl](/docs/developers/aidectl/#automations). A calendar reminder that came due during sleep is skipped, because it would arrive too late to help.
 
 ## Turn a plugin on
 
@@ -59,7 +59,7 @@ Under **Enabled**, each plugin shows the settings it declares, drawn as ordinary
 
 ### Secret fields
 
-Some plugins have secret fields, such as Slack's tokens. You type the value and press **Save**. The server stores it sealed with its secret key; only that plugin can read it. The app never shows the value again: it only says **Saved in AIDE**, with **Replace** and **Remove**. A field may have a link beside it to the page that helps you fill it in.
+Some plugins have secret fields, such as Slack's tokens. You type the value and press **Save**. The server stores it sealed with its secret key; only that plugin can read it. The app never shows the value again: it only says **Saved in Lever**, with **Replace** and **Remove**. A field may have a link beside it to the page that helps you fill it in.
 
 ### Local settings
 
@@ -118,11 +118,11 @@ A plugin that writes into a note you own, such as your daily note, writes only i
 {{slot gcal.today}}
 ```
 
-When AIDE makes a note from that template, each slot becomes an empty section between two marker comments (`<!-- aide:slot gcal.today -->` … `<!-- /aide:slot gcal.today -->`). The plugin replaces what's between the markers and nothing else. A plugin can only write sections named after itself. If the section isn't in the note, the plugin adds it at the end. Slots in your templates are covered in [Daily notes and templates](/docs/guides/periodic-notes/).
+When Lever makes a note from that template, each slot becomes an empty section between two marker comments (`<!-- aide:slot gcal.today -->` … `<!-- /aide:slot gcal.today -->`). The plugin replaces what's between the markers and nothing else. A plugin can only write sections named after itself. If the section isn't in the note, the plugin adds it at the end. Slots in your templates are covered in [Daily notes and templates](/docs/guides/periodic-notes/).
 
 ### The day note
 
-Plugins that write about a day (the morning briefing, the evening recap, Google Calendar's prep notes, Gmail) don't write into your daily note by default. They write into a separate day note, `briefings/{date}` (for example `briefings/2026-10-22`), each into its own section, so your daily stays yours. AIDE creates the day note the first time a plugin writes to it.
+Plugins that write about a day (the morning briefing, the evening recap, Google Calendar's prep notes, Gmail) don't write into your daily note by default. They write into a separate day note, `briefings/{date}` (for example `briefings/2026-10-22`), each into its own section, so your daily stays yours. Lever creates the day note the first time a plugin writes to it.
 
 Each of these plugins has a **Write into** setting (`note`): a note path with `{date}` in it, or `daily` to write into the daily note itself. To see the day note from your daily, put a link to it in your daily template.
 
@@ -190,7 +190,7 @@ A plugin you turned off can't use its token at all: the server refuses every req
 | [Recall](/docs/plugins/recall/)                    | Both   | Spaced-repetition cards from your notes, made nightly and reviewed on any device.             |
 | [Gmail](/docs/plugins/gmail/)                      | Server | Once a day, the mail that needs a reply and what you're waiting on; urgent mail pushed.       |
 | [Catch-up](/docs/plugins/catchup/)                 | Server | Each night, your Claude Code and Codex sessions and git history written into your notes.      |
-| [Slack](/docs/plugins/slack/)                      | Server | Save to AIDE saves a Slack thread as a note, with a summary and action items.                 |
+| [Slack](/docs/plugins/slack/)                      | Server | Save to Lever saves a Slack thread as a note, with a summary and action items.                 |
 | [Discord](/docs/plugins/discord/) | Server | A Discord bot brings followed channels, mentions and DMs to the Feed; a 🔖 reaction saves a message as a note. |
 | [Radar](/docs/plugins/radar/)                      | Server | Watches your Slack channels and coding sessions on this computer and tells you what you'd miss. |
 | [GitHub](/docs/plugins/github/) | Server | Your assignments, review requests and mentions in the Feed and in `work/now`.        |

@@ -7,7 +7,7 @@ sidebar:
 
 import { LinkCard } from "@astrojs/starlight/components";
 
-A todo in AIDE is a checkbox line in a note, so there's no separate todo database: `- [ ] Call the bank` in any note is a todo, and the Todos screen gathers every open one from all your notes. Checking it off anywhere changes that line in its note.
+A todo in Lever is a checkbox line in a note, so there's no separate todo database: `- [ ] Call the bank` in any note is a todo, and the Todos screen gathers every open one from all your notes. Checking it off anywhere changes that line in its note.
 
 ## Writing todos
 
@@ -27,7 +27,7 @@ Only done (`[x]`) counts as completed work in [Review](/docs/guides/search-graph
 
 ### Dates, priority and other fields
 
-AIDE reads the fields of the Obsidian Tasks plugin (emoji) and of Dataview (`[key:: value]`, or `(key:: value)`). Both are always read; when a field appears twice, the first wins.
+Lever reads the fields of the Obsidian Tasks plugin (emoji) and of Dataview (`[key:: value]`, or `(key:: value)`). Both are always read; when a field appears twice, the first wins.
 
 | Field | Tasks emoji | Dataview |
 | --- | --- | --- |
@@ -40,7 +40,7 @@ AIDE reads the fields of the Obsidian Tasks plugin (emoji) and of Dataview (`[ke
 | priority | `🔺` highest, `⏫` high, `🔼` medium, `🔽` low, `⏬` lowest | `[priority:: high]` |
 | recurrence | `🔁 every week` | `[repeat:: every week]` |
 | estimate | — | `[estimate:: 25m]`, `1h`, `1h30m` or plain minutes |
-| by | — | `[by:: aide]`: who added it (`aide` for the assistant, radar and the Claude app through AIDE) |
+| by | — | `[by:: aide]`: who added it (`aide` for the assistant, radar and the Claude app through Lever) |
 | project | — | `[project:: AIDE app]`: what it's part of. Up to 60 letters, digits, spaces, `-`, `_`, `.` and `/`; no brackets, `:`, `#` or `@` |
 | source | — | `[source:: https://…]`: where it came from, such as a Slack message, a mail thread or an issue. Only `http://` and `https://` links |
 | agent | — | `[agent:: claude]`: which coding agent works on an [agent card](#agent-cards). its name as aide-mux knows it (up to 20 of `a`–`z`, `0`–`9` and `-`), `agent` for one with no name. Any name is kept as written (`gemini`, `agy`) and shows that agent's name and mark |
@@ -58,7 +58,7 @@ Off the line you're editing, every field shows as a chip, the way the Todos scre
 - **Due** says Today, Tomorrow, Yesterday, a weekday or the date: red once it's past, orange today, blue later. **Scheduled** and **start** read the same way, in blue.
 - **Priority** shows as its icon alone, the same as on the Todos screen (see [calm todo lines](#calm-todo-lines)). **Repeat** shows its rule; **done**, **cancelled** and **created** show their date.
 - **Project** shows its name. **Source** shows where the link goes (Slack, Gmail, GitHub, or the site's address); click it to open the link, whether or not you're editing.
-- Only a field's first occurrence becomes a chip. A value AIDE can't read, such as `[due:: someday]`, shows as written in the warning colour.
+- Only a field's first occurrence becomes a chip. A value Lever can't read, such as `[due:: someday]`, shows as written in the warning colour.
 
 While you're editing a note, click a chip to change it:
 
@@ -100,7 +100,7 @@ Off the line you're editing, a todo reads the same way it will on every screen:
 
 A todo with a recurrence rule (`🔁 every week` or `[repeat:: every week]`)
 and a date comes back. When you complete it, by its checkbox in a note, on the Todos screen or through
-the assistant, AIDE adds the next one, unchecked, on the line below it, after its memo if it has one:
+the assistant, Lever adds the next one, unchecked, on the line below it, after its memo if it has one:
 
 ```markdown
 - [x] Water the plants 🔁 every week 📅 2026-10-24 ✅ 2026-10-24
@@ -110,7 +110,7 @@ the assistant, AIDE adds the next one, unchecked, on the line below it, after it
 - **The rule.** `every day`, `every 3 days`, `every week`, `every 2 weeks`, `every month`,
   `every year`, `every weekday` (Monday to Friday), or days by their full names, such as
   `every Monday, Thursday`. The number goes from 1 to 1000, and upper or lower case doesn't matter.
-  A rule AIDE doesn't know adds nothing.
+  A rule Lever doesn't know adds nothing.
 - **The dates.** The next date counts from the due date, or the scheduled date when there's no due
   date, or the start date. The due, scheduled and start dates all move by the same number of days, so
   the gaps between them stay. A month or a year that has no such day ends on its last day: January 31
@@ -171,7 +171,7 @@ The memo shows under the todo's title on the Todos screen, and it moves with the
 
 ### Completion dates
 
-When you check a todo off, AIDE appends today's date, ` ✅ 2026-10-22` (or `[completion:: 2026-10-22]` if you write Dataview fields). Unchecking it removes the date again. **Completion date** in **Settings › Todos** decides when this happens; Review counts completed todos by that date. An [agent card](#agent-cards) always gets the date.
+When you check a todo off, Lever appends today's date, ` ✅ 2026-10-22` (or `[completion:: 2026-10-22]` if you write Dataview fields). Unchecking it removes the date again. **Completion date** in **Settings › Todos** decides when this happens; Review counts completed todos by that date. An [agent card](#agent-cards) always gets the date.
 
 ## The Todos screen
 
@@ -245,7 +245,7 @@ editor, on the Mac, the iPhone and Linux alike:
 - Its chips come in the editor's order: its priority's icon, the time block (**09:00–09:30**), due, scheduled, start, estimate, the agent
   working on it, its progress (**1/2**: the subtasks right under it that are done, cancelled ones
   left out), its project, where it came from, a meeting it came from, the people it names and its
-  repeat rule, then its tags (**#ux**) and how many links it holds (**2 links**). A value AIDE can't read shows as written in the warning colour.
+  repeat rule, then its tags (**#ux**) and how many links it holds (**2 links**). A value Lever can't read shows as written in the warning colour.
 - On the Mac, Linux and an iPad at full width, the chips and the note's name sit in a column of their own at the row's right edge, so leads line up. What doesn't fit folds under a **+n** chip; hover it to see the rest. Clicking the column opens the todo as the rest of the row does. On the iPhone and an iPad in a narrow window the chips get a line of their own.
 - A due date that has passed says how late it is, such as **3d late**, or **2w late** from two weeks on. One later this week shows its weekday, such as **Fri**.
 - Todos in progress come first in their group, with a half-filled checkbox, except in time blocking's timed blocks (they stay in time order) and **To decide**.
@@ -257,7 +257,7 @@ editor, on the Mac, the iPhone and Linux alike:
 
 **+** (**Add todo**) asks **Add to today** and adds the line under the **Todo** heading of today's daily note, creating the note or the heading if needed. In the Scribble and GTD presets it asks **Add to inbox** and adds it to your inbox note instead. In Time blocking you can type the block first: `09:00 - 10:00 Focus`. The heading and the inbox note are set in **Settings › Todos**.
 
-With Siri or Shortcuts on the iPhone, iPad and Mac, the **Add todo** action (say "Add todo in AIDE" to Siri) asks for the todo and, if you like, a time, and adds it under today's daily note's **Todo** heading (or the one set in **Settings › Todos › Add under heading**) ("Added to today's todos."). A time becomes the todo's time block, in your time zone: `18:00 Dinner`. On the iPhone and iPad it runs in the background without opening AIDE; on the Mac it opens AIDE to write. A todo that is already open in today's note isn't added again ("Already in today's todos."), so Siri or Shortcuts trying again doesn't add it twice. On Linux, `aidectl todo add` does the same from a terminal or a key binding.
+With Siri or Shortcuts on the iPhone, iPad and Mac, the **Add todo** action (say "Add todo in Lever" to Siri) asks for the todo and, if you like, a time, and adds it under today's daily note's **Todo** heading (or the one set in **Settings › Todos › Add under heading**) ("Added to today's todos."). A time becomes the todo's time block, in your time zone: `18:00 Dinner`. On the iPhone and iPad it runs in the background without opening Lever; on the Mac it opens Lever to write. A todo that is already open in today's note isn't added again ("Already in today's todos."), so Siri or Shortcuts trying again doesn't add it twice. On Linux, `leverctl todo add` does the same from a terminal or a key binding.
 
 You can also just type a todo into any note.
 
@@ -276,8 +276,8 @@ Opening a todo opens its note at that line: on the iPhone tap it; on the Mac, Li
 - **Move to a day…**: the same, to a day you pick from today on.
 - **Someday**: adds your someday tag (`#someday`) so the todo waits under **Someday / maybe** at the end of **All**, out of the way. It isn't asked about as an old todo.
 - **Add memo…** or **Edit memo…**: the memo under the todo.
-- **Set time…**: how long it should take, as `25m`, `1h` or `1h30m`. AIDE writes it as `[estimate:: …]` and shows it as a timer chip.
-- **Schedule…** (today's todos): a start and an end, such as `09:00` and `10:30`; the end can be left out. AIDE writes it as the todo's time block. **Remove** takes it away.
+- **Set time…**: how long it should take, as `25m`, `1h` or `1h30m`. Lever writes it as `[estimate:: …]` and shows it as a timer chip.
+- **Schedule…** (today's todos): a start and an end, such as `09:00` and `10:30`; the end can be left out. Lever writes it as the todo's time block. **Remove** takes it away.
 - **Focus for 25m**: starts a focus timer for the todo.
 - **Give to an agent** (a todo that isn't under another open todo, with the [agent board](/docs/guides/agent-board/) on): the todo becomes a card for your coding agents. It moves, with its memo and subtasks, to its project's board note (such as `board/aide.md`, or `board/inbox.md` with no project), and the line where it was becomes `[>]`. It leaves **Today** and **All** and shows on the Board in the column its status gives it (**To do** for a todo you haven't started) until an agent picks it up. A repeating todo can't be given.
 
@@ -296,7 +296,7 @@ A todo's open subtasks ride on it instead of being cards of their own, and a car
 
 Each project is a lane across the columns: projects with an agent card in progress come first, then the others, then **No project**, which starts folded when it holds more than 10. Click a lane's name to fold it. In a column, cards that need you come first, then overdue ones, then by priority, due date and age.
 
-A card shows its title on two lines, then its priority's icon (as on a todo row), its agent's name and mark and its progress, such as **2/4**, and one line of what's happening; a card whose agent works in a terminal pane ends with where that pane is (below). While the agent's terminal pane is open in AIDE, the card shows what the pane is doing, the same way everywhere:
+A card shows its title on two lines, then its priority's icon (as on a todo row), its agent's name and mark and its progress, such as **2/4**, and one line of what's happening; a card whose agent works in a terminal pane ends with where that pane is (below). While the agent's terminal pane is open in Lever, the card shows what the pane is doing, the same way everywhere:
 
 - a filled dot and **Working**, with what it's running (**Bash: Run the tests**);
 - a warning sign and **Needs you: Approve** or **Needs you: Answer**, with what it's asking;
@@ -306,23 +306,23 @@ A card shows its title on two lines, then its priority's icon (as on a todo row)
 
 The board never moves a card because of this: the column is what the note says. Without an open pane, a card in **Doing** says when the agent last wrote it and its status line, such as **Updated 2h ago · Running the Linux e2e**.
 
-A card whose agent works in a terminal pane says where, on its last line: the space and the tab, such as **aide › 2 build** for the second tab, which you named build, or **aide › 3** for an unnamed one (a tab's changing terminal title isn't used, so the place stays put while the agent works), with the computer's name first for a pane on another computer (**mac-mini › docs › 1**). When AIDE can open that pane from this device, click the place to go straight to it, in the Terminal section (its space first), without opening the card; on the iPhone, tap it to open that computer's AIDE sessions on the pane. If the connection to that computer dropped, this connects again too: on the Mac and Linux it brings the pane's tab forward and reconnects, and after reconnecting the computer may focus another split of that tab. The card's menu has **Open pane** then too. When more than one pane worked on a card, AIDE picks one it can open here: a pane on a computer that's connected now before one whose connection dropped, then the one linked last. A pane AIDE can't open from this device (such as one whose session ended, or one on a computer this device doesn't know) shows its place as plain text with no **Open pane** anywhere, and the card's details say **Not open on this device**.
+A card whose agent works in a terminal pane says where, on its last line: the space and the tab, such as **aide › 2 build** for the second tab, which you named build, or **aide › 3** for an unnamed one (a tab's changing terminal title isn't used, so the place stays put while the agent works), with the computer's name first for a pane on another computer (**mac-mini › docs › 1**). When Lever can open that pane from this device, click the place to go straight to it, in the Terminal section (its space first), without opening the card; on the iPhone, tap it to open that computer's Lever sessions on the pane. If the connection to that computer dropped, this connects again too: on the Mac and Linux it brings the pane's tab forward and reconnects, and after reconnecting the computer may focus another split of that tab. The card's menu has **Open pane** then too. When more than one pane worked on a card, Lever picks one it can open here: a pane on a computer that's connected now before one whose connection dropped, then the one linked last. A pane Lever can't open from this device (such as one whose session ended, or one on a computer this device doesn't know) shows its place as plain text with no **Open pane** anywhere, and the card's details say **Not open on this device**.
 
-Click a card to see its details beside the board (in the right panel's **Card** view on the Mac and Linux, in a sheet on the iPhone): its column, agent and project, what its pane is doing with **Open pane** and where that pane is (**Open pane** shows only while AIDE can open that pane here), its **Plan** with a checkbox for each step you can tick, its status, **Landed** with the card's refs, where it came from, and its note with **Open note**. A pull request or issue on GitHub shows as `owner/repo#42` and a commit as `owner/repo@1a2b3c4`; any other link shows its host and path. Each opens in your browser. A bare commit hash shows its first 7 digits as text. Double-click a card to open its note at the card. On the Mac and Linux, with a card selected, the arrow keys move between cards, <kbd>Return</kbd> shows its details, <kbd>O</kbd> opens its pane and <kbd>⌘</kbd><kbd>Return</kbd> (<kbd>Ctrl</kbd><kbd>Return</kbd> on Linux) opens its note.
+Click a card to see its details beside the board (in the right panel's **Card** view on the Mac and Linux, in a sheet on the iPhone): its column, agent and project, what its pane is doing with **Open pane** and where that pane is (**Open pane** shows only while Lever can open that pane here), its **Plan** with a checkbox for each step you can tick, its status, **Landed** with the card's refs, where it came from, and its note with **Open note**. A pull request or issue on GitHub shows as `owner/repo#42` and a commit as `owner/repo@1a2b3c4`; any other link shows its host and path. Each opens in your browser. A bare commit hash shows its first 7 digits as text. Double-click a card to open its note at the card. On the Mac and Linux, with a card selected, the arrow keys move between cards, <kbd>Return</kbd> shows its details, <kbd>O</kbd> opens its pane and <kbd>⌘</kbd><kbd>Return</kbd> (<kbd>Ctrl</kbd><kbd>Return</kbd> on Linux) opens its note.
 
-On the iPhone the board shows one column at a time, **Doing** first; the bar under the summary switches columns and shows how many cards each holds. The iPhone shows what a pane is doing only for the computers whose AIDE terminal it's connected to.
+On the iPhone the board shows one column at a time, **Doing** first; the bar under the summary switches columns and shows how many cards each holds. The iPhone shows what a pane is doing only for the computers whose Lever terminal it's connected to.
 
 To move a card, drag it onto another column on the Mac and Linux. Dropping it in another project's lane also sets its project (**No project** takes it out). Every platform also has **Move to** in the card's menu (right-click on the Mac and Linux, touch and hold on the iPhone) and in its details, with the other columns; it's the iPhone's way to move a card. Moving to **Waiting** adds your waiting tag, moving to **To do**, **Doing** or **Done** takes it off, and **Done** completes the todo as checking it does. When a todo still has open subtasks, **Done** asks first: **Complete all** completes them and the todo, **Cancel** leaves it as it was. If the note changed meanwhile, nothing is written and the board reads it again.
 
 The card's menu and details also have **Give to an agent** for a todo of yours that isn't a card yet, as in **Today** and **All**.
 
-**Cards** and **Agents** above the filters switch what the board shows. **Agents** lists every coding agent AIDE's terminals know of, with what each asks, what it's doing or how long it has made no progress, what its checkout changed, its card's steps, **Open pane**, **Open card** and **Peek**: the [agent overview](/docs/guides/terminal/#agent-overview). The project chips keep the agents whose card is in that project. Your choice is remembered on the device. On the iPhone it lists the agents of the computers whose AIDE terminal it's connected to.
+**Cards** and **Agents** above the filters switch what the board shows. **Agents** lists every coding agent Lever's terminals know of, with what each asks, what it's doing or how long it has made no progress, what its checkout changed, its card's steps, **Open pane**, **Open card** and **Peek**: the [agent overview](/docs/guides/terminal/#agent-overview). The project chips keep the agents whose card is in that project. Your choice is remembered on the device. On the iPhone it lists the agents of the computers whose Lever terminal it's connected to.
 
 **Agents** shows what your agents are doing at a glance, project by project: the [agents by project](/docs/guides/terminal/#agents-by-project) view. The project with an agent that needs you comes first, and **No project** last. The project chips keep only the projects you chose.
 
 ### Focus timer
 
-**Focus for** runs a timer for the todo's estimate, else its time block's length, else 25 minutes. A bar on top of the list shows the todo's title and the time left, with **Done**, which checks the todo off, and **Stop**. When the time is up you get a notification, even with AIDE closed. One focus runs at a time per vault, and it survives relaunching the app. Nothing is written to the note until you press **Done**.
+**Focus for** runs a timer for the todo's estimate, else its time block's length, else 25 minutes. A bar on top of the list shows the todo's title and the time left, with **Done**, which checks the todo off, and **Stop**. When the time is up you get a notification, even with Lever closed. One focus runs at a time per vault, and it survives relaunching the app. Nothing is written to the note until you press **Done**.
 
 #### Pomodoro
 
@@ -332,12 +332,12 @@ pomodoro did:
 - A focus runs for the todo's estimate, else for **Focus** (25 minutes). When it's over, a **Break**
   (5 minutes) starts by itself. Every few finished focuses (**Long break every N focuses**, 4) the break is a
   **Long break** (15 minutes).
-- When a break is over, AIDE waits for you to start the next focus. It never loops on its own.
+- When a break is over, Lever waits for you to start the next focus. It never loops on its own.
 - The bar shows the phase, the time left and how many focuses you finished today, with **Pause**
   (**Resume**) and **Skip**. A skipped or stopped focus doesn't count. The count starts again at
   midnight.
-- You get a notification when a focus or a break is over. On the Mac and iPhone it comes even with AIDE
-  closed. On Linux it comes while AIDE runs, and a break that ended while it was closed is told once
+- You get a notification when a focus or a break is over. On the Mac and iPhone it comes even with Lever
+  closed. On Linux it comes while Lever runs, and a break that ended while it was closed is told once
   when it starts again.
 - On the Mac and Linux, the focus also shows as a ring at the bottom of the sidebar
   ([status items](/docs/guides/appearance/#status-items-mac-and-linux)), whose right-click menu
@@ -365,7 +365,7 @@ The card follows the clock while **Today** is open and reads the daily note agai
 
 On the iPhone and iPad, add the **Today** widget to the Home Screen (small or medium) or the Lock Screen. It shows what's on now or next with its time, and how many todos are open and overdue. Tapping it opens **Todos › Today**. The medium widget's **Log** opens today's Diary page with its **Log** field ready to type. A Mac on macOS 14 or later can put the iPhone's widget on its desktop.
 
-The widget shows the day as AIDE last saw it on **Today**, and moves on to the next event or block by itself through the day. On a new day it says **Open AIDE to see today** until you open AIDE.
+The widget shows the day as Lever last saw it on **Today**, and moves on to the next event or block by itself through the day. On a new day it says **Open Lever to see today** until you open Lever.
 
 ### Today's Focus
 
@@ -414,7 +414,7 @@ Hidden rows are counted under the list ("2 hidden"). Snoozes are kept on this de
 
 A step you leave alone stays as it is. When nothing is left, it says **Nothing left to wrap up.**
 
-**Done** ends the pass. Everything checked off today (Attention's **Done today**) goes into today's daily note as a **Done today** list, one line per todo or card, with "Done by Claude" and the like when an agent closed it. The list is AIDE's own section of the note (`<!-- aide:slot tasks.done -->`): wrapping up again later replaces it, and with nothing done today nothing is written. Then one line sums the pass up, such as "4 done today · 2 moved · 1 for someday".
+**Done** ends the pass. Everything checked off today (Attention's **Done today**) goes into today's daily note as a **Done today** list, one line per todo or card, with "Done by Claude" and the like when an agent closed it. The list is Lever's own section of the note (`<!-- aide:slot tasks.done -->`): wrapping up again later replaces it, and with nothing done today nothing is written. Then one line sums the pass up, such as "4 done today · 2 moved · 1 for someday".
 
 On the Mac and the iPad it's a sheet listing every step, and on Linux a dialog. On the iPhone it shows one step at a time, with **Skip** to leave a step for now.
 
@@ -422,11 +422,11 @@ On the Mac and the iPad it's a sheet listing every step, and on Linux a dialog. 
 
 An open todo with a time block (`09:00 Standup`, or `09:00 - 10:00 Standup`) sends you a notification at its start, on the day Todos and the Calendar show it: its scheduled day (⏳), else its due day (📅), else its daily note's day. A todo with none of these (in an ordinary note, with no date) doesn't remind. The notification's title is the todo's title, and it says when the todo starts ("09:00, in 15 minutes" when it comes early). Clicking it opens Todos.
 
-- **Done** checks the todo off and **Tomorrow** moves it to tomorrow, as on the Todos screen, without opening AIDE. On a Mac that hosts its vault with no window open, AIDE opens a window first so the vault can start. A todo you already changed since is left alone. When the change isn't written, for that or any other reason, a notification says so, and clicking it opens Todos.
-- A todo that's done, moved, edited or deleted doesn't ring at its old time on a device once AIDE there has caught up; a device where AIDE stays closed may still ring once.
+- **Done** checks the todo off and **Tomorrow** moves it to tomorrow, as on the Todos screen, without opening Lever. On a Mac that hosts its vault with no window open, Lever opens a window first so the vault can start. A todo you already changed since is left alone. When the change isn't written, for that or any other reason, a notification says so, and clicking it opens Todos.
+- A todo that's done, moved, edited or deleted doesn't ring at its old time on a device once Lever there has caught up; a device where Lever stays closed may still ring once.
 - Turn them off, or have them come 5, 10, 15, 30 or 60 minutes early, under **Settings › Todos › Reminders** (**Remind at a todo's time**, **When**). The setting is per device.
-- **iPhone, iPad and Mac:** AIDE schedules the next seven days' reminders (up to 25, soonest first; 20 on the iPhone and iPad, which keep room for [places](#places)) with the system and keeps them current while it's open, so they arrive with AIDE closed. On the Mac they're kept while a window on that vault is open.
-- **Linux:** AIDE reminds you while it runs. A reminder that came due within the last ten minutes, while AIDE was starting, still arrives once. When Done or Tomorrow isn't written, AIDE opens Todos and says so there instead of sending a notification.
+- **iPhone, iPad and Mac:** Lever schedules the next seven days' reminders (up to 25, soonest first; 20 on the iPhone and iPad, which keep room for [places](#places)) with the system and keeps them current while it's open, so they arrive with Lever closed. On the Mac they're kept while a window on that vault is open.
+- **Linux:** Lever reminds you while it runs. A reminder that came due within the last ten minutes, while Lever was starting, still arrives once. When Done or Tomorrow isn't written, Lever opens Todos and says so there instead of sending a notification.
 
 #### Places
 
@@ -437,8 +437,8 @@ A todo can remind you where you are instead of when: `📍home` rings on your iP
 
 - Only the iPhone rings. The iPad, the Mac and Linux show and set the field, and don't remind.
 - The iPhone watches the nearest 10 places with open todos (one for arriving, one for leaving), all of a place's todos in one notification ("Arriving at home"). A todo scheduled or starting on a later day waits for that day, and a done one stops ringing.
-- It asks to use your location **While Using the App** once, the first time there's a place to watch. AIDE reads where you are only while it's open, to pick the nearest places; iOS watches them with AIDE closed. Without the permission, place reminders don't ring.
-- A place reminder rings once. While the todo stays open, it's watched again the next time you open AIDE or a note changes.
+- It asks to use your location **While Using the App** once, the first time there's a place to watch. Lever reads where you are only while it's open, to pick the nearest places; iOS watches them with Lever closed. Without the permission, place reminders don't ring.
+- A place reminder rings once. While the todo stays open, it's watched again the next time you open Lever or a note changes.
 
 ### The assistant's proposals
 
@@ -458,7 +458,7 @@ The new title can't hold links, tags, `@people`, fields, dates, times or the fie
 
 ## Old todos
 
-Todos you keep not doing pile up. AIDE asks about old ones, so each gets a decision: do it today, give it a day, keep it for someday, or drop it.
+Todos you keep not doing pile up. Lever asks about old ones, so each gets a decision: do it today, give it a day, keep it for someday, or drop it.
 
 ### How old a todo is
 
@@ -483,7 +483,7 @@ Taking an old todo into today is the decision for that day: if it isn't done, it
 **Tidy up…** (in the Todos header, and on **To decide**) decides on several todos at a time:
 
 - **Old** lists the old todos, oldest first. **No age** lists the open todos in notes without a date that have no created date, by note: nothing tells how old they are, so they're never asked about otherwise. **All open** lists every open todo.
-- Pick todos, then **Today**, **A day…**, **Someday** or **Drop**. Drop marks them cancelled (`[-]`) where they are. A todo that changed meanwhile is left as it is, and AIDE says how many.
+- Pick todos, then **Today**, **A day…**, **Someday** or **Drop**. Drop marks them cancelled (`[-]`) where they are. A todo that changed meanwhile is left as it is, and Lever says how many.
 - **Look alike** groups open todos whose titles read the same (case and spaces aside). Open a group to see each one as it's written, with its memo and note, and **Keep** the one to keep: the others are dropped. Recurring todos are never grouped.
 - **Clear the backlog…** sends every old todo with no date (no due, scheduled or start date) to Someday at once. It first says how many and names the first five, then adds your someday tag to each. It never drops one. **Undo** takes off only the tag it added; a todo you changed since is left as it is.
 - **Ask the assistant** hands the old todos to the [assistant](/docs/guides/assistant/), which proposes a decision for each: today, a day, someday or drop. Nothing changes until you take a proposal.
@@ -524,9 +524,9 @@ The same menu also has **Group by** and **Order by** (on Linux, the **Group and 
 | --- | --- |
 | **Simple** | Just a list: no carrying, no **Ask about old todos**, no **Weekly tidy**, no **Focus limit** and no **Agent board**. |
 | **Planner** | **View** Time blocking, **Carry open todos** moves them and marks the source, old todos are asked about after 14 days and move to Someday after 56, **Weekly tidy** on, **Focus limit** 5, no **Agent board**. |
-| **Board-first** | How AIDE starts: the **Agent board** on, old todos asked about after 14 days, **Weekly tidy** on, **Focus limit** 5, nothing carried. |
+| **Board-first** | How Lever starts: the **Agent board** on, old todos asked about after 14 days, **Weekly tidy** on, **Focus limit** 5, nothing carried. |
 
-Change one of those settings yourself and **Preset** shows **Custom**. A dot before a setting means it's no longer AIDE's default; **Reset to default** brings back Board-first. A preset, and Reset, save at once.
+Change one of those settings yourself and **Preset** shows **Custom**. A dot before a setting means it's no longer Lever's default; **Reset to default** brings back Board-first. A preset, and Reset, save at once.
 
 | Setting | Choices | Default |
 | --- | --- | --- |
@@ -562,6 +562,6 @@ Carrying needs `{{slot todo-carry.open}}` in your daily template, which is where
 
 With **Old todos when carrying** on **Leave them where they are**, a todo that's old (by its age, whatever day it's carried into) or kept for someday isn't carried: it stays open where it is, so a new day doesn't fill up with old ones. Todos keeps listing it from there, in whichever group fits it now. A carried todo takes the day it came from as its created date when it has none.
 
-In a local vault, AIDE carries the todos itself. With a server or a desktop host, the [Todo carry](/docs/plugins/todo-carry/) plugin does it and needs to be turned on.
+In a local vault, Lever carries the todos itself. With a server or a desktop host, the [Todo carry](/docs/plugins/todo-carry/) plugin does it and needs to be turned on.
 
 <LinkCard title="Daily notes and templates" description="Template variables, slots and the daily note's folder and format." href="/docs/guides/periodic-notes/" />

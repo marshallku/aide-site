@@ -5,7 +5,7 @@ export type Lang = "en" | "ko";
 
 const en = {
     meta: {
-        title: "AIDE — a personal assistant you own",
+        title: "Lever — a personal assistant you own",
         description:
             "Notes and todos in plain Markdown, a scratchpad that files itself into your wiki, a feed sorted by what it needs from you, plugins and an assistant. On your Mac, Linux and iPhone, with a server that is yours.",
     },
@@ -13,13 +13,14 @@ const en = {
     hero: {
         eyebrow: "Notes · Todos · Feed · Plugins · Assistant",
         title: ["A personal assistant", "you own, end to end."],
-        lede: "AIDE keeps your notes and todos as plain Markdown, files what you jot down into your wiki, and sorts everything that happens around you by what it needs from you. On your Mac, your Linux desktop and your iPhone, with a server that is yours.",
+        lede: "Lever keeps your notes and todos as plain Markdown, files what you jot down into your wiki, and sorts everything that happens around you by what it needs from you. On your Mac, your Linux desktop and your iPhone, with a server that is yours.",
         primary: "Download for Mac",
         primaryLinux: "Download for Linux",
         secondary: "Read the manual",
         copy: "Copy",
         copied: "Copied",
         requirements: "macOS 14+ · Linux x86_64 · iPhone in TestFlight beta",
+        renamed: { badge: "Renamed", text: "AIDE is now called Lever." },
     },
     stage: {
         today: "Thursday, October 22",
@@ -70,7 +71,7 @@ const en = {
     },
     capture: {
         eyebrow: "Capture",
-        title: "Jot it down. AIDE finds it a home.",
+        title: "Jot it down. Lever finds it a home.",
         body: "Anything typed into an empty tab is a scratch note; on the Mac, ⌥Space opens a quick-capture panel anywhere. When you're ready, Organize proposes where each note belongs in your wiki. You check the ones you like and press Apply.",
         points: [
             "Applied notes are archived from Scratch, never deleted",
@@ -88,7 +89,7 @@ const en = {
     feed: {
         eyebrow: "Feed",
         title: "Everything that happens, sorted by what it needs from you.",
-        body: "Plugins, scripts and services post events into one log you own. AIDE reads each one and files it under Act on, Need to know or Might interest you; the rest waits, collapsed. Act on, and Need to know unless you turn it off, come up as notifications on your desktop; the rest waits in the Feed.",
+        body: "Plugins, scripts and services post events into one log you own. Lever reads each one and files it under Act on, Need to know or Might interest you; the rest waits, collapsed. Act on, and Need to know unless you turn it off, come up as notifications on your desktop; the rest waits in the Feed.",
         points: [
             "Mail that needs a reply, meetings about to start, cards to review",
             "Anything that can send an HTTP request can post to it",
@@ -156,7 +157,7 @@ const en = {
             },
             {
                 title: "Your model",
-                text: "Claude Code, Codex or an Anthropic key on your terms, or no AI at all: AIDE falls back to rules and keeps working.",
+                text: "Claude Code, Codex or an Anthropic key on your terms, or no AI at all: Lever falls back to rules and keeps working.",
             },
         ],
         facts: [
@@ -187,7 +188,7 @@ const en = {
         product: "Product",
         manual: "Manual",
         links: {
-            intro: "What is AIDE",
+            intro: "What is Lever",
             install: "Install",
             plugins: "Plugins",
             selfHost: "Host on your desktop",
@@ -198,7 +199,7 @@ const en = {
             policy: "Privacy policy",
         },
         language: "Language",
-        version: "Manual for AIDE",
+        version: "Manual for Lever",
     },
 };
 
@@ -206,7 +207,7 @@ type Copy = typeof en;
 
 const ko: Copy = {
     meta: {
-        title: "AIDE — 내가 가진 개인 비서",
+        title: "Lever — 내가 가진 개인 비서",
         description:
             "평범한 마크다운으로 남는 노트와 할 일, 알아서 위키로 정리되는 스크래치, 무엇을 해야 하는지로 나뉘는 피드, 플러그인과 어시스턴트. Mac, Linux, iPhone에서, 내 서버와 함께.",
     },
@@ -214,13 +215,14 @@ const ko: Copy = {
     hero: {
         eyebrow: "노트 · 할 일 · 피드 · 플러그인 · 어시스턴트",
         title: ["처음부터 끝까지,", "내가 가진 개인 비서."],
-        lede: "AIDE는 노트와 할 일을 평범한 마크다운으로 남기고, 대충 적어 둔 메모를 위키로 옮겨 주고, 주변에서 일어나는 일을 내가 해야 할 일에 따라 나눠 줘요. Mac과 Linux 데스크톱, iPhone에서 돌아가고, 서버도 내 것이에요.",
+        lede: "Lever는 노트와 할 일을 평범한 마크다운으로 남기고, 대충 적어 둔 메모를 위키로 옮겨 주고, 주변에서 일어나는 일을 내가 해야 할 일에 따라 나눠 줘요. Mac과 Linux 데스크톱, iPhone에서 돌아가고, 서버도 내 것이에요.",
         primary: "Mac용 다운로드",
         primaryLinux: "Linux용 다운로드",
         secondary: "설명서 읽기",
         copy: "복사",
         copied: "복사됨",
         requirements: "macOS 14 이상 · Linux x86_64 · iPhone은 TestFlight 베타",
+        renamed: { badge: "새 이름", text: "AIDE는 이제 Lever라는 이름이에요." },
     },
     stage: {
         today: "10월 22일 목요일",
@@ -271,7 +273,7 @@ const ko: Copy = {
     },
     capture: {
         eyebrow: "기록",
-        title: "일단 적어 두세요. 자리는 AIDE가 찾아요.",
+        title: "일단 적어 두세요. 자리는 Lever가 찾아요.",
         body: "빈 탭에 입력한 건 모두 스크래치 노트가 돼요. Mac에선 어디서든 ⌥Space로 빠른 메모를 열 수 있어요. 준비가 되면 정리가 각 노트가 위키의 어디에 들어가면 좋을지 제안해요. 마음에 드는 것만 골라 적용하면 돼요.",
         points: [
             "적용한 노트는 스크래치에서 보관될 뿐, 지워지지 않아요",
@@ -289,7 +291,7 @@ const ko: Copy = {
     feed: {
         eyebrow: "피드",
         title: "일어나는 모든 일을, 내가 할 일에 따라 나눠요.",
-        body: "플러그인과 스크립트, 서비스가 내 것인 하나의 로그에 이벤트를 남겨요. AIDE가 하나씩 읽고 조치 필요, 알아둘 내용, 관심 있을 만한 내용으로 나눠요. 나머지는 접힌 채 기다려요. 조치 필요와, 끄지 않았다면 알아둘 내용도 데스크톱에 알림으로 뜨고, 나머지는 피드에서 기다려요.",
+        body: "플러그인과 스크립트, 서비스가 내 것인 하나의 로그에 이벤트를 남겨요. Lever가 하나씩 읽고 조치 필요, 알아둘 내용, 관심 있을 만한 내용으로 나눠요. 나머지는 접힌 채 기다려요. 조치 필요와, 끄지 않았다면 알아둘 내용도 데스크톱에 알림으로 뜨고, 나머지는 피드에서 기다려요.",
         points: [
             "답장이 필요한 메일, 곧 시작할 회의, 복습할 카드",
             "HTTP 요청을 보낼 수 있는 건 무엇이든 이벤트를 올릴 수 있어요",
@@ -353,7 +355,7 @@ const ko: Copy = {
             },
             {
                 title: "내 모델",
-                text: "Claude Code, Codex, Anthropic 키를 원하는 대로 쓰거나, AI 없이 써도 돼요. AIDE는 규칙으로 계속 동작해요.",
+                text: "Claude Code, Codex, Anthropic 키를 원하는 대로 쓰거나, AI 없이 써도 돼요. Lever는 규칙으로 계속 동작해요.",
             },
         ],
         facts: [
@@ -384,7 +386,7 @@ const ko: Copy = {
         product: "제품",
         manual: "설명서",
         links: {
-            intro: "AIDE 소개",
+            intro: "Lever 소개",
             install: "설치",
             plugins: "플러그인",
             selfHost: "데스크톱에서 호스팅",
@@ -395,7 +397,7 @@ const ko: Copy = {
             policy: "개인정보처리방침",
         },
         language: "언어",
-        version: "설명서 기준 AIDE",
+        version: "설명서 기준 Lever",
     },
 };
 
@@ -415,7 +417,7 @@ export const RELEASES = "https://github.com/marshallku/aide-releases/releases";
 export const docsHref = (lang: Lang, path: string) => `${lang === "ko" ? "/ko" : ""}/docs/${path}/`;
 
 /// One line per plugin for the landing page's grid (the manifests' descriptions are for Settings).
-// Plugins in AIDE's main branch that no release carries yet: the grid marks them.
+// Plugins in Lever's main branch that no release carries yet: the grid marks them.
 export const NEXT_RELEASE = new Set<string>();
 
 export const PLUGIN_BLURBS: Record<Lang, Record<string, string>> = {
@@ -430,7 +432,7 @@ export const PLUGIN_BLURBS: Record<Lang, Record<string, string>> = {
         recall: "Nightly flashcards from what you wrote, and a reminder to review.",
         gmail: "Read-only: mail that needs a reply, and what you're waiting on.",
         catchup: "Each night, your Claude Code and Codex sessions written into your notes.",
-        slack: "Save to AIDE: a whole Slack thread into a note, with a summary.",
+        slack: "Save to Lever: a whole Slack thread into a note, with a summary.",
         discord: "Followed channels, mentions and DMs in your Feed; a 🔖 saves a message as a note.",
         radar: "Watches your Slack and coding sessions and tells you what matters.",
         github: "Your assignments, review requests and mentions in one place.",
@@ -455,7 +457,7 @@ export const PLUGIN_BLURBS: Record<Lang, Record<string, string>> = {
         recall: "밤마다 쓴 글로 복습 카드를 만들고, 아침에 알려 줘요.",
         gmail: "읽기 전용: 답장이 필요한 메일과 답을 기다리는 메일.",
         catchup: "밤마다 Claude Code와 Codex 세션을 노트에 정리해요.",
-        slack: "AIDE에 저장: Slack 스레드 전체를 요약과 함께 노트로.",
+        slack: "Lever에 저장: Slack 스레드 전체를 요약과 함께 노트로.",
         discord: "팔로우한 채널, 멘션, DM을 피드로. 🔖 반응으로 메시지를 노트에 저장해요.",
         radar: "Slack과 코딩 세션을 살피고 중요한 걸 알려 줘요.",
         github: "할당된 작업, 리뷰 요청, 멘션을 한곳에.",

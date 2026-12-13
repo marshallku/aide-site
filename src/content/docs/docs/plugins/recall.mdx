@@ -82,7 +82,7 @@ as the briefing), todos and anything that is already a card. It writes at most 1
   the next night, oldest first.
 - On the first night, only notes changed in the last 24 hours count.
 - If the run is retried, the AI isn't asked twice for the same night.
-- `aidectl automations run recall/generate` the same night makes another
+- `leverctl automations run recall/generate` the same night makes another
   batch from what you wrote since, added to that night's note.
 
 The cards wait in the **Recall** tab under **Made from your notes**. Choose **Accept** or **Discard**
@@ -99,23 +99,23 @@ When there's nothing at all, it posts nothing.
 ### The daily reminder in local mode
 
 With no server, the device reminds you itself. The first time you open **Recall** in a local vault,
-AIDE asks **Get a daily Recall reminder?**; **Remind me at 8:00** sets the device plugin's
+Lever asks **Get a daily Recall reminder?**; **Remind me at 8:00** sets the device plugin's
 **Daily reminder** time (change it or clear it in the plugin's settings). The reminder counts as the
 server's does and says the same thing.
 
-- **iPhone and Mac:** AIDE schedules the next seven days as system notifications and keeps them
-  current while it's open, so they arrive with AIDE closed. Open AIDE at least once a week; a week
-  without it, they stop until you open it again. If AIDE's notifications are off, the plugin's
+- **iPhone and Mac:** Lever schedules the next seven days as system notifications and keeps them
+  current while it's open, so they arrive with Lever closed. Open Lever at least once a week; a week
+  without it, they stop until you open it again. If Lever's notifications are off, the plugin's
   settings say so with **Open notification settings**.
-- **Linux:** the reminder shows while AIDE runs: at its time, or when you start AIDE up to three hours
-  later. A computer where AIDE isn't running that morning gets none that day.
+- **Linux:** the reminder shows while Lever runs: at its time, or when you start Lever up to three hours
+  later. A computer where Lever isn't running that morning gets none that day.
 
 Clicking the reminder opens **Recall**. With a server, the server plugin's morning reminder is the one
 you get, and **Daily reminder** does nothing.
 
 ## Before you start
 
-- **For reviews:** AIDE on an iPhone, Mac or Linux computer. Nothing else.
+- **For reviews:** Lever on an iPhone, Mac or Linux computer. Nothing else.
 - **For cards made from your notes and the reminder:** a server or a desktop host running the
   server plugins, and an AI set up for it ([AI and models](/docs/guides/ai/)).
 

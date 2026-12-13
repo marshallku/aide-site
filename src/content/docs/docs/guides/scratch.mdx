@@ -14,12 +14,12 @@ Scratch is where you write without deciding where something belongs. Each scratc
 - **An empty tab** (Mac, Linux): a new tab is already an editor, with the hint "Start typing: it becomes a scratch note." The first text you type makes a scratch note, which shows in Scratch at once, and you keep typing in the same place.
 - **New Scratch Note**: <kbd>⌘</kbd><kbd>N</kbd> on the Mac, <kbd>Ctrl</kbd><kbd>N</kbd> on Linux, or **+** in the Scratch panel. On the iPhone, **+** in the Scratch tab.
 - **Quick capture** (Mac): press <kbd>⌥</kbd><kbd>Space</kbd> from any app. A small window opens with "Jot something down…"; <kbd>Return</kbd> saves it to Scratch ("Saved to Scratch") and closes the window, <kbd>⇧</kbd><kbd>Return</kbd> starts a new line, and <kbd>Esc</kbd> closes it.
-- **The menu bar icon** (Mac): **Quick capture…**, **New note**, **Open today's note**, **Open AIDE** and **Quit AIDE**. While the icon or the shortcut is on, AIDE keeps running after you close its last window.
-- **From a terminal or a launcher**: `aidectl capture "call the bank"` adds a scratch note, the same way the apps do; with `-` or no text it reads standard input. On Linux, bind it to a key in your desktop's keyboard settings for a capture shortcut. See [aidectl](/docs/developers/aidectl/).
-- **With Siri or Shortcuts** (iPhone, iPad, Mac): the **Jot down** action (say "Jot down in AIDE" to Siri) asks "What should I jot down?" and keeps the answer as a new scratch note ("Jotted down in Scratch."). On the iPhone and iPad it runs in the background without opening AIDE; on the Mac it opens AIDE to write. If Siri or Shortcuts runs it again with the same words within five minutes, the note is kept once ("Already in Scratch."); the same words later make a new note.
-- **The Jot down control** (iPhone, iPad): add **Jot down** to Control Center or the Lock Screen. It opens AIDE on Scratch with the capture field ready to type.
+- **The menu bar icon** (Mac): **Quick capture…**, **New note**, **Open today's note**, **Open Lever** and **Quit Lever**. While the icon or the shortcut is on, Lever keeps running after you close its last window.
+- **From a terminal or a launcher**: `leverctl capture "call the bank"` adds a scratch note, the same way the apps do; with `-` or no text it reads standard input. On Linux, bind it to a key in your desktop's keyboard settings for a capture shortcut. See [leverctl](/docs/developers/aidectl/).
+- **With Siri or Shortcuts** (iPhone, iPad, Mac): the **Jot down** action (say "Jot down in Lever" to Siri) asks "What should I jot down?" and keeps the answer as a new scratch note ("Jotted down in Scratch."). On the iPhone and iPad it runs in the background without opening Lever; on the Mac it opens Lever to write. If Siri or Shortcuts runs it again with the same words within five minutes, the note is kept once ("Already in Scratch."); the same words later make a new note.
+- **The Jot down control** (iPhone, iPad): add **Jot down** to Control Center or the Lock Screen. It opens Lever on Scratch with the capture field ready to type.
 
-**Settings › Quick capture** on the Mac turns **Show AIDE in the menu bar** and **Quick capture shortcut** on or off (both on by default) and records another shortcut: click the field and press the keys, <kbd>Esc</kbd> keeps the old one, and **Reset** goes back to <kbd>⌥</kbd><kbd>Space</kbd>.
+**Settings › Quick capture** on the Mac turns **Show Lever in the menu bar** and **Quick capture shortcut** on or off (both on by default) and records another shortcut: click the field and press the keys, <kbd>Esc</kbd> keeps the old one, and **Reset** goes back to <kbd>⌥</kbd><kbd>Space</kbd>.
 
 ### A todo instead of a note
 
@@ -30,13 +30,13 @@ Start what you capture with `/todo` (or `/할일`) and it goes to today's todos 
 pay rent
 ```
 
-It works in Quick capture (which says **Added to today's todos**), Scratch's capture field, Todos' own add field, the [assistant](/docs/guides/assistant/) (added at once, without asking the model) and `aidectl capture`. In Quick capture and Scratch, a todo that can't be added stays in the field on its own (any already added stay as they are), so trying again doesn't add one twice; the assistant says which ones weren't added.
+It works in Quick capture (which says **Added to today's todos**), Scratch's capture field, Todos' own add field, the [assistant](/docs/guides/assistant/) (added at once, without asking the model) and `leverctl capture`. In Quick capture and Scratch, a todo that can't be added stays in the field on its own (any already added stay as they are), so trying again doesn't add one twice; the assistant says which ones weren't added.
 
 As soon as you type `/` in Quick capture, Scratch's field or the assistant's composer, a list of the commands shows with what each does, and narrows as you type (`/to`, `/할`). <kbd>↑</kbd> and <kbd>↓</kbd> move through it; <kbd>Tab</kbd> or <kbd>Return</kbd> (or a click) puts the command in the field so you can type the todo after it, so <kbd>Return</kbd> never saves a half-typed command.
 
 [Device plugins](/docs/plugins/device-plugins/) can add their own words to the list in Quick capture and Scratch's field, after `/todo`: `/session what I learned`, from [Agent sessions](/docs/plugins/agent-sessions/), hands the rest of the text to the plugin instead of saving it to Scratch. Quick capture says **Ran …**, as Scratch does; if the plugin can't do it, the text stays with why.
 
-If AIDE can't reach your notes when you capture (the server is offline, say), the text is kept under **Not sent** in Scratch and added once it can.
+If Lever can't reach your notes when you capture (the server is offline, say), the text is kept under **Not sent** in Scratch and added once it can.
 
 ## Organize
 
@@ -51,13 +51,13 @@ If AIDE can't reach your notes when you capture (the server is offline, say), th
 
 A proposal to a new page creates it with the scratch note's text. One that appends adds the text to the end of that page; a daily note that doesn't exist yet is made from its template first, so the text lands in the day's note as your template shapes it. Applied scratch notes are archived from Scratch, not deleted, and can be brought back from **Settings › Notes › Recently deleted**.
 
-If a note changed between Propose and Apply, Apply stops and asks you to propose again so it works from the latest text. If AIDE was interrupted partway through filing, the sheet shows "An earlier organize needs a look" with the pages involved; check them, and the scratch notes stay until you do. With a desktop host, or a server that keeps notes as files (its default), choose **Resolve** beside a page once you've checked it: the page stays as it is and takes changes again. Until then, Organize leaves that page's scratch note out of its proposals.
+If a note changed between Propose and Apply, Apply stops and asks you to propose again so it works from the latest text. If Lever was interrupted partway through filing, the sheet shows "An earlier organize needs a look" with the pages involved; check them, and the scratch notes stay until you do. With a desktop host, or a server that keeps notes as files (its default), choose **Resolve** beside a page once you've checked it: the page stays as it is and takes changes again. Until then, Organize leaves that page's scratch note out of its proposals.
 
 ### With AI or by rules
 
 Organize uses AI when one is set up, and rules otherwise. When AI is available the sheet has a **Use AI** switch.
 
-- **With AI**, the model reads each scratch note and the names of your wiki's pages, then proposes a new page or an existing page to append to. It may tidy the formatting into clean Markdown but keeps your wording. It never files anything under `scratch/`, and AIDE checks every proposal before showing it. In a local vault, add an Anthropic API key in **Settings › AI**. With a server or a desktop host, Organize uses the server's AI. See [AI and models](/docs/guides/ai/).
+- **With AI**, the model reads each scratch note and the names of your wiki's pages, then proposes a new page or an existing page to append to. It may tidy the formatting into clean Markdown but keeps your wording. It never files anything under `scratch/`, and Lever checks every proposal before showing it. In a local vault, add an Anthropic API key in **Settings › AI**. With a server or a desktop host, Organize uses the server's AI. See [AI and models](/docs/guides/ai/).
 - **By rules**, with no model involved:
     1. A note with a `#tag` goes to `topics/` followed by its first tag (`#investing` → `topics/investing`).
     2. Otherwise, a note with todos goes to today's daily note.
@@ -71,10 +71,10 @@ With AI, Organize sends the scratch notes it organizes, and your wiki's page nam
 
 ## Filing on its own
 
-Turn on **Settings › Assistant › Scratch › File scratch notes** and scratch notes go where they belong without you: every 10 minutes while AIDE is open (on the iPhone, while it's in front), each scratch note you haven't touched for 10 minutes is placed by the assistant's model and moved there.
+Turn on **Settings › Assistant › Scratch › File scratch notes** and scratch notes go where they belong without you: every 10 minutes while Lever is open (on the iPhone, while it's in front), each scratch note you haven't touched for 10 minutes is placed by the assistant's model and moved there.
 
 - The model only chooses the note it goes to: an existing one, or a new path. Your text goes there **exactly as you wrote it**, at the end, followed by an invisible `<!-- aide:filed … -->` marker. To choose, the model sees the note, what search finds for it and the names of your notes; never anything under **Never read**, `scratch/` or `assistant/`.
-- A note that's just a link is a **bookmark**: AIDE reads the page for its title and description and files `- [Title](link) — description` on the page about it. It refuses addresses on your own computer or network. On a Mac or iPhone, a site that switches its address to one of those between AIDE's check and the connection can still receive one request with no cookies; AIDE throws its answer away.
+- A note that's just a link is a **bookmark**: Lever reads the page for its title and description and files `- [Title](link) — description` on the page about it. It refuses addresses on your own computer or network. On a Mac or iPhone, a site that switches its address to one of those between Lever's check and the connection can still receive one request with no cookies; Lever throws its answer away.
 - The scratch note goes to **Recently deleted** only after its text is in place. There is no automatic undo: delete the block from the page (it ends at the marker) and restore the scratch note if you want it back.
 - A note it can't place stays in Scratch and waits a day, or until you edit it. It never files into a journal folder that has no note yet, and never into the middle of a code block.
 - Each run that filed something says **Filed N scratch notes** with where each went, and the month's list is kept in `assistant/filed/<year-month>`.

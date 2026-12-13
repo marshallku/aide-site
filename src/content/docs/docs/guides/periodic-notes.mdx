@@ -7,7 +7,7 @@ sidebar:
 
 import { Aside } from "@astrojs/starlight/components";
 
-Periodic notes are one note per day, week, month, quarter or year, made from a template the first time you open them. They're where AIDE puts the day's todos, your calendar agenda and what plugins write about a day.
+Periodic notes are one note per day, week, month, quarter or year, made from a template the first time you open them. They're where Lever puts the day's todos, your calendar agenda and what plugins write about a day.
 
 ## Opening them
 
@@ -15,7 +15,7 @@ Periodic notes are one note per day, week, month, quarter or year, made from a t
 - The Wiki's **Journal** section has a tile for each period you've turned on: **Today**, **This week**, **This month**, **Quarter** (**This quarter**) and **This year**. **Calendar** beside the heading shows a month calendar with week numbers; click a day, a week or the month to open its note. Today has a ring around it, and the day or week of the note you have open is filled in, so you can see where a click took you. On the Mac and Linux that's the note in the selected tab; on the iPhone, the one you last opened from the Wiki.
 - The command palette lists this week's, month's, quarter's and year's notes.
 - A link to a periodic note that doesn't exist yet, such as `[[2026-10-23]]`, creates it when you follow it.
-- `aide://today` opens today's note from outside the app, and `aidectl daily` prints or creates it from the command line (see [aidectl](/docs/developers/aidectl/)).
+- `aide://today` opens today's note from outside the app, and `leverctl daily` prints or creates it from the command line (see [leverctl](/docs/developers/aidectl/)).
 
 A note is made only when you open it (or a plugin such as the morning briefing makes today's). Review never creates one.
 
@@ -58,7 +58,7 @@ In a local vault these settings are saved inside the vault folder, so they trave
 
 ## Templates
 
-A template is an ordinary note, `templates/daily` by default. When a period's template note doesn't exist, AIDE uses a built-in one. The built-in daily template is:
+A template is an ordinary note, `templates/daily` by default. When a period's template note doesn't exist, Lever uses a built-in one. The built-in daily template is:
 
 ```markdown
 # {{date}}
@@ -113,7 +113,7 @@ Two slots go in a daily template:
 | `{{slot todo-carry.open}}` | yesterday's open todos, when **Carry open todos** in **Settings › Todos** isn't **Off** (see [Todos](/docs/guides/todos/) and [Todo carry](/docs/plugins/todo-carry/)) |
 | `{{slot gcal.today}}` | today's agenda, kept up to date |
 
-In a local vault, AIDE fills both itself while the app is open: the agenda from this device's calendars (the system calendars on the Mac and iPhone once you allow access in the Calendar tab, the calendars you added in Settings on Linux). With a server or a [desktop host](/docs/self-hosting/desktop-host/), the [Todo carry](/docs/plugins/todo-carry/) and [Google Calendar](/docs/plugins/gcal/) plugins fill them and need to be turned on.
+In a local vault, Lever fills both itself while the app is open: the agenda from this device's calendars (the system calendars on the Mac and iPhone once you allow access in the Calendar tab, the calendars you added in Settings on Linux). With a server or a [desktop host](/docs/self-hosting/desktop-host/), the [Todo carry](/docs/plugins/todo-carry/) and [Google Calendar](/docs/plugins/gcal/) plugins fill them and need to be turned on.
 
 A daily template using both:
 
@@ -168,7 +168,7 @@ takes the blocks out without writing them to the log twice.
 
 ## Diary
 
-Your daily note can keep a short diary: a photo of the day, your mood and energy from 1 to 5, and one line each for **Joy**, **Reset** (what recharged you) and **Tomorrow**. AIDE keeps it in a **Diary** block of the daily note, written as fields you can query:
+Your daily note can keep a short diary: a photo of the day, your mood and energy from 1 to 5, and one line each for **Joy**, **Reset** (what recharged you) and **Tomorrow**. Lever keeps it in a **Diary** block of the daily note, written as fields you can query:
 
 ```markdown
 ### Diary
@@ -182,7 +182,7 @@ joy:: Tea with Mina
 You fill it in these ways:
 
 - **In the evening**: from the time set in **Settings › Assistant › Speak first › Evening recap** until the day ends, a **Diary** card sits at the top of the Assistant (on the Mac, iPhone and Linux). A card you opened in the evening stays on that day, so saving it after midnight still writes to the evening's note. Pick a mood and an energy, write any of the three lines, then **Save**, or **Skip** for today. The card folds to **Diary saved** or **Skipped**; **Edit** opens it again with what the note now holds. It works without **Keep conversations** and without a model. Leaving **Evening recap** empty turns the card off.
-- **With Shortcuts** on the iPhone and Mac: **Log mood and energy in AIDE** asks for both, and **Add to Today's Diary in AIDE** adds a line under them. On the iPhone they run in the background without opening AIDE; on the Mac they open AIDE to write. **Add to Today's Diary in AIDE** writes the line with the time you added it, like `- 14:05 Called Mom`, so it shows in the Diary page's **Log**.
+- **With Shortcuts** on the iPhone and Mac: **Log mood and energy in Lever** asks for both, and **Add to Today's Diary in Lever** adds a line under them. On the iPhone they run in the background without opening Lever; on the Mac they open Lever to write. **Add to Today's Diary in Lever** writes the line with the time you added it, like `- 14:05 Called Mom`, so it shows in the Diary page's **Log**.
 - **With the Log to Diary control** (iPhone, iPad): add **Log to Diary** to Control Center, the Lock Screen or the Action button. It opens today's Diary page with the **Log** field ready to type; the medium **Today** widget's **Log** does the same. On Linux, `xdg-open aide://diary/log` (bind it to a key in your compositor) does it too.
 - **From Todos › Today**: the [brief](/docs/guides/todos/#todays-brief) asks for the morning note before noon and, once the evening's review is in, the day's comment, one line each, right on the card.
 - **On the Diary page**: the book button beside **New conversation** in the Assistant opens the whole day, at any time of day, in a sheet on the iPhone, iPad and Mac and a dialog on Linux:
@@ -195,15 +195,15 @@ You fill it in these ways:
 
     **Save** writes the morning note, the evening's fields, a photo you picked and the comment you changed, as `morning::` and `comment::` with the other fields. The evening card keeps working as before.
 
-**Photo of the day** on the card picks one photo (from your photo library on the Mac and iPhone, a file on Linux). AIDE saves a copy in `attachments/` as soon as you pick it and shows it on the card; it's written into the Diary with the rest when you **Save**. **Skip** leaves it out of the Diary, but the copy stays in `attachments/`. The copy is a JPEG without the photo's location or other metadata (anything visible in the picture itself stays), and a GIF is saved as a still JPEG of its first frame. Picking another photo replaces the day's photo; the earlier file stays in `attachments/`.
+**Photo of the day** on the card picks one photo (from your photo library on the Mac and iPhone, a file on Linux). Lever saves a copy in `attachments/` as soon as you pick it and shows it on the card; it's written into the Diary with the rest when you **Save**. **Skip** leaves it out of the Diary, but the copy stays in `attachments/`. The copy is a JPEG without the photo's location or other metadata (anything visible in the picture itself stays), and a GIF is saved as a still JPEG of its first frame. Picking another photo replaces the day's photo; the earlier file stays in `attachments/`.
 
 Only the fields you give change: a mood logged by a Shortcut in the afternoon stays unless you change the mood on the card, and the card's other lines leave it alone. Today's daily note is made only when something is written. Text is kept to one line, and a line you add twice is kept twice.
 
 ## Health
 
-On the iPhone, and an iPad with the Health app, AIDE can write how you slept and moved into your daily notes, so the Diary page and the assistant know it without you typing it.
+On the iPhone, and an iPad with the Health app, Lever can write how you slept and moved into your daily notes, so the Diary page and the assistant know it without you typing it.
 
-Turn on **Settings › Assistant › Health**. It's off until you do. AIDE first says what it will read; pick **Read and share** or **Read only** (see below), and Health's own sheet opens, where you pick what AIDE may read. AIDE only reads Health; it never writes to it.
+Turn on **Settings › Assistant › Health**. It's off until you do. Lever first says what it will read; pick **Read and share** or **Read only** (see below), and Health's own sheet opens, where you pick what Lever may read. Lever only reads Health; it never writes to it.
 
 For yesterday and today it reads sleep (in bed and asleep), steps, active energy, exercise minutes, workouts and resting heart rate, and writes them as fields under **Health** in each day's note:
 
@@ -223,16 +223,16 @@ workouts:: Running 32 min, Yoga 20 min
 ```
 
 - A night belongs to the day you wake up. A nap apart from it isn't counted, and a watch and a phone recording the same night count it once.
-- AIDE writes when it opens, when you come back to it, and when Health has new data (about once an hour at most, even with AIDE closed). It writes only when something changed, and a day Health has nothing for keeps what was written before.
-- AIDE owns the **Health** block; write your own lines outside it. Each device writes the lines it has data for and keeps the rest, so an iPad allowed only steps keeps the night your iPhone wrote.
+- Lever writes when it opens, when you come back to it, and when Health has new data (about once an hour at most, even with Lever closed). It writes only when something changed, and a day Health has nothing for keeps what was written before.
+- Lever owns the **Health** block; write your own lines outside it. Each device writes the lines it has data for and keeps the rest, so an iPad allowed only steps keeps the night your iPhone wrote.
 - Turning Health on asks first. **Read and share** reads Health and turns on **Share Health with the assistant**; **Read only** reads it and leaves sharing off. If another of your devices already shares, **Continue** keeps it that way, so a second iPhone or iPad never turns sharing back on without asking.
-- **Share Health with the assistant** adds a summary like `today: slept 7h 14m (23:24–06:58), 8421 steps` to what the [assistant](/docs/guides/assistant/#what-it-sees) sees, and lets what reads your daily notes for an AI (the morning briefing, the evening recap, a note the assistant opens or finds) include the section. It's one setting for the whole vault, so while sharing is on it also shows on a device that doesn't read Health, including the Mac and Linux (**Settings › Assistant › Health**), where you can only turn it off. Turn it off and no AI gets the Health AIDE wrote from then on: the summary isn't added and the section is left out of every note sent to one. Your notes keep it either way. What a conversation already said about your Health stays in that conversation and goes to the AI again as you continue it; start a new one to leave it behind. A [morning briefing](/docs/plugins/briefing/) health folder you set yourself is separate and is read either way. Your own Claude Code setup can still read your notes.
+- **Share Health with the assistant** adds a summary like `today: slept 7h 14m (23:24–06:58), 8421 steps` to what the [assistant](/docs/guides/assistant/#what-it-sees) sees, and lets what reads your daily notes for an AI (the morning briefing, the evening recap, a note the assistant opens or finds) include the section. It's one setting for the whole vault, so while sharing is on it also shows on a device that doesn't read Health, including the Mac and Linux (**Settings › Assistant › Health**), where you can only turn it off. Turn it off and no AI gets the Health Lever wrote from then on: the summary isn't added and the section is left out of every note sent to one. Your notes keep it either way. What a conversation already said about your Health stays in that conversation and goes to the AI again as you continue it; start a new one to leave it behind. A [morning briefing](/docs/plugins/briefing/) health folder you set yourself is separate and is read either way. Your own Claude Code setup can still read your notes.
 - Turning **Health** off on one device stops that device reading Health. It leaves **Share Health with the assistant** as it is, since that is the whole vault's; only that switch stops sharing.
-- A local vault in iCloud Drive can't take Health data (Apple doesn't allow Health data in iCloud): AIDE says so and stays off. Use a vault on the device, a server or a computer hosting your vault.
+- A local vault in iCloud Drive can't take Health data (Apple doesn't allow Health data in iCloud): Lever says so and stays off. Use a vault on the device, a server or a computer hosting your vault.
 - The Mac and Linux, and an iPad without Health, don't read Health; they show what your iPhone wrote, including the **Sleep** line on the Diary page.
 
 ## Coming from Obsidian
 
-When you open an Obsidian vault in AIDE for the first time, AIDE reads Obsidian's Daily notes settings (`.obsidian/daily-notes.json`) and uses its folder, format and template for AIDE's daily notes, so your existing daily notes are recognised. Obsidian's template variables (`{{title}}`, `{{date:FORMAT}}`, `{{time}}`, offsets) and Periodic Notes' `{{monday:FORMAT}}` work in AIDE's templates.
+When you open an Obsidian vault in Lever for the first time, Lever reads Obsidian's Daily notes settings (`.obsidian/daily-notes.json`) and uses its folder, format and template for Lever's daily notes, so your existing daily notes are recognised. Obsidian's template variables (`{{title}}`, `{{date:FORMAT}}`, `{{time}}`, offsets) and Periodic Notes' `{{monday:FORMAT}}` work in Lever's templates.
 
-This happens once, before AIDE has its own settings for the vault; after that, **Settings › Wiki** is the only place they change. The other periods keep AIDE's defaults. Obsidian's template is used only when exactly one note has that path; otherwise the daily notes come without it. If Obsidian's folder or format can't be used, AIDE keeps its defaults and **Files that need attention** in Settings says why. See [Vaults and your files](/docs/guides/vaults/).
+This happens once, before Lever has its own settings for the vault; after that, **Settings › Wiki** is the only place they change. The other periods keep Lever's defaults. Obsidian's template is used only when exactly one note has that path; otherwise the daily notes come without it. If Obsidian's folder or format can't be used, Lever keeps its defaults and **Files that need attention** in Settings says why. See [Vaults and your files](/docs/guides/vaults/).

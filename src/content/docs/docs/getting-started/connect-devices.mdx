@@ -19,11 +19,11 @@ then on; there is no password or token to copy around.
 
 ### Before you start
 
-- The vault is hosted on your Mac or Linux computer ([Ways to run AIDE](/docs/getting-started/ways-to-run/#host-a-local-vault)).
+- The vault is hosted on your Mac or Linux computer ([Ways to run Lever](/docs/getting-started/ways-to-run/#host-a-local-vault)).
 - The host's key is kept in the system's secure store: the keychain on the Mac, an unlocked keyring
   (GNOME Keyring, KeePassXC…) on Linux. Without one, **Devices over the network** says "This needs the
   host's key in the keychain" and stays off, because a key kept in a file could be copied along with
-  the host's data. On Linux, start a keyring and open AIDE again.
+  the host's data. On Linux, start a keyring and open Lever again.
 - The other device can reach the hosting computer. With [Tailscale](https://tailscale.com/) on both,
   that works from anywhere; on the same Wi-Fi or LAN, a local address works at home.
 
@@ -38,7 +38,7 @@ Linux, the **Host** group).
    **Address** your phone reaches it at (Tailscale first, which works from anywhere) and choose **Let
    devices in**. The host restarts and the page opens again.
 2. The page shows the pairing link as a QR code. On the iPhone, point the Camera at it and open the
-   link in AIDE. If notes are already open on the iPhone, the link opens **Connect to a server or
+   link in Lever. If notes are already open on the iPhone, the link opens **Connect to a server or
    host…** with the link filled in. Notes kept on the iPhone stay where they are, and the vault menu
    or **Settings › Vaults** switches back to them; a server or host the iPhone was connected to is
    replaced, so pair with it again to go back.
@@ -71,10 +71,10 @@ the page says so and there's nothing to pick.
 
 <Steps>
 
-1. On the hosting computer, in **Devices over the network**, choose **Add a device…**. AIDE shows a
+1. On the hosting computer, in **Devices over the network**, choose **Add a device…**. Lever shows a
    **Link** that starts with `aide://pair-host?`. It works for 5 minutes, for one device.
 2. On the other device, paste the link into **Pairing link** under **Connect to a host**, then choose
-   **Connect to the host**. The field is on AIDE's **Get started** screen, or, when the device
+   **Connect to the host**. The field is on Lever's **Get started** screen, or, when the device
    already has notes open, under **Connect to a server or host…** in the vault menu or **Settings ›
    Vaults**. Opening the link instead fills the field.
 3. The device shows its name and its key's fingerprint, and the host lists it under **Asking to
@@ -113,7 +113,7 @@ a server on your own computer must be HTTPS.
     - on the server, run `aide pair`, or
     - on a device that's already connected, open **Settings › Devices** and choose
       **Pair another device**.
-2. On the new device, in **Get started › Your AIDE server** (on Linux, **Connect to a server**), or
+2. On the new device, in **Get started › Your Lever server** (on Linux, **Connect to a server**), or
    under **Connect to a server or host…** in the vault menu or **Settings › Vaults** when it already
    has notes open, enter the **Server** address, such as `https://aide.my-tailnet.ts.net`, and the **Pairing code**.
 3. Choose **Connect**.

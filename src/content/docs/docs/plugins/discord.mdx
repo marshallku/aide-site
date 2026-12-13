@@ -9,7 +9,7 @@ import { Steps } from "@astrojs/starlight/components";
 import PluginFacts from "#components/PluginFacts.astro";
 import PluginSettings from "#components/PluginSettings.astro";
 
-The Discord plugin connects a Discord bot of your own to AIDE. The messages of the channels you follow,
+The Discord plugin connects a Discord bot of your own to Lever. The messages of the channels you follow,
 mentions and DMs come to your Feed, and reacting to a message with 🔖 saves it as a note.
 
 <PluginFacts id="discord" />
@@ -97,13 +97,13 @@ You create your own Discord application with a bot, then give the plugin the bot
 
 <Steps>
 
-1. In AIDE, open **Settings** and choose **Discord** under **Core plugins** (on Linux, the **Discord**
+1. In Lever, open **Settings** and choose **Discord** under **Core plugins** (on Linux, the **Discord**
    row on the **Core plugins** page of Settings). The status under its settings says **Add the bot
    token**.
 2. Next to **Bot token**, choose **Discord Developer Portal** and make a new application.
 3. On the application's **Bot** page, choose **Reset Token** and copy the token. On the same page,
    turn on **Message Content Intent**.
-4. In AIDE, paste the token into **Bot token** and choose **Save**.
+4. In Lever, paste the token into **Bot token** and choose **Save**.
 5. In the Developer Portal, open **OAuth2 › URL Generator**, pick the scope `bot` and the permissions
    **View Channels** and **Read Message History**. Open the URL it makes and add the bot to your
    server.
@@ -115,8 +115,8 @@ You create your own Discord application with a bot, then give the plugin the bot
 
 </Steps>
 
-The token is a secret setting. AIDE seals it on the server, only the Discord plugin can read it, and
-the app never shows it again: a saved token reads **Saved in AIDE**, with **Replace** and **Remove**.
+The token is a secret setting. Lever seals it on the server, only the Discord plugin can read it, and
+the app never shows it again: a saved token reads **Saved in Lever**, with **Replace** and **Remove**.
 
 ## Settings
 
@@ -164,7 +164,7 @@ the **Bot** page again and save the new token under **Replace**.
 ### Turn on Message Content Intent
 
 Open the application's **Bot** page in the Developer Portal, turn on **Message Content Intent** and
-save there. Then change any setting in AIDE (or turn the plugin off and on) so it connects again.
+save there. Then change any setting in Lever (or turn the plugin off and on) so it connects again.
 
 ### Nothing from a channel comes to the Feed
 

@@ -17,9 +17,9 @@ file you can restore on another computer.
 
 1. Open Settings and, in the **Host** group, choose **Back up…**.
 2. Decide about **Save a recovery key too** (see below).
-3. Choose **Back up…** and pick where the backup goes. The file is named `AIDE backup.aidebackup` unless
-   you rename it. If you asked for a recovery key, AIDE then asks where to save it
-   (`AIDE recovery key.txt`).
+3. Choose **Back up…** and pick where the backup goes. The file is named `Lever backup.aidebackup` unless
+   you rename it. If you asked for a recovery key, Lever then asks where to save it
+   (`Lever recovery key.txt`).
 
 </Steps>
 
@@ -56,7 +56,7 @@ Keep the recovery key apart from the backup. Anyone who has both can read the st
 
 ## Restore a backup
 
-You restore a backup on the **Get started** screen, the one AIDE shows before it has a vault or a server to
+You restore a backup on the **Get started** screen, the one Lever shows before it has a vault or a server to
 open. A restored vault is always hosted.
 
 <Steps>
@@ -64,20 +64,20 @@ open. A restored vault is always hosted.
 1. On the Mac, under **Without a server**, choose **Restore a backup…**. On Linux, it's under **Keep notes on
    this computer**.
 2. Choose the backup file.
-3. AIDE asks **Do you have the backup's recovery key?** Choose **Choose the key…** and pick the key file,
+3. Lever asks **Do you have the backup's recovery key?** Choose **Choose the key…** and pick the key file,
    or **Restore without it**.
-4. Choose where the restored notes go. AIDE makes a new folder there, named after the backup.
+4. Choose where the restored notes go. Lever makes a new folder there, named after the backup.
 
 </Steps>
 
-AIDE checks the backup, restores the notes and the host's data, and starts hosting the restored vault.
+Lever checks the backup, restores the notes and the host's data, and starts hosting the restored vault.
 
 A restore makes the copy this computer's:
 
 - **Every device is signed out** and the host gets a new network identity. Pair your phone and other
   computers again with **Add a device…** (see [Host on your desktop](/docs/self-hosting/desktop-host/)).
-- **An older backup is brought up to date.** A backup from a newer AIDE is refused: update AIDE first.
-- **The database must match.** A backup's database has to be the same PostgreSQL version this AIDE runs.
+- **An older backup is brought up to date.** A backup from a newer Lever is refused: update Lever first.
+- **The database must match.** A backup's database has to be the same PostgreSQL version this Lever runs.
 
 A restore never overwrites anything. It refuses when the vault's host data is already on this computer,
 for example on the computer that hosted it, even after **Stop hosting**. Restore on another computer, or
@@ -85,7 +85,7 @@ one that has never hosted that vault. If a restore is cut short, running it agai
 picks up where it stopped.
 
 <Aside type="note">
-A backup restores on any Mac or Linux computer with AIDE. Plan for the move, though: notes you change on
+A backup restores on any Mac or Linux computer with Lever. Plan for the move, though: notes you change on
 the old computer after the backup aren't in it.
 </Aside>
 
@@ -108,7 +108,7 @@ Deleting a note doesn't remove it. The file moves into the vault's `.aide/archiv
 it back where it was, with the same id, so links and drafts find it again. If another note now has that
 path, the restore is refused until you rename or move that note.
 
-Nothing deletes an archived note for good: AIDE doesn't empty **Recently deleted** on its own.
+Nothing deletes an archived note for good: Lever doesn't empty **Recently deleted** on its own.
 
 ## A dedicated server
 

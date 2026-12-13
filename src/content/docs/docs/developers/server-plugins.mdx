@@ -1,15 +1,15 @@
 ---
 title: Build a server plugin
-description: Write a plugin as a separate process that talks to your AIDE server over HTTP with a token limited to what it needs.
+description: Write a plugin as a separate process that talks to your Lever server over HTTP with a token limited to what it needs.
 sidebar:
     order: 5
 ---
 
 import { Aside, Steps } from "@astrojs/starlight/components";
 
-A server plugin is any program, in any language, that holds a plugin token and talks to the AIDE server over its
+A server plugin is any program, in any language, that holds a plugin token and talks to the Lever server over its
 HTTP API. It can register settings the owner fills in from the app, react to note changes, write blocks into notes,
-post to the Feed and ask the owner's AI model. AIDE's own server plugins (the morning briefing, Slack, Radar and the
+post to the Feed and ask the owner's AI model. Lever's own server plugins (the morning briefing, Slack, Radar and the
 rest, see [How plugins work](/docs/plugins/overview/)) are built on exactly this API.
 
 Use a server plugin for work that must happen on a schedule or in the background whether or not an app is open. For
@@ -55,7 +55,7 @@ reads it.
 Minting again issues another token and leaves the earlier ones valid; revoke them when you replace one.
 
 The plugin id is a lowercase letter, then 1–39 lowercase letters, digits or `-`. It can't be one of the app's
-built-in ids (`feed`, `calendar`, `organizer`, `callouts`, `tasks`), and it shouldn't be one of AIDE's own server
+built-in ids (`feed`, `calendar`, `organizer`, `callouts`, `tasks`), and it shouldn't be one of Lever's own server
 plugins (`briefing`, `gcal`, `slack`…) if those run against the same server.
 
 | Scope                              | Allows                                                                                                         |
@@ -146,7 +146,7 @@ and `settings.<key>.title`, `settings.<key>.help`, `settings.<key>.link` (the li
 the manifest doesn't have is refused. Anything a language lacks shows the manifest's own text.
 
 What the plugin writes into notes and the Feed is up to the plugin: read the owner's language from
-`GET /plugins/self/owner` and write in it, as AIDE's own plugins do.
+`GET /plugins/self/owner` and write in it, as Lever's own plugins do.
 
 ### Syntax
 
@@ -195,7 +195,7 @@ Creating a periodic note needs write access to its path. A note body is at most 
 
 The owner switches a plugin on and off in its detail screen (**Enabled**). While it's off, the plugin's settings,
 secrets, state, events, AI and note requests answer `403 plugin_disabled`; only `GET /plugins/self` and registering
-the manifest still work. So a plugin checks `GET /plugins/self` now and then (AIDE's own runner does it every
+the manifest still work. So a plugin checks `GET /plugins/self` now and then (Lever's own runner does it every
 minute), does nothing while `enabled` is false, and starts again when it turns true. A plugin that hasn't registered
 a manifest yet counts as on.
 
@@ -236,7 +236,7 @@ last `offset` you handled and pass it as `after` next time; the server keeps no 
 | `id`, `path`, `version`   | The note                                                                                    |
 | `sourcePath`              | Its exact file path, when it differs from `path`                                            |
 | `kind`                    | `scratch`, `wiki` or `daily`                                                                |
-| `op`                      | `created`, `updated`, `archived`, `restored`, or `deleted` (its file was deleted outside AIDE) |
+| `op`                      | `created`, `updated`, `archived`, `restored`, or `deleted` (its file was deleted outside Lever) |
 | `period`, `periodStart`   | For a periodic note: `daily` and its date, for example                                      |
 | `slots`                   | The well-formed sections in the note's body                                                 |
 

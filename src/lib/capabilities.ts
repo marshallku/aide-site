@@ -21,8 +21,8 @@ export function describeCapability(capability: string, locale: Locale): string {
         "todos:write": ["Check off and add todos, in any note", "모든 노트에서 할 일 완료 및 추가"],
         storage: ["Keep its own data on this device", "이 기기에 플러그인 데이터 보관"],
         schedule: [
-            "Run at set times while AIDE is open on this computer",
-            "이 컴퓨터에서 AIDE가 열려 있는 동안 정해진 시간에 실행",
+            "Run at set times while Lever is open on this computer",
+            "이 컴퓨터에서 Lever가 열려 있는 동안 정해진 시간에 실행",
         ],
         "attachments:read": ["Read the images and documents your notes show", "노트에 표시되는 이미지와 문서 읽기"],
         "attachments:write": ["Add images and documents to your notes", "노트에 이미지와 문서 추가"],

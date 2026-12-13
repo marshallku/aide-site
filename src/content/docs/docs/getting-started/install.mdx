@@ -1,13 +1,13 @@
 ---
 title: Install
-description: Install AIDE on the Mac with Homebrew or the install script, or on Linux with the install script, and keep it up to date.
+description: Install Lever on the Mac with Homebrew or the install script, or on Linux with the install script, and keep it up to date.
 sidebar:
     order: 2
 ---
 
 import { Tabs, TabItem, Aside, Steps } from "@astrojs/starlight/components";
 
-AIDE is released for the Mac and for Linux on x86_64 from the public
+Lever is released for the Mac and for Linux on x86_64 from the public
 [aide-releases](https://github.com/marshallku/aide-releases) repository. Each install also gives you
 `aidectl`, the command-line tool, and everything the [desktop host](/docs/self-hosting/desktop-host/)
 needs, so a computer can serve your notes to your phone without installing anything else.
@@ -27,6 +27,10 @@ brew install --cask marshallku/tap/aide
 
 The cask installs `AIDE.app` into `/Applications` and links `aidectl` onto your `PATH`.
 
+The app is called Lever; its file is still `AIDE.app`. The command is
+`leverctl` too: the cask, the install script and the app link `leverctl` to `aidectl`, which keeps
+working under its old name.
+
 **With the install script:**
 
 ```bash
@@ -37,17 +41,18 @@ The script:
 
 - downloads `AIDE-X.Y.Z-macos.zip` and checks it against the release's `SHA256SUMS`;
 - refuses the app unless its signature verifies and Gatekeeper accepts it as notarized;
-- quits a running AIDE that it is about to replace, then swaps the new app in, keeping the old one
+- quits a running Lever that it is about to replace, then swaps the new app in, keeping the old one
   until the new one is in place;
 - installs `AIDE.app` into `~/Applications`;
 - links `~/.local/bin/aidectl` to the `aidectl` inside the app, so the app's updates bring it along.
 
-If `~/.local/bin` isn't on your `PATH`, the script says so. Add it to run `aidectl` by name.
+If `~/.local/bin` isn't on your `PATH`, the script says so. Add it to run `leverctl` by name.
 
 When the app starts, it moves a `~/.local/bin/aidectl` link that points into
-another copy of AIDE, such as an old download, to the `aidectl` in the app you started. It leaves a
+another copy of Lever, such as an old download, to the `aidectl` in the app you started. It leaves a
 file or a link to anything else alone (a Homebrew `aidectl`, your own script), and it doesn't create
-the link when it's missing.
+the link when it's missing. Beside a `~/.local/bin/aidectl` link into
+the app, it adds a `leverctl` link to it when nothing there is called `leverctl` yet.
 
 </TabItem>
 <TabItem label="Linux">
@@ -55,7 +60,7 @@ the link when it's missing.
 Releases are built for x86_64 with glibc 2.39 or later (the baseline of Ubuntu 24.04). On other
 architectures, the install script stops.
 
-**1. Install the libraries.** AIDE uses your distribution's GTK stack: GTK 4.14 or later,
+**1. Install the libraries.** Lever uses your distribution's GTK stack: GTK 4.14 or later,
 libadwaita 1.5 or later, WebKitGTK 6.0, libheif, VTE for GTK 4 and the GStreamer good and bad
 plugins.
 
@@ -84,27 +89,29 @@ The script downloads `aide-X.Y.Z-x86_64-linux.tar.gz`, checks it against the rel
 | --- | --- |
 | The app | `~/.local/bin/aide-desktop` |
 | `aidectl` | `~/.local/bin/aidectl` |
+| `leverctl` | `~/.local/bin/leverctl`, a link to `aidectl` |
 | The terminal server (`aide-mux`) | `~/.local/bin/aide-mux` |
 | Desktop entry | `~/.local/share/applications/com.marshallku.aide.desktop` |
-| D-Bus service (starts AIDE for notifications and links) | `~/.local/share/dbus-1/services/com.marshallku.aide.service` |
+| D-Bus service (starts Lever for notifications and links) | `~/.local/share/dbus-1/services/com.marshallku.aide.service` |
 | Icon | `~/.local/share/icons/hicolor/scalable/apps/com.marshallku.aide.svg` |
-| `aide://` link handler | set with `xdg-mime` in `~/.config/mimeapps.list` |
+| `aide://` and `lever://` link handler | set with `xdg-mime` in `~/.config/mimeapps.list` |
 | The desktop host's runtime (server, plugin runner, Postgres) | `~/.local/lib/aide/host-X.Y.Z` |
 
-If a library is missing, the script names it and prints the commands above. Start AIDE from your
+If a library is missing, the script names it and prints the commands above. Start Lever from your
 desktop's app launcher; the desktop entry works whether or not `~/.local/bin` is on your `PATH`.
 
-If AIDE's terminal server is already running, the script updates it in
+If Lever's terminal server is already running, the script updates it in
 place: your shells and the programs in them keep running, and the script says **Terminal server
 upgraded to X.Y.Z; its shells keep running**. If the server can't take the new version, it keeps
 running the old one with your shells, the install still finishes, and the script says why and that
-`~/.local/bin/aide-mux ctl upgrade` tries again. With no server running, nothing is started; AIDE
+`~/.local/bin/aide-mux ctl upgrade` tries again. With no server running, nothing is started; Lever
 starts the new one when it needs it.
 
 When the app starts, it moves a `~/.local/bin/aidectl` link that points into
-another install of AIDE (a folder with its own `aide-desktop`) to the `aidectl` beside the app you
+another install of Lever (a folder with its own `aide-desktop`) to the `aidectl` beside the app you
 started. It leaves a file or a link to anything else alone, and it doesn't create the link when it's
-missing.
+missing. Beside a `~/.local/bin/aidectl` link to this install, it adds a
+`leverctl` link to it when nothing there is called `leverctl` yet.
 
 </TabItem>
 </Tabs>
@@ -136,9 +143,9 @@ still checked against `SHA256SUMS`.
 
 ## First launch
 
-AIDE opens on **Get started**, where you choose where your notes live: on this device, in a folder
+Lever opens on **Get started**, where you choose where your notes live: on this device, in a folder
 you already have (an Obsidian vault opens in place), or on a server or desktop host.
-[Ways to run AIDE](/docs/getting-started/ways-to-run/) explains each choice.
+[Ways to run Lever](/docs/getting-started/ways-to-run/) explains each choice.
 
 **Settings › Features** lists every feature by the job it does
 (**Write and remember**, **Plan my day**, **Todos and board** and so on) and says whether each is on
@@ -187,21 +194,21 @@ do first, with **Learn more** for its page of this manual:
 | Terminal | **No shells open** | **New tab** |
 | Calendar (Linux, notes on this device) | **No calendars yet** | **Add a calendar** opens **Settings › Calendars** |
 
-On a Mac, iPhone or iPad the calendars are the system's; when AIDE can't read them, the calendar says
+On a Mac, iPhone or iPad the calendars are the system's; when Lever can't read them, the calendar says
 where to allow it.
 
 ## Updates
 
-AIDE updates itself when it was installed by the install script. It checks GitHub for a newer
+Lever updates itself when it was installed by the install script. It checks GitHub for a newer
 release when it starts and then every hour once the last check is a day old. You find it in
 **Settings › Updates** on the Mac and **Settings › General › Updates** on Linux.
 
-- **Check automatically** is on by default. Turned off, AIDE checks only when you choose
+- **Check automatically** is on by default. Turned off, Lever checks only when you choose
   **Check now**.
 - **Download automatically**, below it, is on by default. A newer
   version found by an automatic check is downloaded and checked in the background. Then the update
-  button on the desktop's sidebar rail says **AIDE X.Y.Z is ready**, and one notification says it's
-  installed the next time AIDE starts and that your terminal sessions keep running.
+  button on the desktop's sidebar rail says **Lever X.Y.Z is ready**, and one notification says it's
+  installed the next time Lever starts and that your terminal sessions keep running.
 - With **Download automatically** off, a version found by an automatic check is announced once with
   a notification, and the update button appears on the rail while the new version is available or
   installing.
@@ -213,31 +220,31 @@ release when it starts and then every hour once the last check is a day old. You
 
 A downloaded update is installed without downloading it again, in one of two ways:
 
-- **The next time you start AIDE.** Before any window opens, a small **Updating AIDE…** window shows
-  while AIDE checks the download again and installs it, and then the new version starts. That launch
+- **The next time you start Lever.** Before any window opens, a small **Updating Lever…** window shows
+  while Lever checks the download again and installs it, and then the new version starts. That launch
   takes a few seconds longer.
 - **Restart now**, on the update button or in the Updates settings. It installs the update at once,
   from step 2 below.
 
-AIDE never restarts by itself while you're using it. If the download changed on disk since, it isn't
-installed: AIDE removes it, says so, and downloads it again at the next automatic check. A version
+Lever never restarts by itself while you're using it. If the download changed on disk since, it isn't
+installed: Lever removes it, says so, and downloads it again at the next automatic check. A version
 that didn't start (step 4) isn't downloaded or installed by itself again; a newer release is.
 
 When you choose **Update and restart** (with **Download automatically** off):
 
 <Steps>
 
-1. AIDE downloads the release and checks its checksum (on the Mac also its signature, team and
+1. Lever downloads the release and checks its checksum (on the Mac also its signature, team and
    minimum macOS version; on Linux that every library it needs is present).
 2. Your open notes stop taking edits and are saved as drafts. If one can't be saved within
    10 seconds, the update is cancelled and nothing changes.
-3. AIDE quits, the new version replaces it, and the new version starts. `aidectl` and the desktop
+3. Lever quits, the new version replaces it, and the new version starts. `aidectl` and the desktop
    host's runtime are updated along with it, and so is the terminal server:
    the one already running is updated in place, your shells and the
-   programs in them going on (see [Shells that outlive AIDE](/docs/guides/terminal/#shells-that-outlive-aide)).
+   programs in them going on (see [Shells that outlive Lever](/docs/guides/terminal/#shells-that-outlive-lever)).
    Quitting for the update never ends a shell.
 4. If the new version doesn't show its window within 45 seconds, the previous version is put back
-   and started, and it tells you: "AIDE X.Y.Z didn't start, so this version is back."
+   and started, and it tells you: "Lever X.Y.Z didn't start, so this version is back."
 
 </Steps>
 
@@ -246,8 +253,8 @@ Some installs don't update from inside the app:
 | Install | How to update |
 | --- | --- |
 | Homebrew, at `/Applications/AIDE.app` | The app shows the command: `brew upgrade --cask aide` |
-| Mac, opened straight from the download (macOS runs it from a temporary copy) | Move AIDE to your Applications folder, then update from there |
-| Mac, in a folder AIDE can't write to | Run the install script again |
+| Mac, opened straight from the download (macOS runs it from a temporary copy) | Move Lever to your Applications folder, then update from there |
+| Mac, in a folder Lever can't write to | Run the install script again |
 | iPhone (TestFlight) | Through TestFlight; **Settings › Updates** has **Open TestFlight** |
 
 To go back to an earlier release by hand, run the install script with `--version X.Y.Z`. If you use a
@@ -256,7 +263,7 @@ previous release still runs on.
 
 ## Licenses
 
-AIDE includes software from others, each under its own license. **Settings › About › Licenses** (on
+Lever includes software from others, each under its own license. **Settings › About › Licenses** (on
 Linux, the **About** group of **Settings › General**) lists what that app contains, with each
 component's version and license, and opens its license text. Each app lists its own: the iPhone's
 SwiftTerm and Citadel, the Mac's terminal engine, and on the Mac and Linux the desktop host's
@@ -285,14 +292,14 @@ With the install script:
 curl -fsSL https://github.com/marshallku/aide-releases/releases/latest/download/install.sh | bash -s -- --uninstall
 ```
 
-The script quits AIDE, removes `AIDE.app` from `~/Applications` (or the folder you pass with
-`--applications`), and removes `~/.local/bin/aidectl` if it still points into that app.
+The script quits Lever, removes `AIDE.app` from `~/Applications` (or the folder you pass with
+`--applications`), and removes `~/.local/bin/aidectl` if it still points into that app, with a `leverctl` link to it.
 
-Your notes and settings stay. A vault AIDE keeps for you is under
+Your notes and settings stay. A vault Lever keeps for you is under
 `~/Library/Application Support/com.marshallku.aide`, and a hosted vault's server data (its database
 and plugin state) is under `~/Library/Application Support/AIDE/hosts`. Folders you opened yourself
 are never touched. The script's last line says where they stay:
-`AIDE removed from … (notes and settings stay in ~/Library/Application Support/com.marshallku.aide,
+`Lever removed from … (notes and settings stay in ~/Library/Application Support/com.marshallku.aide,
 a hosted vault's server data in ~/Library/Application Support/AIDE)`.
 
 To remove those too with Homebrew, add `--zap`:
@@ -301,8 +308,8 @@ To remove those too with Homebrew, add `--zap`:
 brew uninstall --zap --cask aide
 ```
 
-It also trashes `~/Library/Application Support/com.marshallku.aide` (the vault AIDE keeps for you),
-`~/Library/Application Support/AIDE` (hosted vaults' server data), AIDE's caches and its preferences.
+It also trashes `~/Library/Application Support/com.marshallku.aide` (the vault Lever keeps for you),
+`~/Library/Application Support/AIDE` (hosted vaults' server data), Lever's caches and its preferences.
 Folders you opened yourself are still never touched.
 
 </TabItem>
@@ -312,11 +319,11 @@ Folders you opened yourself are still never touched.
 curl -fsSL https://github.com/marshallku/aide-releases/releases/latest/download/install.sh | bash -s -- --uninstall
 ```
 
-Pass the same `--prefix` you installed with. The script removes the app, `aidectl`, the desktop
+Pass the same `--prefix` you installed with. The script removes the app, `aidectl`, its `leverctl` link, the desktop
 entry, the D-Bus service, the icon, every host runtime under `~/.local/lib/aide`, and the `aide://`
-handler if it still names AIDE.
+and `lever://` handlers if they still name Lever.
 
-Your notes and settings stay: vaults AIDE keeps for you and hosted vaults' server data are under
+Your notes and settings stay: vaults Lever keeps for you and hosted vaults' server data are under
 `~/.local/share/aide`, and the app's settings are in `~/.config/aide/config.toml`. Folders you opened
 yourself are never touched.
 

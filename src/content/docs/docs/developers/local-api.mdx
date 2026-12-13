@@ -1,18 +1,18 @@
 ---
 title: Local API
-description: Read and write the vault the AIDE app has open from any program on the same computer, over HTTP on a private Unix socket.
+description: Read and write the vault the Lever app has open from any program on the same computer, over HTTP on a private Unix socket.
 sidebar:
     order: 3
 ---
 
 import { Aside } from "@astrojs/starlight/components";
 
-While the AIDE app on the Mac or Linux has a vault open, it serves that vault's notes on a Unix socket. Any program you run on the same computer can read and write notes there with plain HTTP, with no server and no token, and gets the same answers a server would give. [`aidectl`](/docs/developers/aidectl/) is built on it; this page is for when you want to call it yourself.
+While the Lever app on the Mac or Linux has a vault open, it serves that vault's notes on a Unix socket. Any program you run on the same computer can read and write notes there with plain HTTP, with no server and no token, and gets the same answers a server would give. [`leverctl`](/docs/developers/aidectl/) is built on it; this page is for when you want to call it yourself.
 
 ## Who can connect
 
 - Only programs running as **your user** on the same computer. The app checks the user of every connection and closes any other.
-- The socket's folder is created with mode `0700` and must be a real folder (not a link) that belongs to you with no access for anyone else; the app refuses to serve, and `aidectl` refuses to connect, otherwise.
+- The socket's folder is created with mode `0700` and must be a real folder (not a link) that belongs to you with no access for anyone else; the app refuses to serve, and `leverctl` refuses to connect, otherwise.
 - There's no authentication beyond that: whoever reaches the socket acts as the vault's owner.
 
 The iPhone has no local API.
@@ -42,13 +42,13 @@ The socket exists only while the app holds the vault open. It disappears when yo
 
 ## A desktop host's socket
 
-When a [desktop host](/docs/self-hosting/desktop-host/) serves the vault, its socket sits in the same folder, named `host-<same name>.sock`. It serves the whole server API instead of the routes below, also as you without a token, and its `GET /me` names the folder it serves under `"host"`. For notes, `aidectl` tries the host's socket first, then the app's, then opens the folder itself; its app commands (`aidectl action`, `browser` and the rest) use the app's socket.
+When a [desktop host](/docs/self-hosting/desktop-host/) serves the vault, its socket sits in the same folder, named `host-<same name>.sock`. It serves the whole server API instead of the routes below, also as you without a token, and its `GET /me` names the folder it serves under `"host"`. For notes, `leverctl` tries the host's socket first, then the app's, then opens the folder itself; its app commands (`leverctl action`, `browser` and the rest) use the app's socket.
 
 The app window showing a hosted vault serves the app's socket too, under the usual name, with `"mode": "hosted"` in `GET /me`. It has the app's routes (actions, the Browser, Triggers, status items, the terminal status bar and layout, responsiveness) and no note routes (`404`): read and write notes through the host's socket.
 
 ## Routes
 
-The same inputs, JSON shapes, status codes and errors as the note routes of an AIDE server.
+The same inputs, JSON shapes, status codes and errors as the note routes of a Lever server.
 
 | Route | What it does |
 | --- | --- |
@@ -104,7 +104,7 @@ The app's socket also runs its named actions: what the command palette runs, by 
 | `500` | `action_failed` | The action failed (its error is the `message`) |
 | `500` | `window_closed` | The window closed while it ran |
 
-Both act in the window of this socket's vault that was used last, whether it's in front or not. Escape the `/` in an id (`/actions/plugin%2Fbookmark%2Fsave`); the unescaped form (`/actions/plugin/bookmark/save`) works too. [`aidectl action`](/docs/developers/aidectl/#action) is built on these routes.
+Both act in the window of this socket's vault that was used last, whether it's in front or not. Escape the `/` in an id (`/actions/plugin%2Fbookmark%2Fsave`); the unescaped form (`/actions/plugin/bookmark/save`) works too. [`leverctl action`](/docs/developers/aidectl/#action) is built on these routes.
 
 With `$s` the socket, as in [Examples](#examples):
 
@@ -115,7 +115,7 @@ curl -s --unix-socket "$s" -X POST http://aide/actions/today
 
 ## Browser
 
-On the Mac and Linux, the app's socket also drives its [Browser](/docs/guides/browser/), once it's turned on in **Settings › Core plugins**. There is one browser per app, so every vault socket of the app reaches the same tabs. A desktop host's socket and the Mac App Store build don't have these routes (`404`). [`aidectl browser`](/docs/developers/aidectl/#browser) and [`aidectl secret`](/docs/developers/aidectl/#secret) are built on them.
+On the Mac and Linux, the app's socket also drives its [Browser](/docs/guides/browser/), once it's turned on in **Settings › Core plugins**. There is one browser per app, so every vault socket of the app reaches the same tabs. A desktop host's socket and the Mac App Store build don't have these routes (`404`). [`leverctl browser`](/docs/developers/aidectl/#browser) and [`leverctl secret`](/docs/developers/aidectl/#secret) are built on them.
 
 | Route | What it does |
 | --- | --- |
@@ -153,7 +153,7 @@ curl -s --unix-socket "$s" -X POST http://aide/browser/navigate -d '{"url": "htt
 
 ## Triggers
 
-On the Mac and Linux, a vault's socket also reaches its [Triggers](/docs/guides/triggers/) while the core plugin is on; otherwise every route answers `409` `plugin_off`. A desktop host's socket and the Mac App Store build don't have them. [`aidectl trigger`](/docs/developers/aidectl/#trigger) and [`aidectl event`](/docs/developers/aidectl/#event) are built on them.
+On the Mac and Linux, a vault's socket also reaches its [Triggers](/docs/guides/triggers/) while the core plugin is on; otherwise every route answers `409` `plugin_off`. A desktop host's socket and the Mac App Store build don't have them. [`leverctl trigger`](/docs/developers/aidectl/#trigger) and [`leverctl event`](/docs/developers/aidectl/#event) are built on them.
 
 | Route | What it does |
 | --- | --- |
@@ -164,7 +164,7 @@ On the Mac and Linux, a vault's socket also reaches its [Triggers](/docs/guides/
 
 ## Status items
 
-On the Mac and Linux, a vault's socket sets the [status items](/docs/guides/appearance/#status-items-mac-and-linux) at the bottom of that vault's sidebar. A socket sets and clears only its own items (`ext.<id>`); `GET` lists them all, the app's and plugins' included. Nothing is saved: an item goes when its ttl runs out or the app quits. [`aidectl status-item`](/docs/developers/aidectl/#status-item) uses these routes.
+On the Mac and Linux, a vault's socket sets the [status items](/docs/guides/appearance/#status-items-mac-and-linux) at the bottom of that vault's sidebar. A socket sets and clears only its own items (`ext.<id>`); `GET` lists them all, the app's and plugins' included. Nothing is saved: an item goes when its ttl runs out or the app quits. [`leverctl status-item`](/docs/developers/aidectl/#status-item) uses these routes.
 
 | Route | What it does |
 | --- | --- |
@@ -176,7 +176,7 @@ On the Mac and Linux, a vault's socket sets the [status items](/docs/guides/appe
 
 On the Mac and Linux, a vault's socket reads the terminal's
 [status bar](/docs/guides/terminal/#arrange-the-bar) settings as the bar does, and checks a change
-the same way. Nothing is saved. [`aidectl status-bar`](/docs/developers/aidectl/#status-bar) uses
+the same way. Nothing is saved. [`leverctl status-bar`](/docs/developers/aidectl/#status-bar) uses
 these routes.
 
 | Route | What it does |
@@ -193,7 +193,7 @@ language, `line` and `column` (the characters you see), and its range in Unicode
 On the Mac and Linux, a vault's socket reports how long the app took
 to launch, open a note, take a key in the editor, switch sections, open and draw the Board, and take
 a key in the terminal, while the app was started with `AIDE_PERF=1` (or `AIDE_PERF_LOG=<file>`).
-[`aidectl perf`](/docs/developers/aidectl/#perf) uses these routes.
+[`leverctl perf`](/docs/developers/aidectl/#perf) uses these routes.
 
 | Route | What it does |
 | --- | --- |
@@ -255,16 +255,16 @@ curl -s --unix-socket "$s" "http://aide/search?q=postgres&limit=5" | jq -r '.not
 ```
 
 <Aside title="No app open?">
-When no app has the vault open, there is no socket. `aidectl` then opens the folder itself for one command, with the same rules and answers, so scripts that use `aidectl` work either way. If the app has the vault open but no socket answers, update or restart the app.
+When no app has the vault open, there is no socket. `leverctl` then opens the folder itself for one command, with the same rules and answers, so scripts that use `leverctl` work either way. If the app has the vault open but no socket answers, update or restart the app.
 </Aside>
 
 ## Terminal socket
 
-AIDE's terminal is served on one more socket, so programs can read and type into its panes and open, split and close its tabs. It speaks the same protocol as copad's terminal socket, not HTTP, so copad's `coctl` and comux's notification click work against AIDE. [`aidectl terminal`](/docs/developers/aidectl/#terminal) is built on it. The Mac App Store build and the iPhone don't have it.
+Lever's terminal is served on one more socket, so programs can read and type into its panes and open, split and close its tabs. It speaks the same protocol as copad's terminal socket, not HTTP, so copad's `coctl` and comux's notification click work against Lever. [`leverctl terminal`](/docs/developers/aidectl/#terminal) is built on it. The Mac App Store build and the iPhone don't have it.
 
 ### Where it is
 
-The terminal server, which runs your shells and outlives the app (see [Shells that outlive AIDE](/docs/guides/terminal/#shells-that-outlive-aide)), serves it as `terminal.sock` in its own folder:
+The terminal server, which runs your shells and outlives the app (see [Shells that outlive Lever](/docs/guides/terminal/#shells-that-outlive-lever)), serves it as `terminal.sock` in its own folder:
 
 - On the Mac: `~/Library/Application Support/AIDE/mux/terminal.sock`.
 - On Linux: `$XDG_RUNTIME_DIR/aide-mux/terminal.sock`, or `/tmp/aide-mux-<uid>/terminal.sock` without `XDG_RUNTIME_DIR`.
@@ -272,7 +272,7 @@ The terminal server, which runs your shells and outlives the app (see [Shells th
 
 Every pane's shell gets `COPAD_SOCKET` and `AIDE_TERMINAL_SOCKET`, the path of this socket, and `COPAD_PANEL_ID` and `AIDE_MUX_PANE`, the pane's id.
 
-Reading and typing work with no AIDE window open. What only a window can do (`panel.focus`, `tab.switch`, `tab.new`) goes to the AIDE window that was in front last among those showing the pane's vault; with no such window it answers `no_window`. A pane in a [space](/docs/guides/terminal/#spaces) no window shows goes to the window in front, which switches to that space; `no_window` only when no window can. A request without a pane means the focused pane of the window in front; with no window, of the first vault with a tab.
+Reading and typing work with no Lever window open. What only a window can do (`panel.focus`, `tab.switch`, `tab.new`) goes to the Lever window that was in front last among those showing the pane's vault; with no such window it answers `no_window`. A pane in a [space](/docs/guides/terminal/#spaces) no window shows goes to the window in front, which switches to that space; `no_window` only when no window can. A request without a pane means the focused pane of the window in front; with no window, of the first vault with a tab.
 
 ### Requests and answers
 
@@ -308,15 +308,15 @@ In `params`, `id` (or `panel_id`) is a **pane** id and defaults to the focused p
 | `split.vertical` | `id` | Splits the pane downward; answers `{panel_id}` |
 | `pane.focus_next`, `pane.focus_prev` | | Focuses the next or previous pane |
 | `agent.list` | | The [coding agents](/docs/guides/terminal/#coding-agents) in the server's panes: `{agents: [{pane, tab, session, agent}]}`, each `agent` with its `kind`, `state`, `unseen`, `wait`, `detail` and `context`. A pane linked to a board card also has `link {vault, card, gen, finished, at}`. Each entry also has `checkout`, the git checkout the pane works in (agents with the same one edit the same files), and each `agent` has `changed`, when its state last changed in Unix milliseconds |
-| `agent.card` | `pane`, `vault`, `card` | From inside the pane only: links the pane to a [board card](/docs/guides/terminal/#cards-linked-to-panes), or unlinks it with `card: null`. What `aidectl board add` and `link` call |
+| `agent.card` | `pane`, `vault`, `card` | From inside the pane only: links the pane to a [board card](/docs/guides/terminal/#cards-linked-to-panes), or unlinks it with `card: null`. What `leverctl board add` and `link` call |
 | `agent.notify` | `pane`, `kind`, `body` | From inside the pane only: its agent finished (`kind: "done"`) or needs you (`"blocked"`), with `body` (at most 1 KiB) as the notification's text. What the hooks call |
 | `agent.report` | `pane`, `session_id`, `window`, `used`, `cost_usd`, `duration_ms` | From inside the pane only: Claude Code's context and cost, from its status line. Taken only while the pane's agent is Claude Code in that conversation |
 | `conversation.list` | `dir`, `all`, `query`, `after`, `limit`, `rescan` | Past Claude Code, Codex and Grok conversations, newest first: `{items: [{tool, id, title, cwd, mtime, age, interactive, open, starting, card, relink}], more, truncated}`. `dir` keeps those in that folder or under it, `query` those whose prompt, folder or id hold its characters in order; `after` is the last item of the page before (`{mtime, tool, id}`), `limit` 1–1000 (200). `open` is the pane that has it (`{session, tab, pane}`), `truncated` says there were too many to read them all |
 | `conversation.resume` | `conversation`, `tool`, `pane`, `focus` | Opens the conversation in a new tab, in the space working in its folder, else in `pane`'s session (the focused pane's without one): `{session, tab, pane, moved, shown}`, or `{open: {session, tab, pane}}` when a pane has it. `focus: true` shows the new tab, or the pane that has it, in its window |
 | `conversation.fork` | `pane` or `conversation`, `tool`, `focus` | A new conversation from the agent in `pane` (the focused one without either), or from a past `conversation`, in a new tab; `unlinked` names the board card the fork isn't linked to |
 | `space.list` | | Every space: `{spaces: [{id, name, kind, dir, branch, vault, project, created, dormant, windows, tabs, programs, agents, panes}]}`, those running first. `windows` is how many windows show it, `programs` what runs in front of its shells, `agents` a count for each state, `panes` its panes (`{id, tab, title, cwd, focused, exited}`, none for a space that isn't running) |
-| `space.new` | `dir`, `name`, `project`, `pane`, `notes`, `vault`, `show` | Makes a space working in `dir` (an existing folder's absolute path): `{session, tab, pane}`, its first tab and pane. It belongs to `pane`'s vault, to none without `pane`, and when the caller runs inside `pane` it uses that pane's notes, so `aidectl` works in it before any window shows it. `notes` (a folder vault's absolute path) with `vault` (that vault's id) names its notes instead. With `show: true` a window shows it, and `shown` (with `show_error` when it couldn't) says whether one did; the space is made either way |
-| `space.show` | `session`, `pane` | Shows the space, and the pane when given, in a window: the one showing it, else the window in front switches to it, and brings that window forward: `{shown, raised}`. `raised: false` means the window switched but stayed behind, as a Mac window behind another app does until you switch to AIDE; Linux always answers `raised: false`. A pane that isn't in that space is `not_found` |
+| `space.new` | `dir`, `name`, `project`, `pane`, `notes`, `vault`, `show` | Makes a space working in `dir` (an existing folder's absolute path): `{session, tab, pane}`, its first tab and pane. It belongs to `pane`'s vault, to none without `pane`, and when the caller runs inside `pane` it uses that pane's notes, so `leverctl` works in it before any window shows it. `notes` (a folder vault's absolute path) with `vault` (that vault's id) names its notes instead. With `show: true` a window shows it, and `shown` (with `show_error` when it couldn't) says whether one did; the space is made either way |
+| `space.show` | `session`, `pane` | Shows the space, and the pane when given, in a window: the one showing it, else the window in front switches to it, and brings that window forward: `{shown, raised}`. `raised: false` means the window switched but stayed behind, as a Mac window behind another app does until you switch to Lever; Linux always answers `raised: false`. A pane that isn't in that space is `not_found` |
 | `space.rename` | `session`, `name` | Names a space |
 | `space.end` | `session`, `force` | Ends a space and its shells. While a program runs in one, it answers `busy` naming the programs, unless `force: true` |
 | `mark.list` | | The marks, slots 1 to 9 every window shares: `{marks: [{slot, session, tab, id}]}`, or `{slot, session, dormant: true}` while the slot's space has ended with its layout kept |
@@ -326,8 +326,8 @@ In `params`, `id` (or `panel_id`) is a **pane** id and defaults to the focused p
 | `layout.apply` | `toml`, `base_dir`, `stem`, `name`, `dry_run`, `show` | Builds a space from a [layout file](/docs/guides/terminal/#build-a-space-from-a-layout-file)'s text (`toml`, at most 16 KiB), whose folder is `base_dir` (absolute) and whose name without `.toml` is `stem`: `{session, name, tabs: [{tab, panes}]}`, shown in a window with `show`. With `dry_run`, `{dry_run: true, plan, text}` and nothing made. A folder that isn't there is `missing_folder` and a mistake `bad_layout`, both with nothing made. `features` names `layout-files` |
 | `pane.respawn` | `id` | A new shell in the pane `id` (else the focused one) once its shell ended, in the same pane and its last folder: `{id, session}`. A pane whose shell still runs is `running`. `features` names `respawn` |
 | `terminal.broadcast` | `tab` or `session` or `panes`, `text`, `enter`, `paste`, `dry_run`, `caller` | Types `text` into every running pane of one tab, one space or a list of pane ids, except `caller`'s: `{targets: [{pane, session, space, tab, tab_label, label}], sent, skipped, dry_run}`. Every target is checked before anything is typed; `dry_run` types nothing. A pane that can't take the whole text now is in `skipped`. `features` names `broadcast` |
-| `agent.fill` | `pane`, `session_id`, `take` | From inside the pane only: `{used, window}` for that Claude Code conversation, both null when AIDE isn't sure. What the auto-compaction gate asks. With `take` (the gate's own id for this ask), also `requested`: whether a compaction was asked for this conversation, which this ask uses up |
-| `usage.get` | `refresh` | Your Claude and Codex plan limits, as the [status bar](/docs/guides/terminal/#the-status-bar) shows them: `{usage, refreshing}`, where `usage` is `{claude?: {five_hour?, seven_day?, stale?}, codex?: {five_hour?, weekly?, stale?}, at, problems: [{provider, text}]}`, each limit `{used, resets_at?}` with `used` a percentage and `resets_at` in Unix seconds, and `at` in Unix milliseconds. A provider is missing while it's turned off or nothing of it was read in the last 3 hours; `stale: true` is the last good value, kept because the last read failed, with the reason in `problems`. The server reads every 60 s while an app is connected; `refresh: true` asks for a new reading now, and `refreshing: true` says this request started one; ask again for the new value. `usage` is null before the first reading. What `aidectl agent usage` calls |
+| `agent.fill` | `pane`, `session_id`, `take` | From inside the pane only: `{used, window}` for that Claude Code conversation, both null when Lever isn't sure. What the auto-compaction gate asks. With `take` (the gate's own id for this ask), also `requested`: whether a compaction was asked for this conversation, which this ask uses up |
+| `usage.get` | `refresh` | Your Claude and Codex plan limits, as the [status bar](/docs/guides/terminal/#the-status-bar) shows them: `{usage, refreshing}`, where `usage` is `{claude?: {five_hour?, seven_day?, stale?}, codex?: {five_hour?, weekly?, stale?}, at, problems: [{provider, text}]}`, each limit `{used, resets_at?}` with `used` a percentage and `resets_at` in Unix seconds, and `at` in Unix milliseconds. A provider is missing while it's turned off or nothing of it was read in the last 3 hours; `stale: true` is the last good value, kept because the last read failed, with the reason in `problems`. The server reads every 60 s while an app is connected; `refresh: true` asks for a new reading now, and `refreshing: true` says this request started one; ask again for the new value. `usage` is null before the first reading. What `leverctl agent usage` calls |
 | `pane.wait_output` | `id`, `pattern`, `regex`, `scope`, `timeout_ms`, `since`, `epoch`, `deadline` | Answers `{matched, line, row, since, epoch}` once a line contains `pattern` (with `regex: true`, matches it as a regular expression). A line wrapped across rows counts as one. `scope: "new"` (the default) looks at lines from row `since` on, by default the cursor's line when you ask; `"screen"` at the screen. `since` in the answer is the row after the match, so passing it back with `epoch` waits for the next one. `timeout_ms` is 30 000 unless you say, at most 600 000; `deadline` (Unix milliseconds) ends it sooner |
 | `agent.wait` | `id`, `state`, `timeout_ms`, `since`, `deadline` | Answers `{matched, state, agent, since}` when the pane's agent is `working`, `waiting` or `blocked`; `done` is a turn that ends after `since` (the agent's `seq`, by default its `seq` when you ask) |
 | `events.subscribe` | `kinds`, `id`, `pattern`, `regex` | Answers `{subscribed: true}`, then sends one JSON line per event on the same connection until either side closes it: `agent` and `notify` (of pane `id` when given), `tree` (its space's), and `output` (`{pane, line, row}`, each finished line of pane `id` that matches `pattern`). `kinds` defaults to `agent`, `tree` and `notify`. A subscriber that falls behind by 256 events or 1 MiB loses the oldest and gets `{"event": "dropped", "count"}`; one that doesn't read for 30 seconds is dropped. When the terminal server restarts in place (an update), it sends `{"event": "upgrading"}` and the subscription ends while the connection stays open: subscribe again on it; events in between aren't sent |
@@ -339,9 +339,9 @@ In `params`, `id` (or `panel_id`) is a **pane** id and defaults to the focused p
 | `notice.list` | | The [notification center](/docs/guides/terminal/#notification-center): `{notices: [{id, pane, kind, title, body, at, read, dismissed}]}`, oldest first, the last 200 |
 | `notice.ack` | `id`, `dismiss` | Marks a notice (or with `id: "all"` every one) read, and dismissed with `dismiss: true`: `{changed}`. Reading the notice of an agent's latest turn also counts as looking at it |
 | `agent.compact` | `id`, `cancel` | Asks the pane's Claude Code agent to compact at its next step (`{queued}`), or withdraws that (`cancel: true`); `no_agent` without one |
-| `usage.report` | `since`, `until`, `tool`, `fresh`, `label` | The [token and cost report](/docs/guides/terminal/#token-and-cost-report) from Claude Code's and Codex's conversation files on this computer: `{since, until, pricing_as_of, tools: [{tool, models: [{model, tokens, cost, estimated}], tokens, cost, estimated, partial}], total, warnings, text}`, `since` and `until` in Unix milliseconds (no `since` is everything, no `until` is now), `tokens` `{input, cache_write_5m, cache_write_1h, cache_read, output, total}`, `cost` in US dollars or null for a model with no price, `partial` when such a model's tokens were left out of the cost, `text` the table `aidectl terminal usage` prints (headed `label`). A report ending now is reused for 30 s unless `fresh: true`; `busy` while four others are being read |
-| `doctor.run` | `language` | The [setup check](/docs/guides/terminal/#check-setup): `{errors, warnings, version, sections: [{id, title, path, findings: [{id, level, message, hint, fix}]}], text}`, `level` `ok`, `note`, `warn` or `error`, `fix` `install-hooks` or `restart-server` where there is one, `text` what `aidectl terminal doctor` prints. Read-only; `busy` while another check runs |
-| `terminal.graph` | `pane`, `before`, `limit` | The [work graph](/docs/guides/terminal/#work-graph) from Claude Code's and Codex's conversation files on this computer. Without `pane`, every agent's overview: `{graph: {agents: [{pane, tool, conversation, gen, cwd, session, tab, counts, files, subagents, steps, …}]}, text}`; with one, a page of that agent's steps (up to `limit`, 1000 at most, before `before`): `{pane, counts, files, subagents, steps, next_before, …, text}`. `counts` is `{files, reads, edits, writes, searches, runs, prompts, subagents, failed, steps}`; a step is `{seq, at_ms, kind, agent, file, label, outcome}`. `text` is what `aidectl terminal graph` prints. `no_graph` when the pane has no graph or **Keep a work graph** is off |
+| `usage.report` | `since`, `until`, `tool`, `fresh`, `label` | The [token and cost report](/docs/guides/terminal/#token-and-cost-report) from Claude Code's and Codex's conversation files on this computer: `{since, until, pricing_as_of, tools: [{tool, models: [{model, tokens, cost, estimated}], tokens, cost, estimated, partial}], total, warnings, text}`, `since` and `until` in Unix milliseconds (no `since` is everything, no `until` is now), `tokens` `{input, cache_write_5m, cache_write_1h, cache_read, output, total}`, `cost` in US dollars or null for a model with no price, `partial` when such a model's tokens were left out of the cost, `text` the table `leverctl terminal usage` prints (headed `label`). A report ending now is reused for 30 s unless `fresh: true`; `busy` while four others are being read |
+| `doctor.run` | `language` | The [setup check](/docs/guides/terminal/#check-setup): `{errors, warnings, version, sections: [{id, title, path, findings: [{id, level, message, hint, fix}]}], text}`, `level` `ok`, `note`, `warn` or `error`, `fix` `install-hooks` or `restart-server` where there is one, `text` what `leverctl terminal doctor` prints. Read-only; `busy` while another check runs |
+| `terminal.graph` | `pane`, `before`, `limit` | The [work graph](/docs/guides/terminal/#work-graph) from Claude Code's and Codex's conversation files on this computer. Without `pane`, every agent's overview: `{graph: {agents: [{pane, tool, conversation, gen, cwd, session, tab, counts, files, subagents, steps, …}]}, text}`; with one, a page of that agent's steps (up to `limit`, 1000 at most, before `before`): `{pane, counts, files, subagents, steps, next_before, …, text}`. `counts` is `{files, reads, edits, writes, searches, runs, prompts, subagents, failed, steps}`; a step is `{seq, at_ms, kind, agent, file, label, outcome}`. `text` is what `leverctl terminal graph` prints. `no_graph` when the pane has no graph or **Keep a work graph** is off |
 
 Reading doesn't move the pane's scroll position.
 
@@ -358,7 +358,7 @@ Reading doesn't move the pane's scroll position.
 | `exited` | `terminal.exec` or `terminal.feed` on a pane whose shell has ended; it can still be read |
 | `too_small` | The pane is too small to split |
 | `busy` | 16 clients are already connected, or `terminal.exec` or `terminal.feed` on a pane whose program isn't reading what it's sent, or () `space.end` while a program runs there |
-| `no_window` | `panel.focus`, `tab.switch` or `tab.new` with no AIDE window showing that pane's vault (or, for a space no window shows, no window that could switch to it) |
+| `no_window` | `panel.focus`, `tab.switch` or `tab.new` with no Lever window showing that pane's vault (or, for a space no window shows, no window that could switch to it) |
 | `not_in_pane` | An `agent.notify`, `agent.report` or `agent.fill` from a program that isn't running in that pane (and an `agent.message`, `agent.inbox` or `agent.inbox_ack` ) |
 | `no_agent` | No agent in that pane |
 | `unknown_conversation` | No conversation with that id, or the pane's agent's conversation isn't known yet |
@@ -368,7 +368,7 @@ Reading doesn't move the pane's scroll position.
 | `timeout` | A wait's time ran out. Its `error` also has `since` (and `epoch`) to wait again from |
 | `upgrading` | The terminal server is restarting in place. Ask again with the `since`, `epoch` and `deadline` in its `error`: a line printed meanwhile still answers |
 | `cursor_lost` | `since` names lines the pane no longer has, or `epoch` is another one (the pane was resized). Wait again without them |
-| `own_pane`, `unknown_caller` | `agent.prompt` from inside that pane, or from a process AIDE can't identify |
+| `own_pane`, `unknown_caller` | `agent.prompt` from inside that pane, or from a process Lever can't identify |
 | `no_owner` | `agent.message {to: "owner"}` from a tab nobody spawned, or whose owner pane closed |
 | `missing_folder`, `bad_layout`, `too_large` | `layout.apply` on a file that names a folder that isn't there, has a mistake (the message says where), or is over 16 KiB; nothing was made |
 | `running` | `pane.respawn` on a pane whose shell still runs |

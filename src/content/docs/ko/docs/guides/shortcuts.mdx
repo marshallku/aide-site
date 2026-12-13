@@ -1,13 +1,13 @@
 ---
 title: 키보드 단축키
-description: Mac과 Linux에서 쓰는 AIDE의 모든 키보드 단축키를 영역별로 정리했어요.
+description: Mac과 Linux에서 쓰는 Lever의 모든 키보드 단축키를 영역별로 정리했어요.
 sidebar:
     order: 13
 ---
 
 import { Aside, Steps } from "@astrojs/starlight/components";
 
-Mac과 Linux의 AIDE는 같은 단축키를 써요. Linux에서 <kbd>Ctrl</kbd>을 쓰는 자리에 Mac에서는 <kbd>⌘</kbd>를 써요.
+Mac과 Linux의 Lever는 같은 단축키를 써요. Linux에서 <kbd>Ctrl</kbd>을 쓰는 자리에 Mac에서는 <kbd>⌘</kbd>를 써요.
 Mac에서는 모든 단축키가 메뉴 막대에도 있고, 모든 명령은 단축키와 함께 명령 팔레트에 있어요.
 
 **설정 › 키보드**에서 어떤 단축키든 바꾸거나 끄고, 나만의 단축키를 더할 수 있어요.
@@ -93,7 +93,7 @@ iPad의 터미널 창은 터미널 섹션으로 열리는 보통 창이고, [연
 |---|---|---|
 | 보내기 | <kbd>Return</kbd> 또는 <kbd>⌘</kbd><kbd>Return</kbd> | <kbd>Enter</kbd> |
 | 줄 바꿈 | <kbd>⇧</kbd><kbd>Return</kbd> | <kbd>Shift</kbd><kbd>Enter</kbd> |
-| 말하기 시작 또는 멈추기 | **설정 › 어시스턴트 › 음성**에서 정한 **길게 눌러 말하기** 단축키(어느 앱에서든 동작해요) | AIDE 안에서 <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>Space</kbd> |
+| 말하기 시작 또는 멈추기 | **설정 › 어시스턴트 › 음성**에서 정한 **길게 눌러 말하기** 단축키(어느 앱에서든 동작해요) | Lever 안에서 <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>Space</kbd> |
 | 녹음 버리기 | <kbd>Esc</kbd> | <kbd>Esc</kbd> |
 
 Linux에서 데스크톱 어디서나 쓰는 음성 단축키를 원하면, 데스크톱 키보드 설정에서 `aide-desktop --voice` 명령에
@@ -103,10 +103,10 @@ Linux에서 데스크톱 어디서나 쓰는 음성 단축키를 원하면, 데�
 
 | 동작 | Mac | Linux |
 |---|---|---|
-| 페인의 에이전트에게 프롬프트 말하기 | **설정 › 음성 프롬프트**에서 정한 **길게 눌러 말하기** 단축키(어느 앱에서든 동작해요) | AIDE 안에서 <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>M</kbd>(시작 또는 멈춤) |
+| 페인의 에이전트에게 프롬프트 말하기 | **설정 › 음성 프롬프트**에서 정한 **길게 눌러 말하기** 단축키(어느 앱에서든 동작해요) | Lever 안에서 <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>M</kbd>(시작 또는 멈춤) |
 | 녹음하거나 다듬는 중인 프롬프트 버리기 | <kbd>Esc</kbd> | <kbd>Esc</kbd> |
 
-Linux에서 어디서나 길게 눌러 말하려면 컴포지터에서 `aidectl action run voice-prompt/start`와 `voice-prompt/stop`을
+Linux에서 어디서나 길게 눌러 말하려면 컴포지터에서 `leverctl action run voice-prompt/start`와 `voice-prompt/stop`을
 연결하세요. [음성 프롬프트](/ko/docs/guides/voice-prompts/#음성-프롬프트-시작하기)를 보세요.
 
 ## 빠른 메모
@@ -123,11 +123,11 @@ Mac에서는 전역 단축키로 어느 앱 위에서든 작은 창을 열어 �
 | 명령어 목록에서 이동(<kbd>/</kbd> 입력 후) | <kbd>↑</kbd> <kbd>↓</kbd> |
 | 명령어 고르기 | <kbd>Tab</kbd> 또는 <kbd>Return</kbd> |
 
-메뉴 막대 아이콘(**메뉴 막대에 AIDE 표시**)에도 <strong>빠른 메모…</strong>가 있어요. 회의도
+메뉴 막대 아이콘(**메뉴 막대에 Lever 표시**)에도 <strong>빠른 메모…</strong>가 있어요. 회의도
 녹음할 수 있어요. [회의](/ko/docs/guides/meetings/)를 보세요.
 
-Linux에서는 데스크톱이나 컴포지터에서 `aidectl capture`에 단축키를 지정하세요. 이 명령은 텍스트(인수, 또는 `-`를
-주면 표준 입력)를 스크래치 노트로 추가해요. [aidectl](/ko/docs/developers/aidectl/)을 참고하세요.
+Linux에서는 데스크톱이나 컴포지터에서 `leverctl capture`에 단축키를 지정하세요. 이 명령은 텍스트(인수, 또는 `-`를
+주면 표준 입력)를 스크래치 노트로 추가해요. [leverctl](/ko/docs/developers/aidectl/)을 참고하세요.
 
 ## 터미널
 
@@ -252,7 +252,7 @@ Linux에서 <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>Left</kbd>는 이제 왼쪽 페�
 - <kbd>Esc</kbd>나 표에 없는 키는 아무 일도 하지 않고 프리픽스만 풀려요.
 - <kbd>H</kbd> <kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd>을 누른 뒤에는 누를 때마다 0.5초 동안 이 네 키가 프리픽스 없이도 동작해요.
   그래서 프리픽스 <kbd>H</kbd> <kbd>H</kbd> <kbd>H</kbd>로 구분선을 세 번 옮길 수 있어요.
-- 입력기가 글자를 조합하는 중에는 프리픽스가 켜지지 않아요. Linux에서는 터미널이 잡고 있는 조합을 AIDE가 볼 수
+- 입력기가 글자를 조합하는 중에는 프리픽스가 켜지지 않아요. Linux에서는 터미널이 잡고 있는 조합을 Lever가 볼 수
   없어서, 한글이나 가나를 입력하는 키를 누르면 프리픽스가 풀리고 그 키는 프로그램으로 가요.
 - 터미널 바깥을 클릭하거나 창을 떠나도 풀려요.
 - 키보드를 연결한 iPad의 **터미널**에서도 프리픽스가 화면에 보이는 페어링한 컴퓨터의 페인에
@@ -288,18 +288,18 @@ Mac과 Linux에서 명령 팔레트가 실행하는 것은 모두 이름 있는 
 1. **설정 › 키보드**를 열어요. **단축키 검색**으로 이름이나 단축키로 목록을 좁힐 수 있어요.
 2. 동작 옆의 단축키를 클릭해요(단축키가 없으면 **없음**). **단축키를 입력하세요…**로 바뀌어요.
 3. 새 단축키를 눌러요. <kbd>Esc</kbd>를 누르면 원래 단축키가 그대로 남아요. Linux에서는
-   <kbd>Backspace</kbd>를 누르면 그 동작에 단축키가 없어져요. AIDE가 단축키를 기다리는 동안에는 아무것도
+   <kbd>Backspace</kbd>를 누르면 그 동작에 단축키가 없어져요. Lever가 단축키를 기다리는 동안에는 아무것도
    실행되지 않아요.
 
 </Steps>
 
 새 단축키는 그 동작의 기본 단축키를 대신해요. 다른 동작이 그 단축키를 쓰고 있었다면 그 동작은 단축키를 잃고,
-AIDE가 "…에 있던 단축키라 그쪽은 꺼졌어요."라고 알려 줘요. 그 동작은 꺼진 채로 남아서, 나중에 내 단축키를
+Lever가 "…에 있던 단축키라 그쪽은 꺼졌어요."라고 알려 줘요. 그 동작은 꺼진 채로 남아서, 나중에 내 단축키를
 다른 곳으로 옮겨도 기본 단축키가 다시 살아나지 않아요.
 
 동작에 원래 기본 단축키를 돌려줄 때는 다른 동작의 기본 단축키를 가져가지 않아요.
 Mac에서 **오늘 노트 열기**에 <kbd>⌘</kbd><kbd>T</kbd>를 돌려줘도 터미널에서는 **새 터미널 탭**이 <kbd>⌘</kbd><kbd>T</kbd>로
-남아요. 기본 단축키가 둘인 동작이 하나를 잃으면 다른 하나는 남고, AIDE는 따로 알리지 않아요. Linux의 **뒤로**는 다른
+남아요. 기본 단축키가 둘인 동작이 하나를 잃으면 다른 하나는 남고, Lever는 따로 알리지 않아요. Linux의 **뒤로**는 다른
 동작이 <kbd>Ctrl</kbd><kbd>[</kbd>를 가져가도 <kbd>Alt</kbd><kbd>Left</kbd>를 그대로 써요.
 
 - **지우기**는 동작의 단축키를 기본 단축키까지 꺼요.
@@ -314,14 +314,14 @@ Mac에서는 메뉴 막대에도 각 동작의 단축키가 바꾼 대로 나와
 iPadOS가 자기 **파일 › 열기…**에 쓰거든요. 같은 이유로 iPadOS나 고정된 메뉴 항목이 쓰는 단축키(<kbd>⌘</kbd><kbd>C</kbd>,
 <kbd>⌘</kbd><kbd>V</kbd>, <kbd>⌘</kbd><kbd>Z</kbd>, <kbd>⌘</kbd><kbd>Q</kbd>, 명령 팔레트의 <kbd>⌘</kbd><kbd>P</kbd> 등)는
 고를 수 없어요.
-Split View에서 AIDE가 좁을 때는 **설정**에 **키보드**가 없어요. AIDE를 넓히면 바꿀 수 있어요.
+Split View에서 Lever가 좁을 때는 **설정**에 **키보드**가 없어요. Lever를 넓히면 바꿀 수 있어요.
 
 ### 쓸 수 있는 단축키
 
 단축키는 수식 키와 키 하나로 이뤄지고, Mac에서는 <kbd>⌘</kbd>나 <kbd>⌃</kbd>, Linux에서는
 <kbd>Ctrl</kbd>이나 <kbd>Super</kbd>가 들어가야 해요. 키 하나만, 또는 <kbd>Shift</kbd>나
 <kbd>⌥</kbd> / <kbd>Alt</kbd>만 함께 누르는 건 글자 입력이에요. 많은 자판 배열에서 <kbd>⌥</kbd>와
-<kbd>Alt</kbd>로 글자나 악센트를 입력하기 때문에 AIDE는 이런 조합을 받지 않아요. 기록하는 중에 이런 조합을
+<kbd>Alt</kbd>로 글자나 악센트를 입력하기 때문에 Lever는 이런 조합을 받지 않아요. 기록하는 중에 이런 조합을
 누르면 **Command 또는 Control과 다른 키를 함께 누르세요.**(Linux에서는 **Ctrl 또는 Super와 다른 키를 함께
 누르세요.**)라고 나와요.
 
@@ -337,16 +337,16 @@ Page Down, Insert, Delete, Backspace, Tab, Return, Esc, Space도 쓸 수 있어�
 
 터미널에서 누르는 키는 그 안에서 실행 중인 프로그램의 것이라서, 내 단축키가 비켜 줘요.
 
-- **Mac**: 터미널에 키보드 포커스가 있는 동안에는 <kbd>⌘</kbd>가 들어간 단축키만 AIDE가 받아요. 내가 만든
+- **Mac**: 터미널에 키보드 포커스가 있는 동안에는 <kbd>⌘</kbd>가 들어간 단축키만 Lever가 받아요. 내가 만든
   <kbd>⌃</kbd><kbd>⌥</kbd><kbd>J</kbd>는 터미널에서는 프로그램으로 가고, 그 밖의 곳에서는 동작해요.
 - **Linux**: 터미널에 키보드 포커스가 있는 동안에는 <kbd>Ctrl</kbd><kbd>Shift</kbd>나
-  <kbd>Ctrl</kbd><kbd>Alt</kbd>가 들어간 단축키(그리고 <kbd>Ctrl</kbd><kbd>,</kbd>)만 AIDE가 받아요.
+  <kbd>Ctrl</kbd><kbd>Alt</kbd>가 들어간 단축키(그리고 <kbd>Ctrl</kbd><kbd>,</kbd>)만 Lever가 받아요.
   <kbd>Ctrl</kbd>과 글자만 누르는 단축키, <kbd>Super</kbd> 단축키, 기능 키는 프로그램으로 가요.
   **이전 프롬프트**와 **다음 프롬프트**의 <kbd>Alt</kbd><kbd>Shift</kbd><kbd>↑</kbd>와
-  <kbd>Alt</kbd><kbd>Shift</kbd><kbd>↓</kbd>도 AIDE가 받아서, 페인의 프로그램은 이 두 키를 더 받지 않아요.
+  <kbd>Alt</kbd><kbd>Shift</kbd><kbd>↓</kbd>도 Lever가 받아서, 페인의 프로그램은 이 두 키를 더 받지 않아요.
   **설정 › 키보드**에서 이 동작에 다른 키를 주면 프로그램이 다시 받아요.
 
-페인에서 AIDE가 받는 키가 하나 더 있어요. 스위처 키, 곧 **페인에서 스위처 열기**예요. Mac에서는
+페인에서 Lever가 받는 키가 하나 더 있어요. 스위처 키, 곧 **페인에서 스위처 열기**예요. Mac에서는
 <kbd>⌃</kbd><kbd>F</kbd>, Linux에서는 <kbd>Ctrl</kbd><kbd>F</kbd>예요([스위처 키](/ko/docs/guides/terminal/#스위처-키)를
 보세요). **설정 › 키보드**의 목록 아래 안내에도 나와요.
 
@@ -381,7 +381,7 @@ Page Down, Insert, Delete, Backspace, Tab, Return, Esc, Space도 쓸 수 있어�
 
 </Steps>
 
-명령은 홈 폴더에서 AIDE의 환경 변수로 `/bin/sh -c`로 실행되고, 출력은 버려요. AIDE는 명령이 끝나기를 기다리지
+명령은 홈 폴더에서 Lever의 환경 변수로 `/bin/sh -c`로 실행되고, 출력은 버려요. Lever는 명령이 끝나기를 기다리지
 않아요. 시작하지 못하면 **명령을 시작하지 못했어요: …**라고 알려 줘요. **제거**를 누르면 명령이 단축키에서
 빠져요. 명령도 기록할 때처럼, 그 단축키를 쓰던 동작에서 단축키를 가져와요.
 
@@ -389,7 +389,7 @@ Page Down, Insert, Delete, Backspace, Tab, Return, Esc, Space도 쓸 수 있어�
 
 Linux에서는 내 단축키가 앱의 다른 설정과 함께 `~/.config/aide/config.toml`(`AIDE_CONFIG`를 설정했다면 그
 파일)에 저장돼요. **설정 › 키보드**가 이 파일에 쓰면서 주석과 파일의 다른 내용은 그대로 두고, 직접 고쳐도
-돼요. 파일이 바뀌면 AIDE가 다시 읽어요.
+돼요. 파일이 바뀌면 Lever가 다시 읽어요.
 
 ```toml
 [keybindings]                          # 단축키, 그리고 그 단축키가 할 일
@@ -414,7 +414,7 @@ actions = ["new-scratch"]
 - 내 단축키는 같은 키를 쓰는 기본 단축키보다 우선해요.
 
 두 표에 쓸 수 없는 값이 있으면(<kbd>Ctrl</kbd>이나 <kbd>Super</kbd>가 없는 단축키, id가 없는 `action:`,
-비어 있는 명령, 두 번 나오는 단축키, 목록이 아닌 `actions`) AIDE는 전에 쓰던 단축키를 그대로 쓰고, **설정 ›
+비어 있는 명령, 두 번 나오는 단축키, 목록이 아닌 `actions`) Lever는 전에 쓰던 단축키를 그대로 쓰고, **설정 ›
 키보드**에 **키보드 설정에 문제가 있어요: …**와 함께 무엇이 잘못됐는지 보여 줘요. 창에서 지금 쓸 수 없는 동작을
 가리키는 단축키는 아무 일도 하지 않아요. 더 이상 없는 동작을 가리키는 단축키는 누르면
 **…라는 동작이 없어요**라고 알려 주고, **설정 › 키보드**의 문제 목록에도 나와요.
@@ -423,8 +423,8 @@ Mac에서는 같은 단축키가 앱 설정에 저장돼요. **설정 › 키보
 
 ### 동작 id
 
-모든 동작에는 Mac과 Linux에서 같은 id가 있어요. `aidectl action list`는 지금 창에 있는 동작의 id를 제목과
-함께 보여 줘요([aidectl](/ko/docs/developers/aidectl/#action) 참고). 고정된 id는 이래요.
+모든 동작에는 Mac과 Linux에서 같은 id가 있어요. `leverctl action list`는 지금 창에 있는 동작의 id를 제목과
+함께 보여 줘요([leverctl](/ko/docs/developers/aidectl/#action) 참고). 고정된 id는 이래요.
 
 | Id | 동작 |
 |---|---|
@@ -490,7 +490,7 @@ Mac에서는 같은 단축키가 앱 설정에 저장돼요. **설정 › 키보
 | `terminal/open-project-space` | 이 프로젝트의 스페이스 열기(직접 주기 전까지 단축키 없음) |
 | `terminal/next-tab`, `terminal/previous-tab`, `terminal/close-tab`, `terminal/rename-tab` | 다음 터미널 탭, 이전 터미널 탭, 터미널 탭 닫기, 터미널 탭 이름 변경…(직접 주기 전까지 단축키 없음, 프리픽스의 <kbd>n</kbd> <kbd>p</kbd> <kbd>&amp;</kbd> <kbd>,</kbd>) |
 | `terminal/key-help` | 터미널 키: 터미널 동작을 보여 주는 **설정 › 키보드**(직접 주기 전까지 단축키 없음, 프리픽스의 <kbd>?</kbd>) |
-| `terminal/open-remote-aide` | 원격 AIDE 열기…(직접 지정하기 전까지 단축키 없음) |
+| `terminal/open-remote-aide` | 원격 Lever 열기…(직접 지정하기 전까지 단축키 없음) |
 | `terminal/tab-1` … `terminal/tab-9` | 탭 1 … 탭 9: Mac에서는 <kbd>⌥</kbd><kbd>1</kbd>–<kbd>9</kbd>. Linux에서는 직접 지정하기 전까지 단축키 없음(<kbd>Alt</kbd><kbd>1</kbd>–<kbd>9</kbd>는 터미널의 키예요) |
 
 창에 보이는 것에 따라 생기고 없어지는 id도 있어요.
@@ -502,6 +502,6 @@ Mac에서는 같은 단축키가 앱 설정에 저장돼요. **설정 › 키보
 
 ### 스크립트에서 동작 실행하기
 
-`aidectl action run <id>`는 명령 팔레트에서 고른 것처럼 내 볼트의 AIDE 창에서 동작을 실행하고, 동작이 끝나면
-돌아와요. 그 볼트을 연 앱이 실행 중이어야 해요. [aidectl](/ko/docs/developers/aidectl/#action)과
+`leverctl action run <id>`는 명령 팔레트에서 고른 것처럼 내 볼트의 Lever 창에서 동작을 실행하고, 동작이 끝나면
+돌아와요. 그 볼트을 연 앱이 실행 중이어야 해요. [leverctl](/ko/docs/developers/aidectl/#action)과
 [로컬 API](/ko/docs/developers/local-api/#동작)를 참고하세요.

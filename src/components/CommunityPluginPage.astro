@@ -1,6 +1,6 @@
 ---
-// /plugins/<id>/: one plugin of the public index. On an iPhone with AIDE, a link to this page from
-// elsewhere opens the plugin in the app (a universal link); Open in AIDE does the same from here.
+// /plugins/<id>/: one plugin of the public index. On an iPhone with Lever, a link to this page from
+// elsewhere opens the plugin in the app (a universal link); Open in Lever does the same from here.
 import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
 
 import { describeCapability, hasManualPage, reportHref, shown, type CommunityPlugin } from "#lib/community";
@@ -20,10 +20,10 @@ const copy = {
         updated: "Published",
         asks: "Asks to",
         nothing: "Nothing beyond showing its page",
-        open: "Open in AIDE",
+        open: "Open in Lever",
         manual: "Read about it in the manual",
         report: "Report a problem",
-        get: "Don't have AIDE yet? Get it",
+        get: "Don't have Lever yet? Get it",
         all: "All community plugins",
     },
     ko: {
@@ -32,10 +32,10 @@ const copy = {
         updated: "게시일",
         asks: "요청 권한",
         nothing: "페이지 표시 외에는 없음",
-        open: "AIDE에서 열기",
+        open: "Lever에서 열기",
         manual: "설명서에서 자세히 보기",
         report: "문제 신고",
-        get: "아직 AIDE가 없나요? 받기",
+        get: "아직 Lever가 없나요? 받기",
         all: "모든 커뮤니티 플러그인",
     },
 }[locale];

@@ -63,7 +63,7 @@ example `2026-10-20–2026-10-21: updated 4 notes, 1 new topic candidates`). Not
 as it's applied. A crash or a restart carries on where it stopped without asking the agent again. The
 window moves on only when everything is applied. If the agent fails three times in a night, the
 plugin posts **Couldn't catch up** with the reason and tries the same window again the next night. To try again the same night, run
-`aidectl automations run catchup/catchup`.
+`leverctl automations run catchup/catchup`.
 
 If the computer was asleep at 23:59, it runs when it wakes, up to 20 hours later. The first run
 looks back a week.
@@ -85,7 +85,7 @@ To start the first run from another day, put the date (`YYYY-MM-DD`) in a file a
 <Aside type="caution">
 The built-in instructions were written for one way of keeping notes: daily and weekly notes, topics
 at `topics/<category>/<name>.md` with an `updated:` date. The agent gets the list of your existing
-topic notes from AIDE, so it doesn't need a copy of your notes as files. Set **Topics folder** if your
+topic notes from Lever, so it doesn't need a copy of your notes as files. Set **Topics folder** if your
 topics aren't under `topics`, and say how you keep notes in **Your instructions** if it's otherwise
 different.
 </Aside>
@@ -95,7 +95,7 @@ different.
 <Steps>
 
 1. Make sure `claude` (or `codex`) works in a terminal on this computer and is signed in.
-2. In AIDE, open **Settings** and choose **Catch-up** under **Core plugins** (on Linux, the **Catch-up** row
+2. In Lever, open **Settings** and choose **Catch-up** under **Core plugins** (on Linux, the **Catch-up** row
    on the **Core plugins** page of Settings).
 3. Pick the **Agent**, and set **Repositories** to the folders your git repositories are in.
 4. Turn on **Enabled**. The first run is at 23:59.
@@ -171,4 +171,4 @@ can't apply (a note that's gone, a change the server refuses) are skipped rather
   your own account, as any session of yours does.
 - Git history goes into the prompt: short commit hashes, dates and subjects.
 - What it writes are your notes, synced like any other.
-- The transcripts never go to the AIDE server; only the entries the plugin writes do.
+- The transcripts never go to the Lever server; only the entries the plugin writes do.

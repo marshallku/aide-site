@@ -1,15 +1,15 @@
 ---
 title: 서버 플러그인 만들기
-description: 필요한 만큼만 허용된 토큰으로 HTTP를 통해 AIDE 서버와 통신하는 별도 프로세스로 플러그인을 작성해요.
+description: 필요한 만큼만 허용된 토큰으로 HTTP를 통해 Lever 서버와 통신하는 별도 프로세스로 플러그인을 작성해요.
 sidebar:
     order: 5
 ---
 
 import { Aside, Steps } from "@astrojs/starlight/components";
 
-서버 플러그인은 플러그인 토큰을 가지고 AIDE 서버의 HTTP API로 통신하는 프로그램이에요. 언어는 무엇이든 괜찮아요.
+서버 플러그인은 플러그인 토큰을 가지고 Lever 서버의 HTTP API로 통신하는 프로그램이에요. 언어는 무엇이든 괜찮아요.
 소유자가 앱에서 채우는 설정을 등록하고, 노트 변경에 반응하고, 노트에 블록을 쓰고, 피드에 글을 올리고, 소유자의
-AI 모델에 물어볼 수 있어요. AIDE의 기본 서버 플러그인(아침 브리핑, Slack, 레이더 등, [플러그인의 동작 방식](/ko/docs/plugins/overview/)
+AI 모델에 물어볼 수 있어요. Lever의 기본 서버 플러그인(아침 브리핑, Slack, 레이더 등, [플러그인의 동작 방식](/ko/docs/plugins/overview/)
 참고)도 바로 이 API로 만들어졌어요.
 
 앱이 열려 있든 아니든 일정에 맞춰 또는 백그라운드에서 해야 하는 일에는 서버 플러그인을 쓰세요. 화면에 무언가를
@@ -55,7 +55,7 @@ aide plugin-token leftovers --off \
 다시 발급하면 새 토큰이 나오고 이전 토큰도 계속 유효해요. 토큰을 교체할 때는 이전 토큰을 폐기하세요.
 
 플러그인 id는 영문 소문자 하나로 시작하고, 이어서 영문 소문자, 숫자, `-`가 1–39자 와요. 앱의 내장 id(`feed`,
-`calendar`, `organizer`, `callouts`, `tasks`)는 쓸 수 없고, 같은 서버에서 AIDE의 기본 서버 플러그인(`briefing`,
+`calendar`, `organizer`, `callouts`, `tasks`)는 쓸 수 없고, 같은 서버에서 Lever의 기본 서버 플러그인(`briefing`,
 `gcal`, `slack` 등)이 돌아간다면 그 id도 쓰지 않는 게 좋아요.
 
 | 범위                               | 허용하는 것                                                                                              |
@@ -144,7 +144,7 @@ aide plugin-token leftovers --off \
 `settings.<key>.options`(`enum`의 선택지마다 순서대로 하나씩인 라벨. 저장되는 값은 여전히 선택지 자체예요)예요.
 매니페스트에 없는 경로는 거부해요. 어떤 언어에 빠진 항목은 매니페스트 원래 텍스트로 보여요.
 
-플러그인이 노트와 피드에 쓰는 내용은 플러그인에 달려 있어요. AIDE의 기본 플러그인처럼
+플러그인이 노트와 피드에 쓰는 내용은 플러그인에 달려 있어요. Lever의 기본 플러그인처럼
 `GET /plugins/self/owner`에서 소유자의 언어를 읽고 그 언어로 쓰세요.
 
 ### 문법 하이라이트
@@ -195,7 +195,7 @@ aide plugin-token leftovers --off \
 
 소유자는 플러그인 상세 화면(**활성화됨**)에서 플러그인을 켜고 꺼요. 꺼져 있는 동안 플러그인의 설정, secret,
 상태, 이벤트, AI, 노트 요청은 `403 plugin_disabled`로 답해요. `GET /plugins/self`와 매니페스트 등록만 계속
-돼요. 그러니 플러그인은 가끔 `GET /plugins/self`를 확인하고(AIDE의 기본 실행기는 1분마다 확인해요), `enabled`가
+돼요. 그러니 플러그인은 가끔 `GET /plugins/self`를 확인하고(Lever의 기본 실행기는 1분마다 확인해요), `enabled`가
 false인 동안은 아무것도 하지 않다가 true가 되면 다시 시작하세요. 아직 매니페스트를 등록하지 않은 플러그인은 켜진
 것으로 쳐요.
 
@@ -235,7 +235,7 @@ curl -s -H "Authorization: Bearer $TOKEN" \
 | `id`, `path`, `version` | 노트                                                                                  |
 | `sourcePath`            | `path`와 다를 때, 정확한 파일 경로                                                    |
 | `kind`                  | `scratch`, `wiki`, `daily`                                                            |
-| `op`                    | `created`, `updated`, `archived`, `restored`, 또는 `deleted`(AIDE 밖에서 파일이 삭제됨) |
+| `op`                    | `created`, `updated`, `archived`, `restored`, 또는 `deleted`(Lever 밖에서 파일이 삭제됨) |
 | `period`, `periodStart` | 주기 노트일 때: 예를 들어 `daily`와 그 날짜                                           |
 | `slots`                 | 노트 본문에 있는 올바른 형식의 섹션                                                   |
 

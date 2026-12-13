@@ -1,4 +1,4 @@
-// Typed access to src/data/plugins.json (AIDE's plugin manifests) in the reader's language.
+// Typed access to src/data/plugins.json (Lever's plugin manifests) in the reader's language.
 
 import data from "#data/plugins.json";
 

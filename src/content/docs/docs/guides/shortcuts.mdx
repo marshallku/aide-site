@@ -1,13 +1,13 @@
 ---
 title: Keyboard shortcuts
-description: Every keyboard shortcut of AIDE on the Mac and Linux, by area.
+description: Every keyboard shortcut of Lever on the Mac and Linux, by area.
 sidebar:
     order: 13
 ---
 
 import { Aside, Steps } from "@astrojs/starlight/components";
 
-AIDE on the Mac and Linux has the same shortcuts, with <kbd>⌘</kbd> on the Mac where Linux uses
+Lever on the Mac and Linux has the same shortcuts, with <kbd>⌘</kbd> on the Mac where Linux uses
 <kbd>Ctrl</kbd>. On the Mac each one is also in the menu bar, and every command is in the command
 palette with its shortcut.
 
@@ -97,7 +97,7 @@ In a table edited as a grid:
 |---|---|---|
 | Send | <kbd>Return</kbd> or <kbd>⌘</kbd><kbd>Return</kbd> | <kbd>Enter</kbd> |
 | New line | <kbd>⇧</kbd><kbd>Return</kbd> | <kbd>Shift</kbd><kbd>Enter</kbd> |
-| Start or stop talking | The **Hold to talk** shortcut you set in **Settings › Assistant › Voice** (works in any app) | <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>Space</kbd> in AIDE |
+| Start or stop talking | The **Hold to talk** shortcut you set in **Settings › Assistant › Voice** (works in any app) | <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>Space</kbd> in Lever |
 | Throw a recording away | <kbd>Esc</kbd> | <kbd>Esc</kbd> |
 
 On Linux, for a voice shortcut anywhere on the desktop, bind the command `aide-desktop --voice` in
@@ -107,10 +107,10 @@ your desktop's keyboard settings.
 
 | Action | Mac | Linux |
 |---|---|---|
-| Say a prompt to the agent in a pane | The **Hold to talk** shortcut you set in **Settings › Voice prompt** (works in any app) | <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>M</kbd> in AIDE (start, or stop) |
+| Say a prompt to the agent in a pane | The **Hold to talk** shortcut you set in **Settings › Voice prompt** (works in any app) | <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>M</kbd> in Lever (start, or stop) |
 | Throw the prompt away while it's recorded or tidied | <kbd>Esc</kbd> | <kbd>Esc</kbd> |
 
-On Linux, bind `aidectl action run voice-prompt/start` and `voice-prompt/stop` in your compositor
+On Linux, bind `leverctl action run voice-prompt/start` and `voice-prompt/stop` in your compositor
 for hold to talk anywhere: see [Voice prompts](/docs/guides/voice-prompts/#start-a-voice-prompt).
 
 ## Quick capture
@@ -127,11 +127,11 @@ On the Mac, a global shortcut opens a small window over any app to jot something
 | Move through the command list (after <kbd>/</kbd>) | <kbd>↑</kbd> <kbd>↓</kbd> |
 | Pick a command | <kbd>Tab</kbd> or <kbd>Return</kbd> |
 
-The menu bar icon (**Show AIDE in the menu bar**) has **Quick capture…** too. It also
+The menu bar icon (**Show Lever in the menu bar**) has **Quick capture…** too. It also
 records a meeting: see [Meetings](/docs/guides/meetings/).
 
-On Linux, bind a shortcut in your desktop or compositor to `aidectl capture`, which adds its text
-(its arguments, or standard input with `-`) as a scratch note. See [aidectl](/docs/developers/aidectl/).
+On Linux, bind a shortcut in your desktop or compositor to `leverctl capture`, which adds its text
+(its arguments, or standard input with `-`) as a scratch note. See [leverctl](/docs/developers/aidectl/).
 
 ## Terminal
 
@@ -258,7 +258,7 @@ While a terminal has the keyboard, the prefix doesn't reach the program: the sta
 - <kbd>Esc</kbd>, or a key that isn't in the table, does nothing and the prefix lets go.
 - After <kbd>H</kbd> <kbd>J</kbd> <kbd>K</kbd> or <kbd>L</kbd>, those four keep working without the prefix for half
   a second after each press, so prefix <kbd>H</kbd> <kbd>H</kbd> <kbd>H</kbd> moves the divider three times.
-- While an input method is composing, the prefix doesn't arm. On Linux AIDE can't see a
+- While an input method is composing, the prefix doesn't arm. On Linux Lever can't see a
   composition the terminal is holding; a key that types Hangul or kana there cancels the prefix and
   goes to the program.
 - Clicking outside the terminal, or leaving the window, lets go of it too.
@@ -296,18 +296,18 @@ give an action a new shortcut, turn one off, and put shell commands on shortcuts
 1. Open **Settings › Keyboard**. **Search shortcuts** narrows the list by name or by shortcut.
 2. Click the shortcut next to an action (**None** when it has none). It reads **Type a shortcut…**.
 3. Press the new shortcut. <kbd>Esc</kbd> keeps the old one; on Linux <kbd>Backspace</kbd> leaves
-   the action with none. Nothing runs while AIDE is listening.
+   the action with none. Nothing runs while Lever is listening.
 
 </Steps>
 
 The new shortcut replaces the action's built-in one. If another action had it, that action loses
-it, and AIDE says so: "… had this shortcut; it's off now." That action stays off, so its built-in
+it, and Lever says so: "… had this shortcut; it's off now." That action stays off, so its built-in
 shortcut doesn't come back later when you move yours elsewhere.
 
 Giving an action its own built-in shortcut back takes it from no
 other action's built-in one: on the Mac, <kbd>⌘</kbd><kbd>T</kbd> back for **Open today's note**
 leaves **New terminal tab** on <kbd>⌘</kbd><kbd>T</kbd> in a terminal. An action with two built-in
-shortcuts that loses one keeps the other, and AIDE says nothing: Linux's **Back** keeps
+shortcuts that loses one keeps the other, and Lever says nothing: Linux's **Back** keeps
 <kbd>Alt</kbd><kbd>Left</kbd> when another action takes <kbd>Ctrl</kbd><kbd>[</kbd>.
 
 - **Clear** turns an action's shortcut off, built-in one included.
@@ -323,14 +323,14 @@ actions act on the pane on screen in **Terminal**. **Open Quickly…** has no <k
 on the iPad: iPadOS keeps it for its own **File › Open…**. For the same reason you can't pick a shortcut
 iPadOS or a fixed menu item keeps, such as <kbd>⌘</kbd><kbd>C</kbd>, <kbd>⌘</kbd><kbd>V</kbd>,
 <kbd>⌘</kbd><kbd>Z</kbd>, <kbd>⌘</kbd><kbd>Q</kbd> or the command palette's <kbd>⌘</kbd><kbd>P</kbd>.
-While AIDE is narrow in Split View, **Settings** has no **Keyboard**; widen AIDE to change them.
+While Lever is narrow in Split View, **Settings** has no **Keyboard**; widen Lever to change them.
 
 ### Which shortcuts you can use
 
 A shortcut is one key with modifiers, and it needs <kbd>⌘</kbd> or <kbd>⌃</kbd> on the Mac, or
 <kbd>Ctrl</kbd> or <kbd>Super</kbd> on Linux. A key alone, or with only <kbd>Shift</kbd> or
 <kbd>⌥</kbd> / <kbd>Alt</kbd>, is typing: on many keyboard layouts <kbd>⌥</kbd> and <kbd>Alt</kbd>
-type letters and accents, so AIDE doesn't take them. Pressing one while recording says
+type letters and accents, so Lever doesn't take them. Pressing one while recording says
 **Hold Command or Control with a key.** (**Hold Ctrl or Super with a key.** on Linux).
 
 A shortcut is the key's place on the keyboard, named by what that key types on a US keyboard. So
@@ -346,17 +346,17 @@ shortcut's keys down runs it once.
 
 The keys you press in a terminal belong to the program running there, so your shortcuts step aside:
 
-- **Mac**: while a terminal has the keyboard, only shortcuts with <kbd>⌘</kbd> reach AIDE. A
+- **Mac**: while a terminal has the keyboard, only shortcuts with <kbd>⌘</kbd> reach Lever. A
   <kbd>⌃</kbd><kbd>⌥</kbd><kbd>J</kbd> of yours goes to the program there, and works everywhere else.
 - **Linux**: while a terminal has the keyboard, only shortcuts with <kbd>Ctrl</kbd><kbd>Shift</kbd>
-  or <kbd>Ctrl</kbd><kbd>Alt</kbd> (and <kbd>Ctrl</kbd><kbd>,</kbd>) reach AIDE. Plain
+  or <kbd>Ctrl</kbd><kbd>Alt</kbd> (and <kbd>Ctrl</kbd><kbd>,</kbd>) reach Lever. Plain
   <kbd>Ctrl</kbd> letters, <kbd>Super</kbd> shortcuts and function keys go to the program.
   Also <kbd>Alt</kbd><kbd>Shift</kbd><kbd>↑</kbd> and
   <kbd>Alt</kbd><kbd>Shift</kbd><kbd>↓</kbd>, **Previous prompt** and **Next prompt**: a program in
   the pane no longer gets those two. Give the actions other keys in **Settings › Keyboard** and the
   program gets them again.
 
-The switcher key is the one more key that reaches AIDE in a pane:
+The switcher key is the one more key that reaches Lever in a pane:
 **Open the switcher from a pane**, <kbd>⌃</kbd><kbd>F</kbd> on the Mac and <kbd>Ctrl</kbd><kbd>F</kbd>
 on Linux (see [The switcher key](/docs/guides/terminal/#the-switcher-key)). The note under the list
 in **Settings › Keyboard** says so too.
@@ -398,8 +398,8 @@ Linux.
 
 </Steps>
 
-The command runs with `/bin/sh -c` in your home folder, with AIDE's environment, and its output is
-dropped; AIDE doesn't wait for it. If it can't start, AIDE says **The command didn't start: …**.
+The command runs with `/bin/sh -c` in your home folder, with Lever's environment, and its output is
+dropped; Lever doesn't wait for it. If it can't start, Lever says **The command didn't start: …**.
 **Remove** takes a command off its shortcut. A command takes its shortcut from an action that had
 it, as recording does.
 
@@ -407,7 +407,7 @@ it, as recording does.
 
 On Linux, your shortcuts live in `~/.config/aide/config.toml` (the file `AIDE_CONFIG` names, when
 set), next to the app's other settings. **Settings › Keyboard** writes them there, keeping your
-comments and everything else in the file, and you can edit them by hand. AIDE reads the file again
+comments and everything else in the file, and you can edit them by hand. Lever reads the file again
 when it changes.
 
 ```toml
@@ -434,7 +434,7 @@ actions = ["new-scratch"]
 
 If something in these two tables can't be used (a shortcut without <kbd>Ctrl</kbd> or
 <kbd>Super</kbd>, `action:` with no id, a command that's empty, the same shortcut twice, `actions`
-that isn't a list), AIDE keeps the shortcuts it had before and **Settings › Keyboard** shows
+that isn't a list), Lever keeps the shortcuts it had before and **Settings › Keyboard** shows
 **The keyboard settings have a problem: …** with what's wrong. A shortcut to an action id the
 window doesn't have now does nothing. A shortcut to an action that no
 longer exists says **No action is called …** when you press it, and **Settings › Keyboard** lists it
@@ -445,8 +445,8 @@ Keyboard**.
 
 ### Action ids
 
-Every action has an id, the same on the Mac and Linux. `aidectl action list` prints the ones your
-window has now, with their titles (see [aidectl](/docs/developers/aidectl/#action)). The fixed ones:
+Every action has an id, the same on the Mac and Linux. `leverctl action list` prints the ones your
+window has now, with their titles (see [leverctl](/docs/developers/aidectl/#action)). The fixed ones:
 
 | Id | Action |
 |---|---|
@@ -512,7 +512,7 @@ window has now, with their titles (see [aidectl](/docs/developers/aidectl/#actio
 | `terminal/open-project-space` | Open this project's space (no shortcut until you give it one) |
 | `terminal/next-tab`, `terminal/previous-tab`, `terminal/close-tab`, `terminal/rename-tab` | Next terminal tab, Previous terminal tab, Close terminal tab, Rename terminal tab… (no shortcut until you give it one; the prefix's <kbd>n</kbd> <kbd>p</kbd> <kbd>&amp;</kbd> <kbd>,</kbd>) |
 | `terminal/key-help` | Terminal keys: **Settings › Keyboard** on the terminal's actions (no shortcut until you give it one; the prefix's <kbd>?</kbd>) |
-| `terminal/open-remote-aide` | Open remote AIDE… (no shortcut until you give it one) |
+| `terminal/open-remote-aide` | Open remote Lever… (no shortcut until you give it one) |
 | `terminal/tab-1` … `terminal/tab-9` | Tab 1 … Tab 9: <kbd>⌥</kbd><kbd>1</kbd>–<kbd>9</kbd> on the Mac. On Linux, no shortcut until you give it one (<kbd>Alt</kbd><kbd>1</kbd>–<kbd>9</kbd> are the terminal's own keys) |
 
 Others come and go with what the window shows:
@@ -524,7 +524,7 @@ Others come and go with what the window shows:
 
 ### Run an action from a script
 
-`aidectl action run <id>` runs an action in the AIDE window of your vault, as if you'd picked it in
+`leverctl action run <id>` runs an action in the Lever window of your vault, as if you'd picked it in
 the command palette, and returns once it has finished. It needs the app running with that vault
-open; see [aidectl](/docs/developers/aidectl/#action) and the
+open; see [leverctl](/docs/developers/aidectl/#action) and the
 [local API](/docs/developers/local-api/#actions).

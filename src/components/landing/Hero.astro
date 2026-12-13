@@ -58,6 +58,10 @@ const copy = COPY[lang].hero;
             <p class="requirements" data-reveal style="--delay: 0.28s">
                 {copy.requirements}
             </p>
+            <p class="renamed" data-reveal style="--delay: 0.32s">
+                <span class="badge">{copy.renamed.badge}</span>
+                {copy.renamed.text}
+            </p>
         </div>
         <div class="visual">
             <HeroScene />
@@ -160,6 +164,20 @@ const copy = COPY[lang].hero;
         color: var(--ink-3);
         font-family: var(--font-mono);
         font-size: 0.78rem;
+    }
+    .renamed {
+        margin: 0.5rem 0 0;
+        color: var(--ink-2);
+        font-size: 0.85rem;
+    }
+    .renamed .badge {
+        margin-right: 0.4rem;
+        padding: 0.05rem 0.45rem;
+        border-radius: 999px;
+        background: color-mix(in srgb, var(--brand-2) 16%, transparent);
+        color: var(--ink-2);
+        font-size: 0.72rem;
+        font-weight: 600;
     }
     .visual {
         position: relative;

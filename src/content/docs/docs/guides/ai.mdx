@@ -1,17 +1,17 @@
 ---
 title: AI and models
-description: What in AIDE uses a model, where each one gets it from, what is sent, and what keeps working with no AI at all.
+description: What in Lever uses a model, where each one gets it from, what is sent, and what keeps working with no AI at all.
 sidebar:
     order: 11
 ---
 
 import { Aside } from "@astrojs/starlight/components";
 
-AIDE brings no model of its own. You choose where models run: the Claude Code or Codex you already
+Lever brings no model of its own. You choose where models run: the Claude Code or Codex you already
 use on your computer, your own Anthropic API key, or the AI set on your server. You can also run
-AIDE with no AI at all; the parts that need one say so, and the rest work by rules.
+Lever with no AI at all; the parts that need one say so, and the rest work by rules.
 
-Model output is never trusted as is: every answer is checked against a strict format before AIDE
+Model output is never trusted as is: every answer is checked against a strict format before Lever
 acts on it, and changes to your notes are either proposals you take or limited to the plugin's own
 section of a note.
 
@@ -48,7 +48,7 @@ its own choice.
 
 - The **Model** field takes a tier, `sonnet`, `opus` or `haiku`, or a full model id.
 - **Test** sends a tiny request and shows **Works** with the time it took, or why it didn't.
-- AIDE finds `claude` and `codex` on your `PATH` and in the usual install folders (such as
+- Lever finds `claude` and `codex` on your `PATH` and in the usual install folders (such as
   `~/.local/bin`, `/opt/homebrew/bin`, `/usr/local/bin`, `~/.bun/bin`, `~/.npm-global/bin`,
   `~/.cargo/bin`), then asks your login shell. When it can't find one, type the program's path in
   its field.
@@ -67,18 +67,18 @@ its own choice.
 | **Antigravity** | The `agy` program on this Mac or Linux computer, with your own login. | Antigravity's own |
 
 - **Automatic** tries Claude Code, Codex, Grok, Antigravity, your Anthropic key, then the server.
-- AIDE looks on your login shell's `PATH` first, so it runs the copy your terminal runs, then on its
+- Lever looks on your login shell's `PATH` first, so it runs the copy your terminal runs, then on its
   own `PATH` and in the usual install folders. When it finds more than one copy, the menu beside
   the path (**2 found**) lists each with its version; pick one, or **Automatic** for the first.
 - Each runs with as few tools as it allows. Grok's built-in tools are removed by name, and it
   doesn't load your Claude Code or Cursor setup. Antigravity has no way to turn its tools off: it
   refuses the ones that would ask, but uses any your Antigravity allows without asking. A program
-  that can't turn every tool off is used all the same, and AIDE says so under its path and in the
+  that can't turn every tool off is used all the same, and Lever says so under its path and in the
   **Test** result ("… so it shares your tools.").
 - What the assistant sends goes to that program's provider under your own login: xAI for Grok,
   Google for Antigravity.
 
-The device's Anthropic key is saved under **Settings › AI** when AIDE keeps notes without a
+The device's Anthropic key is saved under **Settings › AI** when Lever keeps notes without a
 server, in the device's keychain (on Linux, the system keyring when one answers, else a file only
 you can read). The model it uses for Organize can be changed there too.
 
@@ -96,7 +96,7 @@ Feed sorting, Organize, the plugins' requests, and the assistant's **Server** ch
 |---|---|
 | **Rules (no AI)** | No model calls: `#tag` → `topics/tag`, todos → today's daily note, events by keywords. |
 | **Anthropic API key** | Your own key, billed to your Anthropic account. |
-| **My gateway** | An `aide-gateway` you run yourself on your own machine with your own Claude login, reached at its URL with a gateway token. It isn't part of AIDE's release downloads, and it isn't for sharing a subscription. |
+| **My gateway** | An `aide-gateway` you run yourself on your own machine with your own Claude login, reached at its URL with a gateway token. It isn't part of Lever's release downloads, and it isn't for sharing a subscription. |
 
 For the key and the gateway you can also set a **Model** (empty means the server's default).
 
@@ -119,7 +119,7 @@ plugin's request as plain text; the plugin writes it only into its own section o
 
 ## With no AI at all
 
-Without any model, AIDE is still a complete notes and todos app:
+Without any model, Lever is still a complete notes and todos app:
 
 - **Organize** files scratch notes by rules: the first `#tag` goes to `topics/<tag>`, notes with
   todos go to today's daily note, the rest to the inbox. You still check each proposal before

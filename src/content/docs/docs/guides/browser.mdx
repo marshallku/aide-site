@@ -1,15 +1,15 @@
 ---
 title: Browser
-description: A browser inside AIDE on the Mac and Linux that you and your coding agents share, with saved passwords agents never see.
+description: A browser inside Lever on the Mac and Linux that you and your coding agents share, with saved passwords agents never see.
 sidebar:
     order: 16
 ---
 
 import { Aside, Steps } from "@astrojs/starlight/components";
 
-The Browser is a web browser built into AIDE on the Mac and Linux. You browse in it like any other
+The Browser is a web browser built into Lever on the Mac and Linux. You browse in it like any other
 browser, and a coding agent in your terminal can drive the same pages with
-[`aidectl browser`](/docs/developers/aidectl/#browser): open them, read them, click and fill, and
+[`leverctl browser`](/docs/developers/aidectl/#browser): open them, read them, click and fill, and
 read their network and console. It can sign in with passwords you saved without ever seeing them.
 
 ## Turn it on
@@ -40,12 +40,12 @@ The Browser isn't in the Mac App Store build or on the iPhone.
   **Move left**, **Move right** and **Close tab**.
 - A page takes the keyboard only when you click in it or press <kbd>Return</kbd> in the address
   bar, so an agent working in the browser never takes your typing away from the terminal.
-- The browser keeps its own cookies and website data, separate from what AIDE's editor and plugins
+- The browser keeps its own cookies and website data, separate from what Lever's editor and plugins
   use. Clearing it clears only the browser.
 
 ### Tabs after a restart
 
-Your tabs come back when AIDE starts again, each on its site's front page (the address without its
+Your tabs come back when Lever starts again, each on its site's front page (the address without its
 path), so nothing a page put in its address is kept. With **Keep full history** on (in the
 toolbar's menu), each tab comes back to the page it was on, with its back and forward history and
 scroll position. A protected tab always comes back only to its site.
@@ -54,7 +54,7 @@ scroll position. A protected tab always comes back only to its site.
 
 **Grab** lets you point at an element on the page instead of describing it. Turn it on, then click
 an element: a description of it (its tag, a selector, its text and position) is copied to your
-clipboard. When an agent asked for the pick with `aidectl browser grab`, the description goes to
+clipboard. When an agent asked for the pick with `leverctl browser grab`, the description goes to
 the agent too. Nothing is ever typed for you.
 
 A pick ends after two minutes, when the page navigates or its tab closes, when another Grab starts,
@@ -67,7 +67,7 @@ each tied to the site it belongs to. An agent can ask the browser to fill one, b
 it.
 
 Before a password is filled or saved, the tab is protected (**Protected mode** in the toolbar's
-menu on the Mac, the key button on Linux, or `aidectl browser protect`). While a tab is
+menu on the Mac, the key button on Linux, or `leverctl browser protect`). While a tab is
 protected:
 
 - The page reloads in a fresh view, after the site's service workers and caches are removed. If
@@ -81,15 +81,15 @@ One tab is protected at a time. Protecting another while one is protected is ref
 tab is protected. Turn its protection off first.", and the first tab stays protected.
 
 The usual sign-in: open the login page, protect the tab, fill the password
-(`aidectl secret fill`), press the sign-in button, then end protection. To save a password, type it
-into the protected page yourself and run `aidectl secret save <username>`.
+(`leverctl secret fill`), press the sign-in button, then end protection. To save a password, type it
+into the protected page yourself and run `leverctl secret save <username>`.
 
 ## For agents
 
-Agents use the browser through `aidectl`, against the AIDE app that has your vault open:
+Agents use the browser through `leverctl`, against the Lever app that has your vault open:
 
-- [`aidectl browser`](/docs/developers/aidectl/#browser) and
-  [`aidectl secret`](/docs/developers/aidectl/#secret) for pages, tabs, Grab and passwords.
+- [`leverctl browser`](/docs/developers/aidectl/#browser) and
+  [`leverctl secret`](/docs/developers/aidectl/#secret) for pages, tabs, Grab and passwords.
 - The [local API](/docs/developers/local-api/#browser)'s `/browser` routes, which those commands
   use.
 - The browser's actions in the command palette and [Keyboard shortcuts](/docs/guides/shortcuts/):

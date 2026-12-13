@@ -62,7 +62,7 @@ Material that can't be read is skipped: without a weather location there's no we
 
 **Work items** (on by default) adds the GitHub, Linear and Jira sections of the `work/now` note to the material, cut to 6 KiB. What you wrote in the note around them isn't included. The briefing runs on the server, so a device's **Never read** setting in **Settings › Assistant** doesn't apply to it: turn **Work items** off to keep `work/now` out of the briefing.
 
-**Jira work**, **GitHub work**, **Linear work**, **Slack mentions**, **Mail needing a reply** and **Radar now** (all off by default) each add what another plugin already keeps. The briefing reads it from AIDE and never asks the service itself:
+**Jira work**, **GitHub work**, **Linear work**, **Slack mentions**, **Mail needing a reply** and **Radar now** (all off by default) each add what another plugin already keeps. The briefing reads it from Lever and never asks the service itself:
 
 - **Jira work**, **GitHub work** and **Linear work**: that tool's section of `work/now`, as `{{source jira}}`, `{{source github}}` or `{{source linear}}`. **Work items** then leaves that tool out, so your AI reads it once.
 - **Slack mentions**: mentions and DMs from the last two days you haven't answered in the same thread (or, outside a thread, the same DM), newest first, at most 20. They come from [Slack](/docs/plugins/slack/)'s **Follow my channels** on the computer the plugins run on; without it there are none.
@@ -122,7 +122,7 @@ The location above is a neighborhood of Jongno-gu, Seoul. The KMA forecast is re
 The briefing doesn't follow a `tokenFile` set for Google Calendar: with your own token file, name it here too.
 
 <Aside>
-The schedule comes from the calendars ticked in Google Calendar's own list, not from the **Show** switches in AIDE's **Calendars…** sheet. A hosting computer's shared calendars are the ones it shows.
+The schedule comes from the calendars ticked in Google Calendar's own list, not from the **Show** switches in Lever's **Calendars…** sheet. A hosting computer's shared calendars are the ones it shows.
 </Aside>
 
 ## Troubleshooting

@@ -32,7 +32,7 @@ choose another note):
   someone besides you was on it. Notes to yourself are left out.
 - A count: how many messages came today, and how many were newsletters and notifications.
 
-Each mail your AI found asks for a reply is also proposed as a todo, "Reply to *sender*: *what is asked*", once per message. AIDE adds it and tells you, or asks first, as [Todos it finds](/docs/guides/assistant/#todos-it-finds) says. Mail listed without the AI proposes nothing.
+Each mail your AI found asks for a reply is also proposed as a todo, "Reply to *sender*: *what is asked*", once per message. Lever adds it and tells you, or asks first, as [Todos it finds](/docs/guides/assistant/#todos-it-finds) says. Mail listed without the AI proposes nothing.
 
 ### Reply drafts
 
@@ -64,10 +64,10 @@ midnight.
 
 ## Before you start
 
-- **A server or desktop host running the server plugins.** On a desktop host that's the computer AIDE
+- **A server or desktop host running the server plugins.** On a desktop host that's the computer Lever
   hosts the vault on ([Host on your desktop](/docs/self-hosting/desktop-host/)).
 - **A Google account.** You sign in from the plugin's settings in the
-  app, with AIDE's own Google client. Earlier versions needed you to create an OAuth client in Google
+  app, with Lever's own Google client. Earlier versions needed you to create an OAuth client in Google
   Cloud yourself; that still works ([Your own OAuth client](#your-own-oauth-client)).
 - **An AI** for sorting the mail ([AI and models](/docs/guides/ai/)). Without one, the plugin still
   lists the mail, unsorted.
@@ -76,14 +76,14 @@ midnight.
 
 <Steps>
 
-1. In AIDE, open **Settings** and choose **Gmail** under **Core plugins** (on Linux, the **Gmail** row
+1. In Lever, open **Settings** and choose **Gmail** under **Core plugins** (on Linux, the **Gmail** row
    on the **Core plugins** page of Settings).
 2. Turn on **Enabled**. The plugin starts within a minute.
 3. The plugin's status, under its settings, reads "Sign in to read your
    mail (read-only)…" with a **Sign in with Google** button. Choose it, pick your Google account and
-   allow AIDE to read your mail.
+   allow Lever to read your mail.
     - **On the computer that runs the plugins** (the desktop host's own app): the browser comes back
-      to AIDE by itself and says "AIDE is signed in to Google. You can close this tab."
+      to Lever by itself and says "Lever is signed in to Google. You can close this tab."
     - **From a phone or another computer**: the browser ends on a page that doesn't load, at an
       address starting with `http://127.0.0.1`. Copy that whole address, paste it into the plugin's
       **Sign-in link** setting and save. The plugin picks it up within a few seconds.
@@ -93,8 +93,8 @@ midnight.
 
 </Steps>
 
-<Aside type="caution" title="Google may warn that it hasn't verified AIDE">
-Until Google finishes reviewing AIDE's sign-in, the consent page can say **Google hasn't verified this app**. To go on, choose **Advanced**, then **Go to AIDE (unsafe)**. AIDE asks only to read, and the token stays on the computer that runs the plugins. While the review is pending, Google also limits how many people can sign in with AIDE's client; if it turns you away, use [your own OAuth client](#your-own-oauth-client).
+<Aside type="caution" title="Google may warn that it hasn't verified Lever">
+Until Google finishes reviewing Lever's sign-in, the consent page can say **Google hasn't verified this app**. To go on, choose **Advanced**, then **Go to Lever (unsafe)**. Lever asks only to read, and the token stays on the computer that runs the plugins. While the review is pending, Google also limits how many people can sign in with Lever's client; if it turns you away, use [your own OAuth client](#your-own-oauth-client).
 </Aside>
 
 The token stays in the plugin's state folder on the computer that runs the plugins. The first
@@ -106,33 +106,33 @@ On a server with no app nearby, you can sign in with a command instead:
 `aide-plugins google-auth gmail`, run on the computer that runs the plugins. It opens Google's
 consent page in that computer's browser and waits up to 10 minutes. Sign in, allow read access to
 your mail, and the token is saved to `~/.config/aide-plugins/gmail-token.json`, where the plugin
-looks for it. The command uses AIDE's own Google client unless you name
+looks for it. The command uses Lever's own Google client unless you name
 yours with `-credentials <file>`.
 
-`aide-plugins` comes with AIDE's desktop host:
+`aide-plugins` comes with Lever's desktop host:
 
 <Tabs syncKey="os">
 <TabItem label="macOS">
 
-It's inside the app. With AIDE in `~/Applications` (where the install script puts it):
+It's inside the app. With Lever in `~/Applications` (where the install script puts it):
 
 ```sh
 ~/Applications/AIDE.app/Contents/MacOS/aide-plugins google-auth gmail
 ```
 
-If you moved AIDE to `/Applications`, use `/Applications/AIDE.app/Contents/MacOS/aide-plugins`.
+If you moved Lever to `/Applications`, use `/Applications/AIDE.app/Contents/MacOS/aide-plugins`.
 
 </TabItem>
 <TabItem label="Linux">
 
-It's in the host runtime folder, one per AIDE version:
+It's in the host runtime folder, one per Lever version:
 
 ```sh
 ls ~/.local/lib/aide/
 ~/.local/lib/aide/host-0.4.18/aide-plugins google-auth gmail
 ```
 
-Use the `host-<version>` folder of the AIDE you have installed.
+Use the `host-<version>` folder of the Lever you have installed.
 
 </TabItem>
 </Tabs>
@@ -189,11 +189,11 @@ again and paste the new address.
 
 ### This build can't sign in to Google
 
-This copy of AIDE has no Google client built in. Use [your own OAuth client](#your-own-oauth-client).
+This copy of Lever has no Google client built in. Use [your own OAuth client](#your-own-oauth-client).
 
 ### Reconnect Gmail
 
-The token stopped working: you removed AIDE's access, changed your Google password, or (with your
+The token stopped working: you removed Lever's access, changed your Google password, or (with your
 own client) the consent screen was in **Testing** and the 7 days ran out.
 The plugin sets the refused token aside and shows **Sign in with Google** under its settings again:
 choose it. That holds for the app's sign-in and for the token `aide-plugins google-auth gmail` saved
@@ -203,7 +203,7 @@ Only a token file you named with `tokenFile` isn't set aside; the notification t
 
 ### google: no refresh token came back
 
-Google gave out a token before and won't give a lasting one again. Remove AIDE's access at
+Google gave out a token before and won't give a lasting one again. Remove Lever's access at
 [myaccount.google.com/permissions](https://myaccount.google.com/permissions), then sign in again.
 
 ### google: no answer from the browser

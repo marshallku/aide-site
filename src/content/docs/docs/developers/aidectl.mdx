@@ -1,30 +1,33 @@
 ---
-title: aidectl
-description: The command-line client for your AIDE notes, its commands and flags, how it finds your vault or server, and how to add your own commands.
+title: leverctl
+description: The command-line client for your Lever notes, its commands and flags, how it finds your vault or server, and how to add your own commands.
 sidebar:
     order: 1
 ---
 
 import { Aside } from "@astrojs/starlight/components";
 
-`aidectl` reads and writes your AIDE notes from a terminal, a script, an editor or a status bar. It goes through AIDE's own note rules, so a write never overwrites an edit it didn't see. It knows nothing about any particular workflow: you compose `get`, `put`, `append` and `toggle` yourself.
+`leverctl` reads and writes your Lever notes from a terminal, a script, an editor or a status bar. It goes through Lever's own note rules, so a write never overwrites an edit it didn't see. It knows nothing about any particular workflow: you compose `get`, `put`, `append` and `toggle` yourself.
+
+The command is called `leverctl`. `aidectl`, its old name, is the same program and keeps working: scripts and agents that call `aidectl` need no change. Before this release, run the examples here as `aidectl`.
 
 ## Install
 
-`aidectl` ships with the desktop app on macOS and Linux. You don't install it separately:
+`leverctl` ships with the desktop app on macOS and Linux. You don't install it separately:
 
 - The install script links `~/.local/bin/aidectl` to the copy inside `AIDE.app` on macOS, and puts it in `~/.local/bin` on Linux (or `<prefix>/bin` with `--prefix`).
 - The Homebrew cask (`brew install --cask marshallku/tap/aide`) links it onto your `PATH` too.
+- `leverctl` is a link to `aidectl` beside it, wherever `aidectl` is installed.
 - It updates with the app.
 
-Run `aidectl help` for the command list, with any extension commands you've added at the end.
+Run `leverctl help` for the command list, with any extension commands you've added at the end.
 
 ## Pick what it talks to
 
-`aidectl` works on one of two targets:
+`leverctl` works on one of two targets:
 
-- **A vault**: a notes folder on this computer. When the AIDE app has that folder open, `aidectl` talks to the app over its [local socket](/docs/developers/local-api/). When a [desktop host](/docs/self-hosting/desktop-host/) serves it, `aidectl` talks to the host, with the whole server behind it. When nothing has it open, `aidectl` opens the folder itself for the length of one command, with the same note rules, and lets it go before it exits.
-- **A server**: an AIDE server URL and a token.
+- **A vault**: a notes folder on this computer. When the Lever app has that folder open, `leverctl` talks to the app over its [local socket](/docs/developers/local-api/). When a [desktop host](/docs/self-hosting/desktop-host/) serves it, `leverctl` talks to the host, with the whole server behind it. When nothing has it open, `leverctl` opens the folder itself for the length of one command, with the same note rules, and lets it go before it exits.
+- **A server**: a Lever server URL and a token.
 
 It takes the first of these that names a target:
 
@@ -32,35 +35,35 @@ It takes the first of these that names a target:
 | --- | --- | --- |
 | Flags before the command | `--vault DIR` | `--server URL` |
 | Environment | `AIDE_VAULT` | `AIDE_URL` |
-| The AIDE terminal pane it runs in | the window's folder | the window's server |
-| The AIDE window in front | the window's folder | the window's server |
+| The Lever terminal pane it runs in | the window's folder | the window's server |
+| The Lever window in front | the window's folder | the window's server |
 | Config file | `vault=` | `url=` |
 
 Each source names a vault or a server, not both; one that names both stops with a usage error. A server's token comes from `AIDE_TOKEN`, else from `token=` in the config file.
 
-**Inside an AIDE terminal pane**, `aidectl` needs no flag and no token: it uses the notes of the window the pane belongs to, with your rights there. A coding agent in a pane keeps the board of the vault it works in. On a window that shows a server, the app passes the requests on with its own sign-in.
-- In a pane, anything that goes wrong is an error that says what to do; `aidectl` never falls back to the window in front or the config file there. A window that hasn't said where its notes are yet (open before 1.0.12) needs to be focused once. A session shown by two copies of the same vault asks for `--vault`.
-- Outside a pane, the AIDE window last in front is next, while its app runs.
-- `aidectl where` prints which notes the next command would reach, and why.
-- A pane runs its own AIDE's `aidectl`: after your shell's startup files run, the pane puts that
+**Inside a Lever terminal pane**, `leverctl` needs no flag and no token: it uses the notes of the window the pane belongs to, with your rights there. A coding agent in a pane keeps the board of the vault it works in. On a window that shows a server, the app passes the requests on with its own sign-in.
+- In a pane, anything that goes wrong is an error that says what to do; `leverctl` never falls back to the window in front or the config file there. A window that hasn't said where its notes are yet (open before 1.0.12) needs to be focused once. A session shown by two copies of the same vault asks for `--vault`.
+- Outside a pane, the Lever window last in front is next, while its app runs.
+- `leverctl where` prints which notes the next command would reach, and why.
+- A pane runs its own Lever's `leverctl`: after your shell's startup files run, the pane puts that
   copy first on `PATH` and sets `$AIDECTL` to its full path, so an older copy from Homebrew or
-  `~/.local/bin` isn't the one that answers. Only AIDE's own `claude` and
-  `codex` come before it. `aidectl where` also names the binary that ran; if
+  `~/.local/bin` isn't the one that answers. Only Lever's own `claude` and
+  `codex` come before it. `leverctl where` also names the binary that ran; if
   it's an old one, run `$AIDECTL` instead.
-- `aidectl where` prints a line `agent context: on`, or `off` and why: whether
-  the pane it runs in can give Claude Code and Codex AIDE's context (see [AIDE's context for
-  agents](/docs/guides/terminal/#aides-context-for-agents)). Under it, it names an alias, a shell
-  function or an earlier `PATH` entry that skips AIDE for one of them. `on` isn't a promise: AIDE
-  can still start an agent without the context, for example a version without the option it uses. Run inside an agent AIDE started, it says what AIDE decided when that
+- `leverctl where` prints a line `agent context: on`, or `off` and why: whether
+  the pane it runs in can give Claude Code and Codex Lever's context (see [Lever's context for
+  agents](/docs/guides/terminal/#levers-context-for-agents)). Under it, it names an alias, a shell
+  function or an earlier `PATH` entry that skips Lever for one of them. `on` isn't a promise: Lever
+  can still start an agent without the context, for example a version without the option it uses. Run inside an agent Lever started, it says what Lever decided when that
   session started. `--json` has it as `agent_context`.
 
 ```sh
-aidectl --vault ~/Notes daily
-AIDE_URL=https://aide.example.ts.net AIDE_TOKEN=aide_p_… aidectl todos
+leverctl --vault ~/Notes daily
+AIDE_URL=https://aide.example.ts.net AIDE_TOKEN=aide_p_… leverctl todos
 ```
 
 <Aside type="caution" title="An open vault that doesn't answer">
-If the app has the vault open but its socket doesn't answer, `aidectl` stops instead of waiting: `… is open in AIDE, but … doesn't answer for it: update or restart the app (or close the vault there)`. A folder that a server keeps its notes in is refused too: talk to that server instead.
+If the app has the vault open but its socket doesn't answer, `leverctl` stops instead of waiting: `… is open in Lever, but … doesn't answer for it: update or restart the app (or close the vault there) to use leverctl on it`. A folder that a server keeps its notes in is refused too: talk to that server instead.
 </Aside>
 
 ### The config file
@@ -85,7 +88,7 @@ vault=~/Notes
 
 On your own server, use a plugin token scoped to what the caller may touch, minted with the server's `aide plugin-token` command; [Build a server plugin](/docs/developers/server-plugins/) explains tokens and scopes.
 
-A request the token's scopes don't cover names the scope it lacks (`notes:write:board`, say) and where to get it: run `aidectl` in an AIDE terminal pane, connect Claude again in **Settings › Claude app** (on Linux, **Settings › Claude**), or mint a token with that scope. It says first that a vault on this computer needs no token (`aidectl --vault <folder> …`, or an AIDE terminal pane), and so does `a server needs a token`. `board:write` writes under the board folder while the board is on, wherever the folder moves; read-only agents can still use the board.
+A request the token's scopes don't cover names the scope it lacks (`notes:write:board`, say) and where to get it: run `leverctl` in a Lever terminal pane, connect Claude again in **Settings › Claude app** (on Linux, **Settings › Claude**), or mint a token with that scope. It says first that a vault on this computer needs no token (`leverctl --vault <folder> …`, or a Lever terminal pane), and so does `a server needs a token`. `board:write` writes under the board folder while the board is on, wherever the folder moves; read-only agents can still use the board.
 
 ## Notes and paths
 
@@ -96,7 +99,7 @@ A request the token's scopes don't cover names the scope it lacks (`notes:write:
 ### get
 
 ```sh
-aidectl get <path> [--json]
+leverctl get <path> [--json]
 ```
 
 Prints the note's Markdown body. `--json` prints the whole note instead: `id`, `path`, `kind`, `title`, `body`, `version`, `todos`, `updatedAt`, and `period` / `periodStart` for a journal note.
@@ -104,8 +107,8 @@ Prints the note's Markdown body. `--json` prints the whole note instead: `id`, `
 ### put
 
 ```sh
-aidectl put <path> --create-only [--file f]
-aidectl put <path> --base-version N [--file f]
+leverctl put <path> --create-only [--file f]
+leverctl put <path> --base-version N [--file f]
 ```
 
 Writes a whole body, from `--file` or standard input (`--file -` also reads standard input). You must pass exactly one of:
@@ -116,17 +119,17 @@ Writes a whole body, from `--file` or standard input (`--file -` also reads stan
 On success it prints the note as JSON.
 
 ```sh
-v=$(aidectl get topics/k8s --json | jq .version)
-aidectl get topics/k8s | sed 's/old/new/' | aidectl put topics/k8s --base-version "$v"
+v=$(leverctl get topics/k8s --json | jq .version)
+leverctl get topics/k8s | sed 's/old/new/' | leverctl put topics/k8s --base-version "$v"
 ```
 
 ### append
 
 ```sh
-aidectl append <path> [--heading H] [--create-heading] [--if-absent] [--text T] [--json]
+leverctl append <path> [--heading H] [--create-heading] [--if-absent] [--text T] [--json]
 ```
 
-Adds text (from `--text`, else standard input) at the end of a heading's section, or at the end of the note without `--heading`. It needs no version: if someone edits the note at the same moment, AIDE reads it again and retries.
+Adds text (from `--text`, else standard input) at the end of a heading's section, or at the end of the note without `--heading`. It needs no version: if someone edits the note at the same moment, Lever reads it again and retries.
 
 | Flag | Effect |
 | --- | --- |
@@ -136,23 +139,23 @@ Adds text (from `--text`, else standard input) at the end of a heading's section
 | `--json` | Print `id`, `path`, `version` and `appended` (true or false). |
 
 ```sh
-aidectl append daily/2026-10-22 --heading Log --create-heading --text "- 14:10 deployed v2"
+leverctl append daily/2026-10-22 --heading Log --create-heading --text "- 14:10 deployed v2"
 ```
 
 ### edit
 
 ```sh
-aidectl edit <path>
+leverctl edit <path>
 ```
 
-Opens the note in `$VISUAL`, else `$EDITOR`, else `vi`, and saves it back under the version it was read at. While your editor is open, `aidectl` lets go of the vault, so the app can open it. If the note changed meanwhile, nothing is written, your text stays in the temporary file it names, and the exit code is 4. Closing without changes writes nothing.
+Opens the note in `$VISUAL`, else `$EDITOR`, else `vi`, and saves it back under the version it was read at. While your editor is open, `leverctl` lets go of the vault, so the app can open it. If the note changed meanwhile, nothing is written, your text stays in the temporary file it names, and the exit code is 4. Closing without changes writes nothing.
 
 ### move
 
 
 
 ```sh
-aidectl move <path> <new-path> [--dry-run] [--json]
+leverctl move <path> <new-path> [--dry-run] [--json]
 ```
 
 Renames or moves a note and rewrites every link to it, as **Rename…** and **Move to…** do in the app ([Renaming and moving a note](/docs/guides/editor/#renaming-and-moving-a-note)). `<new-path>` is a note path or the file name you want (`plans/Homelab plan`, `.md` optional); in a notes folder the file keeps that spelling. It prints `moved <old path> → <new path> · N links in M notes`, then each note it changed with its count, then any note it left as it was because that note changed meanwhile. `--dry-run` prints the same with `would move` and writes nothing; `--json` prints the whole answer (`changed`, `skipped`, `unresolved`, `applied`). A path another note has exits 3, a note that isn't there 5 and a note that changed after it was read 4; the note's own path, a path no note can have, or a note with agent cards leaving or entering the board folder exit 1.
@@ -160,8 +163,8 @@ Renames or moves a note and rewrites every link to it, as **Rename…** and **Mo
 ### daily and periodic
 
 ```sh
-aidectl daily [YYYY-MM-DD] [--json | --edit]
-aidectl periodic <period> <date> [--json | --edit]
+leverctl daily [YYYY-MM-DD] [--json | --edit]
+leverctl periodic <period> <date> [--json | --edit]
 ```
 
 `daily` prints today's daily note (or that day's), creating it from your daily template if it doesn't exist. `periodic` does the same for the note of `daily`, `weekly`, `monthly`, `quarterly` or `yearly` that contains `<date>`. The date is `YYYY-MM-DD`, or `today`; `weekly` also takes an ISO week (`2026-W43`) and `monthly` a month (`2026-10`). A new note goes where your journal settings put that period. `--edit` opens it in your editor instead of printing it.
@@ -169,7 +172,7 @@ aidectl periodic <period> <date> [--json | --edit]
 ### todos
 
 ```sh
-aidectl todos [--json]
+leverctl todos [--json]
 ```
 
 Every open todo across your notes, one per line, tab-separated: note id, line (0-based), note version, note path, text. `--json` adds `noteTitle`, `indent`, `due`, `scheduled` and `noteDate` (the day of the daily note it's in).
@@ -179,13 +182,13 @@ It lists your todos, never the [agent board's](/docs/guides/agent-board/) cards 
 ### todo add
 
 ```sh
-aidectl todo add <title> [--memo TEXT|-] [--source URL] [--due YYYY-MM-DD] [--project P] [--today | --inbox]
+leverctl todo add <title> [--memo TEXT|-] [--source URL] [--due YYYY-MM-DD] [--project P] [--today | --inbox]
 ```
 
-Adds one open todo with a short title and its context in the [memo](/docs/guides/todos/#memos), so the line stays short. It goes to today's daily note under your todo heading (**Add under heading** in **Settings › Todos**), or with `--inbox` to the end of your inbox note. `--memo -` reads the memo from stdin. The line gets the due date (written the way **Write fields as** says), `[project:: …]`, `[source:: …]` and `[by:: …]`: the coding agent that added it when it runs in an AIDE terminal pane (`claude`, `codex`, `grok`), else `agent`.
+Adds one open todo with a short title and its context in the [memo](/docs/guides/todos/#memos), so the line stays short. It goes to today's daily note under your todo heading (**Add under heading** in **Settings › Todos**), or with `--inbox` to the end of your inbox note. `--memo -` reads the memo from stdin. The line gets the due date (written the way **Write fields as** says), `[project:: …]`, `[source:: …]` and `[by:: …]`: the coding agent that added it when it runs in a Lever terminal pane (`claude`, `codex`, `grok`), else `agent`.
 
 ```sh
-aidectl todo add "Reply to Kim" --source https://acme.slack.com/archives/C1/p1 --memo "Kim asked in #proj-x about the launch date"
+leverctl todo add "Reply to Kim" --source https://acme.slack.com/archives/C1/p1 --memo "Kim asked in #proj-x about the launch date"
 ```
 
 ```markdown
@@ -195,50 +198,50 @@ aidectl todo add "Reply to Kim" --source https://acme.slack.com/archives/C1/p1 -
 
 The title is one line of up to 200 characters with no field in it (no date, priority, rule, time block or `[key:: value]`; `#tags` and `@names` are fine). The memo is at most 12 lines and 1000 characters. Anything else exits 2 with nothing written.
 
-It prints where the todo landed as `<note>:<line>` (`daily/2026-12-07:14`), which `board adopt` takes. Run by a coding agent in an AIDE terminal pane with the [board](/docs/guides/agent-board/) on, it adds the agent's own card instead, the way `board add` does: `--memo` is the card's note and `--source` its ref, the card is linked to the pane, and the card id is printed. `--due`, `--today` and `--inbox` exit 2 there. With `--for-owner` the todo is yours to do: it's added as above, to your daily note or with `--inbox` to your inbox.
+It prints where the todo landed as `<note>:<line>` (`daily/2026-12-07:14`), which `board adopt` takes. Run by a coding agent in a Lever terminal pane with the [board](/docs/guides/agent-board/) on, it adds the agent's own card instead, the way `board add` does: `--memo` is the card's note and `--source` its ref, the card is linked to the pane, and the card id is printed. `--due`, `--today` and `--inbox` exit 2 there. With `--for-owner` the todo is yours to do: it's added as above, to your daily note or with `--inbox` to your inbox.
 
 ### board
 
 ```sh
-aidectl board add <title> [--project P] [--agent A] [--step S]… [--note N] [--doing] [--new]
-aidectl board plan <card> --step S…
-aidectl board step <card> <n|title> done|doing|todo|skip
-aidectl board move <card> todo|doing|waiting|done|cancelled [--note N] [--skip-rest]
-aidectl board note <card> <text>
-aidectl board done <card> [--note N] [--skip-rest] [--ref R]… [--repo DIR]
-aidectl board ref <card> <commit|url>… [--repo DIR]
-aidectl board show <card> [--json]
-aidectl board list [--project P] [--mine] [--done] [--json]
-aidectl board link [<card>]
-aidectl board adopt <path>:<line> [--text T] [--agent A] [--project P]
-aidectl board start <card> --worktree [--repo DIR] [--branch B] [--from REF] [--show]
+leverctl board add <title> [--project P] [--agent A] [--step S]… [--note N] [--doing] [--new]
+leverctl board plan <card> --step S…
+leverctl board step <card> <n|title> done|doing|todo|skip
+leverctl board move <card> todo|doing|waiting|done|cancelled [--note N] [--skip-rest]
+leverctl board note <card> <text>
+leverctl board done <card> [--note N] [--skip-rest] [--ref R]… [--repo DIR]
+leverctl board ref <card> <commit|url>… [--repo DIR]
+leverctl board show <card> [--json]
+leverctl board list [--project P] [--mine] [--done] [--json]
+leverctl board link [<card>]
+leverctl board adopt <path>:<line> [--text T] [--agent A] [--project P]
+leverctl board start <card> --worktree [--repo DIR] [--branch B] [--from REF] [--show]
 ```
 
 The [agent board](/docs/guides/agent-board/): coding agents keep their plan here as cards. You rarely run these yourself; the `aide-board` skill tells the agents when to.
 
-- `add` writes a new [card](/docs/guides/todos/#agent-cards) at the end of the project's note under the `board` folder and prints its id. The project is `--project`, else `AIDE_BOARD_PROJECT`, else the name of the git repository you're in, else `inbox`; its note is the project in lower case with anything other than letters and digits turned into `-`, so `../daily/foo` is `board/daily-foo.md`, never another folder. `--doing` starts it in progress. Inside an AIDE terminal pane the card names the pane's agent, unless `--agent` does.
+- `add` writes a new [card](/docs/guides/todos/#agent-cards) at the end of the project's note under the `board` folder and prints its id. The project is `--project`, else `AIDE_BOARD_PROJECT`, else the name of the git repository you're in, else `inbox`; its note is the project in lower case with anything other than letters and digits turned into `-`, so `../daily/foo` is `board/daily-foo.md`, never another folder. `--doing` starts it in progress. Inside a Lever terminal pane the card names the pane's agent, unless `--agent` does.
 - `plan` gives the whole list of steps again. A step keeps its status by its exact title; a step you leave out that wasn't started is cancelled (`[-]`), and done or started ones stay.
 - `step` takes a step's number or its exact title. A title two steps share is refused with their numbers.
-- `move … waiting` adds your waiting tag (`#waiting`), and moving it on takes the tag out again. Inside an AIDE terminal pane it also tells the terminal the pane's agent is blocked, with `--note` as its question, so the pane shows **Needs you** and you get the terminal's usual notification. A pane with no agent running gets a warning on stderr; the card moves anyway.
+- `move … waiting` adds your waiting tag (`#waiting`), and moving it on takes the tag out again. Inside a Lever terminal pane it also tells the terminal the pane's agent is blocked, with `--note` as its question, so the pane shows **Needs you** and you get the terminal's usual notification. A pane with no agent running gets a warning on stderr; the card moves anyway.
 - `note` sets the card's status line, the first line of its memo; `""` removes it. At most three lines.
 - `done`, and `move … done`, refuse while any todo under the card is still open and name them, unless `--skip-rest` cancels those first. The card always gets its completion date.
 - `ref` adds what landed to the card as [refs](/docs/guides/todos/#agent-cards): a commit (a short or full hash) or a URL such as a pull request. `done --ref` adds them while it finishes the card, in the same change, so a refused `done` adds nothing. A commit is looked up by its hash in the git checkout you run it in (`--repo` for another one), never as a branch or tag name, and written as its GitHub page when the checkout's `origin` is on github.com, else as the full hash; one it can't find, or a hash several commits share, exits 2. Outside a checkout the hash is written as given. A ref the card has already isn't added again; a card holds at most 50.
 - `show` prints the card, its steps and its progress; `list` the open cards, `--mine` the one linked to the pane you run it in.
-- `add` prints the card's link, `aide://card/<vault>/<card>`, on a line of its own on stderr, after its id on stdout, so `card=$(aidectl board add …)` still gets the id alone. `show` prints the link as its last line (`link aide://card/…`), and with `--json` both `show` and `list` give it as `link`. An agent gives you that link: clicked in a terminal pane it opens the card on the Board, and `aidectl open` opens it as any card link opens (its pane, else the Board).
+- `add` prints the card's link, `aide://card/<vault>/<card>`, on a line of its own on stderr, after its id on stdout, so `card=$(leverctl board add …)` still gets the id alone. `show` prints the link as its last line (`link aide://card/…`), and with `--json` both `show` and `list` give it as `link`. An agent gives you that link: clicked in a terminal pane it opens the card on the Board, and `leverctl open` opens it as any card link opens (its pane, else the Board).
 - `show` prints the card's refs too, and with `--json` both `show` and `list` give them as `refs`.
 - With `--json`, `show` and `list` say each card's `column` as [the Board](/docs/guides/todos/#the-board) draws it: `todo`, `doing`, `waiting` or `done` (empty when it's on no column). `list --done` lists the board's **Done** column instead: cards done this week, and done or cancelled cards with open steps under them (their `open` count says how many).
-- `link` (inside an AIDE terminal pane) links the pane to a card.
-- Inside an AIDE terminal pane, `plan`, `step`, `move`, `note`, `done` and `show` take the card linked to the pane's agent (by `add`, `adopt` or `link`) when you leave `<card>` out: `aidectl board step 1 done`. With no card linked to the pane's current agent they exit 2 and write nothing.
+- `link` (inside a Lever terminal pane) links the pane to a card.
+- Inside a Lever terminal pane, `plan`, `step`, `move`, `note`, `done` and `show` take the card linked to the pane's agent (by `add`, `adopt` or `link`) when you leave `<card>` out: `leverctl board step 1 done`. With no card linked to the pane's current agent they exit 2 and write nothing.
 - `start <card> --worktree` gives the card its own branch, `<project>/<card>-<title>` (`--branch` names another), in a git worktree beside the repository you run it in (`--repo` for another), and a [terminal space](/docs/guides/terminal/#worktrees) working there, as **Start in a worktree…** on the Board does. It prints the space, the worktree's folder, the branch and the first pane. Nothing moves on screen unless `--show`. It links nothing: the agent you start in that space links itself.
 - In a space started for a card, every shell has `AIDE_BOARD_CARD` (`<vault>/<card>`). There `add` puts its `--step`s, `--note` and `--doing` on that card and prints its id instead of adding a card (`--new` adds one anyway), and `link` with no card links the pane to it. A card of another vault is never used.
 - `adopt` makes one of your todos a card, as **Give to an agent** in the app does: the todo at that line of that note (1-based, as `show` prints it) moves, with its memo and subtasks, to its project's note under the `board` folder, and the line where it was becomes `[>]`. `--text` (the todo's text as `todos` prints it) must still be what the line reads, or nothing happens (exit 5). `--project` sets its project on the way; `--agent` names the agent, else the pane's, else `agent`. It prints the card's id and, inside a terminal pane, links the pane. A subtask of an open todo goes with its parent (exit 6), and a repeating todo or a card can't be adopted (exit 2). Cards you handed over from the app have the agent `agent` until an agent picks them up.
 
-Every change is made on the note as just read and saved only if nobody changed it meanwhile; if you ticked a step in the note at that moment, aidectl reads it again and makes its change on top of yours, never over it. A card you moved to a note outside the `board` folder is no card any more.
+Every change is made on the note as just read and saved only if nobody changed it meanwhile; if you ticked a step in the note at that moment, leverctl reads it again and makes its change on top of yours, never over it. A card you moved to a note outside the `board` folder is no card any more.
 
 ### guide
 
 ```sh
-aidectl guide board
+leverctl guide board
 ```
 
 Prints how an agent keeps its plan on the [agent board](/docs/guides/agent-board/): the text of the
@@ -248,21 +251,21 @@ pointed here.
 ### toggle
 
 ```sh
-aidectl toggle <noteId> --line L --version V --text T
+leverctl toggle <noteId> --line L --version V --text T
 ```
 
 Checks off (or unchecks) the todo on line `L`, as read at version `V`, if that line still reads `T`. All three flags are required. If the note changed since, it tries again only when the same line still holds that same open todo; a todo with the same text on another line is a different task, so it never searches for it. Otherwise the exit code is 4: list the todos again.
 
 ```sh
-aidectl todos | grep "call Mina" | head -1 | while IFS=$'\t' read -r id line version path text; do
-    aidectl toggle "$id" --line "$line" --version "$version" --text "$text"
+leverctl todos | grep "call Mina" | head -1 | while IFS=$'\t' read -r id line version path text; do
+    leverctl toggle "$id" --line "$line" --version "$version" --text "$text"
 done
 ```
 
 ### search
 
 ```sh
-aidectl search <query…> [--limit N] [--json]
+leverctl search <query…> [--limit N] [--json]
 ```
 
 Full-text search. Prints path and title, tab-separated, for each match. `--limit` defaults to 20; the most the server returns is 50.
@@ -270,7 +273,7 @@ Full-text search. Prints path and title, tab-separated, for each match. `--limit
 ### capture
 
 ```sh
-aidectl capture [text… | -]
+leverctl capture [text… | -]
 ```
 
 Adds a scratch note, as the apps' quick capture does. The text comes from the arguments, or from standard input with `-` or no arguments; it's trimmed, and empty text is a usage error. Prints the new note's path (`--json`: the note).
@@ -278,19 +281,19 @@ Adds a scratch note, as the apps' quick capture does. The text comes from the ar
 Text starting with `/todo` (or `/할일`) adds each line after it to today's todos instead, under the daily note's todo heading, and prints the daily note's path once per todo (`--json`: the daily note); `/todo` with nothing after it is a usage error. It works with a server and with a notes folder alike.
 
 ```sh
-pbpaste | aidectl capture
+pbpaste | leverctl capture
 ```
 
 ### status
 
 ```sh
-aidectl status [--json | --waybar] [--format T]
+leverctl status [--json | --waybar] [--format T]
 ```
 
 One look at your day: open todos, overdue ones, ones due today, scratch notes, today's daily note, and the next calendar event. It never creates the daily note.
 
 - Overdue means due (else scheduled) before today; due today includes undated todos in today's daily note, as the Todos tab counts them. "Today" is in the time zone of your settings.
-- The next event is the first timed event from the Google Calendar plugin in a calendar you show. It appears only when `aidectl` talks to a server as its owner; through a vault or with a plugin token it's left out.
+- The next event is the first timed event from the Google Calendar plugin in a calendar you show. It appears only when `leverctl` talks to a server as its owner; through a vault or with a plugin token it's left out.
 
 Without flags it prints a short summary:
 
@@ -320,7 +323,7 @@ Next: 15:00 Design review
 ### watch
 
 ```sh
-aidectl watch (--waybar | --json | --format T) [--interval 30s]
+leverctl watch (--waybar | --json | --format T) [--interval 30s]
 ```
 
 Prints the status again whenever it changes, one line per change, checking every `--interval` (default `30s`, at least `1s`). It needs one of the three output flags. Each check opens the vault or server and lets it go, so a vault is never held between checks. A failed check prints the error line with `--waybar`, or tells standard error once, and watching goes on.
@@ -329,58 +332,60 @@ A Waybar module that updates by itself:
 
 ```json
 "custom/aide": {
-    "exec": "aidectl watch --waybar --format '{today} today · {overdue} late'",
+    "exec": "leverctl watch --waybar --format '{today} today · {overdue} late'",
     "return-type": "json",
-    "on-click": "aidectl open todos"
+    "on-click": "leverctl open todos"
 }
 ```
 
 ### open
 
 ```sh
-aidectl open [today | scratch | wiki | todos | <period> | YYYY-MM-DD | <path> | aide://…] [--print]
+leverctl open [today | scratch | wiki | todos | <period> | YYYY-MM-DD | <path> | aide://…] [--print]
 ```
 
-Opens the AIDE app at that place, through `open` on macOS or `xdg-open` on Linux. Without an argument it opens today's daily note. A period (`weekly`, …) opens the current note of that period; a date opens that day's daily note; a note path opens that note (only this form needs the vault or server, to look up the note's id). An `aide://` link is checked against the links the apps accept: `aide://note/<id>`, `aide://today`, `aide://periodic/<period>[/YYYY-MM-DD]`, `aide://scratch`, `aide://wiki`, `aide://todos`, and a card's `aide://card/<vault>/<card>`.
+Opens the Lever app at that place, through `open` on macOS or `xdg-open` on Linux. Without an argument it opens today's daily note. A period (`weekly`, …) opens the current note of that period; a date opens that day's daily note; a note path opens that note (only this form needs the vault or server, to look up the note's id). An `aide://` link is checked against the links the apps accept: `aide://note/<id>`, `aide://today`, `aide://periodic/<period>[/YYYY-MM-DD]`, `aide://scratch`, `aide://wiki`, `aide://todos`, and a card's `aide://card/<vault>/<card>`.
+
+A `lever://` link works wherever an `aide://` one does. The links Lever makes still start with `aide://`, so older versions open them too.
 
 `--print` prints the link instead of opening it.
 
 ### action
 
 ```sh
-aidectl action list [--json]
-aidectl action run <id>
+leverctl action list [--json]
+leverctl action run <id>
 ```
 
-Lists and runs the AIDE app's named actions: what its command palette runs, by id (`today`, `git-sync`, `terminal/split-right`, `plugin/<plugin>/<command>`). [Keyboard shortcuts](/docs/guides/shortcuts/#action-ids) lists the ids.
+Lists and runs the Lever app's named actions: what its command palette runs, by id (`today`, `git-sync`, `terminal/split-right`, `plugin/<plugin>/<command>`). [Keyboard shortcuts](/docs/guides/shortcuts/#action-ids) lists the ids.
 
 - `list` prints each action the window has now: id, title, and `unavailable: …` with the reason for one that can't run now (a note command with no note open, say). `--json` prints them as a list of `id`, `title`, `available` and `why`.
 - `run` runs the action and returns once it has finished, as if you'd picked it in the command palette. It prints nothing when it worked. It waits at most two minutes.
 
-Actions run in a window, so this command talks only to the AIDE app on this computer, never to a desktop host or a server, and never opens the folder itself. The target must be a vault (`--vault`, `AIDE_VAULT` or `vault=`), open in the app: a server is a usage error. The action runs in the window of that vault you used last, even when another vault's window is in front.
+Actions run in a window, so this command talks only to the Lever app on this computer, never to a desktop host or a server, and never opens the folder itself. The target must be a vault (`--vault`, `AIDE_VAULT` or `vault=`), open in the app: a server is a usage error. The action runs in the window of that vault you used last, even when another vault's window is in front.
 
 | What happened | Exit code |
 | --- | --- |
 | The action ran (or the list printed) | 0 |
 | The app isn't running with the vault open, or is the Mac App Store build (it has no local API) | 1 |
 | The action can't run now (`… can't run now: …`), or failed | 1 |
-| No AIDE window shows the vault | 1 |
+| No Lever window shows the vault | 1 |
 | A server as target, or wrong arguments | 2 |
 | No action has that id | 5 |
 
 ```sh
-aidectl action run today
-aidectl action list | grep plugin/
+leverctl action run today
+leverctl action list | grep plugin/
 ```
 
 ### trigger
 
 ```sh
-aidectl trigger list [--json]
-aidectl trigger run <name>
+leverctl trigger list [--json]
+leverctl trigger run <name>
 ```
 
-Lists the [Triggers](/docs/guides/triggers/) of the AIDE app and runs one now. `list` prints each
+Lists the [Triggers](/docs/guides/triggers/) of the Lever app and runs one now. `list` prints each
 trigger with what it listens for or its schedule, whether it's on or paused, and its last run.
 `run` runs it once, skipping `when` and `condition`; it's refused while the trigger is off,
 paused, already running, or a command without `allow_privileged`. Both need the Triggers core
@@ -389,8 +394,8 @@ plugin on.
 ### automations
 
 ```sh
-aidectl automations list [--json]
-aidectl automations run <plugin>/<job> [--json] [--no-wait] [--timeout 30m]
+leverctl automations list [--json]
+leverctl automations run <plugin>/<job> [--json] [--no-wait] [--timeout 30m]
 ```
 
 Lists the scheduled jobs of the [server plugins](/docs/plugins/overview/) on a server or
@@ -413,8 +418,8 @@ running, and 5 when there's no such job or the vault isn't served by a server or
 ### event
 
 ```sh
-aidectl event emit <name> [--data JSON]
-aidectl event tail [--json] [--all]
+leverctl event emit <name> [--data JSON]
+leverctl event tail [--json] [--all]
 ```
 
 `emit` sends `custom.<name>` with the JSON object as its payload. Only triggers with
@@ -425,41 +430,41 @@ the oldest the app keeps) and says so when some were missed.
 ### notify
 
 ```sh
-aidectl notify <title> [body] [--pane P] [--id K] [--push]
-aidectl notify --when-done [--title T] [--pane P] [--id K] [--push] -- <command> [args…]
+leverctl notify <title> [body] [--pane P] [--id K] [--push]
+leverctl notify --when-done [--title T] [--pane P] [--id K] [--push] -- <command> [args…]
 ```
 
-Posts your own notification to an AIDE terminal pane: it shows in the [notification center](/docs/guides/terminal/#notification-center) under your title, and as a desktop notification while **Desktop notifications** is on and the pane isn't on screen. It goes to `--pane` when you give one (`aidectl terminal tabs` lists the panes), else to the pane you run it in; outside a pane with no `--pane` there's no pane to post to, so both forms stop with an error, `--when-done` before it runs the command. No token: it uses this computer's terminal socket, as you. The title can be 120 characters and the body 1000; they count toward the center's last 200 with the agents' ones, the oldest going first. With `--id`, posting the same id again with the same text does nothing, and with other text replaces it.
+Posts your own notification to a Lever terminal pane: it shows in the [notification center](/docs/guides/terminal/#notification-center) under your title, and as a desktop notification while **Desktop notifications** is on and the pane isn't on screen. It goes to `--pane` when you give one (`leverctl terminal tabs` lists the panes), else to the pane you run it in; outside a pane with no `--pane` there's no pane to post to, so both forms stop with an error, `--when-done` before it runs the command. No token: it uses this computer's terminal socket, as you. The title can be 120 characters and the body 1000; they count toward the center's last 200 with the agents' ones, the oldest going first. With `--id`, posting the same id again with the same text does nothing, and with other text replaces it.
 
-It goes to your phone while **Settings › Terminal › Agents › Custom notices** is on and the pane isn't the one in front (see [Settings › Terminal › Agents](/docs/guides/terminal/#settings--terminal--agents)). Add `--push`, to either form, to send this one to your phone even while that switch is off or the pane is in front. Nothing goes to a phone while **Send to your phone** is off. With `--push`, a terminal server too old to send it stops `aidectl` with an error before anything is posted.
+It goes to your phone while **Settings › Terminal › Agents › Custom notices** is on and the pane isn't the one in front (see [Settings › Terminal › Agents](/docs/guides/terminal/#settings--terminal--agents)). Add `--push`, to either form, to send this one to your phone even while that switch is off or the pane is in front. Nothing goes to a phone while **Send to your phone** is off. With `--push`, a terminal server too old to send it stops `leverctl` with an error before anything is posted.
 
-`--when-done` runs the command as it would run (its input and output, <kbd>Ctrl</kbd><kbd>C</kbd>), then posts **T finished (2m 13s)** or **T failed (exit 1, 2m 13s)** (`T` is `--title`, else the command's name; the arguments never go into the notification, so nothing secret in them shows) and exits with the command's own code: 128 plus the signal when one stopped it, and 127 when it couldn't start, which posts **T couldn't start** with the error as its text (and on standard error). A post that fails is one line on standard error and never changes the exit code. For example, `aidectl notify --when-done -- codex review` tells you when a review is done.
+`--when-done` runs the command as it would run (its input and output, <kbd>Ctrl</kbd><kbd>C</kbd>), then posts **T finished (2m 13s)** or **T failed (exit 1, 2m 13s)** (`T` is `--title`, else the command's name; the arguments never go into the notification, so nothing secret in them shows) and exits with the command's own code: 128 plus the signal when one stopped it, and 127 when it couldn't start, which posts **T couldn't start** with the error as its text (and on standard error). A post that fails is one line on standard error and never changes the exit code. For example, `leverctl notify --when-done -- codex review` tells you when a review is done.
 
 ### status-item
 
 ```sh
-aidectl status-item set <id> <text> [--icon I] [--ring START END] [--tooltip T] [--action ID] [--order N] [--ttl 5m]
-aidectl status-item clear <id>
-aidectl status-item list [--json]
+leverctl status-item set <id> <text> [--icon I] [--ring START END] [--tooltip T] [--action ID] [--order N] [--ttl 5m]
+leverctl status-item clear <id>
+leverctl status-item list [--json]
 ```
 
-Shows a small item at the bottom of the AIDE app's sidebar ([Status items](/docs/guides/appearance/#status-items-mac-and-linux)),
+Shows a small item at the bottom of the Lever app's sidebar ([Status items](/docs/guides/appearance/#status-items-mac-and-linux)),
 in the windows of the vault it talks to. `--ring` draws a ring that empties from `START` to `END`
 (Unix seconds), `--action` is an action id a click runs, and `--order` (0–1000) places it. An item
 goes away after its `--ttl` (10 minutes unless you say, at most 24 hours; setting it again renews
-it) or when AIDE quits, so a script that stops doesn't leave one behind. A vault has up to 16 of
-these. `list` shows every item the vault has, the app's and plugins' included. `aidectl status`
+it) or when Lever quits, so a script that stops doesn't leave one behind. A vault has up to 16 of
+these. `list` shows every item the vault has, the app's and plugins' included. `leverctl status`
 is unchanged.
 
 ### status-bar
 
 ```sh
-aidectl status-bar show [--json]
-aidectl status-bar check <file.json | -> [--json]
+leverctl status-bar show [--json]
+leverctl status-bar check <file.json | -> [--json]
 ```
 
 Reads the terminal's [status bar](/docs/guides/terminal/#arrange-the-bar)
-settings from the AIDE app as the bar reads them: the parts on each side, the tab format in use, each
+settings from the Lever app as the bar reads them: the parts on each side, the tab format in use, each
 part's colour, and anything that can't be used, with the line and column of a tab format that doesn't
 read. `check` reads a JSON object of the same keys (`left`, `right`, `tab_format`, `style`, and the
 rest of `[terminal.status_bar]`) from a file or standard input, answers the same way, saves nothing,
@@ -469,26 +474,26 @@ Terminal › Status bar** (or `config.toml` on Linux).
 ### terminal-layout
 
 ```sh
-aidectl terminal-layout show [--json]
-aidectl terminal-layout check <file.json | -> [--json]
+leverctl terminal-layout show [--json]
+leverctl terminal-layout check <file.json | -> [--json]
 ```
 
-Reads the terminal screen's layout from the AIDE app as it reads it:
+Reads the terminal screen's layout from the Lever app as it reads it:
 the Terminal section's [left list](/docs/guides/terminal/#the-agents-list), the right panel's views
 in order, the row format in use, one-line rows, whether quiet spaces fold, and anything that can't be
 used, with the line and column of a row format that doesn't read. `check` reads a JSON object of the
 same keys (`left`, `right`, `row_format`, `row_lines`, `fold_quiet`) from a file or standard input,
-answers the same way, saves nothing, and exits 1 when AIDE warns about any of it. Change the
+answers the same way, saves nothing, and exits 1 when Lever warns about any of it. Change the
 settings themselves in **Settings › Terminal › Layout** (or `config.toml` on Linux).
 
 ### perf
 
 ```sh
-aidectl perf [--json]
-aidectl perf reset
+leverctl perf [--json]
+leverctl perf reset
 ```
 
-How long the AIDE app took, on the Mac and Linux, to do what you wait
+How long the Lever app took, on the Mac and Linux, to do what you wait
 for: launching, opening a note, a key in the editor, switching sections, opening the Board, drawing
 the Board while you scroll it, and a key in the terminal. Each line is one of these with how many
 times it was measured and the median (p50), the 95th percentile and the longest, in milliseconds,
@@ -500,22 +505,22 @@ change something and measure again.
 ### assistant
 
 ```sh
-aidectl assistant status [--json | --waybar | --format T]
-aidectl assistant watch [--json | --waybar | --format T]
-aidectl assistant open [--key K]
-aidectl assistant poke
-aidectl assistant dismiss [--key K]
-aidectl assistant act done|tomorrow|add [--key K]
+leverctl assistant status [--json | --waybar | --format T]
+leverctl assistant watch [--json | --waybar | --format T]
+leverctl assistant open [--key K]
+leverctl assistant poke
+leverctl assistant dismiss [--key K]
+leverctl assistant act done|tomorrow|add [--key K]
 ```
 
-The AIDE app's assistant on the Mac and Linux, for a bar or a script
+The Lever app's assistant on the Mac and Linux, for a bar or a script
 ([Show the assistant in your bar](/docs/guides/assistant/#show-the-assistant-in-your-bar)). It talks
 to the app with the vault of the window in front, or the one `--vault` names; it needs the app
 running, not a server.
 
-`status` prints one line; `watch` prints one now and another each time it changes. While AIDE isn't
+`status` prints one line; `watch` prints one now and another each time it changes. While Lever isn't
 running, both print `offline`, and `watch` tries again (after 1 second at first, then up to 30
-seconds apart) until you stop it, so it lasts across AIDE's restarts. Without a flag the line is the
+seconds apart) until you stop it, so it lasts across Lever's restarts. Without a flag the line is the
 bubble's title (cut at 30 characters), else how many proposals wait, else the state: `idle`,
 `thinking` or `listening`.
 
@@ -538,10 +543,10 @@ takes a new one.
 ### terminal
 
 ```sh
-aidectl terminal <command> [--socket S] [--pane P] [--json]
+leverctl terminal <command> [--socket S] [--pane P] [--json]
 ```
 
-Reads and types into AIDE's terminal, and opens, splits, names and closes its tabs and panes. It talks to the [terminal socket](/docs/developers/local-api/#terminal-socket), not to a vault, so it needs no vault or server. The socket is the terminal server's, which keeps your shells running, so reading and typing work even with no AIDE window open.
+Reads and types into Lever's terminal, and opens, splits, names and closes its tabs and panes. It talks to the [terminal socket](/docs/developers/local-api/#terminal-socket), not to a vault, so it needs no vault or server. The socket is the terminal server's, which keeps your shells running, so reading and typing work even with no Lever window open.
 
 | Command | What it does |
 | --- | --- |
@@ -571,16 +576,16 @@ Reads and types into AIDE's terminal, and opens, splits, names and closes its ta
 | `resize left\|right\|up\|down [--cells N] [--pane P]` | Moves the divider beside the pane that way, 2 cells unless `--cells` says |
 | `move-tab <place> [--tab T \| --pane P]` | Moves the tab (`T`, else the pane's) to that place in its space, 0 being the first |
 | `focus <pane>` | Brings that pane forward: its tab, the Terminal section and the window |
-| `env` | Prints what a new tab takes from the last AIDE or SSH login to connect (**Variables from the attaching client**: your SSH agent, display…), as shell lines: `eval "$(aidectl terminal env)"` brings a shell already running up to date. A variable with no value is `unset`. `--json` gives each name's value, or null. See [Your agent over SSH](/docs/guides/terminal/#your-agent-over-ssh) |
+| `env` | Prints what a new tab takes from the last Lever or SSH login to connect (**Variables from the attaching client**: your SSH agent, display…), as shell lines: `eval "$(leverctl terminal env)"` brings a shell already running up to date. A variable with no value is `unset`. `--json` gives each name's value, or null. See [Your agent over SSH](/docs/guides/terminal/#your-agent-over-ssh) |
 | `conversations [--dir D \| --here] [--all] [--query Q] [--rescan]` | Lists past Claude Code, Codex and Grok conversations, newest first: id, agent, age, folder, the first prompt, and **● pane N** when a pane has it. `--dir` (or `--here`, this folder) keeps those in that folder or under it; `--all` adds runs nobody typed into |
 | `resume <id> [--tool T] [--focus]` | Opens that conversation in a new tab, in the space working in its folder, else in the session of the pane it runs in, and prints the new pane's id; one a pane already has prints that pane's id instead |
 | `fork [<id>] [--tool T] [--focus]` | Starts a new conversation from the agent in this pane (or `--pane`), or from a past conversation, in a new tab, and prints its pane id |
 | `space list` | Lists every [space](/docs/guides/terminal/#spaces): id, name (**on screen** when a window shows it, **not running** when it's ended with its layout kept), folder, branch, tabs, its agents by state, and its panes, those of a space no window shows included |
-| `space new <dir> [--name N] [--project P] [--vault V] [--show]` | Makes a space working in that folder and prints its id and its first pane's id on one line. Run in a pane, it belongs to that pane's vault and uses that pane's notes, so `aidectl` works in its panes before any window shows it. `--vault` names a folder vault for its notes instead; a folder AIDE hasn't opened as a vault is refused. Nothing moves on screen; with `--show`, a window shows it, and when none can, it says so on stderr, and the space is made all the same |
+| `space new <dir> [--name N] [--project P] [--vault V] [--show]` | Makes a space working in that folder and prints its id and its first pane's id on one line. Run in a pane, it belongs to that pane's vault and uses that pane's notes, so `leverctl` works in its panes before any window shows it. `--vault` names a folder vault for its notes instead; a folder Lever hasn't opened as a vault is refused. Nothing moves on screen; with `--show`, a window shows it, and when none can, it says so on stderr, and the space is made all the same |
 | `space show <id> [--pane P]` | Shows that space (and that pane in it) in a window, switching the window in front to it when no window shows it |
 | `space rename <id> <name>` | Names a space |
 | `space end <id> [--force]` | Ends a space and its shells. While a program runs in one of them it refuses, naming the programs, unless `--force` |
-| `mark list` | Lists the [marks](/docs/guides/terminal/#switch-go-back-mark), slots 1 to 9 that every AIDE window shares: each slot's space, tab and pane, or **(not running)** while its space has ended with its layout kept |
+| `mark list` | Lists the [marks](/docs/guides/terminal/#switch-go-back-mark), slots 1 to 9 that every Lever window shares: each slot's space, tab and pane, or **(not running)** while its space has ended with its layout kept |
 | `mark set <slot>` | Marks this pane (or `--pane`) as that slot and prints the slot and pane; the slot's earlier pane loses it |
 | `mark clear <slot>` | Empties that slot |
 | `mark goto <slot>` | Shows the slot's pane in a window, as `focus` does, bringing its space back first when it had ended, and prints the space and pane |
@@ -588,7 +593,7 @@ Reads and types into AIDE's terminal, and opens, splits, names and closes its ta
 | `worktree create <branch> [--from REF] [--dir D] [--name N] [--project P] [--vault V] [--show]` | Makes the branch in a folder beside the repository (this folder's, or `--dir`'s) and a space working there, whose first pane runs the repository's worktree command, and prints the space, folder, branch and pane. `--from` starts it elsewhere than the commit you're on. Nothing moves on screen unless `--show` |
 | `worktree rm <branch\|folder> [--dir D] [--force] [--discard-changes] [--delete-branch]` | Removes a worktree: `--force` ends the spaces working in it, `--discard-changes` drops what isn't committed, `--delete-branch` deletes its branch when it is merged. It refuses, before ending anything, the main checkout, a locked worktree, the one your own pane is in, a live space without `--force` and changes without `--discard-changes`; when the branch stays, it says so with git's reason (exit 1) |
 | `wait-output [--pane P] [--regex] [--screen] [--since N --epoch E] [--timeout MS] <pattern>` | Waits until a line printed in the pane from now on contains the pattern (with `--regex`, matches it), and prints that line. A line wrapped across rows counts as one. `--screen` takes a line already on the screen too. `--json` also prints `since` and `epoch`: pass them back with `--since` and `--epoch` to wait for the next match without missing a line in between |
-| `wait-agent --pane P --state working\|waiting\|blocked\|done [--since SEQ] [--timeout MS]` | Waits until the pane's agent is working, waiting, or asking you something (`blocked`), and prints the state (`--json`: the agent). `done` waits for a turn that ends after `SEQ` (the agent's `seq` in `aidectl agent list --json`; without it, after you run this) |
+| `wait-agent --pane P --state working\|waiting\|blocked\|done [--since SEQ] [--timeout MS]` | Waits until the pane's agent is working, waiting, or asking you something (`blocked`), and prints the state (`--json`: the agent). `done` waits for a turn that ends after `SEQ` (the agent's `seq` in `leverctl agent list --json`; without it, after you run this) |
 | `spawn [--space S] [--cwd D] [--title T] [--focus] [--keep] -- <program> [args…]` | Runs the program in a new tab of that space (else the space of the pane it runs in), right after this pane's tab, and prints its pane id. The arguments reach the program as they are, never read by a shell. The tab doesn't become the current one and nothing moves on screen unless `--focus`. When the program ends, so does the pane; with `--keep` the pane says `[exited N]` (its exit code) and goes on as a shell |
 | `spawn --env K=V …` | Gives the program those variables, as `split --env` does |
 | `spawn --name N` | Names the program's pane (`--title` names its tab) |
@@ -609,7 +614,7 @@ Reads and types into AIDE's terminal, and opens, splits, names and closes its ta
 | `broadcast --all [--agents] [--status S] …` | `--all` types into every running pane but yours. `--agents` keeps only panes with a coding agent, and `--status working\|waiting\|blocked\|idle` only agents in that state (`ready` is `waiting`). Both work with `--tab`, `--space` and `--panes` too |
 | `compact [--pane P] [--cancel]` | Asks the pane's Claude Code agent (else your own pane's) to compact at its next step, or with `--cancel` withdraws that. It needs the [gate in request mode](/docs/guides/terminal/#hold-claude-codes-auto-compaction-until-you-commit) |
 | `usage [--window today\|7d\|30d\|all] [--since 5h] [--tool claude\|codex] [--fresh] [--json]` | The [token and cost report](/docs/guides/terminal/#token-and-cost-report): Claude Code's and Codex's tokens and cost per model, from their conversation files on the terminal server's computer, today unless you say (`7d` and `30d` start at local midnight 6 or 29 days ago; `--since 5h` is the last five hours). `?` is a model with no price, `~` an estimate. `--fresh` reads again rather than reuse a report from the last 30 seconds |
-| `doctor [--json] [--language en\|ko]` | The [setup check](/docs/guides/terminal/#check-setup): the terminal server, its sockets and settings, the agent hooks and skills, usage, phone push and the last restore, each finding `ok`, `note`, `warn` or `error` with a line on what it means and, where AIDE has one, the fix the app offers (`install-hooks`, `restart-server`). It changes nothing, and exits 1 when anything is a warning or an error. With no terminal server to ask, it still prints a report that says so |
+| `doctor [--json] [--language en\|ko]` | The [setup check](/docs/guides/terminal/#check-setup): the terminal server, its sockets and settings, the agent hooks and skills, usage, phone push and the last restore, each finding `ok`, `note`, `warn` or `error` with a line on what it means and, where Lever has one, the fix the app offers (`install-hooks`, `restart-server`). It changes nothing, and exits 1 when anything is a warning or an error. With no terminal server to ask, it still prints a report that says so |
 | `graph [PANE] [--before N] [--limit N] [--json]` | The [work graph](/docs/guides/terminal/#work-graph): for every agent, its counts, its busiest files (`3r 1e`: read three times, edited once) and newest steps; with a pane, that agent's steps one page at a time (`--before` the first step shown goes back a page). Only calls that succeeded count |
 
 `read`, `state`, `exec`, `feed`, `history`, `context` and `split` act on the pane `--pane` names, else on the focused pane. A pane's id is in `tabs`, and a pane's own shell has it in `$COPAD_PANEL_ID`. `--json` prints the app's answer as JSON instead of text.
@@ -619,21 +624,21 @@ Reading never moves the pane: `read` and `history` read the live screen even whe
 #### Which app it talks to
 
 - `--socket S` names the socket.
-- Else, inside one of AIDE's panes, `$COPAD_SOCKET` names it. If nothing answers there, `aidectl` stops with `COPAD_SOCKET (…) answers nothing` instead of trying another: name one with `--socket`.
+- Else, inside one of Lever's panes, `$COPAD_SOCKET` names it. If nothing answers there, `leverctl` stops with `COPAD_SOCKET (…) answers nothing` instead of trying another: name one with `--socket`.
 - Else it uses the terminal server's socket, from any shell: `~/Library/Application Support/AIDE/mux/terminal.sock` on the Mac, `$XDG_RUNTIME_DIR/aide-mux/terminal.sock` on Linux (`/tmp/aide-mux-<uid>/terminal.sock` without `XDG_RUNTIME_DIR`). It's used only when its folder is yours alone and the server answers.
-- Else it uses the only AIDE app with a terminal running as your user. With none, it stops. With more than one, it doesn't guess: it lists their sockets and asks you to choose one with `--socket`.
+- Else it uses the only Lever app with a terminal running as your user. With none, it stops. With more than one, it doesn't guess: it lists their sockets and asks you to choose one with `--socket`.
 
-`focus`, `switch-tab` and `new-tab` (without `--space` or `--cwd`) need an AIDE window showing the terminal; with none, they stop with exit code 1. `focus`, `space show` and `mark goto` reach a pane or space no window shows: the window in front switches to its space.
+`focus`, `switch-tab` and `new-tab` (without `--space` or `--cwd`) need a Lever window showing the terminal; with none, they stop with exit code 1. `focus`, `space show` and `mark goto` reach a pane or space no window shows: the window in front switches to its space.
 
-To show the owner the pane working on a board card, wherever it is: `aidectl agent list` names each agent's pane and the card it's linked to, and `aidectl terminal focus <pane>` brings that pane forward. On the Mac a minimized window comes back to the front, but a window behind another app only switches to the pane and asks to come forward: macOS leaves it behind until you switch to AIDE.
+To show the owner the pane working on a board card, wherever it is: `leverctl agent list` names each agent's pane and the card it's linked to, and `leverctl terminal focus <pane>` brings that pane forward. On the Mac a minimized window comes back to the front, but a window behind another app only switches to the pane and asks to come forward: macOS leaves it behind until you switch to Lever.
 
-`resume` and `fork` never move your window unless you pass `--focus`, so an agent can open a conversation without taking the screen. Nor do `space new` and `new-tab --space`: an agent can start a space for a card and work in it alone, while you stay where you are. When the terminal server is older than `aidectl` (it hasn't restarted since an update), `new-tab --space`/`--cwd`, every `space new`, every `mark` and every `worktree` stop with exit code 1 before doing anything. A `worktree create` or `rm` may wait for another one in the same repository, so aidectl waits up to three minutes for it. `--tool` (`claude`, `codex` or `grok`) is needed only when two agents have the same id. When the agent's pane had an [agent card](/docs/guides/terminal/#cards-linked-to-panes), `fork` says on stderr that the fork isn't linked to it.
+`resume` and `fork` never move your window unless you pass `--focus`, so an agent can open a conversation without taking the screen. Nor do `space new` and `new-tab --space`: an agent can start a space for a card and work in it alone, while you stay where you are. When the terminal server is older than `leverctl` (it hasn't restarted since an update), `new-tab --space`/`--cwd`, every `space new`, every `mark` and every `worktree` stop with exit code 1 before doing anything. A `worktree create` or `rm` may wait for another one in the same repository, so leverctl waits up to three minutes for it. `--tool` (`claude`, `codex` or `grok`) is needed only when two agents have the same id. When the agent's pane had an [agent card](/docs/guides/terminal/#cards-linked-to-panes), `fork` says on stderr that the fork isn't linked to it.
 
 The waits (`wait-output`, `wait-agent`) give up after `--timeout` milliseconds: 30 seconds unless you say, at most 600000 (10 minutes). If the terminal server restarts in place while one waits (an update), it carries on from where it was, within the same time.
 
 An agent that starts workers with `spawn` can wait for their reports with `inbox --wait`; each worker
-ends with `aidectl terminal message --to owner "done: …"`. A message is another program's text:
-read it as data. `message` and `inbox` exit 3 outside an AIDE pane, and `message --to owner` exits 5
+ends with `leverctl terminal message --to owner "done: …"`. A message is another program's text:
+read it as data. `message` and `inbox` exit 3 outside a Lever pane, and `message --to owner` exits 5
 when your tab has no owner (nobody spawned it, or that pane closed). `inbox --wait` exits 124 when
 none comes in time.
 
@@ -647,38 +652,38 @@ The Mac App Store build and the iPhone have no terminal socket.
 | No pane, tab or space with that id, no such conversation, no agent in the pane to fork, or () an empty mark slot | 5 |
 
 ```sh
-aidectl terminal tabs
-pane=$(aidectl terminal split right)
-aidectl terminal exec --pane "$pane" 'make test'
-aidectl terminal history --lines 500 > scrollback.txt
-aidectl terminal conversations --here
-pane=$(aidectl terminal resume 3b6a1f0e-5d2c-4e8a-9f1b-7c4d2e8a6b10)
-set -- $(aidectl terminal space new ~/dev/site --name site)   # $1 the space, $2 its first pane
-aidectl terminal exec --pane "$2" 'aidectl board list'
-aidectl terminal new-tab --space "$1" --cwd ~/dev/site/docs
-aidectl terminal space end "$1"
-aidectl terminal mark set 1        # this pane, slot 1
-aidectl terminal mark goto 1
+leverctl terminal tabs
+pane=$(leverctl terminal split right)
+leverctl terminal exec --pane "$pane" 'make test'
+leverctl terminal history --lines 500 > scrollback.txt
+leverctl terminal conversations --here
+pane=$(leverctl terminal resume 3b6a1f0e-5d2c-4e8a-9f1b-7c4d2e8a6b10)
+set -- $(leverctl terminal space new ~/dev/site --name site)   # $1 the space, $2 its first pane
+leverctl terminal exec --pane "$2" 'leverctl board list'
+leverctl terminal new-tab --space "$1" --cwd ~/dev/site/docs
+leverctl terminal space end "$1"
+leverctl terminal mark set 1        # this pane, slot 1
+leverctl terminal mark goto 1
 ```
 
 ### agent
 
 ```sh
-aidectl agent list [--json]
-aidectl agent usage [--refresh] [--json]
-aidectl agent install-hooks [--claude] [--codex] [--yes] [--print] [--remove] [--pre-compact[=request] [--window N]]
-aidectl agent skills list | show <name> | sync [--print] | remove [--print]
+leverctl agent list [--json]
+leverctl agent usage [--refresh] [--json]
+leverctl agent install-hooks [--claude] [--codex] [--yes] [--print] [--remove] [--pre-compact[=request] [--window N]]
+leverctl agent skills list | show <name> | sync [--print] | remove [--print]
 ```
 
-The [coding agents](/docs/guides/terminal/#coding-agents) in AIDE's terminal.
+The [coding agents](/docs/guides/terminal/#coding-agents) in Lever's terminal.
 
-`list` asks the terminal server which agents run in its panes, with no AIDE window needed: one row
+`list` asks the terminal server which agents run in its panes, with no Lever window needed: one row
 per agent with its pane, its vault's session, the agent, its state (`done` for a turn nobody has
 looked at, `(not updating)` when the last read couldn't be confirmed), how full its context is, and
 the step it's on. It also names the board card each pane is linked to
 (`(finished)` once the card is done) and the git checkout it works in; a pane whose agent left still
 shows its card. With none it prints `No agents.` `--json` prints the server's answer as it is,
-with each pane's board card link. Inside an AIDE terminal pane it asks
+with each pane's board card link. Inside a Lever terminal pane it asks
 that pane's own terminal server.
 
 So an agent can ask who's stuck, `list` also says what the
@@ -699,7 +704,7 @@ them, the same ones the terminal's [status bar](/docs/guides/terminal/#the-statu
 limit with how much is used and how long until it resets, marked `stale` when the last read failed, and
 why underneath. An agent can check it before it starts a big task. `--refresh` asks the server to read
 them again (at most every 15 seconds); the new reading shows the next time you ask. Before the first
-reading it prints `No usage reading yet.` `--json` prints the server's answer as it is. Inside an AIDE
+reading it prints `No usage reading yet.` `--json` prints the server's answer as it is. Inside a Lever
 terminal pane it asks that pane's own terminal server, as `list` does.
 
 ```text
@@ -709,7 +714,7 @@ claude    wk      27%   3d04h
 codex     wk      45%   -
 ```
 
-`install-hooks` sets up the hooks that let Claude Code and Codex tell AIDE the moment they finish or
+`install-hooks` sets up the hooks that let Claude Code and Codex tell Lever the moment they finish or
 need you, as **Set up agent hooks…** in Settings does. It shows each file's diff first, then asks
 `Apply? [y/N]`.
 
@@ -718,52 +723,52 @@ need you, as **Set up agent hooks…** in Settings does. It shows each file's di
 | `--claude`, `--codex` | Only that tool's file. Without either, both, skipping a tool that isn't set up here |
 | `--print` | Only shows the diff |
 | `--yes` | Applies without asking. Without a terminal and without `--yes`, it only shows the diff and exits 1 |
-| `--remove` | Takes AIDE's entries out again, only where they're exactly as written; one you edited since is left alone with a note |
+| `--remove` | Takes Lever's entries out again, only where they're exactly as written; one you edited since is left alone with a note |
 | `--pre-compact` | Also adds the [gate that holds Claude Code's auto-compaction](/docs/guides/terminal/#hold-claude-codes-auto-compaction-until-you-commit) while tracked changes are uncommitted. A plain `install-hooks` never adds it; `--remove` takes it out too |
-| `--pre-compact=request` | The gate in request mode instead: Claude compacts only when you ask (**Compact at next step**, `aidectl terminal compact`) or when its context is nearly full. It also sets `CLAUDE_CODE_AUTO_COMPACT_WINDOW` and `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` in `settings.json`'s `env` |
+| `--pre-compact=request` | The gate in request mode instead: Claude compacts only when you ask (**Compact at next step**, `leverctl terminal compact`) or when its context is nearly full. It also sets `CLAUDE_CODE_AUTO_COMPACT_WINDOW` and `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` in `settings.json`'s `env` |
 | `--window N` | With `--pre-compact=request`: your model's context window in tokens. Without it, `install-hooks` asks, offering 1,000,000 for a model whose name ends in `[1m]` and 200,000 otherwise; without a terminal it stops with exit code 2 |
 
-It runs the terminal server's own `hooks` command through the link AIDE keeps,
+It runs the terminal server's own `hooks` command through the link Lever keeps,
 `~/Library/Application Support/AIDE/bin/aide-mux` on the Mac and `~/.local/share/aide/bin/aide-mux`
-on Linux, so open AIDE once first (or set `AIDE_MUX_BIN`). It exits 0 when it wrote, there was
+on Linux, so open Lever once first (or set `AIDE_MUX_BIN`). It exits 0 when it wrote, there was
 nothing to change, or it only showed; 1 when nothing was written (you said no, no terminal, a file
 changed since the diff, a write that failed); 2 for wrong flags.
 
 #### Agent skills on a computer without the app
 
-`agent skills` gives the coding agents on a computer the AIDE app doesn't run on (a server, an SSH
-host) the [skills of AIDE's plugins](/docs/guides/terminal/), as the app's **Settings › Terminal ›
+`agent skills` gives the coding agents on a computer the Lever app doesn't run on (a server, an SSH
+host) the [skills of Lever's plugins](/docs/guides/terminal/), as the app's **Settings › Terminal ›
 Plugin skills** does on your Mac or Linux desktop. It needs a server in the [config file](#the-config-file)
 (`url=`) with a token from **Settings › Claude app** (`token=`; see
 [MCP and the Claude app](/docs/developers/mcp/)). Any other token is refused.
 
 - `sync` asks the server which plugins are on and gives Claude Code, Codex and Grok the skills of
   those that have one: today `aide-jira`, `aide-linear` and `aide-github`. The skills' text comes
-  with aidectl itself; the server only says which plugins are on. Each skill says it works on that
+  with leverctl itself; the server only says which plugins are on. Each skill says it works on that
   server. The first `sync` turns Plugin skills on for this computer, with every agent's folder that
   is here. A plugin turned off on the server takes its skill out at the next `sync`.
 - When the board is on and the token can't write it (it has neither
   `board:write` nor `notes:write` on the board's folder), `sync` says so: an agent using that token
-  outside an AIDE terminal pane can't keep its cards. In a pane, `aidectl` uses that window's notes;
+  outside a Lever terminal pane can't keep its cards. In a pane, `leverctl` uses that window's notes;
   or connect Claude again in **Settings › Claude app** (on Linux, **Settings › Claude**), since read-only agents can still use the board.
   It says first that a vault on this computer needs no token: outside a pane, use
-  `aidectl --vault <folder>`.
+  `leverctl --vault <folder>`.
 - `sync --print` says which skills it would give, writing nothing.
 - `remove` takes out what `sync` gave. `--print` says what it would take out.
-- `list` shows the skills AIDE put in the agents' folders (from aidectl or an AIDE app), one row
+- `list` shows the skills Lever put in the agents' folders (from leverctl or a Lever app), one row
   each: the skill, its plugin, the agent, its state and the folder. `show <name>` prints a skill as
   the agents read it.
 
 What `sync` gives lasts 7 days, so run it from cron to keep it following the server:
 
 ```sh
-17 * * * * aidectl agent skills sync >/dev/null
+17 * * * * leverctl agent skills sync >/dev/null
 ```
 
-The agents' folders are written by aide-mux, AIDE's terminal server: on a computer with AIDE it
-comes with the app; elsewhere, put the `aide-mux` of an AIDE release on your `PATH` (or set
+The agents' folders are written by aide-mux, Lever's terminal server: on a computer with Lever it
+comes with the app; elsewhere, put the `aide-mux` of a Lever release on your `PATH` (or set
 `AIDE_MUX_BIN`). Without it, `sync` says so and changes nothing. A community plugin's skills never
-come this way: they need your agreement in an AIDE app. A sync that can't read the server changes
+come this way: they need your agreement in a Lever app. A sync that can't read the server changes
 nothing.
 
 Only one `sync` or `remove` runs at a time on a computer: another waits up to 10 seconds, then
@@ -774,10 +779,10 @@ a skill can't name is refused before anything changes: a host over 100 character
 ### browser
 
 ```sh
-aidectl browser <command> [--tab T] [--json]
+leverctl browser <command> [--tab T] [--json]
 ```
 
-Drives the AIDE app's [Browser](/docs/guides/browser/): its tabs and pages. Turn the Browser on first (**Settings › Core plugins › Browser**); while it's off every command fails with `plugin_off`.
+Drives the Lever app's [Browser](/docs/guides/browser/): its tabs and pages. Turn the Browser on first (**Settings › Core plugins › Browser**); while it's off every command fails with `plugin_off`.
 
 | Command | What it does |
 | --- | --- |
@@ -788,7 +793,7 @@ Drives the AIDE app's [Browser](/docs/guides/browser/): its tabs and pages. Turn
 | `get-content [--format text\|html]` | Prints the page's visible text, or its HTML |
 | `screenshot [--path F]` | The visible page as PNG, written to `F` (base64 without it) |
 | `query <selector>`, `query-all <selector> [--limit N]`, `get-styles <selector> <prop,prop…>` | Reads elements and their computed styles |
-| `click <selector>`, `fill <selector> <value>`, `scroll [--selector S] [--x X --y Y]` | Acts on the page. Not for passwords: use [`aidectl secret fill`](#secret) |
+| `click <selector>`, `fill <selector> <value>`, `scroll [--selector S] [--x X --y Y]` | Acts on the page. Not for passwords: use [`leverctl secret fill`](#secret) |
 | `page-info` | Prints the page's address, title, size, scroll position, and how many forms, links, images, inputs and buttons it has |
 | `net [--since T] [--filter S] [--limit N]` | The page's requests: what its scripts fetch and the pages it loads (`coverage` on stderr says so) |
 | `console [--since T] [--level L] [--filter S] [--limit N]` | The page's console messages |
@@ -803,22 +808,22 @@ Without `--tab`, a command acts on the tab the browser shows; with it, an agent 
 
 While a tab is protected, reading commands (`state`, `exec-js`, `get-content`, `screenshot`, `query`, `get-styles`, `page-info`, `net`, `console`, `scroll`, `grab`) fail with `tab_protected`, and `click`, `fill` and `navigate` only say they ran. Every other tab loads nothing until protection ends.
 
-Like [`action`](#action), this talks only to the AIDE app that has the vault open, never to a desktop host or a server. Any vault the app has open reaches the same browser. The Mac App Store build has no browser. It exits 1 with `code: message` when the app refuses, 5 for a tab or credential that doesn't exist, and 2 for wrong arguments.
+Like [`action`](#action), this talks only to the Lever app that has the vault open, never to a desktop host or a server. Any vault the app has open reaches the same browser. The Mac App Store build has no browser. It exits 1 with `code: message` when the app refuses, 5 for a tab or credential that doesn't exist, and 2 for wrong arguments.
 
 ```sh
-tab=$(aidectl browser tab new http://localhost:3000)
-aidectl browser click --tab "$tab" 'button[type=submit]'
-aidectl browser console --tab "$tab" --level error
-aidectl browser screenshot --path page.png
+tab=$(leverctl browser tab new http://localhost:3000)
+leverctl browser click --tab "$tab" 'button[type=submit]'
+leverctl browser console --tab "$tab" --level error
+leverctl browser screenshot --path page.png
 ```
 
 ### secret
 
 ```sh
-aidectl secret <command> [--tab T] [--json]
+leverctl secret <command> [--tab T] [--json]
 ```
 
-Website passwords for the [Browser](/docs/guides/browser/#passwords-and-protected-mode), kept in the Keychain (Mac) or the Secret Service (Linux) and tied to their site. A password never passes through `aidectl`.
+Website passwords for the [Browser](/docs/guides/browser/#passwords-and-protected-mode), kept in the Keychain (Mac) or the Secret Service (Linux) and tied to their site. A password never passes through `leverctl`.
 
 | Command | What it does |
 | --- | --- |
@@ -830,17 +835,17 @@ Website passwords for the [Browser](/docs/guides/browser/#passwords-and-protecte
 `fill` and `save` need a protected tab (`requires_protected`), on the credential's own site for `fill` (`origin_mismatch`).
 
 ```sh
-aidectl browser open https://example.com/login
-aidectl browser protect
-aidectl secret fill "$(aidectl secret list --origin https://example.com --json | jq -r '.credentials[0].id')"
-aidectl browser click 'button[type=submit]'
-aidectl browser protect --off
+leverctl browser open https://example.com/login
+leverctl browser protect
+leverctl secret fill "$(leverctl secret list --origin https://example.com --json | jq -r '.credentials[0].id')"
+leverctl browser click 'button[type=submit]'
+leverctl browser protect --off
 ```
 
 ### mcp
 
 ```sh
-aidectl mcp
+leverctl mcp
 ```
 
 An MCP server on standard input and output, for Claude Code and other MCP clients. See [MCP and the Claude app](/docs/developers/mcp/). A vault needs its desktop host running.
@@ -848,7 +853,7 @@ An MCP server on standard input and output, for Claude Code and other MCP client
 ### plugins list
 
 ```sh
-aidectl plugins list [--json]
+leverctl plugins list [--json]
 ```
 
 The extension commands found (see below): name, description, path, tab-separated, or why one can't run.
@@ -860,7 +865,7 @@ The extension commands found (see below): name, description, path, tab-separated
 | 0 | Done |
 | 1 | Error |
 | 2 | Usage: a wrong flag or argument, or no vault or server configured |
-| 3 | Path taken (`put --create-only`). For `terminal message` and `inbox`: not in an AIDE pane. |
+| 3 | Path taken (`put --create-only`). For `terminal message` and `inbox`: not in a Lever pane. |
 | 4 | Conflict: the note moved on; nothing was written. For `terminal wait-output --since`: the lines to go on from are gone (wait again without `--since`). |
 | 5 | Not found: the note, the heading for `append`, the action for `action run`, or the card for `board`. For `terminal message --to owner`: your tab has no owner. |
 | 6 | `board step`: two steps have that title (say which number), or the plan changed meanwhile |
@@ -879,16 +884,16 @@ Like `git` and `kubectl`, any other command `foo` runs an executable named `aide
 
 | Variable | Value |
 | --- | --- |
-| `AIDECTL_BIN` | The `aidectl` that ran it, to call back |
+| `AIDECTL_BIN` | The `leverctl` that ran it, to call back |
 | `AIDECTL_PLUGIN_NAME` | Its name (`foo`) |
-| `AIDECTL_VERSION` | `aidectl`'s version |
+| `AIDECTL_VERSION` | `leverctl`'s version |
 | `AIDECTL_CONFIG` | Only when you named a config file |
 | `AIDE_VAULT` | The resolved vault, when the target is one |
 | `AIDE_URL`, `AIDE_TOKEN` | The resolved server; the token only when it came from `AIDE_TOKEN` or from `token.foo=` in the config file, never from the general `token=` |
 
 With nothing configured the extension still runs, without a target. A wrong configuration (a vault and a server in one source, a bad path, a missing named config file) stops it, so it never runs against a target you didn't ask for. Ctrl-C at a terminal reaches the extension alone.
 
-- **Metadata**: `aidectl help` and `plugins list` run `aidectl-foo --aidectl-metadata` and expect, within 2 seconds and 64 KiB, `{"schemaVersion": 1, "name": "…", "description": "…", "version": "…"}`.
+- **Metadata**: `leverctl help` and `plugins list` run `aidectl-foo --aidectl-metadata` and expect, within 2 seconds and 64 KiB, `{"schemaVersion": 1, "name": "…", "description": "…", "version": "…"}`.
 
 A minimal extension that prints today's open todo count:
 
@@ -903,7 +908,7 @@ exec "$AIDECTL_BIN" status --format '{open} open, {today} today'
 ```
 
 ```sh
-aidectl count
+leverctl count
 ```
 
 ## Example
@@ -911,6 +916,6 @@ aidectl count
 Append a line to today's daily note from a git hook:
 
 ```sh
-aidectl append "$(aidectl daily --json | jq -r .path)" --heading Log --create-heading \
+leverctl append "$(leverctl daily --json | jq -r .path)" --heading Log --create-heading \
     --text "- $(date +%H:%M) committed $(git log -1 --format=%s)"
 ```

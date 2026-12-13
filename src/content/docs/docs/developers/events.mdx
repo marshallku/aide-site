@@ -1,6 +1,6 @@
 ---
 title: Publish events to the Feed
-description: Post events to your AIDE server's Feed from a script, a cron job or another service, and control how they are sorted and pushed.
+description: Post events to your Lever server's Feed from a script, a cron job or another service, and control how they are sorted and pushed.
 sidebar:
     order: 6
 ---
@@ -8,7 +8,7 @@ sidebar:
 import { Aside } from "@astrojs/starlight/components";
 
 Anything that can make an HTTP request can post to your [Feed](/docs/guides/feed/): a cron job watching a price, a
-CI pipeline, a home automation hub, a scraper for notices you'd otherwise miss. Each event lands in a topic, AIDE
+CI pipeline, a home automation hub, a scraper for notices you'd otherwise miss. Each event lands in a topic, Lever
 sorts it into **Act on**, **Need to know**, **Might interest you** or **Everything else**, and pushes the ones that
 need you.
 
@@ -117,7 +117,7 @@ title lands in **Act on** whether or not there's a model.
 
 ## Push
 
-AIDE checks for new events every few seconds and decides per event:
+Lever checks for new events every few seconds and decides per event:
 
 | `payload.push` | Pushes                                                                                       |
 | -------------- | -------------------------------------------------------------------------------------------- |

@@ -2,6 +2,24 @@
     "note": "AIDE's feature catalogue, as scripts/sync-from-aide.mjs last read it.",
     "releases": [
         {
+            "version": "1.0.35",
+            "items": [
+                {
+                    "id": "features-hub",
+                    "title": {
+                        "en": "Features",
+                        "ko": "기능"
+                    },
+                    "manual": "getting-started/install",
+                    "kind": "changed",
+                    "text": {
+                        "en": "AIDE is now called Lever. Its command is leverctl and its links are lever://; aidectl and aide:// keep working.",
+                        "ko": "AIDE는 이제 Lever라는 이름이에요. 명령은 leverctl, 링크는 lever://이고, aidectl과 aide://도 계속 쓸 수 있어요."
+                    }
+                }
+            ]
+        },
+        {
             "version": "1.0.34",
             "items": [
                 {
@@ -161,8 +179,8 @@
                     "manual": "guides/terminal",
                     "kind": "changed",
                     "text": {
-                        "en": "An iPad opens several AIDE windows, each with its own terminal: File › New Window (⇧⌘N) or New Terminal Window (⌥⇧⌘N).",
-                        "ko": "iPad에서 AIDE 창을 여러 개 열고 창마다 터미널을 따로 쓸 수 있어요: 파일 › 새 창(⇧⌘N) 또는 새 터미널 창(⌥⇧⌘N)."
+                        "en": "An iPad opens several Lever windows, each with its own terminal: File › New Window (⇧⌘N) or New Terminal Window (⌥⇧⌘N).",
+                        "ko": "iPad에서 Lever 창을 여러 개 열고 창마다 터미널을 따로 쓸 수 있어요: 파일 › 새 창(⇧⌘N) 또는 새 터미널 창(⌥⇧⌘N)."
                     }
                 },
                 {
@@ -361,8 +379,8 @@
                     "manual": "guides/appearance",
                     "kind": "changed",
                     "text": {
-                        "en": "After Get started, AIDE asks what you want it for and keeps those sections in the sidebar; Sidebar order has a Show switch for each.",
-                        "ko": "시작하기를 마치면 AIDE를 어디에 쓸지 묻고 그 섹션만 사이드바에 남겨요. 사이드바 순서에서 섹션마다 표시를 켜고 꺼요."
+                        "en": "After Get started, Lever asks what you want it for and keeps those sections in the sidebar; Sidebar order has a Show switch for each.",
+                        "ko": "시작하기를 마치면 Lever를 어디에 쓸지 묻고 그 섹션만 사이드바에 남겨요. 사이드바 순서에서 섹션마다 표시를 켜고 꺼요."
                     }
                 }
             ]
@@ -592,8 +610,8 @@
                     "manual": "guides/assistant",
                     "kind": "changed",
                     "text": {
-                        "en": "Waybar and other bars show the assistant through aidectl assistant.",
-                        "ko": "Waybar 같은 바도 aidectl assistant로 어시스턴트를 보여 줘요."
+                        "en": "Waybar and other bars show the assistant through leverctl assistant.",
+                        "ko": "Waybar 같은 바도 leverctl assistant로 어시스턴트를 보여 줘요."
                     }
                 },
                 {
@@ -618,8 +636,8 @@
                     "manual": "guides/agent-board",
                     "kind": "changed",
                     "text": {
-                        "en": "Agents in AIDE's terminal keep their card up to date as they work.",
-                        "ko": "AIDE 터미널의 에이전트가 일하면서 자기 카드를 최신으로 유지해요."
+                        "en": "Agents in Lever's terminal keep their card up to date as they work.",
+                        "ko": "Lever 터미널의 에이전트가 일하면서 자기 카드를 최신으로 유지해요."
                     }
                 },
                 {
@@ -965,8 +983,8 @@
                     "manual": "guides/browser",
                     "kind": "new",
                     "text": {
-                        "en": "A browser inside AIDE that you and your agents share.",
-                        "ko": "나와 에이전트가 함께 쓰는 AIDE 안의 브라우저예요."
+                        "en": "A browser inside Lever that you and your agents share.",
+                        "ko": "나와 에이전트가 함께 쓰는 Lever 안의 브라우저예요."
                     }
                 },
                 {
@@ -978,8 +996,8 @@
                     "manual": "guides/triggers",
                     "kind": "new",
                     "text": {
-                        "en": "Run your own commands when something happens in AIDE or on a schedule.",
-                        "ko": "AIDE에서 무슨 일이 생기거나 정한 시간이 되면 내 명령을 실행해요."
+                        "en": "Run your own commands when something happens in Lever or on a schedule.",
+                        "ko": "Lever에서 무슨 일이 생기거나 정한 시간이 되면 내 명령을 실행해요."
                     }
                 },
                 {
@@ -1162,8 +1180,8 @@
                     "manual": "guides/ai",
                     "kind": "new",
                     "text": {
-                        "en": "Choose where AIDE's models come from, see what is sent, and what keeps working with no AI.",
-                        "ko": "AIDE가 쓸 모델을 어디서 가져올지 고르고, 무엇이 보내지는지, AI 없이도 무엇이 되는지 봐요."
+                        "en": "Choose where Lever's models come from, see what is sent, and what keeps working with no AI.",
+                        "ko": "Lever가 쓸 모델을 어디서 가져올지 고르고, 무엇이 보내지는지, AI 없이도 무엇이 되는지 봐요."
                     }
                 },
                 {
@@ -1318,8 +1336,8 @@
                     "manual": "guides/terminal",
                     "kind": "new",
                     "text": {
-                        "en": "Tabs, splits and spaces for your shell and coding agents, in AIDE.",
-                        "ko": "셸과 코딩 에이전트를 위한 탭, 분할, 스페이스를 AIDE 안에서 써요."
+                        "en": "Tabs, splits and spaces for your shell and coding agents, in Lever.",
+                        "ko": "셸과 코딩 에이전트를 위한 탭, 분할, 스페이스를 Lever 안에서 써요."
                     }
                 },
                 {
@@ -1344,8 +1362,8 @@
                     "manual": "plugins/gcal",
                     "kind": "new",
                     "text": {
-                        "en": "Brings your Google Calendar events into AIDE.",
-                        "ko": "Google Calendar 일정을 AIDE로 가져와요."
+                        "en": "Brings your Google Calendar events into Lever.",
+                        "ko": "Google Calendar 일정을 Lever로 가져와요."
                     }
                 },
                 {
@@ -1513,8 +1531,8 @@
                     "manual": "guides/appearance",
                     "kind": "new",
                     "text": {
-                        "en": "Light or dark, themes, accent colours, fonts, a wallpaper and AIDE's language.",
-                        "ko": "라이트나 다크, 테마, 강조 색, 글꼴, 배경화면과 AIDE의 언어를 골라요."
+                        "en": "Light or dark, themes, accent colours, fonts, a wallpaper and Lever's language.",
+                        "ko": "라이트나 다크, 테마, 강조 색, 글꼴, 배경화면과 Lever의 언어를 골라요."
                     }
                 },
                 {

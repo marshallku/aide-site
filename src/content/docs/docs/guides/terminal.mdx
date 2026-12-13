@@ -1,13 +1,13 @@
 ---
 title: Terminal and SSH
-description: A terminal with tabs inside AIDE on the Mac and Linux, and SSH to your servers from the iPhone.
+description: A terminal with tabs inside Lever on the Mac and Linux, and SSH to your servers from the iPhone.
 sidebar:
     order: 14
 ---
 
 import { Aside } from "@astrojs/starlight/components";
 
-On the Mac and Linux, AIDE has a terminal of its own, so you can keep a shell next to your notes. On
+On the Mac and Linux, Lever has a terminal of its own, so you can keep a shell next to your notes. On
 the iPhone, which has no local shell, the SSH section opens terminals to your servers instead.
 
 ## Terminal on the Mac and Linux
@@ -22,9 +22,9 @@ see [The status bar](#the-status-bar).
 - Each tab is titled by what the shell sets, else the program's name. **Rename…** in a tab's menu
   gives it your own name; **Close** or its × ends the shell.
 - With no tab open, the section says **No shells open**.
-- The shells keep running while you're elsewhere in AIDE. Coming back finds them as you left them.
-  They keep running after you quit AIDE too: see
-  [Shells that outlive AIDE](#shells-that-outlive-aide).
+- The shells keep running while you're elsewhere in Lever. Coming back finds them as you left them.
+  They keep running after you quit Lever too: see
+  [Shells that outlive Lever](#shells-that-outlive-lever).
 
 ### Split a tab into panes
 
@@ -51,7 +51,7 @@ split and move between them from the keyboard or the **Go** menu:
 - <kbd>⌘</kbd><kbd>W</kbd> (<kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>W</kbd> on Linux) closes the focused
   pane and ends its shell; on the tab's last pane it closes the tab. The tab's × and **Close** still
   close the whole tab, with every pane in it.
-- When a program other than the shell runs in what you close (an editor, an agent, a build), AIDE
+- When a program other than the shell runs in what you close (an editor, an agent, a build), Lever
   asks first: **Close this pane?** or **Close this tab?**, naming the programs. **Close** ends them,
   **Cancel** keeps them. A shell at its prompt closes at once.
 
@@ -76,7 +76,7 @@ From the keyboard, the **Go** menu or the command palette:
   columns (or two rows) a press. A pane never gets smaller than 20 columns and 5 rows.
 - **Zoom pane** shows the focused pane alone, filling the tab, and its program gets the bigger size;
   the tab says **Zoomed**. Press it again to see every pane. Splitting, closing a pane or moving to
-  another pane ends the zoom. A zoom isn't kept when AIDE or your computer restarts.
+  another pane ends the zoom. A zoom isn't kept when Lever or your computer restarts.
 - **Show pane numbers** puts a number on each pane for two seconds; type one to move to that pane.
   <kbd>Esc</kbd> hides the numbers, and any other key hides them and goes to the pane.
 - On the Mac, <kbd>⌥</kbd><kbd>⌘</kbd> and <kbd>⌃</kbd><kbd>⌘</kbd> with an arrow and <kbd>⇧</kbd><kbd>⌘</kbd><kbd>Return</kbd>
@@ -115,7 +115,7 @@ does the [prefix key](/docs/guides/shortcuts/#the-prefix-key).
   as a paste, bracketed where that program asked for it.
 - On the iPhone you see one pane at a time, so there is no layout there. What you type there into a
   synced tab's pane goes to its other panes all the same.
-- Agents can do the same with [`aidectl terminal`](/docs/developers/aidectl/#terminal): `layout`,
+- Agents can do the same with [`leverctl terminal`](/docs/developers/aidectl/#terminal): `layout`,
   `swap`, `rotate`, `break`, `sync` and `broadcast`, which types one text into many panes.
 - These need the terminal server from the same release.
 
@@ -129,12 +129,12 @@ and choose **Rename**.
   one's in the accent colour. A pane alone in its tab, or zoomed, shows none.
 - The tab takes its focused pane's name instead of the program's title, unless you named the tab
   itself.
-- The name stays when AIDE or your computer restarts. Rename it with an empty name to show the
+- The name stays when Lever or your computer restarts. Rename it with an empty name to show the
   program's title again.
-- On the iPhone and the iPad the **Panes** list of an AIDE session names each pane by its name.
+- On the iPhone and the iPad the **Panes** list of a Lever session names each pane by its name.
   A pane with no name shows its program and, unless it's at `/`, its folder (`zsh · aide`), and
   panes still alike get a number (`zsh · aide 2`).
-- Agents name panes with [`aidectl terminal rename-pane`](/docs/developers/aidectl/#terminal), or give a pane its name as
+- Agents name panes with [`leverctl terminal rename-pane`](/docs/developers/aidectl/#terminal), or give a pane its name as
   they start it (`split --name`, `spawn --name`).
 
 #### Copy mode
@@ -180,7 +180,7 @@ bottom of the pane says **Copy mode**. The keys are comux's:
 - Copy mode reads the pane when you press the key. The program keeps running; when its output
   moves the rows, the pane shows the text you're copying from, without its colours, until you
   leave.
-- **Copy mode · the text may be inexact** means AIDE couldn't tell where the terminal wrapped
+- **Copy mode · the text may be inexact** means Lever couldn't tell where the terminal wrapped
   lines: each row then copies as a line of its own.
 - Making the pane wider or narrower, or changing the text size, ends copy mode. A change in its
   height (a bar above it appearing, say) keeps copy mode and shows more or fewer rows. Leaving takes
@@ -197,11 +197,11 @@ copy from it or save it with your own tools; the pane itself is untouched.
 - The text is plain, one line per line the program wrote, without colours. While a full-screen
   program such as vim is open, it's the shell's text underneath.
 - A very long history keeps its newest 8 MB, and the first line says how much was left out.
-- Quitting the editor closes its pane. While the terminal server keeps running, the editor survives AIDE quitting and reopening like any shell; a restart of the terminal server doesn't bring it back.
+- Quitting the editor closes its pane. While the terminal server keeps running, the editor survives Lever quitting and reopening like any shell; a restart of the terminal server doesn't bring it back.
 - The copy is a private file on the computer the shell runs on. It's deleted at least a minute after
   the editor command returns, so a graphical editor that returns at once (`code`) can still open it.
   With `--wait`, the file stays while the editor's window is open.
-- When no editor is found, no tab opens and AIDE says why. An older terminal server asks you to
+- When no editor is found, no tab opens and Lever says why. An older terminal server asks you to
   update it.
 - The iPhone doesn't have it.
 
@@ -223,7 +223,7 @@ it works. Open it from the panel's views, or choose **Work graph** in the comman
 **Settings › Terminal › Layout › Right panel views** (on Linux also
 `right` under `[terminal.layout]` in `config.toml`) lists the right panel's configurable views in
 their order: `agents`, `notices`, `today` and `workgraph`, all four by default. Type the names
-separated by commas and press <kbd>Return</kbd>; a name AIDE doesn't know is dropped and said under
+separated by commas and press <kbd>Return</kbd>; a name Lever doesn't know is dropped and said under
 the field. Empty leaves them all out, and the Work graph out of the command palette too.
 
 - **This agent** shows one agent (pick it in the menu beside); **All agents** shows every agent, with
@@ -234,17 +234,17 @@ the field. Empty leaves them all out, and the Work graph out of the command pale
   the start, **Live** follows the newest step. The line beside it adds them up, such as
   `3 files · 2 reads · 1 edit · 1 run`.
 - **Go to its pane** (or a click on the agent) brings its pane forward, in its space if another one is
-  on screen. Double-click a file to open it: a note of your vault opens in AIDE, any other file in an
+  on screen. Double-click a file to open it: a note of your vault opens in Lever, any other file in an
   editor split beside that agent's pane, as a path printed there does.
 - Only what succeeded counts. A shell command counts only for what its exit status proves (`cat
   notes.md` read `notes.md`); anything else shows as a run.
-- AIDE reads the agents' own conversation files on the computer the terminal server runs on, and
-  keeps each graph there for 30 days, so it's still there after AIDE or the server restarts. Turn
+- Lever reads the agents' own conversation files on the computer the terminal server runs on, and
+  keeps each graph there for 30 days, so it's still there after Lever or the server restarts. Turn
   it off with **Keep a work graph** in [Settings › Terminal › Agents](#settings--terminal--agents):
   an open panel then says the work graph is off, and fills again as soon as you turn it back on.
 - On the iPhone, **Work graph** at the top of a host's **Agents** sheet shows that host's graph; tap
   an agent to open its pane. Files there are the host's, so a double-click shows the path instead.
-- `aidectl terminal graph` prints the same (see [aidectl](/docs/developers/aidectl/#terminal)).
+- `leverctl terminal graph` prints the same (see [leverctl](/docs/developers/aidectl/#terminal)).
 
 #### Agents in the right panel
 
@@ -255,7 +255,7 @@ no agent it goes on showing the one it showed. Other sections don't offer it, no
 `agents` out; the panel remembers it for the Terminal section and shows its own view elsewhere.
 
 Wherever a row names an agent (the tabs list, this view, the agent
-overview, agents by project, the switcher, and **AIDE sessions** on the iPhone and iPad), it shows
+overview, agents by project, the switcher, and **Lever sessions** on the iPhone and iPad), it shows
 that agent's own mark in the quiet text colour: Claude, Codex, Gemini, Antigravity, Grok, Cursor,
 Copilot, opencode or Qwen, and a robot for any other. Hover it on the Mac and Linux to see the
 agent's name. pi, Amp, goose, Kiro, Kimi, Cline, Kilo and Qoder have their
@@ -290,7 +290,7 @@ spaces** chooses. In **This space** it shows only the cards its panes work on. C
 
 Under those, **This space** and **All spaces** choose whose agents the
 view shows, in both **Focused** and **All**. **This space**, the default, shows only the agents in
-the space you're looking at (in a remote AIDE's tab, that host's space), and under them **Cards**:
+the space you're looking at (in a remote Lever's tab, that host's space), and under them **Cards**:
 the [cards](#cards-linked-to-panes) its panes work on, each with its steps. A click opens the card on
 the Board. Switch spaces any way you like (the sidebar, a shortcut, the switcher) and the view
 follows at once; an agent you clicked in the space you left gives way to the one in the pane you're
@@ -302,7 +302,7 @@ spaces**. The choice is per window and isn't kept.
 The right panel's **Notifications** view is the
 [notification center](#notification-center) in the panel, in every section while the terminal is
 on (unless `right` above leaves `notices` out): the same rows, **Clear all** and **Dismiss**, and <kbd>↑</kbd>, <kbd>↓</kbd>, <kbd>Return</kbd> and
-<kbd>Delete</kbd> as there. Going to a pane from it leaves the panel as it is. A terminal server from an older AIDE says to restart it for the notification center.
+<kbd>Delete</kbd> as there. Going to a pane from it leaves the panel as it is. A terminal server from an older Lever says to restart it for the notification center.
 
 Find goes on past the last match to the first, and says **No matches**
 when there are none, on the Mac and Linux.
@@ -313,7 +313,7 @@ For the tab, pane, find and text-size keys, see [Keyboard shortcuts](/docs/guide
 
 On the Mac and Linux the Terminal section has one status bar under the panes, as comux and tmux have. The
 tab row at the top is gone: everything you used it for is in the bar.
-A wide iPad window shows the same bar in an [AIDE session](#aide-sessions-on-a-host), with
+A wide iPad window shows the same bar in a [Lever session](#lever-sessions-on-a-host), with
 the default settings; there a tap shows a tab, and tabs have no × or double-click rename. From
 left to right:
 
@@ -376,24 +376,24 @@ seconds), and last the gauges, which become one icon that lists every limit when
 A tab whose agent reports how much of its context window it has used has a thin line under its label,
 as long as that share: green, orange from 80%.
 
-Claude Code names its context window only in its status line, so a Claude Code started in an AIDE
-tab runs with AIDE's report added to its status line, a 1M window included. Your own status line
-still shows as before, and your settings files aren't changed. A Claude Code that AIDE can't add
-the report to, such as one started outside AIDE without
-[`aidectl agent install-hooks`](/docs/developers/aidectl/#agent), is measured against 200k tokens,
+Claude Code names its context window only in its status line, so a Claude Code started in a Lever
+tab runs with Lever's report added to its status line, a 1M window included. Your own status line
+still shows as before, and your settings files aren't changed. A Claude Code that Lever can't add
+the report to, such as one started outside Lever without
+[`leverctl agent install-hooks`](/docs/developers/aidectl/#agent), is measured against 200k tokens,
 or 1M once it has used more than that, and its share is marked with `~`, such as `~62%`; another agent whose window isn't known shows its tokens,
 such as `131k`. A one-line row in the left list shows how full its context is whenever that's
 known.
 
 The usage readout comes last: Claude's 5-hour and weekly limits, and Codex's. The terminal server
-reads them for every AIDE on the computer, from Claude Code's own sign-in and Codex's newest session,
-about once a minute while AIDE is open.
+reads them for every Lever on the computer, from Claude Code's own sign-in and Codex's newest session,
+about once a minute while Lever is open.
 
-- AIDE reads the sign-in Claude Code itself uses: on the Mac the
+- Lever reads the sign-in Claude Code itself uses: on the Mac the
   **Claude Code-credentials** item in the login Keychain (the first time, macOS may ask whether
   `security` can read it), and the credentials file only when there is no such item; on Linux the
   credentials file. A sign-in about to expire isn't used, and one the usage service refuses counts as
-  expired: open Claude Code to renew it. AIDE never refreshes or changes the sign-in, and tries no
+  expired: open Claude Code to renew it. Lever never refreshes or changes the sign-in, and tries no
   other one. When it can't read one, the readout says why (the sign-in has expired, or the Keychain
   couldn't be read).
 
@@ -426,7 +426,7 @@ Change it in **Settings › Terminal › Status bar**:
 On Linux the same settings are also in `config.toml` under `[terminal.status_bar]` (`show`,
 `position` as `bottom` or `top`, `spaces` as `current` or `all`, `tab_labels` as `both`, `name` or
 `index`, `clock`, `clock_format`, `usage`, `usage_reset`, `usage_windows`), with the names and values
-comux used. AIDE writes only the settings you changed from their default, so a later default reaches
+comux used. Lever writes only the settings you changed from their default, so a later default reaches
 the rest. The old page settings (`usage_layout`, `usage_page_unit`, `usage_rotate_secs`,
 `usage_bar_width`) are ignored when set.
 
@@ -448,7 +448,7 @@ The parts are `space` (the pill, or the chips with **Every space**), `tabs` (wit
 `exit`, the last command's exit status when it isn't 0 ([Prompts and command output](#prompts-and-command-output)), on no side by default. A right side saved as an old default, `flags, agents, usage, clock` or `flags, attention, agents, usage, clock` in that order, gets what came after it (`attention`, `voice`); any other keeps its parts until you add them. Each part goes in one side only, and the tabs
 are always there: left out of both sides, they join the left. **Show status bar** off keeps only the
 space and the tabs, where you put them, and **Clock** off drops the clock; your order stays for when
-you turn them back on. A name AIDE doesn't know shows under the field and is left out.
+you turn them back on. A name Lever doesn't know shows under the field and is left out.
 
 A tab format is text with names in braces:
 
@@ -466,7 +466,7 @@ For example, `{index} {name}{if active} ●{end}` labels the tab on screen `2 zs
 agent needs you. The bar still draws a remote tab's computer, the agent's mark, `Z` and `!` itself.
 A label is at most 256 characters, the last one `…` when it's cut.
 
-A format AIDE can't read shows under the field with where the problem is, such as
+A format Lever can't read shows under the field with where the problem is, such as
 `Line 1, column 10: Unknown name “nam” (one of index, name, host, active, agent)`, and Return selects
 it. The format is kept as you wrote it, so you can fix it, and the tabs use **Tab labels** until it
 reads.
@@ -483,14 +483,14 @@ style.clock = "text-secondary"
 ```
 
 An agent can read the bar's settings and check a change before you make it:
-[`aidectl status-bar`](/docs/developers/aidectl/#status-bar).
+[`leverctl status-bar`](/docs/developers/aidectl/#status-bar).
 
 To stop reading one of them at all, set `usage` in the terminal server's `config.json`
 (`~/Library/Application Support/AIDE/aide-mux/config.json` on the Mac,
 `~/.local/state/aide-mux/config.json` on Linux), for example `"usage": {"codex": false}`. Nothing is
 then read for it, and the bar doesn't show it.
 
-On the iPhone, a host's **AIDE on** screen shows the same limits under its title.
+On the iPhone, a host's **Lever on** screen shows the same limits under its title.
 They're the bar's rows: Claude's and Codex's, each limit with its small
 bar, percentage and reset, and `Claude —` before anything is read. When they don't fit on one line,
 each provider takes a line; with larger text, or on a narrow screen, a provider's limits take one line
@@ -498,14 +498,14 @@ each, and a reset moves under its bar when even that doesn't fit. When Claude sh
 shows under the rows. Tap them for that host's
 [token and cost report](#token-and-cost-report).
 
-An agent can read them too, before it starts a big task: `aidectl agent usage` (see
-[aidectl](/docs/developers/aidectl/#agent)).
+An agent can read them too, before it starts a big task: `leverctl agent usage` (see
+[leverctl](/docs/developers/aidectl/#agent)).
 
 #### Token and cost report
 
 **Token and cost report…** shows how many tokens Claude Code and Codex
 used on this computer and what that would cost at the providers' prices, model by model. Right-click
-the usage readout and choose it, or choose **Token and cost report…** in the command palette. AIDE
+the usage readout and choose it, or choose **Token and cost report…** in the command palette. Lever
 reads it from the agents' own conversation files on the computer the terminal server runs on.
 
 - Pick **Today**, **7 days** or **30 days** (by your own calendar: today's midnight, then 6 or 29
@@ -518,10 +518,10 @@ reads it from the agents' own conversation files on the computer the terminal se
 - **Refresh** reads the files again; the report is otherwise kept for 30 seconds.
 - **Save as note** adds the report as a section, **Token and cost report, 14:32**, at the end of
   today's daily note (made from your template if it isn't there yet).
-- On the iPhone, tap the usage line on a host's **AIDE on** screen to see that host's report. It
+- On the iPhone, tap the usage line on a host's **Lever on** screen to see that host's report. It
   saves to the iPhone's own notes.
-- `aidectl terminal usage` prints the same table (see
-  [aidectl](/docs/developers/aidectl/#terminal)), and `aide-mux usage` prints it without AIDE running,
+- `leverctl terminal usage` prints the same table (see
+  [leverctl](/docs/developers/aidectl/#terminal)), and `aide-mux usage` prints it without Lever running,
   as `comux usage` did.
 
 ### Spaces
@@ -536,7 +536,7 @@ window shows one space at a time and switches between them; the shells of the ot
   tabs it has. Click one to show it.
 - **Spaces** and the list under it scroll on their own, and their
   titles stay in place. With many spaces, **Spaces** takes up to half the panel. Drag the line
-  between them to give either more room; AIDE remembers the height. Double-click the line to go
+  between them to give either more room; Lever remembers the height. Double-click the line to go
   back to the default.
 - The menu at the start of the tab row (the pill in [the status bar](#the-status-bar))
   shows the space you're in and its branch. Open it to switch,
@@ -581,8 +581,8 @@ folder of the pane you split.
 - **End space…** asks first and names the programs still running there; its shells end. Ending the
   space you're in shows your vault's space again. If another window or computer ends the space on
   screen, the window goes back to your vault's space and says **The space … was ended.**
-- With **Keep shells running after AIDE quits** off and **Reopen tabs at launch** on, quitting ends
-  the spaces' shells but keeps their tabs. The spaces stay in the list as **Not running**, AIDE opens
+- With **Keep shells running after Lever quits** off and **Reopen tabs at launch** on, quitting ends
+  the spaces' shells but keeps their tabs. The spaces stay in the list as **Not running**, Lever opens
   on the space you were in, and showing one starts its shells again in its folders.
 - The branch is read from the folder's git files; it follows a `git checkout` within a few seconds.
 
@@ -590,7 +590,7 @@ folder of the pane you split.
 
 A layout file describes a whole space in one TOML file: its folder, its
 tabs, each tab's layout and what each pane runs. Choose **New space from layout…** in the space menu
-(also on a space's right-click menu and in the command palette), pick the file, and AIDE makes the
+(also on a space's right-click menu and in the command palette), pick the file, and Lever makes the
 space and shows it. It reads the same files as comux's `apply-layout`.
 
 ```toml
@@ -622,12 +622,12 @@ run = "claude"
   history. A program that reads its input can read the lines meant for after it.
 - A folder can be absolute, start with `~`, or be relative to the one above it (the file's folder,
   then the space's, then the tab's).
-- Nothing is made when the file names a folder that isn't there, or has a mistake: AIDE says which
+- Nothing is made when the file names a folder that isn't there, or has a mistake: Lever says which
   folder, or where the mistake is (`tab 2 pane 1: …`). An unknown key counts as a mistake, so a typo
   isn't quietly a plain shell.
 - A file holds at most 32 tabs, 16 panes in a tab and 64 in all, and is at most 16 KiB. A `run` line
   is one line of at most 1000 bytes.
-- Agents and scripts can use [`aidectl terminal layout apply`](/docs/developers/aidectl/#terminal),
+- Agents and scripts can use [`leverctl terminal layout apply`](/docs/developers/aidectl/#terminal),
   whose `--dry-run` prints what it would make without making it.
 - This needs the terminal server from the same release.
 
@@ -639,7 +639,7 @@ a pane whose shell ends stays with what it showed. Right-click its tab in the st
 pane, in the folder the old one was last in, below what was there. On the iPhone, **Restart shell**
 is in the **Session** menu.
 
-A program an agent started with [`aidectl terminal spawn --keep`](/docs/developers/aidectl/#terminal)
+A program an agent started with [`leverctl terminal spawn --keep`](/docs/developers/aidectl/#terminal)
 needs none of this: when it ends, its pane says `[exited N]` (its exit code) and goes on as a shell.
 
 #### Switch, go back, mark
@@ -659,7 +659,7 @@ Get back to where you just were, to a pane you marked, or to any tab by a few le
   you** (waiting for your answer, then finished while you weren't looking), **Working**, then
   **Idle**, each the most recently changed first; <kbd>↑</kbd> and <kbd>↓</kbd> pass over the
   headings. A row has the state's mark (● working, ✓ done, ▲ needs you, ○ waiting or idle), its title,
-  its space and tab, what it's at (**Not updating** while AIDE can't confirm its state, what it waits
+  its space and tab, what it's at (**Not updating** while Lever can't confirm its state, what it waits
   for while it needs you, otherwise what it's doing) and, from 80%, how full its context is. Typing
   ranks them all in one list, matching what the rows show as well as the state and how full the
   context is. With an agent selected, the preview says how full its context is when the agent reports
@@ -673,7 +673,7 @@ Get back to where you just were, to a pane you marked, or to any tab by a few le
   and forth between the last two.
 - **Mark this pane…** asks for a digit, 1 to 9, and keeps the pane under it; **Go to a mark…**
   lists your marks and shows the one whose digit you press, switching space if it has to. Marks are
-  your computer's, so every window and `aidectl terminal mark` share them, and they come back
+  your computer's, so every window and `leverctl terminal mark` share them, and they come back
   after a restart. A space that ended keeps its marks for when you show it again.
 - **Move tab left** and **Move tab right** move the tab you're on along the bar
   (<kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>Page Up</kbd> and <kbd>Page Down</kbd> on Linux).
@@ -713,7 +713,7 @@ The switcher key isn't on the iPhone.
 
 #### Spaces and projects
 
-A space made for a project (`aidectl terminal space new --project`, or **Open space** below) joins
+A space made for a project (`leverctl terminal space new --project`, or **Open space** below) joins
 that project's todos:
 
 - The space menu, and a space's menu in **Spaces**, have **Show todos**: **Todos › Board** opens on
@@ -728,7 +728,7 @@ that project's todos:
 #### Worktrees
 
 A worktree is a second checkout of your repository on a branch of its own, so an agent can work on
-one branch while you stay on another (comux's worktrees). AIDE makes one with its own space:
+one branch while you stay on another (comux's worktrees). Lever makes one with its own space:
 
 1. In the repository's space, choose **New worktree…** from the space menu, a space's menu in
    **Spaces**, or the command palette.
@@ -747,83 +747,83 @@ one branch while you stay on another (comux's worktrees). AIDE makes one with it
   branch**. Nothing is removed while a pane of another space is in its folder, while it is your
   repository's main checkout or it is locked. Uncommitted or untracked files are asked about first:
   **Discard changes and remove**, or **Keep it**. The branch is deleted only when it has been merged;
-  otherwise the worktree goes and AIDE says the branch stayed, with git's reason.
+  otherwise the worktree goes and Lever says the branch stayed, with git's reason.
 - From an [agent card](/docs/guides/agent-board/), **Start in a worktree…** does the same for the
   card (see [Cards linked to panes](#cards-linked-to-panes)).
-- `aidectl terminal worktree create`, `list` and `rm` do it from a shell (see
-  [aidectl](/docs/developers/aidectl/)).
+- `leverctl terminal worktree create`, `list` and `rm` do it from a shell (see
+  [leverctl](/docs/developers/aidectl/)).
 
 Worktrees need the terminal server from this version: an older one shows **The terminal server needs
 updating** until it restarts. The iPhone has no **New worktree…**; a worktree's space made on a
 desktop shows in its list like any other.
 
-### Shells that outlive AIDE
+### Shells that outlive Lever
 
-Your shells run in AIDE's terminal server, a small program of its own, not in the app. Quitting
-AIDE, closing its window or AIDE closing unexpectedly leaves them running, with whatever runs in
-them: a build, an SSH session, an agent. When you open AIDE again, each tab and pane is back as you
+Your shells run in Lever's terminal server, a small program of its own, not in the app. Quitting
+Lever, closing its window or Lever closing unexpectedly leaves them running, with whatever runs in
+them: a build, an SSH session, an agent. When you open Lever again, each tab and pane is back as you
 left it, still running, with its screen and scrollback.
 
 - On the Mac the terminal server comes inside the app and runs as a login item (it can show under
   **System Settings › General › Login Items**). On Linux it's installed beside the app and runs as
-  the `aide-mux.service` systemd user service when your session has a user manager; otherwise AIDE
+  the `aide-mux.service` systemd user service when your session has a user manager; otherwise Lever
   starts it on its own.
 - Each vault has its own set of tabs on the server. Two windows of the same vault show the same
   tabs, each window can show a space of its own, and closing a window that isn't the last ends no
   shell. An agent's notification opens its pane in the window showing it.
-- The first time you quit with shells open, AIDE says once that **Your shells keep running**, and
+- The first time you quit with shells open, Lever says once that **Your shells keep running**, and
   where to turn that off.
-- On the Mac, while AIDE reaches the server, the Terminal section says **Starting the terminal…**.
+- On the Mac, while Lever reaches the server, the Terminal section says **Starting the terminal…**.
   If the server can't be reached, it says **The terminal server isn't running**, with the reason and
   **Try again**.
-- A server left from an older (or newer) AIDE that this AIDE can't talk to says so: **The terminal
-  server is from an older AIDE**, with **Restart it**. Restarting asks first
+- A server left from an older (or newer) Lever that this Lever can't talk to says so: **The terminal
+  server is from an older Lever**, with **Restart it**. Restarting asks first
   (**Restart the terminal server?**), since its shells and the programs in them end.
-- After AIDE updates itself, it updates the terminal server that was
+- After Lever updates itself, it updates the terminal server that was
   running in place, the next time it connects to it. Your shells and the programs in them, such as an
   agent mid-turn or a build, keep running in the same process with the same screen and scrollback:
   their output pauses for a moment, usually well under a second, and nothing restarts. Nothing is
   shown when that works.
-- On the Mac, the updated terminal server runs from inside AIDE, as when AIDE
+- On the Mac, the updated terminal server runs from inside Lever, as when Lever
   starts it, so permissions you gave it, such as Local Network, stay given: macOS doesn't ask again
   after each update. The first update to 1.0.32 may still ask once.
 - If the update doesn't take, the old server keeps running with your shells, and a bar over the tabs
   says **This version's terminal server couldn't take over** with the reason, and that the old
-  version keeps running, with **Try again** and a close that puts the bar away until you quit AIDE.
+  version keeps running, with **Try again** and a close that puts the bar away until you quit Lever.
 - A terminal server from before servers could update in place says **This terminal server can't
   update in place; restarting it ends its shells.**, with **Restart it**, which asks first as above.
   Nothing restarts by itself.
-- A server that this AIDE can't talk to at all is asked to update in place first. Only if that
+- A server that this Lever can't talk to at all is asked to update in place first. Only if that
   doesn't work does the Terminal section offer **Restart it**, and says why the update didn't work.
 - On Linux, if the update couldn't put the new terminal server in place, the bar says **This
   version's terminal server couldn't be installed** with the reason, and offers nothing. While the
   update is still being installed, it says so, and the server is updated once it's done.
-- Quitting AIDE to install an update never ends your shells, even with **Keep shells running after
-  AIDE quits** turned off, and doesn't ask about running programs.
-- On the iPhone, a host's AIDE sessions keep going while that host's
+- Quitting Lever to install an update never ends your shells, even with **Keep shells running after
+  Lever quits** turned off, and doesn't ask about running programs.
+- On the iPhone, a host's Lever sessions keep going while that host's
   terminal server updates: a pane pauses for a moment and goes on, with no reconnect.
 - If the connection to the terminal server is lost anyway, your tabs,
-  splits and panes stay on screen while AIDE connects again. When it reaches the same server, each
+  splits and panes stay on screen while Lever connects again. When it reaches the same server, each
   pane picks up where it is, with the same tab on screen and its program still running; a pane
   whose shell ended in the meantime closes as usual. Only when the server is a new one (the old one
-  stopped) are the tabs made again from it. On the iPhone, AIDE connects again by itself once
+  stopped) are the tabs made again from it. On the iPhone, Lever connects again by itself once
   before it says **Disconnected from** the host with **Reconnect**.
-- With no AIDE window attached, the server keeps running as long as it has shells. It stops by
+- With no Lever window attached, the server keeps running as long as it has shells. It stops by
   itself only after 7 days with no window and no shell running.
 
 To have quitting end your shells instead, turn off **Settings › Terminal › Keep shells running
-after AIDE quits**. Then:
+after Lever quits**. Then:
 
-- Quitting AIDE asks first when a program other than the shell is running in a pane: **End the
+- Quitting Lever asks first when a program other than the shell is running in a pane: **End the
   running programs?** lists them, with **Quit** and **Cancel**. On the Mac, closing the last window
   of a vault asks the same, with **Close**; on Linux, closing the window asks.
-- After you quit, the server ends the shells of the vaults this AIDE showed, unless another AIDE
+- After you quit, the server ends the shells of the vaults this Lever showed, unless another Lever
   (on another computer, say) still has them open. The layout is kept, and the next start opens it
   with new shells.
 - Quitting also ends every space nothing shows, such as one you switched away from (a space open
   in `aide-mux attach` is kept).
   The question before quitting names the programs running there too.
-- If AIDE is force quit or closes unexpectedly, nothing asks and nothing ends: the shells keep
+- If Lever is force quit or closes unexpectedly, nothing asks and nothing ends: the shells keep
   running, and the next start shows them as you left them.
 - A server with no window for 24 hours ends its shells and stops.
 
@@ -831,7 +831,7 @@ after AIDE quits**. Then:
 
 Your spaces are also reachable from any terminal, on the same computer or over ssh: run
 `aide-mux attach` there. It shows a space's tabs and panes full screen, live: the same shells, still
-running in AIDE's windows too, so what you type in either shows in both.
+running in Lever's windows too, so what you type in either shows in both.
 
 ```sh
 ssh my-computer
@@ -842,9 +842,9 @@ aide-mux attach --space aide   # or one by name
 On a Mac, put `aide-mux` on your `PATH` first (below), or give its whole path:
 `"$HOME/Library/Application Support/AIDE/bin/aide-mux" attach`.
 
-- It starts the terminal server if none is running, and opens the space last shown in an AIDE
+- It starts the terminal server if none is running, and opens the space last shown in a Lever
   window. With none open, it opens a space that's running, else a new one in the current folder.
-- The keys are AIDE's [prefix keys](/docs/guides/shortcuts/#the-prefix-key), with your own
+- The keys are Lever's [prefix keys](/docs/guides/shortcuts/#the-prefix-key), with your own
   bindings: <kbd>Ctrl</kbd><kbd>B</kbd> then <kbd>%</kbd> or <kbd>"</kbd> splits, the arrows or
   <kbd>h</kbd> <kbd>j</kbd> <kbd>k</kbd> <kbd>l</kbd> move between panes, <kbd>z</kbd> zooms,
   <kbd>x</kbd> closes a pane, <kbd>c</kbd> opens a tab, <kbd>n</kbd>, <kbd>p</kbd> and
@@ -855,12 +855,12 @@ On a Mac, put `aide-mux` on your `PATH` first (below), or give its whole path:
   Pressed twice, the prefix reaches the program in the pane. If you've bound <kbd>d</kbd> to
   something else, `--detach-key` picks another key.
 - Closing a pane or a tab (<kbd>x</kbd>, <kbd>&</kbd>) where a program other than the shell runs
-  asks first in the bottom row, as AIDE's windows do: "Close this pane? vim is still running in
+  asks first in the bottom row, as Lever's windows do: "Close this pane? vim is still running in
   it. (y/n)". <kbd>y</kbd> (or <kbd>Y</kbd>) closes it, any other key keeps it. **Settings › Terminal › Ask before
   closing a running program** turns the question off here too.
 - A pane whose shell has ended shows **[exited]** (or **[exited 3]** when it ended with a nonzero code) at its
   bottom right and takes no input. <kbd>x</kbd> closes it.
-- The bottom row is AIDE's status bar, as you set it up in **Settings › Terminal › Status bar**
+- The bottom row is Lever's status bar, as you set it up in **Settings › Terminal › Status bar**
   (on Linux, `[terminal.status_bar]` in `config.toml`): the space, its tabs with their agents' marks
   (▲ needs you, ✓ done, ● working), `Z` on a zoomed tab and `!` on a tab whose pane rang its bell
   while you were elsewhere, then the flags, the bell with your unread notifications, the agents of
@@ -868,7 +868,7 @@ On a Mac, put `aide-mux` on your `PATH` first (below), or give its whole path:
   Plan usage isn't shown here yet. A tab with more panes than fit shows the pane you're in, and a
   terminal too small for even one says so.
 - <kbd>Ctrl</kbd><kbd>B</kbd> then <kbd>[</kbd> starts [copy mode](#copy-mode) on the pane, with the
-  same vi keys as in AIDE's window: move, <kbd>v</kbd> to select, <kbd>/</kbd> or <kbd>?</kbd> to
+  same vi keys as in Lever's window: move, <kbd>v</kbd> to select, <kbd>/</kbd> or <kbd>?</kbd> to
   search, <kbd>y</kbd> to copy, <kbd>q</kbd> to leave (<kbd>Esc</kbd> clears a selection first, then leaves). The bar shows **COPY** and
   how far up you are. The copy goes to your own computer's clipboard through your terminal (OSC 52),
   over ssh too, when that terminal lets programs copy to the clipboard; inside tmux that needs `set -g set-clipboard on`. Resizing the terminal leaves copy
@@ -879,12 +879,12 @@ On a Mac, put `aide-mux` on your `PATH` first (below), or give its whole path:
   wheel itself, and a pager on the alternate screen such as `less` scrolls with it. Most terminals select their own text
   instead while you hold <kbd>Shift</kbd>. Dragging a divider doesn't resize panes yet.
 - A pane takes the size of the window you last focused or typed in: while you're in the terminal,
-  AIDE's window shows the pane at that size, and the other way round. Coming back to the terminal
+  Lever's window shows the pane at that size, and the other way round. Coming back to the terminal
   after a sleep or a lost ssh resize, it asks the terminal for its real size.
-- Inside tmux, its prefix and AIDE's are both <kbd>Ctrl</kbd><kbd>B</kbd> unless you change one.
-- On Linux, `aide-mux` is on your `PATH` (`~/.local/bin`) once AIDE is installed. On the Mac, click
+- Inside tmux, its prefix and Lever's are both <kbd>Ctrl</kbd><kbd>B</kbd> unless you change one.
+- On Linux, `aide-mux` is on your `PATH` (`~/.local/bin`) once Lever is installed. On the Mac, click
   **Install aide-mux on PATH** in **Settings › Terminal › From any terminal**: it links
-  `~/.local/bin/aide-mux` to AIDE's, but only where nothing is there yet (anything else there is
+  `~/.local/bin/aide-mux` to Lever's, but only where nothing is there yet (anything else there is
   named and left alone), and says whether a new terminal or ssh session finds it. If it says
   `~/.local/bin` isn't on your login shell's `PATH`, add it there, in `~/.zprofile` for zsh:
   `export PATH="$HOME/.local/bin:$PATH"`.
@@ -917,12 +917,12 @@ On a Mac, put `aide-mux` on your `PATH` first (below), or give its whole path:
 | **Reopen tabs at launch** | On | After your computer restarts, your tabs, splits and folders come back. See [Tabs after a restart](#tabs-after-a-restart). |
 | **Bring back agents in their conversation** | On | Claude Code and Codex start again where they were. Off, their panes come back as shells. |
 | **Programs to bring back** | Editors and other full-screen programs | The programs that run again after a restart, by name, separated by spaces. **Reset** sets the default list again. |
-| **Variables from the attaching client** | `DISPLAY WAYLAND_DISPLAY XAUTHORITY SSH_AUTH_SOCK SSH_AGENT_PID SSH_CONNECTION SSH_ASKPASS KRB5CCNAME WINDOWID` | What a new tab or pane takes from the AIDE or SSH login that opened it, such as your SSH agent and display. See [Your agent over SSH](#your-agent-over-ssh). **Reset** sets the default list again. |
+| **Variables from the attaching client** | `DISPLAY WAYLAND_DISPLAY XAUTHORITY SSH_AUTH_SOCK SSH_AGENT_PID SSH_CONNECTION SSH_ASKPASS KRB5CCNAME WINDOWID` | What a new tab or pane takes from the Lever or SSH login that opened it, such as your SSH agent and display. See [Your agent over SSH](#your-agent-over-ssh). **Reset** sets the default list again. |
 | **Folder name** | `{repo}-{branch}` | Under **Worktrees**: the folder a new worktree goes in, beside the repository. See [Worktrees](#worktrees). |
 | **Repository folder** and **Command to run** | None | Under **Worktrees**: a command a repository's new worktrees run in their first pane. |
-| **Keep shells running after AIDE quits** | On | Your shells and the programs in them go on when you quit AIDE or it closes unexpectedly. Off, quitting ends them. See [Shells that outlive AIDE](#shells-that-outlive-aide). |
-| **Paired devices can use the terminal** (Mac; Linux) | On | An iPhone paired with this computer's hosted vault opens your spaces as **AIDE on** this computer. Off, the terminal closes on every paired device at once. See [AIDE on your paired computer](#aide-on-your-paired-computer). |
-| **Install aide-mux on PATH** (Mac) | Not installed | Under **From any terminal**: links `~/.local/bin/aide-mux` to AIDE's, for `aide-mux attach` in another terminal or over ssh. See [From any terminal, over ssh](#from-any-terminal-over-ssh). |
+| **Keep shells running after Lever quits** | On | Your shells and the programs in them go on when you quit Lever or it closes unexpectedly. Off, quitting ends them. See [Shells that outlive Lever](#shells-that-outlive-lever). |
+| **Paired devices can use the terminal** (Mac; Linux) | On | An iPhone paired with this computer's hosted vault opens your spaces as **Lever on** this computer. Off, the terminal closes on every paired device at once. See [Lever on your paired computer](#lever-on-your-paired-computer). |
+| **Install aide-mux on PATH** (Mac) | Not installed | Under **From any terminal**: links `~/.local/bin/aide-mux` to Lever's, for `aide-mux attach` in another terminal or over ssh. See [From any terminal, over ssh](#from-any-terminal-over-ssh). |
 
 Changes reach open tabs at once, except where the table says new tabs. On Linux the same settings
 are also kept in `config.toml` under `[terminal]` (`kitty_keyboard`, `images`, `reopen_tabs`,
@@ -930,8 +930,8 @@ are also kept in `config.toml` under `[terminal]` (`kitty_keyboard`, `images`, `
 names; without it the default list applies; `update_environment`, a list of variable names, the same
 way; `alt_digit_tabs`, `true` unless you turn it off, when Alt+digits go to the program; `worktree_naming`, and a `[terminal.worktree_scripts]`
 table of `"<repository folder>" = "<command>"`). **Scrollback**, **Shell**, **Kitty keyboard protocol**,
-**Reopen tabs at launch**, **Keep shells running after AIDE quits** and the two restore settings are
-also the terminal server's own: a change on one AIDE reaches the server, and the last change wins.
+**Reopen tabs at launch**, **Keep shells running after Lever quits** and the two restore settings are
+also the terminal server's own: a change on one Lever reaches the server, and the last change wins.
 
 ### Tabs after a restart
 
@@ -945,23 +945,23 @@ Some programs come back too, as tmux-resurrect brings them back:
 - **Claude Code and Codex** start again in the conversation they had, with the options that still
   apply: `claude --resume <conversation> --dangerously-skip-permissions`, say, or
   `codex resume <conversation>`. What you first typed after `claude` isn't sent again. An agent
-  whose conversation AIDE doesn't know, one run with `-p` or a one-shot subcommand such as `codex exec`, and every agent while
+  whose conversation Lever doesn't know, one run with `-p` or a one-shot subcommand such as `codex exec`, and every agent while
   **Bring back agents in their conversation** is off, comes back as a shell.
 - **Editors and other full-screen programs** on **Programs to bring back** run again as they were
   started, with their files: Neovim, Vim, Emacs in the terminal, nano, Helix, less, man, htop,
   btop, top, lazygit, tig, yazi, ranger and nnn by default. The agents (Claude Code, Codex and the
-  others AIDE knows) are on the list too; take a name off to bring that program back as a shell.
+  others Lever knows) are on the list too; take a name off to bring that program back as a shell.
 - **Anything else**, such as a server, a watcher or a REPL, comes back as a shell in its folder, so
   nothing with side effects starts by itself. Add its name to the list if you want it run again.
 
-AIDE notices these programs while **Watch for coding agents** is on. Each program runs in its
+Lever notices these programs while **Watch for coding agents** is on. Each program runs in its
 pane's shell, so quitting it leaves you at a prompt. Only what the program
 had in front of the pane is kept, and only when its keyboard and screen were the pane's: a
 program at the end of a pipe (`git log | less`) or writing into one comes back as a shell. What
 the program held itself, such as unsaved changes, undo history, its splits or where you were in a
 file, isn't kept; an editor may say it found a swap file.
 
-To do this, AIDE keeps each of these panes' command lines on your computer, readable only by you,
+To do this, Lever keeps each of these panes' command lines on your computer, readable only by you,
 beside the saved layout. A password or token you typed on such a command line is kept with it; take
 the program off the list, or turn **Reopen tabs at launch** off, if that matters.
 
@@ -969,7 +969,7 @@ the program off the list, or turn **Reopen tabs at launch** off, if that matters
 - A tab you closed stays closed.
 - When you close every tab, the next start opens one fresh shell.
 - Turning **Reopen tabs at launch** off forgets the saved layouts.
-- The first time the new AIDE starts, the tabs an earlier AIDE had saved are taken over.
+- The first time the new Lever starts, the tabs an earlier Lever had saved are taken over.
 
 ### Reopen a past conversation
 
@@ -991,7 +991,7 @@ be opened again, or forked into a new one, as comux's resume picker does.
   [space](#spaces) working in that folder when there is one, else in the space you're in, and the
   window shows it. If the folder is gone, it opens in the space's folder, or your home folder when the space has none, and says so.
 - A conversation a pane already has is marked **●**, in whichever space, and resuming it goes to
-  that pane instead of starting it twice. Right after a resume, until AIDE sees the agent running, the row says
+  that pane instead of starting it twice. Right after a resume, until Lever sees the agent running, the row says
   **Starting…**.
 - **Fork** starts a new conversation from that one (`claude --resume <id> --fork-session`,
   `codex fork <id>`), in a new tab, even when the conversation is open.
@@ -1016,28 +1016,28 @@ To fork the agent in a pane you're looking at, right-click its row in the Agents
 <kbd>⌘</kbd>-click on the Mac, or <kbd>Ctrl</kbd>-click on Linux, opens what's under the pointer:
 
 - A web address (`http://` or `https://`) opens in your browser.
-- An AIDE link opens in AIDE: a note (`aide://note/<id>`), the Wiki (`aide://wiki`), or a card
+- A Lever link opens in Lever: a note (`aide://note/<id>`), the Wiki (`aide://wiki`), or a card
   (`aide://card/<vault>/<card>`), which opens on the Board with its details rather than in its pane.
   Also a todo (`aide://todo/…`), an event (`aide://event/…`) and a
   terminal space or pane (`aide://terminal/<host>/<space>[/<pane>]`, which Linux opens only for its
-  own computer and the iPhone opens as its SSH tab). A program can print anything, so other AIDE
+  own computer and the iPhone opens as its SSH tab). A program can print anything, so other Lever
   links do nothing from a terminal, and these only show a place: they never change anything.
 - A file and line, such as `src/main.rs:10:5` or `/Users/you/app/File.swift:120:15`, as compilers and
   test runners print them. A relative path is read from the pane's folder. A note of the notes
   folder you have open opens in the editor at that line. Any other file opens in a new pane to the
   right running your editor at that line: `$VISUAL`, else `$EDITOR`, as your shell's login files
   set them (a variable set only in `.zshrc` or `.bashrc` doesn't count), given `+<line>` and the
-  path. With neither set, AIDE says to set one and opens nothing. The terminal server starts the
+  path. With neither set, Lever says to set one and opens nothing. The terminal server starts the
   editor itself, the path only ever its argument, never typed into a shell. A path that isn't a
   file does nothing, and so does one in a remote session, whose files are the other computer's, or
-  with a terminal server older than this AIDE.
+  with a terminal server older than this Lever.
 
-Links a program writes with OSC 8 work the same way. On the iPhone, tapping an AIDE link in a
+Links a program writes with OSC 8 work the same way. On the iPhone, tapping a Lever link in a
 session's pane opens it.
 
 ### Prompts and command output
 
-AIDE's zsh and bash mark where each prompt starts and where each
+Lever's zsh and bash mark where each prompt starts and where each
 command's output starts and ends (shell integration marks, OSC 133, as iTerm2, kitty and VS Code read
 them). With them:
 
@@ -1048,16 +1048,16 @@ them). With them:
   the copy-mode cursor to the prompt above or below.
 - **Copy the last command's output**, in the command palette, copies what the last finished command
   printed (one still running isn't taken). It ends at the next prompt's row, so a last line with no
-  newline that the prompt shares isn't copied, and output with none leaves nothing to copy. Over 512 KiB, its last part is copied, from a whole line, and AIDE says how many lines.
+  newline that the prompt shares isn't copied, and output with none leaves nothing to copy. Over 512 KiB, its last part is copied, from a whole line, and Lever says how many lines.
   Output longer than the scrollback copies what is left of it, the same way.
 - The status bar's `exit` part shows the last command's exit status when it isn't 0 (not while a
   command runs). It isn't on the bar until you add it ([The status bar](#the-status-bar)).
 
-The marks stay when you quit and reopen AIDE, and when the terminal server updates. A prompt that
+The marks stay when you quit and reopen Lever, and when the terminal server updates. A prompt that
 already sends them, such as powerlevel10k with its shell integration on, or iTerm2's integration,
-keeps its own. Set `AIDE_SHELL_MARKS=0` in your shell to turn AIDE's off. macOS's own bash (3.2)
+keeps its own. Set `AIDE_SHELL_MARKS=0` in your shell to turn Lever's off. macOS's own bash (3.2)
 marks prompts but not output, so copying output and the exit status need zsh or a newer bash. fish
-gets nothing from AIDE; marks it sends itself are used.
+gets nothing from Lever; marks it sends itself are used.
 
 ### Keys and pictures
 
@@ -1070,31 +1070,31 @@ Code attaches a dropped picture. A dropped image from another app is saved first
 pasted; a dropped link is pasted as text.
 
 On the Mac, a screenshot's thumbnail, a photo from Photos or a picture
-from a browser is written to a file of AIDE's own before its path is pasted, so the file is still
+from a browser is written to a file of Lever's own before its path is pasted, so the file is still
 there when Claude Code reads it.
 
 When the tab's terminal is on another computer (a space over ssh, or a window on a vault another
 computer hosts), the files are sent to that computer first and the paths there are pasted, so its
-programs can open them. A file can be up to 64 MB. If that computer's AIDE is too old to take
-files, nothing is pasted and AIDE says so, naming it: **Update AIDE on studio to drop files
+programs can open them. A file can be up to 64 MB. If that computer's Lever is too old to take
+files, nothing is pasted and Lever says so, naming it: **Update Lever on studio to drop files
 here.**
 
 The terminal sets `TERM=xterm-256color`, `COLORTERM=truecolor` and `TERM_PROGRAM=AIDE`.
 The terminal server starts each shell with your login shell's environment, read once when
-the server starts, so a shell never carries variables of the session AIDE happened to start in. A
+the server starts, so a shell never carries variables of the session Lever happened to start in. A
 program in the terminal can copy to your clipboard but can't read it.
 
 Each pane's shell also gets `COPAD_SOCKET` and `AIDE_TERMINAL_SOCKET`,
 the terminal server's [terminal socket](/docs/developers/local-api/#terminal-socket), and
 `COPAD_PANEL_ID` and `AIDE_MUX_PANE`, that pane's id. With them, clicking comux's desktop
 notification brings forward the exact tab and pane it came from, and copad's `coctl` keeps working.
-[`aidectl terminal`](/docs/developers/aidectl/#terminal) uses the same socket to read, type into,
+[`leverctl terminal`](/docs/developers/aidectl/#terminal) uses the same socket to read, type into,
 split and list panes and tabs from a script.
 
 ### comux and tmux
 
 comux, tmux and other multiplexers run in a pane like any other program and draw their own screens.
-AIDE's own panes take comux's <kbd>Ctrl</kbd><kbd>B</kbd> keys through the
+Lever's own panes take comux's <kbd>Ctrl</kbd><kbd>B</kbd> keys through the
 [prefix key](/docs/guides/shortcuts/#the-prefix-key), which is <kbd>Ctrl</kbd><kbd>B</kbd> unless you set another.
 Pressed twice, the prefix still reaches a comux or tmux running in a pane; once you **Clear** the
 prefix, <kbd>Ctrl</kbd><kbd>B</kbd> reaches it every time.
@@ -1111,11 +1111,11 @@ shows this computer's own terminal. There is no host to add, no password and no 
 - The status bar starts with **Terminal on** the host (**Terminal on Studio**, say).
 - Switching the window to another vault closes the host's terminal there and shows this computer's;
   switching back shows the host's again, the same space you were in. Switching, closing the window
-  and quitting AIDE end nothing on the host, whatever **Keep shells running after AIDE quits** says
+  and quitting Lever end nothing on the host, whatever **Keep shells running after Lever quits** says
   on this computer.
 - **New space…** asks for a **Folder on the host**, its whole path there, and a **Name**, filled in
   from the folder. Under the folder, the folders the host's shells are in are one click away. If the
-  host's AIDE is older, it says "Update AIDE on Studio to make spaces from here." and **Create** stays
+  host's Lever is older, it says "Update Lever on Studio to make spaces from here." and **Create** stays
   off.
 - What needs this computer stays off and says "This works only in a window showing this Mac's
   terminal." ("this computer's" on Linux): **New space from layout…**, **New worktree…**, and
@@ -1124,7 +1124,7 @@ shows this computer's own terminal. There is no host to add, no password and no 
   ("Studio doesn't share its terminal with this device now.") with **Try again**. It never shows
   this computer's terminal instead, and it tries again by itself every so often.
 - The host shares its terminal while its Terminal is on and its **Settings › Terminal › Paired
-  devices can use the terminal** is on. See [AIDE on your paired computer](#aide-on-your-paired-computer).
+  devices can use the terminal** is on. See [Lever on your paired computer](#lever-on-your-paired-computer).
 - This computer's own terminal is still there: open it in a [terminal window](#a-terminal-window).
 
 ### A terminal window
@@ -1135,32 +1135,32 @@ on the Mac, <kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>Shift</kbd><kbd>T</kbd> on Linux (
 terminal focused too), or **New terminal window** in the command palette on both. It is a window
 with only a terminal, and it first asks **Open a terminal on**:
 
-- **This computer** opens this computer's own terminal, with the spaces of the vault open in AIDE.
-  `aidectl` in its shells reaches that vault, also when another computer hosts it and after you
-  close AIDE's other windows, so this is where to run agents on your own machine while your notes
-  live on the host. When you switch vaults, it follows, as AIDE's other windows do; its shells keep
+- **This computer** opens this computer's own terminal, with the spaces of the vault open in Lever.
+  `leverctl` in its shells reaches that vault, also when another computer hosts it and after you
+  close Lever's other windows, so this is where to run agents on your own machine while your notes
+  live on the host. When you switch vaults, it follows, as Lever's other windows do; its shells keep
   running.
 - **The vault's host** (when the window in front shows a vault another computer hosts, **Hosts this
   vault** under its name) opens that host's terminal, as [a hosted vault's
   terminal](#a-hosted-vaults-terminal) does, until you sign out or open another vault: then the window goes back to its list.
-- Each host in your `~/.ssh/config` or open with Open remote AIDE… (**Over SSH**), or any other you type under **Host** and
-  **Connect**, opens that computer's AIDE terminal over SSH, at the space someone used there last.
-  It needs AIDE installed and opened once on that computer, as [Open remote AIDE…](#open-remote-aide)
+- Each host in your `~/.ssh/config` or open with Open remote Lever… (**Over SSH**), or any other you type under **Host** and
+  **Connect**, opens that computer's Lever terminal over SSH, at the space someone used there last.
+  It needs Lever installed and opened once on that computer, as [Open remote Lever…](#open-remote-lever)
   does. If it can't be reached, it says why with **Try again**, and tries again by itself.
 
 The pick is the window's: its title and status bar say **Terminal on** that computer. Open another
 terminal window for another computer.
-Closing a terminal window ends no shell, except on Linux when it is AIDE's last window: closing it
-quits AIDE, as below. When you quit AIDE with **Keep shells running after AIDE
+Closing a terminal window ends no shell, except on Linux when it is Lever's last window: closing it
+quits Lever, as below. When you quit Lever with **Keep shells running after Lever
 quits** off, a **This computer** window ends only the spaces it shows; a host's terminal ends
 nothing there.
 
-### Open remote AIDE…
+### Open remote Lever…
 
-Open another computer's AIDE terminal sessions in this window, beside your own tabs, over SSH. The
-other computer can be a Mac or Linux machine where AIDE is installed and has been opened once.
+Open another computer's Lever terminal sessions in this window, beside your own tabs, over SSH. The
+other computer can be a Mac or Linux machine where Lever is installed and has been opened once.
 
-1. Right-click a tab and choose **Open remote AIDE…**, or run **Open remote AIDE…** from the
+1. Right-click a tab and choose **Open remote Lever…**, or run **Open remote Lever…** from the
    command palette (the action `terminal/open-remote-aide`, which you can give a shortcut in
    [Keyboard shortcuts](/docs/guides/shortcuts/)).
 2. Enter a host from `~/.ssh/config` or `user@host`, or pick one of your `~/.ssh/config` hosts
@@ -1177,31 +1177,31 @@ The session's tabs open after your own, each with a globe and the host's name be
   forward.
 - **End session…**, beside a session in the list, ends its shells on that computer, after asking.
 - **Disconnect from** the host (**Disconnect from box**), in a remote tab's menu, closes its tabs here. Closing the window or
-  quitting AIDE does the same. None of these ends anything on the other computer, whatever **Keep
-  shells running after AIDE quits** says: its shells end only when you close a remote tab or pane
+  quitting Lever does the same. None of these ends anything on the other computer, whatever **Keep
+  shells running after Lever quits** says: its shells end only when you close a remote tab or pane
   with its × or <kbd>⌘</kbd><kbd>W</kbd> (<kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>W</kbd> on Linux), or
   end the session.
 - Remote tabs aren't part of this computer's layout and don't come back by themselves. The next
-  window offers what was open (**demo on box was open here**, with **Reconnect**); AIDE never connects
+  window offers what was open (**demo on box was open here**, with **Reconnect**); Lever never connects
   by itself, since SSH may need your key unlocked.
 
 If the connection drops, the tabs keep their last screen under **Disconnected from box** (the host's
 name), with **Reconnect**. Reconnecting shows the session as it is now, splits, renames and new tabs another
-AIDE made meanwhile included, with each pane's shell still running. A session that ended meanwhile
+Lever made meanwhile included, with each pane's shell still running. A session that ended meanwhile
 says so (**demo isn't on box any more**), with **Close**.
 
 A pane shown on two computers has one size: the one you typed or clicked in last sizes it. On the
 other one the pane keeps that size, cut off or with empty space around it, and says who sizes it in its
 corner (**Sized by mac-mini**). Clicking or typing in the pane gives it this window's size again. This
-works the same for your own panes when another AIDE opens them.
+works the same for your own panes when another Lever opens them.
 
-SSH is your system's `ssh`, with your own keys, agent and `~/.ssh/config`. AIDE never asks for a
+SSH is your system's `ssh`, with your own keys, agent and `~/.ssh/config`. Lever never asks for a
 password and never relaxes host key checking:
 
 - A host whose key isn't in `known_hosts` is refused: connect to it once with `ssh` yourself to
   check and accept its key.
 - A host whose key changed is refused with `ssh`'s own warning.
-- A host where AIDE hasn't been set up says **AIDE isn't set up on box: open AIDE there once**.
+- A host where Lever hasn't been set up says **Lever isn't set up on box: open Lever there once**.
 
 The other computer treats the connection as remote: nothing running there can bring windows
 forward on this computer, and none of your local environment reaches its shells, except what your
@@ -1210,29 +1210,29 @@ SSH login there has (below).
 #### Your agent over SSH
 
 A tab or pane you open on the other computer takes the variables in
-**Variables from the attaching client** from the SSH login AIDE connected with, as tmux's
+**Variables from the attaching client** from the SSH login Lever connected with, as tmux's
 `update-environment` does. With `ForwardAgent yes` for that host in your `~/.ssh/config`, its
 `SSH_AUTH_SOCK` is your forwarded agent, so `git push` there signs with the keys on this computer.
 
-- It applies to tabs and panes opened afterwards: by you, or by `aidectl` or a layout file on that
-  computer, which take what the last AIDE to connect gave. Tabs already open keep what they started
-  with; `eval "$(aidectl terminal env)"` in one brings it up to date.
+- It applies to tabs and panes opened afterwards: by you, or by `leverctl` or a layout file on that
+  computer, which take what the last Lever to connect gave. Tabs already open keep what they started
+  with; `eval "$(leverctl terminal env)"` in one brings it up to date.
 - A variable the connection doesn't have keeps the other computer's own value: on a Mac, its own
   SSH agent.
 - A forwarded agent works while that connection is open. After **Disconnect** or a dropped
   connection, the tabs opened through it point at an agent that's gone; **Reconnect**, then open a
-  new tab or run `eval "$(aidectl terminal env)"`.
-- The same list applies to AIDE on your own computer: a tab you open takes your session's agent and
+  new tab or run `eval "$(leverctl terminal env)"`.
+- The same list applies to Lever on your own computer: a tab you open takes your session's agent and
   display. `PATH`, `HOME`, `SHELL`, `LD_*` and the other variables a shell or the terminal depends on
   are never taken, even when you add them to the list.
 
 ### Coding agents
 
-AIDE knows when a coding agent runs in a pane, what it's doing, and when it finishes or needs you. You
+Lever knows when a coding agent runs in a pane, what it's doing, and when it finishes or needs you. You
 see it in the Agents list, on its tab and in the status items, and you get a notification when you
 aren't looking at it. You can also say a prompt to it: see [Voice prompts](/docs/guides/voice-prompts/).
 
-AIDE recognises the program in front in a pane by its name: Claude Code (`claude`), Codex (`codex`),
+Lever recognises the program in front in a pane by its name: Claude Code (`claude`), Codex (`codex`),
 and `agy`, `grok`, `aider`, `cursor`, `gemini`, `opencode`, `droid`, `copilot`, `qwen` and `crush`.
 
 It also knows pi (`pi`), Amp (`amp`), goose (`goose`), Kiro CLI
@@ -1241,7 +1241,7 @@ It also knows pi (`pi`), Amp (`amp`), goose (`goose`), Kiro CLI
 installed with npm, pnpm, Bun or Python is recognised too: Gemini, Qwen, Copilot and the others that
 run on Node are found by the command you started them with, not as `node`.
 Claude Code's state comes from the session file it keeps; every other agent's is read from what's on
-its screen. For Claude Code and Codex, AIDE also reads their own logs for the step they're on (the
+its screen. For Claude Code and Codex, Lever also reads their own logs for the step they're on (the
 command they run, the file they edit) and how full their context is. Nothing is sent anywhere to do
 this, and no program is started.
 
@@ -1261,7 +1261,7 @@ The Terminal section has a panel of its own, beside the tabs, which **Toggle Pan
 as for your notes. Under **Agents** it lists the agents in this window's tabs, with the number that
 need you beside the heading. Each row shows the agent's state and how long it has been in it, the
 tab's name, and under it what it asks while it needs you, else the step it's on, else the last line
-it printed, with a small gauge of its context when AIDE knows it.
+it printed, with a small gauge of its context when Lever knows it.
 
 - The agents that need you come first, then the rest in tab order.
 - It lists the agents in every [space](#spaces), not only the one on
@@ -1278,9 +1278,9 @@ it printed, with a small gauge of its context when AIDE knows it.
   see the card on **Todos › Board**. A tab's tooltip names its pane's card the same way.
   The line also shows how many of the card's steps are done, such as
   **2/4**, and clicking it opens the card (the rest of the row still opens the pane).
-- A remote session's agents (see [Open remote AIDE…](#open-remote-aide)) are listed under the
+- A remote session's agents (see [Open remote Lever…](#open-remote-lever)) are listed under the
   host's name.
-- A row that says **Not updating** is one AIDE couldn't read just now; it shows the last state it
+- A row that says **Not updating** is one Lever couldn't read just now; it shows the last state it
   knows.
 - Right-click a Claude Code agent's row and choose **Compact at next
   step** to have it compact before its next model request (see
@@ -1314,7 +1314,7 @@ above. To get the Agents list back, set **Settings › Terminal › Layout › L
 Linux also `left = ["agents"]` under `[terminal.layout]` in `config.toml`). The Agents list was the
 default before, so choosing it then saved nothing: choose it again after the update. The Tabs list shows every tab of every space under its space's heading, with
 its agent's state, and a split tab's agents under it. A tab with no agent shows the folder its shell
-is in under its name, when AIDE knows it and the row has two lines (`~/dev/aide`; a remote host's and
+is in under its name, when Lever knows it and the row has two lines (`~/dev/aide`; a remote host's and
 the iPhone's as the whole path). On the Mac that's the tabs of the space the window shows. Spaces with no agent, no unread notice and no
 bell fold into one **Quiet · N spaces** row, which you click to list them; the space on screen never
 folds, and a space leaves the fold as soon as one of those arrives.
@@ -1336,7 +1336,7 @@ button per answer for a question (hold the pointer over one for its description)
 once, in **Needs you** while that group is open, and **Open** stays beside them.
 
 - **Allow once** allows that one call. Claude asks again the next time; nothing is added to its
-  permission rules. **Deny** tells Claude "Denied in AIDE".
+  permission rules. **Deny** tells Claude "Denied in Lever".
 - **Agents** › **Focused** in the right panel shows the prompt whole with its buttons, also when it's
   too long for a row.
 - Edits, new files, other tools, a command with its own time limit, a question that takes several
@@ -1344,12 +1344,12 @@ once, in **Needs you** while that group is open, and **Open** stays beside them.
   answer those in the pane.
 - The pane's own dialog still works. Whichever answer reaches Claude first counts. When your answer
   goes through you see **Answer sent**. When it can't (the prompt changed, or the connection
-  dropped), AIDE says why, for example **The prompt changed. Answer it in the pane.**, and on the
+  dropped), Lever says why, for example **The prompt changed. Answer it in the pane.**, and on the
   Mac and Linux the pane opens.
-- It works for sessions AIDE starts; AIDE adds its hook for those sessions alone and never changes
+- It works for sessions Lever starts; Lever adds its hook for those sessions alone and never changes
   Claude Code's own settings. `claude -p` runs without it, as no one is at a dialog.
 - With a terminal server from before 1.0.18, prompts show **Open** only.
-- On the iPhone, the **Needs you** rows of a host's AIDE sessions show the same buttons. There, a
+- On the iPhone, the **Needs you** rows of a host's Lever sessions show the same buttons. There, a
   press that sends nothing shows why on the list and leaves the row's **Open** to reach the pane.
 
 Above the rows, **Filter spaces, tabs, agents** narrows both lists as
@@ -1367,13 +1367,13 @@ The other settings there (on Linux, the keys under `[terminal.layout]`):
 | Setting | Default | What it does |
 |---|---|---|
 | **Fold quiet spaces** (`fold_quiet`) | On | Off lists the quiet spaces like the others. |
-| **Row shows** (`row_metric`) | Context | What each row shows on its right: **Context**, the agent's context gauge; **Todo progress**, its card's steps done, as a small bar and `2/5` (the steps in words on hover; nothing for a card without steps); **Nothing**, neither. On the iPhone, **Settings › Terminal** has this one setting, for the AIDE sessions drawer. |
+| **Row shows** (`row_metric`) | Context | What each row shows on its right: **Context**, the agent's context gauge; **Todo progress**, its card's steps done, as a small bar and `2/5` (the steps in words on hover; nothing for a card without steps); **Nothing**, neither. On the iPhone, **Settings › Terminal** has this one setting, for the Lever sessions drawer. |
 | **Rows** (`row_lines`, `auto_lines`) | Auto | **Auto** draws a row on up to three lines (its title, what it's doing, its card), and on one line while the list is longer than the panel; the selected tab's row and an agent waiting for your answer keep theirs. **One line**, **Two lines** or **Three lines** draw a row on at most that many lines, however long the list. A one-line row shows the context gauge whenever its context is known. A `row_lines` set in `config.toml` from before stays a fixed count. |
 | **Row format** (`row_format`) | the title | A template for a row's title over `glyph`, `title`, `action`, `card`, `context`, `todos` and `space`, written as the status bar's **Tab format** is. One that doesn't read shows its line and column under the field and is kept as you wrote it, while the list uses the title. |
 
 On Linux, a setting you put back to its default in Settings is taken out of `config.toml`, so a later
 version's default reaches it; a value you write into the file yourself stays until you change it.
-[`aidectl terminal-layout`](/docs/developers/aidectl/#terminal-layout) reads these settings as AIDE does.
+[`leverctl terminal-layout`](/docs/developers/aidectl/#terminal-layout) reads these settings as Lever does.
 
 #### Jump to an agent
 
@@ -1406,7 +1406,7 @@ the card it worked on stays on the board. Each row shows:
 - what it asks while it needs you, such as **Approve: Bash: make test**, else what it's doing. A card
   an agent moved to **Waiting** with a question shows that question;
 - **No progress for 12m** when an agent has been working for 10 minutes without writing anything to
-  its conversation (or, for an agent AIDE reads only from its screen, printing anything): it may be
+  its conversation (or, for an agent Lever reads only from its screen, printing anything): it may be
   stuck, or running something long;
 - its space and checkout, how full its context is, what it has cost, and what its checkout changed
   against the last commit, such as **+120 −14 · 6 files** (new files count too; **No changes** for
@@ -1452,19 +1452,19 @@ agent to go to its pane, and a card to open it on the Board. Click in the list, 
 
 #### Notifications
 
-When an agent finishes or needs you, AIDE posts a notification, **Claude finished · build** or
+When an agent finishes or needs you, Lever posts a notification, **Claude finished · build** or
 **Claude needs you · build** (the agent, then its tab), with what it asks when it's waiting on you, Codex's last message when it
 finishes, or else just **Turn finished** or **Waiting for you**. There is
-one notification for each time, however many AIDE windows show the pane, and none while you're
-looking at the pane: AIDE in front with that pane on screen. A notification for the same pane
+one notification for each time, however many Lever windows show the pane, and none while you're
+looking at the pane: Lever in front with that pane on screen. A notification for the same pane
 replaces the one before.
 
-Click it to go to the pane: AIDE selects its tab, gives the pane the keyboard, brings the window
+Click it to go to the pane: Lever selects its tab, gives the pane the keyboard, brings the window
 forward and marks the agent as seen. A pane closed since says **That terminal has closed**.
 An agent in a space no window shows gets a notification too, and its
 click switches the window in front to that space.
 
-Desktop notifications, for agents and for the ones you post with [`aidectl notify`](/docs/developers/aidectl/#notify), are posted only while **Settings › Terminal › Agents › Desktop notifications** is on (it's on unless you turn it off). That goes for this computer's and for those of computers you opened with **Open remote AIDE…**, whose agents show in the Agents list either way. The switch changes only what reaches the desktop: each computer's terminal server keeps its own notifications whatever it says, and this computer's are in the [notification center](#notification-center).
+Desktop notifications, for agents and for the ones you post with [`leverctl notify`](/docs/developers/aidectl/#notify), are posted only while **Settings › Terminal › Agents › Desktop notifications** is on (it's on unless you turn it off). That goes for this computer's and for those of computers you opened with **Open remote Lever…**, whose agents show in the Agents list either way. The switch changes only what reaches the desktop: each computer's terminal server keeps its own notifications whatever it says, and this computer's are in the [notification center](#notification-center).
 
 The first notification asks for permission on the Mac. On Linux the desktop may keep the window from
 coming forward; the pane is selected all the same.
@@ -1490,7 +1490,7 @@ notification. It reaches the notification center and, while **Desktop notificati
 desktop, and a click goes to the pane. While **Custom notices** is on, it goes to your phone too. A
 newer one for the same pane replaces the one before.
 
-It times the command by the marks AIDE's zsh and bash send (see
+It times the command by the marks Lever's zsh and bash send (see
 [Prompts and command output](#prompts-and-command-output)), so it needs zsh or a newer bash than
 macOS's own, or a shell that sends the marks itself.
 
@@ -1502,7 +1502,7 @@ Under **Settings › Terminal › Long commands**:
 | **Notify after** | 10 s | How long a command must run first: 5 s, 10 s, 30 s, 1 min or 5 min. |
 | **Programs that don't notify** | `vim nvim vi ssh mosh less more man top htop btop tmux aide-mux claude codex` | Programs you leave yourself, by name, separated by spaces. **Reset** sets the default list again. |
 
-They are the terminal server's settings, so every AIDE that uses it shows the same. On Linux they
+They are the terminal server's settings, so every Lever that uses it shows the same. On Linux they
 are also kept in `config.toml` under `[terminal]` as `notify_command`, `notify_command_after`
 (seconds, 1 to 3600) and `notify_command_exclude` (a list of names; without it the default list
 applies).
@@ -1526,40 +1526,40 @@ command palette. While a terminal has the keyboard, <kbd>⌥</kbd><kbd>⌘</kbd>
 - A pane closed since says **That pane is gone**. With none it says **No notifications**.
 - It keeps every agent's finished and needs-you notification, also
   for a kind whose **Notify when …** switch is off, and the ones you post yourself with
-  [`aidectl notify`](/docs/developers/aidectl/#notify), under the title you gave them.
+  [`leverctl notify`](/docs/developers/aidectl/#notify), under the title you gave them.
 - It shows this computer's notifications only. On the iPhone, the system's notification list and the
   **Agents** sheet do this job.
-- `aidectl terminal notices` lists the same notifications.
+- `leverctl terminal notices` lists the same notifications.
 
 #### Settings › Terminal › Agents
 
-These are the terminal server's own settings, so every AIDE that uses it shows the same: a change on
+These are the terminal server's own settings, so every Lever that uses it shows the same: a change on
 one reaches the server, and the last change wins. **Desktop notifications** is the exception: it's each app's own, so changing it on one doesn't change it on another. On Linux they're also kept in `config.toml` under
 `[terminal]`.
 
 | Setting | Default | What it does |
 |---|---|---|
-| **Watch for coding agents** | On | Off, AIDE doesn't look for agents at all: the list stays empty, and there are no marks, status item or notifications (`agents`). |
+| **Watch for coding agents** | On | Off, Lever doesn't look for agents at all: the list stays empty, and there are no marks, status item or notifications (`agents`). |
 | **Keep a work graph** | On | What each agent reads, edits and runs, for the right panel's [Work graph](#work-graph), kept 30 days on the computer the terminal server runs on (`graph`). Off, nothing is read or kept. |
-| **Give agents AIDE's context** | On | Claude Code and Codex started in a pane learn about your board and notes for that session (`agent_context`). See [AIDE's context for agents](#aides-context-for-agents). |
-| **Say when an agent looks done** | On | When an agent's turn ends, a small model reads its last message (or the pane's last 40 lines) and the linked card's title once, and the [Agents list](#the-agents-list) and the tab say whether it looks done, asks you or stopped early (`agent_judge`). That text goes only to Haiku through your own Anthropic API key, else through Claude Code run with its tools off, never to the AIDE server. With neither set up, nothing is sent and nothing new shows. Only the computer running the terminal server asks; an iPad or iPhone shows what it said. |
-| **Desktop notifications** | On | Shows notifications outside AIDE too: agents' (as the switches below choose) and your own from [`aidectl notify`](/docs/developers/aidectl/#notify), from this computer and from computers opened with **Open remote AIDE…**. This one is this app's own, not the server's (Linux: `desktop_notifications` under `[terminal]`). Off, each computer's terminal server still keeps its notifications, and this computer's are in the notification center. |
+| **Give agents Lever's context** | On | Claude Code and Codex started in a pane learn about your board and notes for that session (`agent_context`). See [Lever's context for agents](#levers-context-for-agents). |
+| **Say when an agent looks done** | On | When an agent's turn ends, a small model reads its last message (or the pane's last 40 lines) and the linked card's title once, and the [Agents list](#the-agents-list) and the tab say whether it looks done, asks you or stopped early (`agent_judge`). That text goes only to Haiku through your own Anthropic API key, else through Claude Code run with its tools off, never to the Lever server. With neither set up, nothing is sent and nothing new shows. Only the computer running the terminal server asks; an iPad or iPhone shows what it said. |
+| **Desktop notifications** | On | Shows notifications outside Lever too: agents' (as the switches below choose) and your own from [`leverctl notify`](/docs/developers/aidectl/#notify), from this computer and from computers opened with **Open remote Lever…**. This one is this app's own, not the server's (Linux: `desktop_notifications` under `[terminal]`). Off, each computer's terminal server still keeps its notifications, and this computer's are in the notification center. |
 | **Notify when an agent finishes** | On | A notification when an agent's turn ends (`notify_done`). Off, it still shows as **Done**. It then chooses only what goes to the desktop and your phone: the notification center keeps it. |
 | **Notify when an agent needs you** | On | A notification when an agent asks you something (`notify_blocked`). Desktop and phone only, as above. |
 | **Remind after** | 10 min | **Off**, 5, 10 or 30 min: one more notification that long after an agent started needing you, if you haven't looked at it (`notify_remind`). |
-| **Send to your phone** | On | The same notifications on phones you connect, sealed so only they can read them (`push`). A phone connects by opening this computer's AIDE sessions in the iPhone app with its **Agent notifications** on: see [Agent notifications](#agent-notifications). Until one has, nothing is sent. |
-| **Custom notices** | Off | Your own notifications go to your phone too: those from [`aidectl notify`](/docs/developers/aidectl/#notify), from programs' escape codes and from long commands (`push_custom`). It's dimmed while **Send to your phone** is off. `aidectl notify --push` sends one to your phone even while this is off. |
+| **Send to your phone** | On | The same notifications on phones you connect, sealed so only they can read them (`push`). A phone connects by opening this computer's Lever sessions in the iPhone app with its **Agent notifications** on: see [Agent notifications](#agent-notifications). Until one has, nothing is sent. |
+| **Custom notices** | Off | Your own notifications go to your phone too: those from [`leverctl notify`](/docs/developers/aidectl/#notify), from programs' escape codes and from long commands (`push_custom`). It's dimmed while **Send to your phone** is off. `leverctl notify --push` sends one to your phone even while this is off. |
 | **Set up agent hooks…** | | Below. |
 | **Check setup…** | | [Below](#check-setup). |
 
-If AIDE stops being able to read agents' files (a read that never returned), the group says **Agent
+If Lever stops being able to read agents' files (a read that never returned), the group says **Agent
 detection stopped: a file read didn't return. Restart the terminal server to try again.** The agents
 it knows still follow what's on their screens.
 
 #### Set up agent hooks…
 
-Without hooks, AIDE notices an agent finishing or needing you within about a second, and waits a few
-seconds after a turn ends to be sure. With them, Claude Code and Codex tell AIDE the moment it
+Without hooks, Lever notices an agent finishing or needing you within about a second, and waits a few
+seconds after a turn ends to be sure. With them, Claude Code and Codex tell Lever the moment it
 happens, and Claude Code also reports how full its context is.
 
 **Set up agent hooks…** shows what it would change first, under **Set up agent hooks?**: each file,
@@ -1567,39 +1567,39 @@ where it links to when it's a symlink, and the lines that change. Nothing is wri
 **Apply**.
 
 - Claude Code's `~/.claude/settings.json` gets a `Stop` and a `Notification` hook, and its
-  `statusLine` runs through AIDE first. A status line you already have is kept and still runs, with
+  `statusLine` runs through Lever first. A status line you already have is kept and still runs, with
   the same output.
-- Codex's `~/.codex/config.toml` (or `$CODEX_HOME/config.toml`) gets AIDE in its `notify` program,
+- Codex's `~/.codex/config.toml` (or `$CODEX_HOME/config.toml`) gets Lever in its `notify` program,
   which then runs the one you had.
 - A tool that isn't set up on this computer is skipped. Running it again says **Nothing to change.**
 - Each file is backed up beside itself first (`settings.json.aide-backup-<time>`), and a file that
   changed since you saw the diff isn't written.
 
-Claude Code started in an AIDE pane already gets the `Stop` and `Notification` hooks for that session, with nothing written to your files, while **Give agents AIDE's context** is on. Setting up hooks still adds Claude Code's `statusLine`, which reports how full its context is.
+Claude Code started in a Lever pane already gets the `Stop` and `Notification` hooks for that session, with nothing written to your files, while **Give agents Lever's context** is on. Setting up hooks still adds Claude Code's `statusLine`, which reports how full its context is.
 
 Those sessions get two more:
 
-- Claude Code also tells AIDE when its conversation ends (`/exit`, `/clear`): the pane's agent is
+- Claude Code also tells Lever when its conversation ends (`/exit`, `/clear`): the pane's agent is
   **Idle** at once, with no notification.
-- Codex gets AIDE's `notify` program for that session, so a finished turn is **Done** the moment it
-  happens. A `notify` you set in `config.toml` still runs after AIDE's, with the same event. When
+- Codex gets Lever's `notify` program for that session, so a finished turn is **Done** the moment it
+  happens. A `notify` you set in `config.toml` still runs after Lever's, with the same event. When
   another one may be chosen instead (a `-c notify=…` you typed, or a profile that sets its own),
-  AIDE leaves it as it is and notices the turn ending without it.
+  Lever leaves it as it is and notices the turn ending without it.
 
-The hooks only do anything in AIDE's own panes. Elsewhere, or inside comux, they run what you had
-and nothing else. [`aidectl agent install-hooks`](/docs/developers/aidectl/#agent) does the same from a
+The hooks only do anything in Lever's own panes. Elsewhere, or inside comux, they run what you had
+and nothing else. [`leverctl agent install-hooks`](/docs/developers/aidectl/#agent) does the same from a
 terminal, and takes them out again with `--remove`.
 
 #### Check setup…
 
 **Check setup…** looks over what the terminal on this computer depends on
-and shows what it finds under **Setup check**, as `aidectl terminal doctor` and `aide-mux doctor` do
+and shows what it finds under **Setup check**, as `leverctl terminal doctor` and `aide-mux doctor` do
 in a shell (the way `comux doctor` did). It changes nothing.
 
-- **Terminal server**: whether it runs, and whether it's from this AIDE. One from another version, or
+- **Terminal server**: whether it runs, and whether it's from this Lever. One from another version, or
   one too old to answer, has **Restart it…**.
 - **Sockets**: the terminal server's folder and sockets are yours and closed to other users.
-- **Terminal settings**: the terminal server's `config.json` reads, and any key in it that AIDE
+- **Terminal settings**: the terminal server's `config.json` reads, and any key in it that Lever
   doesn't know.
 - **Sessions**, **Agents**, **Usage** and **Phone push**: how big the saved sessions are, how many
   panes and agents there are, each usage reading's last problem, and whether notifications reach a
@@ -1611,37 +1611,37 @@ in a shell (the way `comux doctor` did). It changes nothing.
 - **Last restore**: each program the terminal server started again after it restarted, and whether
   it came back (by its name only), with what a restore never keeps.
 - **State folder**, **Local API** and **This computer**: how much the terminal server keeps, whether
-  an AIDE app answers [aidectl](/docs/developers/aidectl/), and whether `git` is installed.
+  a Lever app answers [leverctl](/docs/developers/aidectl/), and whether `git` is installed.
 
 Each finding is marked as fine, a note, a warning or an error, with a line on what it means.
 
 #### Hold Claude Code's auto-compaction until you commit
 
-AIDE can hold Claude Code's automatic compaction while the work tree has uncommitted changes to
+Lever can hold Claude Code's automatic compaction while the work tree has uncommitted changes to
 tracked files, so a compacted conversation doesn't lose track of work that isn't committed yet.
 Claude carries on uncompacted and asks again before its next request. It's added only with
-[`aidectl agent install-hooks --pre-compact`](/docs/developers/aidectl/#agent), as a `PreCompact`
+[`leverctl agent install-hooks --pre-compact`](/docs/developers/aidectl/#agent), as a `PreCompact`
 hook.
 
 - Claude Code compacts close to the end of its context by default, too late for this. Set
   `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` (the percentage of the context at which it compacts, such as
-  `70`) in the environment Claude Code runs in. AIDE doesn't set it.
+  `70`) in the environment Claude Code runs in. Lever doesn't set it.
 - It holds only an automatic compaction, never `/compact`; only while there's room left (60,000
   tokens beyond a tenth of the context); and at most 40 times in a row. Untracked files don't count.
-- Whenever it isn't sure (no AIDE pane, an old reading, `git` slow or failing, not a repository), it
+- Whenever it isn't sure (no Lever pane, an old reading, `git` slow or failing, not a repository), it
   lets Claude compact. It answers within a second and a half.
 
 In request mode the gate holds every automatic compaction until you ask
 for one, so a long task or a loop isn't compacted in the middle of a step. Ask with **Compact at next
 step** on the agent's row (in the terminal's **Agents** list, or the iPhone's **Agents** sheet), or
-with `aidectl terminal compact`. Claude compacts at its next model request, even in the middle of a
+with `leverctl terminal compact`. Claude compacts at its next model request, even in the middle of a
 turn; nothing is typed into the pane.
 
-- Install it with `aidectl agent install-hooks --pre-compact=request`. It also sets
+- Install it with `leverctl agent install-hooks --pre-compact=request`. It also sets
   `CLAUDE_CODE_AUTO_COMPACT_WINDOW` (your model's context window, which it asks for, or `--window`)
   and `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` to `5` in `settings.json`'s `env`, so Claude asks the gate
   before almost every request. A value you set there already is left alone. Removing the hooks takes
-  the `5` out again and leaves the window. Installing one mode over the other replaces AIDE's gate
+  the `5` out again and leaves the window. Installing one mode over the other replaces Lever's gate
   (going back to `--pre-compact` takes the `5` out too); a gate you edited is left alone, with a note.
 - A request is used once, by the next automatic compaction (or a `/compact`). It goes when the
   conversation changes (`/clear`, a new agent in the pane).
@@ -1651,7 +1651,7 @@ turn; nothing is typed into the pane.
 
 #### Cards linked to panes
 
-When a coding agent in one of AIDE's panes adds an [agent card](/docs/guides/agent-board/) with `aidectl board add`, or picks one up with `aidectl board link`, the card is linked to that pane. A pane has one card at a time, and on one computer a card is linked to one pane: linking it from another pane moves it there.
+When a coding agent in one of Lever's panes adds an [agent card](/docs/guides/agent-board/) with `leverctl board add`, or picks one up with `leverctl board link`, the card is linked to that pane. A pane has one card at a time, and on one computer a card is linked to one pane: linking it from another pane moves it there.
 
 - The link lasts as long as the agent and its conversation. A new conversation (`/clear`), another agent in the pane or the agent quitting finishes it. A finished link still names the pane, so you can open it while the pane is there, but it no longer shows that agent's state.
 - It survives the terminal server restarting, and comes back finished: Claude Code resumed in the same conversation (`claude --resume`) takes it up again. An in-place update of the terminal server keeps it as it is.
@@ -1659,69 +1659,69 @@ When a coding agent in one of AIDE's panes adds an [agent card](/docs/guides/age
 - **Start in a worktree…** on a card (its menu on the Board, or its
   details) makes a branch for the card, `<project>/<card>-<title>`, in a worktree beside the
   repository, and a space there (see [Worktrees](#worktrees)). Every shell in that space has
-  `AIDE_BOARD_CARD`, so an agent you start there that runs `aidectl board add` or `aidectl board link`
-  works on that card; AIDE never links it for the agent. The space pill's tooltip and its row in
+  `AIDE_BOARD_CARD`, so an agent you start there that runs `leverctl board add` or `leverctl board link`
+  works on that card; Lever never links it for the agent. The space pill's tooltip and its row in
   **Spaces** name the card, and ending the space with its worktree asks whether to move the card to
   **Waiting**, where you review it.
-- A card link, `aide://card/<vault>/<card>`, opens the card's pane: on the Mac and Linux when one of the window's terminals shows it, on the iPhone when one of the [hosts' AIDE sessions](#aide-sessions-on-a-host) you have open does. Elsewhere the card's note opens at the card, saying **Not open on this device**. With the [agent board](/docs/guides/agent-board/) on, the Board opens with the card selected instead, and the note opens only when the card isn't on the board. A link to a card of another vault says **This card is in a vault that isn't open**.
+- A card link, `aide://card/<vault>/<card>`, opens the card's pane: on the Mac and Linux when one of the window's terminals shows it, on the iPhone when one of the [hosts' Lever sessions](#lever-sessions-on-a-host) you have open does. Elsewhere the card's note opens at the card, saying **Not open on this device**. With the [agent board](/docs/guides/agent-board/) on, the Board opens with the card selected instead, and the note opens only when the card isn't on the board. A link to a card of another vault says **This card is in a vault that isn't open**.
 - A card link you click in a pane opens the card on the Board, never a pane (see [Links in a pane](#links-in-a-pane)).
 - `<vault>` is the vault's id: a notes folder's own id, or `server:` followed by the server's and your user's ids for a server's notes.
 
-#### AIDE's context for agents
+#### Lever's context for agents
 
-When you start Claude Code or Codex in a pane, it already knows it's in AIDE: where your notes are,
+When you start Claude Code or Codex in a pane, it already knows it's in Lever: where your notes are,
 how to keep its plan on the [agent board](/docs/guides/agent-board/), and which card the pane works
 on. Nothing is written to the agents' own settings: the context is for that session only, and an
 agent you start anywhere else runs as it always does.
 
-- **Claude Code** starts with AIDE's plugin `aide` for the session: the `aide:aide-board` skill, and
-  a short note at the start of each session naming the pane, the pane's own `aidectl` and its card.
+- **Claude Code** starts with Lever's plugin `aide` for the session: the `aide:aide-board` skill, and
+  a short note at the start of each session naming the pane, the pane's own `leverctl` and its card.
   Your own plugins, MCP servers and hooks stay as they are.
   At the end of a turn that ran tools, if the pane's card is still in
   **To do** or **Doing** and unchanged since your message, Claude is asked once to update it before
   it stops ([Agent board](/docs/guides/agent-board/#how-agents-learn-it)).
 - **Codex** gets a few lines of instructions after any of your own `developer_instructions` (from
-  the command line, the profile you chose or `config.toml`), pointing it at `aidectl guide board`
+  the command line, the profile you chose or `config.toml`), pointing it at `leverctl guide board`
   for the details. Your `AGENTS.md` files are read as usual. A project whose own
   `.codex/config.toml` sets `developer_instructions` is left as it is.
-  It also gets AIDE's `notify` program, which runs yours after it, unless you chose another one
+  It also gets Lever's `notify` program, which runs yours after it, unless you chose another one
   for that run ([Set up agent hooks…](#set-up-agent-hooks)).
 - Only the commands that start a session get it: `claude` and `codex`, `codex exec`, `codex resume`
   and `codex fork`. `claude mcp`, `codex login` and the like run untouched.
 - It reaches agents you resume or fork, and the ones that come back after a restart.
-- It's given only when AIDE's terminal server confirms the agent was started inside that pane, and
-  only while **Settings › Terminal › Give agents AIDE's context** is on. Turn it off there: the next
+- It's given only when Lever's terminal server confirms the agent was started inside that pane, and
+  only while **Settings › Terminal › Give agents Lever's context** is on. Turn it off there: the next
   agent you start, in any pane, runs without it.
-- An agent you start over SSH outside an AIDE pane gets nothing (a [remote pane](#open-remote-aide) is an
-  AIDE pane and does get it). On such a computer, use
-  [`aidectl agent skills sync`](/docs/developers/aidectl/#agent-skills-on-a-computer-without-the-app) for the skills and `aidectl agent
+- An agent you start over SSH outside a Lever pane gets nothing (a [remote pane](#open-remote-lever) is a
+  Lever pane and does get it). On such a computer, use
+  [`leverctl agent skills sync`](/docs/developers/aidectl/#agent-skills-on-a-computer-without-the-app) for the skills and `leverctl agent
   install-hooks` for the agent hooks on that computer instead.
 
-It works because the pane puts AIDE's own `claude` and `codex` first on `PATH`, ahead of even
-`aidectl`; they add the context and start the real program. So an alias or a shell function named
-`claude` or `codex`, or the program's full path, skips AIDE. `command claude` goes through AIDE
+It works because the pane puts Lever's own `claude` and `codex` first on `PATH`, ahead of even
+`leverctl`; they add the context and start the real program. So an alias or a shell function named
+`claude` or `codex`, or the program's full path, skips Lever. `command claude` goes through Lever
 again.
 
-Run `aidectl where` in a pane to see whether the pane can give agents the context, and why not. It
-also names an alias or a shell function that skips AIDE. An `on` there isn't a promise: a version of
-Claude Code or Codex that doesn't have the option AIDE uses still starts without it, and so does
-Codex in a project whose `.codex/config.toml` sets `developer_instructions`. Run `aidectl where` inside the agent to see
-what AIDE decided when that session started.
+Run `leverctl where` in a pane to see whether the pane can give agents the context, and why not. It
+also names an alias or a shell function that skips Lever. An `on` there isn't a promise: a version of
+Claude Code or Codex that doesn't have the option Lever uses still starts without it, and so does
+Codex in a project whose `.codex/config.toml` sets `developer_instructions`. Run `leverctl where` inside the agent to see
+what Lever decided when that session started.
 
 #### Plugin skills
 
 Claude Code and Codex started in a pane learn the board for that session
-without this, while **Give agents AIDE's context** is on: Claude Code as the skill, Codex as a pointer
-to `aidectl guide board` (see [AIDE's context for agents](#aides-context-for-agents)). These skills
-are for the other plugins, for Grok, and for agents you start outside AIDE. On the Mac and on Linux, AIDE can give Claude Code, Codex and Grok the skills of the plugins you turn
-on: short instructions that teach an agent how to use a plugin with `aidectl`. It's off until you
+without this, while **Give agents Lever's context** is on: Claude Code as the skill, Codex as a pointer
+to `leverctl guide board` (see [Lever's context for agents](#levers-context-for-agents)). These skills
+are for the other plugins, for Grok, and for agents you start outside Lever. On the Mac and on Linux, Lever can give Claude Code, Codex and Grok the skills of the plugins you turn
+on: short instructions that teach an agent how to use a plugin with `leverctl`. It's off until you
 turn on **Give plugins' skills to your coding agents** under **Settings › Terminal › Plugin skills**.
 
 | Plugin | Skill | What it teaches |
 |---|---|---|
-| **Agent board** | `aide-board` | Keeping its plan on the [agent board](/docs/guides/agent-board/) with `aidectl board`. Given while the board is on. |
-| **Browser** (core plugin) | `aide-browser` | Driving AIDE's browser with `aidectl browser` and `aidectl secret`. |
-| **Terminal** | `aide-terminal` | Watching other panes: reading them, waiting for a line or for another agent to finish or ask something (`aidectl terminal wait-output`, `wait-agent`), and following events; and reporting to the agent that started it, or reading its own workers' reports, through the panes' inboxes (`aidectl terminal message --to owner`, `inbox`). It only reads, waits and leaves messages; it treats what it reads as data. Given in every workspace. |
+| **Agent board** | `aide-board` | Keeping its plan on the [agent board](/docs/guides/agent-board/) with `leverctl board`. Given while the board is on. |
+| **Browser** (core plugin) | `aide-browser` | Driving Lever's browser with `leverctl browser` and `leverctl secret`. |
+| **Terminal** | `aide-terminal` | Watching other panes: reading them, waiting for a line or for another agent to finish or ask something (`leverctl terminal wait-output`, `wait-agent`), and following events; and reporting to the agent that started it, or reading its own workers' reports, through the panes' inboxes (`leverctl terminal message --to owner`, `inbox`). It only reads, waits and leaves messages; it treats what it reads as data. Given in every workspace. |
 | **GitHub**, **Jira**, **Linear** | `aide-github`, `aide-jira`, `aide-linear` | Reading your open work from the plugin's section of `work/now`. They only read; they can't change anything in the tool. |
 
 - Turning it on shows what would change first, under **Give plugins' skills to your coding agents?**:
@@ -1737,11 +1737,11 @@ turn on **Give plugins' skills to your coding agents** under **Settings › Term
   also reads Claude Code's folder unless you turned that off in Grok, so that row says **(also read
   by Grok)**.
 - Each skill ends with a section **Where this works**: the vaults and servers where its plugin is on.
-  The agent passes `--vault` or `--server` on every `aidectl` command, and asks you which one when
+  The agent passes `--vault` or `--server` on every `leverctl` command, and asks you which one when
   there's more than one.
 - A skill you edited is left as you made it, and the list says **Edited by you in Claude Code: left
   alone**. A skill of your own with the same name is never touched. Turning the switch off takes out
-  what AIDE added, except those.
+  what Lever added, except those.
 - A session that's already running may still remember a skill that was taken out. The plugin's own
   commands refuse to act where the plugin is off, whatever the agent remembers.
 
@@ -1754,18 +1754,18 @@ off until you agree to them on the plugin's page, also when it comes from the in
   under it names the skills and the agents that will read them. You can turn it on while installing,
   too.
 - **Read them** shows each skill as your agents will see it, with "Your agents will read these
-  instructions and may follow them with your permissions." AIDE adds the **Where this works**
+  instructions and may follow them with your permissions." Lever adds the **Where this works**
   section at the end.
 - The page also flags what's worth a second look, without blocking it: a site the plugin doesn't ask
   to connect to, `curl`, `wget`, `ssh` or `rm`, mentions of `~/.ssh`, `.env`, tokens, keys,
-  passwords or secrets, and `aidectl` commands beyond the access the plugin asks for.
+  passwords or secrets, and `leverctl` commands beyond the access the plugin asks for.
 - You agree to the text. An update with the same text keeps your answer, and so does going back to
-  a version you agreed to. When an update changes the text, AIDE takes the skill out and the page
+  a version you agreed to. When an update changes the text, Lever takes the skill out and the page
   says **Its skills changed since you agreed: read them again.**
 - A skill is given only while its plugin runs: turning the plugin off, removing it or
   **Restricted mode** takes it out. When two workspaces have the same skill with different text
   (different versions of one plugin), neither is given, and the Plugin skills list says which.
-- AIDE gives your agents at most 16 skills.
+- Lever gives your agents at most 16 skills.
 - The iPhone has no local agents: it installs such a plugin and leaves its skills out.
 
 <Aside type="note">
@@ -1780,7 +1780,7 @@ The iPhone app is in a TestFlight beta and isn't public yet.
 </Aside>
 
 SSH is a built-in feature you turn on in **Settings › Core plugins › SSH** ("Saved hosts,
-keys and passwords, terminals and AIDE sessions on your servers."). It adds an **SSH** section: open sessions on top,
+keys and passwords, terminals and Lever sessions on your servers."). It adds an **SSH** section: open sessions on top,
 then your saved hosts by group, with a search field.
 
 On an iPad at full width, **SSH** is on the ribbon, where the Mac has the
@@ -1789,14 +1789,14 @@ terminal.
 ### The paired computer's terminal on an iPad
 
 When an iPad at full width shows a vault that a paired Mac or Linux
-computer hosts, and that computer shares its terminal (see [AIDE on your paired computer](#aide-on-your-paired-computer)),
+computer hosts, and that computer shares its terminal (see [Lever on your paired computer](#lever-on-your-paired-computer)),
 the ribbon has **Terminal** too, above **SSH**. It shows that computer's spaces for this vault, the
-ones its own Terminal shows, over the paired connection, with the same bar as an
-[AIDE session](#aide-sessions-on-a-host) on a wide iPad.
+ones its own Terminal shows, over the paired connection, with the same bar as a
+[Lever session](#lever-sessions-on-a-host) on a wide iPad.
 
 - The bar starts with **Terminal on** the computer (**Terminal on Studio**, say).
 - The space menu doesn't list spaces: you switch spaces in the panel beside the terminal, below. **New space…** asks for a **Folder on the host** and
-  a **Name**; if the computer's AIDE is older, it says "Update AIDE on Studio to make spaces from here."
+  a **Name**; if the computer's Lever is older, it says "Update Lever on Studio to make spaces from here."
   and **Create** stays off. **Rename space…** and **End space…** (after you confirm) act on this vault's
   spaces, never the computer's home space. **New space from layout…** and **New worktree…** stay off:
   "These work only on Studio itself."
@@ -1834,7 +1834,7 @@ ones its own Terminal shows, over the paired connection, with the same bar as an
   (with all its panes, after asking), **Sync panes**
   (<kbd>⌥</kbd><kbd>⌘</kbd><kbd>I</kbd>) and a **Layout** submenu with the shapes and moves (see
   [Arrange a tab and type into every pane](#arrange-a-tab-and-type-into-every-pane)). They work while **Terminal** shows; elsewhere <kbd>⌘</kbd><kbd>T</kbd> and
-  <kbd>⌘</kbd><kbd>W</kbd> do what they do in the rest of AIDE. **Back to the previous place**, **Forward to
+  <kbd>⌘</kbd><kbd>W</kbd> do what they do in the rest of Lever. **Back to the previous place**, **Forward to
   the next place** and **Last place** walk the tabs this window showed (see [Switch, go back, mark](#switch-go-back-mark)). You can change these shortcuts in **Settings › Keyboard** (see
   [Change your shortcuts](/docs/guides/shortcuts/#change-your-shortcuts)).
 - With a keyboard, the [prefix key](/docs/guides/shortcuts/#the-prefix-key) works in
@@ -1853,8 +1853,8 @@ ones its own Terminal shows, over the paired connection, with the same bar as an
   cursor over the text. A program that asks for the mouse, such as Vim or htop, gets the clicks, drags,
   scrolling and the secondary click instead; hold <kbd>⇧</kbd> to select or scroll in the pane anyway.
   The middle button doesn't reach programs, since iPad pointers have none.
-- An iPad opens more than one AIDE window, as a Mac does: touch and hold
-  AIDE's icon and choose **New Window**, or **Show All Windows** to move between them. Each window keeps its
+- An iPad opens more than one Lever window, as a Mac does: touch and hold
+  Lever's icon and choose **New Window**, or **Show All Windows** to move between them. Each window keeps its
   own section and its own view of the computer's terminal, so two windows can show different spaces and
   tabs, and closing one leaves the other's terminal as it was. They show the same vault. The iPhone keeps
   one window.
@@ -1867,20 +1867,20 @@ ones its own Terminal shows, over the paired connection, with the same bar as an
 - In Split View's narrow half or Slide Over, the iPad shows the iPhone's tabs, and the computer's
   terminal is the first row of **SSH**, as on the iPhone.
 
-### AIDE on your paired computer
+### Lever on your paired computer
 
 If the iPhone is paired with a Mac or Linux computer that hosts your vault (see
 [Let other devices in](/docs/self-hosting/desktop-host/#let-other-devices-in)), the first row of the SSH
-section is **AIDE on** that computer (**AIDE on Studio**, say), while the computer shares its terminal
+section is **Lever on** that computer (**Lever on Studio**, say), while the computer shares its terminal
 (below) and you haven't turned SSH off yourself: "The spaces on the computer this iPhone is
 paired with". It opens the computer's spaces, the same ones its Terminal shows, over the paired
 connection. There is no host to add, no password and no SSH. The screens are the ones in
-[AIDE sessions on a host](#aide-sessions-on-a-host).
+[Lever sessions on a host](#lever-sessions-on-a-host).
 
-- The computer offers its terminal while AIDE is open on it, its Terminal is on and **Settings › Terminal ›
+- The computer offers its terminal while Lever is open on it, its Terminal is on and **Settings › Terminal ›
   Paired devices can use the terminal** is on, which it is by default. That one switch covers every
   paired device; there is no approval per device.
-- Turning the switch off, turning the Terminal off or quitting AIDE on the computer closes the terminal
+- Turning the switch off, turning the Terminal off or quitting Lever on the computer closes the terminal
   on the iPhone at once, and the iPhone says "Studio doesn't share its terminal with this device now."
   Revoking the device closes it at once too.
 - While the computer offers it, the SSH section is on even if you never turned it on. Once you turn SSH
@@ -1888,9 +1888,9 @@ connection. There is no host to add, no password and no SSH. The screens are the
 - The iPhone checks for the offer when it opens and every two minutes.
 - It sends no push notifications.
 - A Linux host offers it too, on by default even if you paired devices
-  before. The first time you open the hosted vault after updating, AIDE says "Paired devices can now
+  before. The first time you open the hosted vault after updating, Lever says "Paired devices can now
   use this computer's terminal", with **Settings** to turn it off.
-- The App Store version of the Mac app and older versions of AIDE show nothing new. Hosts you add
+- The App Store version of the Mac app and older versions of Lever show nothing new. Hosts you add
   yourself work as before.
 
 ### Add a host
@@ -1910,14 +1910,14 @@ menu with **Run startup command**, **Disconnect** and **Reconnect**. Sessions st
 move around the app, and switching between notes on the device and a server doesn't close them;
 turning SSH off does.
 
-### AIDE sessions on a host
+### Lever sessions on a host
 
-If AIDE is installed on a host (a Mac or Linux machine where you've opened AIDE once), its row in the
-list has an **AIDE** button beside it. It opens that computer's AIDE terminal sessions, the
+If Lever is installed on a host (a Mac or Linux machine where you've opened Lever once), its row in the
+list has a **Lever** button beside it. It opens that computer's Lever terminal sessions, the
 same ones its own Terminal shows, over the same sign-in, known hosts and keychain as a shell.
-Touching and holding the row offers **Open AIDE** too.
+Touching and holding the row offers **Open Lever** too.
 
-1. Tap **AIDE**. The iPhone opens the tab you were in last on that
+1. Tap **Lever**. The iPhone opens the tab you were in last on that
    host, from this iPhone or from another computer, full screen. With none yet, it opens the host's
    own session.
 2. For another space or tab, tap the sidebar button at the top left
@@ -1927,7 +1927,7 @@ Touching and holding the row offers **Open AIDE** too.
    close it.
 3. Type. What you type, paste and tap goes to that pane's shell on the other computer.
 
-On an iPad, **AIDE on** lists the sessions first and a session opens over the list.
+On an iPad, **Lever on** lists the sessions first and a session opens over the list.
 
 The screens follow the Mac's and Linux's terminal:
 
@@ -1945,7 +1945,7 @@ The screens follow the Mac's and Linux's terminal:
   it needs; when they don't all fit, scroll the tabs sideways. On an iPad in a narrow window the bar shows **+N** for
   the tabs that don't fit, and swiping it sideways goes to the next or previous tab. Switching tabs
   keeps the keyboard up. The title names the space, the tab and the card the tab works on.
-- When AIDE's window on an iPad is wide, the Mac's [status bar](#the-status-bar) takes the
+- When Lever's window on an iPad is wide, the Mac's [status bar](#the-status-bar) takes the
   place of the title and the short bar: the space pill (tap it to go to another space), the tabs and
   **+**, the mic, the bell, how many agents are working, need you or are done across every space,
   your usage limits and the clock. Tap a tab to show it. Rename a tab from the **Session** menu; a tab
@@ -1966,7 +1966,7 @@ The screens follow the Mac's and Linux's terminal:
 
 - A tab split into panes shows its focused pane; **Panes** in the bar lists the others to switch to.
   The iPhone shows splits other computers make, but doesn't split itself.
-- When AIDE's window on an iPad is wide (full screen, or the wider side of Split View, not
+- When Lever's window on an iPad is wide (full screen, or the wider side of Split View, not
   Slide Over), a split tab shows all its panes side by side, as on the Mac. Tap a pane to type in it, and
   drag the line between two panes to resize them. The **Session** menu adds **Split right**, **Split
   down**, **Zoom pane** (one pane fills the screen until you pick it again) and **Show pane
@@ -2008,7 +2008,7 @@ The screens follow the Mac's and Linux's terminal:
 conversations, as [the Mac and Linux do](#reopen-a-past-conversation). Tap one to resume it in a new tab
 on the host; touch and hold it to **Fork this conversation**.
 
-Coding agents in the host's panes show here too, as the host's AIDE reports them:
+Coding agents in the host's panes show here too, as the host's Lever reports them:
 
 - A tab's mark shows its most urgent agent: working, done or needs you. **Panes** names each pane's
   agent and what it's doing.
@@ -2020,49 +2020,49 @@ Coding agents in the host's panes show here too, as the host's AIDE reports them
   The line shows the card's steps done (**2/4**), and tapping it
   opens the card.
   Touch and hold a Claude Code agent for **Compact at next step** (or
-  **Cancel compact**), when the host's AIDE has it; the row shows **⇣** until it compacts.
+  **Cancel compact**), when the host's Lever has it; the row shows **⇣** until it compacts.
 - An agent counts as seen once its pane is on the iPhone's screen while you're in the app: a
-  finished turn stops showing as done. Being in a list, or a turn that finishes while AIDE is in
+  finished turn stops showing as done. Being in a list, or a turn that finishes while Lever is in
   the background, doesn't count. Looking doesn't take the pane's size either.
 
 While it connects, the screen says **Connecting to box…**. If the connection drops, it says
 **Disconnected from box**, with **Reconnect**. A connection that goes
 quiet without closing (moving from Wi-Fi to cellular, say) is noticed within 30 seconds, without
-waiting for you to type, and AIDE connects again by itself once. A host where AIDE hasn't been set up says **AIDE isn't
-set up on box: open AIDE there once**, and one whose AIDE is older than the app says **AIDE on box is
+waiting for you to type, and Lever connects again by itself once. A host where Lever hasn't been set up says **Lever isn't
+set up on box: open Lever there once**, and one whose Lever is older than the app says **Lever on box is
 older than this app: update it there**.
 
-In the host's editor, the **AIDE** section has **AIDE command**: what runs on the host for its
-sessions. Left empty, AIDE runs the AIDE installed there. The section also has **Agent
+In the host's editor, the **Lever** section has **Lever command**: what runs on the host for its
+sessions. Left empty, Lever runs the Lever installed there. The section also has **Agent
 notifications** (below).
 
 ### Agent notifications
 
-**Agent notifications**, in the host editor's **AIDE** section, is on by default. The next time you
-open that host's AIDE sessions, AIDE asks for permission to notify you and gives the host's AIDE a
+**Agent notifications**, in the host editor's **Lever** section, is on by default. The next time you
+open that host's Lever sessions, Lever asks for permission to notify you and gives the host's Lever a
 key made for this iPhone. It then sends its agents' notifications through a push relay to Apple's
 push service, sealed with that key: only this iPhone can read the title and text. The relay and
 Apple carry only a placeholder. When that computer has **Custom
 notices** on, under [Settings › Terminal › Agents](#settings--terminal--agents), its own
-notifications come the same way: those from `aidectl notify`, programs and long commands. If the
-host's AIDE turns notifications down, or is too old for
-them, the section says so, such as **Update AIDE on this host to get notifications.**
+notifications come the same way: those from `leverctl notify`, programs and long commands. If the
+host's Lever turns notifications down, or is too old for
+them, the section says so, such as **Update Lever on this host to get notifications.**
 
-Tapping a notification opens the SSH section on that host's AIDE sessions, connects, and shows the
+Tapping a notification opens the SSH section on that host's Lever sessions, connects, and shows the
 agent's session at its tab and pane. If that pane has closed since, the list says **That terminal
 has closed**. A notification still sent by a comux an earlier version registered opens the SSH
 host list instead.
 
-While you're looking at a pane of the host's AIDE sessions in the app, a notification for that pane
+While you're looking at a pane of the host's Lever sessions in the app, a notification for that pane
 shows no banner; another pane's still does. If its key is gone, the notification reads "Agent
-notification" and "Open AIDE to see it." If SSH is turned off, tapping it tells you to turn SSH on
+notification" and "Open Lever to see it." If SSH is turned off, tapping it tells you to turn SSH on
 first.
 
 When Apple gives this iPhone a new push address, the next connection to each host registers the
 new one and then removes the old one.
 
 Turning the switch off, deleting the host, or changing its address or user deletes its key at once.
-The host's AIDE is told to forget this iPhone the next time you connect to it. Until then, a
+The host's Lever is told to forget this iPhone the next time you connect to it. Until then, a
 notification it still sends arrives as "Agent notification", and tapping it does nothing.
 
 ### Keys and passwords
@@ -2070,22 +2070,22 @@ notification it still sends arrives as "Agent notification", and tapping it does
 **Keychain** (in the section's menu) holds what you sign in with. Choose **Add**, then:
 
 - **Password…**: a password saved under a name.
-- **New ED25519 key…**: AIDE makes a key; its private half never leaves the iPhone's keychain. Open
+- **New ED25519 key…**: Lever makes a key; its private half never leaves the iPhone's keychain. Open
   the key to **Copy public key** or **Share public key**, and add that line to
   `~/.ssh/authorized_keys` on the server.
 - **Import a key…**: an ED25519 private key in OpenSSH format (`BEGIN OPENSSH PRIVATE KEY`),
   unencrypted or with a passphrase.
 - **New Secure Enclave key…**: where the iPhone or iPad has a Secure
-  Enclave, it makes a P-256 key there. Its private half can't be read out, not even by AIDE, and it
+  Enclave, it makes a P-256 key there. Its private half can't be read out, not even by Lever, and it
   works only on that device. Copy or share its public key the same way.
 
 Keys and passwords are kept in the iPhone's keychain, never in the host list.
 
 ### Known hosts
 
-The first time you connect to a host, AIDE shows its key type and fingerprint. Check it with the
+The first time you connect to a host, Lever shows its key type and fingerprint. Check it with the
 server's owner (`ssh-keygen -lf` on the server's host key) before **Trust and connect**. If a
-host's key later changes, AIDE stops and shows both: someone may be intercepting the connection,
+host's key later changes, Lever stops and shows both: someone may be intercepting the connection,
 so choose **Replace the key and connect** only if you know the server was set up again.
 
 **Known hosts** (in the section's menu) lists every key you've trusted; **Forget** removes one.

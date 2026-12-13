@@ -1,6 +1,6 @@
 ---
 title: Host on your desktop
-description: Run AIDE's server on your Mac or Linux computer for one vault, so server plugins, the Feed and AI work and your other devices can connect.
+description: Run Lever's server on your Mac or Linux computer for one vault, so server plugins, the Feed and AI work and your other devices can connect.
 sidebar:
     order: 1
 ---
@@ -8,29 +8,29 @@ sidebar:
 import { Aside, Steps } from "@astrojs/starlight/components";
 
 Hosting turns a vault on your Mac or Linux computer into a server of its own. You get what local mode
-leaves out (server plugins, the Feed, AI with your own key, Claude Code and other MCP apps reading your notes through `aidectl mcp`), your notes stay
+leaves out (server plugins, the Feed, AI with your own key, Claude Code and other MCP apps reading your notes through `leverctl mcp`), your notes stay
 Markdown files in the same folder, and you don't run a separate server.
 
 ## What hosting runs
 
-When you host a vault, AIDE starts three things on your computer, all from inside the app you installed:
+When you host a vault, Lever starts three things on your computer, all from inside the app you installed:
 
-- **AIDE's server**, the same program a self-hosted server runs, in host mode. It serves the vault over
+- **Lever's server**, the same program a self-hosted server runs, in host mode. It serves the vault over
   a Unix socket that only your user account can open. Nothing listens on the network until you let
   devices in.
-- **Its own PostgreSQL** (PostgreSQL 18, shipped with AIDE). It listens on a private socket only, never on
+- **Its own PostgreSQL** (PostgreSQL 18, shipped with Lever). It listens on a private socket only, never on
   a TCP port, and keeps the event log, settings, paired devices and plugin data. It isn't the copy of
   PostgreSQL your system might have.
 - **The plugin runner**, which runs every built-in server plugin. If it stops, the host starts it again
   after 30 seconds.
 
 The notes themselves stay where they were: files in your vault's folder. While the vault is hosted, the
-host is the only program that writes to it, and the app, `aidectl` and the plugins all go through the
+host is the only program that writes to it, and the app, `leverctl` and the plugins all go through the
 host.
 
 Hosting takes nothing away from the computer that hosts: its window keeps
 [Git](/docs/plugins/git/), [Triggers](/docs/guides/triggers/) (a note's changes included) and what
-`aidectl` reaches in the app (`aidectl action`, `trigger`, `event`, `status-item`, `status-bar`,
+`leverctl` reaches in the app (`leverctl action`, `trigger`, `event`, `status-item`, `status-bar`,
 `browser` and `perf`), as with the vault open on this computer only.
 
 ## Start hosting
@@ -85,12 +85,12 @@ configuration (`plugins.json`).
 
 The host's sealing key is kept apart from this folder. It is the key that encrypts the AI keys and plugin
 secrets the host stores. On the Mac it lives in the keychain. On Linux it lives in your keyring (GNOME
-Keyring, KeePassXC and the like), or in a private file when no unlocked keyring is found. AIDE never makes
+Keyring, KeePassXC and the like), or in a private file when no unlocked keyring is found. Lever never makes
 a new key for a vault that was hosted before: without the old key, the stored credentials can't be read.
 
 ## Keep running while I'm logged in
 
-By default the host runs while AIDE is open and stops when you quit. Turn on **Keep running while I'm
+By default the host runs while Lever is open and stops when you quit. Turn on **Keep running while I'm
 logged in** in the Host group to keep it running without the app:
 
 - **macOS**: a LaunchAgent (`com.marshallku.aide.host.<vault id>`) runs the host from login and restarts it
@@ -100,7 +100,7 @@ logged in** in the Host group to keep it running without the app:
 
 The host restarts once when you change this setting. The app then attaches to the running host when you
 open it. With it on, scheduled plugins (the morning briefing, the evening recap, the nightly catch-up)
-still run when AIDE is closed, as long as you're logged in and the computer is awake.
+still run when Lever is closed, as long as you're logged in and the computer is awake.
 
 ## Let other devices in
 
@@ -109,21 +109,21 @@ you turn it on, and only devices you approve on the host get in.
 
 <Aside type="note">
 Network access needs the host's key in the keychain (Mac) or an unlocked keyring (Linux). Kept in a file,
-the key could be copied along with the host's data, so AIDE refuses. On Linux, start a keyring and open
-AIDE again.
+the key could be copied along with the host's data, so Lever refuses. On Linux, start a keyring and open
+Lever again.
 </Aside>
 
 <Steps>
 
 1. In the Host group, open **Devices over the network…**.
-2. Under **Address**, pick where devices reach this computer. AIDE lists this computer's Tailscale
+2. Under **Address**, pick where devices reach this computer. Lever lists this computer's Tailscale
    addresses first, then its local network (LAN) addresses, on port 8443. Pick a Tailscale address to
    reach the host from anywhere, or a LAN address for your home network only.
 3. Choose **Let devices in**. The host restarts and listens on that one address. **Now** then shows each
    address's state and the host key's fingerprint.
-4. Choose **Add a device…**. AIDE shows a pairing link (`aide://pair-host?…`). It works for 5 minutes and
+4. Choose **Add a device…**. Lever shows a pairing link (`aide://pair-host?…`). It works for 5 minutes and
    for one device.
-5. On the other device, on the **Get started** screen (what AIDE shows before it has a vault or a server
+5. On the other device, on the **Get started** screen (what Lever shows before it has a vault or a server
    to open), find **Connect to a host**, paste the
    link into **Pairing link** and choose **Connect to the host**. On an iPhone you can open the link
    instead. The device then shows its name and its key's fingerprint.
@@ -152,9 +152,9 @@ A device connected over the network can read and change notes and todos, read th
 run AI and Organize, and get its own notifications. It can't pair devices, change settings or AI keys,
 turn plugins on or off, or reach MCP. Those stay with you on the host.
 
-A paired iPhone can also open the host's terminal spaces while AIDE is open on it and
+A paired iPhone can also open the host's terminal spaces while Lever is open on it and
 **Settings › Terminal › Paired devices can use the terminal** is on.
-See [AIDE on your paired computer](/docs/guides/terminal/#aide-on-your-paired-computer).
+See [Lever on your paired computer](/docs/guides/terminal/#lever-on-your-paired-computer).
 A paired iPad at full width shows them as **Terminal** on its ribbon (in Split
 View's narrow half or Slide Over, under **SSH**, as on the iPhone); see
 [The paired computer's terminal on an iPad](/docs/guides/terminal/#the-paired-computers-terminal-on-an-ipad).
@@ -215,7 +215,7 @@ docs-sync's git `remote` and `clone`, or a Google `credentials` and `tokenFile`.
 
 ## Stop hosting
 
-Open **Stop hosting…** in the Host group and choose **Stop hosting**. AIDE saves what you're writing,
+Open **Stop hosting…** in the Host group and choose **Stop hosting**. Lever saves what you're writing,
 stops the host and opens the vault as notes on this computer only. Server plugins, the Feed and Claude stop
 until you host it again. The host keeps its data and settings for then.
 
@@ -229,11 +229,11 @@ passed on yet), Stop hosting refuses and says why. **Stop anyway** stops it and 
   Devices away from it can't reach your notes while it sleeps.
 - **iPhone pushes go through a relay.** A host has no Apple push key of its own. The Mac and Linux apps fetch their notifications themselves. A
   host sends iPhone and iPad pushes through the official push relay by default, which passes each title and body to
-  Apple and keeps neither. On Linux, start AIDE with `AIDE_PUSH_RELAY_URL=off` to send none. Turning off
+  Apple and keeps neither. On Linux, start Lever with `AIDE_PUSH_RELAY_URL=off` to send none. Turning off
   **Also push "need to know"** (**Settings › Notifications** on the Mac) or **Also notify "need to know"**
   (**Settings › General › Notifications** on Linux) stops the "need to know" pushes, including the
   assistant's; **Act on** events and reminders still arrive.
-- **One host per vault.** Another AIDE, or a server pointed at the same folder, finds the vault taken.
+- **One host per vault.** Another Lever, or a server pointed at the same folder, finds the vault taken.
 - **Don't sync a hosted vault between computers** with Syncthing, iCloud or git: only one program may
   write to a vault at a time. Use the network access above, or the [docs-sync](/docs/plugins/docs-sync/)
   plugin for a git copy.

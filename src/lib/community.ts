@@ -9,10 +9,10 @@ export { describeCapability, reportHref, type CommunityPlugin } from "#lib/capab
 
 export const COMMUNITY_PLUGINS: CommunityPlugin[] = data.plugins;
 
-/// The manual has a page for the plugins AIDE's own community folder ships.
+/// The manual has a page for the plugins Lever's own community folder ships.
 export const hasManualPage = (id: string) => plugins.device.some((plugin) => plugin.id === id);
 
-/// The plugin's name and description in the reader's language: its manifest's translation when AIDE
+/// The plugin's name and description in the reader's language: its manifest's translation when Lever
 /// ships it (src/data/plugins.json), else the index's English.
 export function shown(plugin: CommunityPlugin, locale: Locale): { name: string; description: string } {
     const device = plugins.device.find((entry) => entry.id === plugin.id) as

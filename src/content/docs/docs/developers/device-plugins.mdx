@@ -7,7 +7,7 @@ sidebar:
 
 import { Aside, Steps } from "@astrojs/starlight/components";
 
-A device plugin is a small folder of files (below) that AIDE loads into a sandboxed web view on the iPhone, the Mac
+A device plugin is a small folder of files (below) that Lever loads into a sandboxed web view on the iPhone, the Mac
 and the Linux app. It can add a tab, a view in the desktop's right panel, a sheet on notes, palette commands and
 timed runs, and it reaches your notes only through `aide.call(…)`, for the capabilities the owner turned on at
 install. No app update and no server is needed: you host the folder on any static HTTPS server and install it
@@ -25,12 +25,12 @@ A package is a folder with these files, each at most 2 MB. Any other file is rej
 | --------------- | -------- | --------------------------------------------------------------------------------------------- |
 | `manifest.json` | yes      | What the plugin is, where it shows, and what it asks for                                      |
 | `main.js`       | yes      | The plugin's code                                                                             |
-| `index.html`    | no       | The page (`web` plugins). Without it, AIDE uses a blank page that loads `main.js`             |
+| `index.html`    | no       | The page (`web` plugins). Without it, Lever uses a blank page that loads `main.js`             |
 | `styles.css`    | no       | Styles for the page                                                                           |
 | `skill-<name>.md` | no     | An agent skill the manifest lists: at most three, each at most 32 KB                          |
 
 The package is identified by a SHA-256 hash of all its files. If a file of an installed copy changes on the
-device afterwards, AIDE turns the plugin off until it is installed again.
+device afterwards, Lever turns the plugin off until it is installed again.
 
 Every app checks a package with the same rules and says why it refused one in
 the app's language. Save `manifest.json` and the skill files as UTF-8 without a byte order mark, and give each
@@ -124,7 +124,7 @@ A call outside the approved set fails with `not allowed: …`.
 | `todos:write`          | Checking off and adding todos (only the todo line changes)                                                                     |
 | `storage`              | 512 KB of the plugin's own JSON on this device                                                                                 |
 | `net:<host>`           | HTTPS requests to that host through `net.fetch`, redirects included                                                            |
-| `schedule`             | Running its `schedules` at set times while AIDE is open on this computer (Mac, Linux)                                         |
+| `schedule`             | Running its `schedules` at set times while Lever is open on this computer (Mac, Linux)                                         |
 | `attachments:read`     | Reading the images and documents notes embed                                                                                   |
 | `attachments:write`    | Adding new attachments (create-only). Implies read                                                                             |
 | `status` | Up to 3 items at the bottom of the rail, in this vault's windows (Mac, Linux; see [Status items](#status-items)) |
@@ -226,7 +226,7 @@ its review logs.
 ## Status items
 
 On the Mac and Linux, a plugin with the `status` capability shows small items on the rail, above
-Settings, beside the focus timer's ring and the items `aidectl status-item` sets:
+Settings, beside the focus timer's ring and the items `leverctl status-item` sets:
 
 ```js
 const start = Date.now() / 1000;
@@ -282,7 +282,7 @@ aide.onSchedule("evening-log", async ({ id, scheduledFor, firedAt, catchUp, manu
 - The plugin's detail screen lists its schedules with the next and last run, a **Run now** button each, and
   **Run on schedule** to stop them all.
 - An iPhone never runs schedules (iOS can't keep a plugin running in the background); it lists them and says they
-  run on AIDE for Mac or Linux while it's open.
+  run on Lever for Mac or Linux while it's open.
 
 ## Commands
 
@@ -561,7 +561,7 @@ from a local web server on the Mac or Linux. Anywhere else, the package must be 
     python3 -m http.server 8000 --bind 127.0.0.1
     ```
 
-2. In AIDE, open **Settings › Community plugins › Add from a URL**.
+2. In Lever, open **Settings › Community plugins › Add from a URL**.
 
 3. Type `http://127.0.0.1:8000/` (the folder that holds `manifest.json` and `main.js`) and choose **Fetch**.
 
@@ -642,7 +642,7 @@ for folder in sorted(p for p in Path(".").iterdir() if (p / "manifest.json").is_
 Path("plugins.json").write_text(json.dumps({"plugins": plugins, "revoked": []}, indent=2, ensure_ascii=False) + "\n")
 ```
 
-Host `plugins.json` with the folders, then point AIDE at it:
+Host `plugins.json` with the folders, then point Lever at it:
 
 - **Without a server**, type the index's URL into **Settings › Community plugins › Browse community plugins › Index**. Leaving
   it empty goes back to the public index.

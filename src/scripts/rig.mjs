@@ -184,7 +184,6 @@ export function readRig(json) {
     return { rig, problems };
 }
 
-/// Every target's resting values.
 function resting(rig) {
     const values = {};
     for (const target of ["all", ...Object.keys(rig.groups), ...rig.parts.map((part) => part.id)]) values[target] = { tx: 0, ty: 0, rot: 0, sx: 1, sy: 1, opacity: 1 };
@@ -201,7 +200,6 @@ export function poseValues(rig, on) {
     return values;
 }
 
-/// Between two sets of values.
 export function blendValues(from, to, progress) {
     const p = Math.min(Math.max(progress, 0), 1);
     const values = {};

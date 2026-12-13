@@ -7,8 +7,8 @@ sidebar:
 
 import { Aside } from "@astrojs/starlight/components";
 
-A meeting in AIDE is a note. You make it from a calendar event or on the spot, record the meeting
-into it, and AIDE writes down what was said on your device, sums it up with your assistant's model,
+A meeting in Lever is a note. You make it from a calendar event or on the spot, record the meeting
+into it, and Lever writes down what was said on your device, sums it up with your assistant's model,
 and proposes action items that become todos once you add them. The meeting also gets a line in
 that day's daily note.
 
@@ -39,31 +39,31 @@ Hover over Record to see which event it takes. **File › New Meeting**
 Linux the shortcut is <kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>R</kbd>.
 
 **The offer to record.** Two minutes before a meeting on your calendar (an event with a video
-link or other people invited), AIDE asks **'Standup' starts in 2 min** with **Record** and
+link or other people invited), Lever asks **'Standup' starts in 2 min** with **Record** and
 **Dismiss**: as a bar at the top of the window on the Mac and Linux, and as a notification with a
 **Record** action on the iPhone and iPad. Either answer is final for that meeting. Nothing is
 offered while a meeting records, and the recording notice still comes first. Turn it off in
 **Settings › Meetings › Offer to record meetings**.
 
-### Record from outside AIDE
+### Record from outside Lever
 
-- **Mac menu bar:** under the assistant, the AIDE icon's menu has **Record meeting** (or **Record
+- **Mac menu bar:** under the assistant, the Lever icon's menu has **Record meeting** (or **Record
   'Standup'** when it takes an event), which does what **File › New Meeting** does. While a meeting records, the
   icon shows the elapsed time and the menu has **Recording 'Standup' · 12:04** (opens its note),
   **Pause recording** or **Resume recording**, and **Stop recording**. The icon shows while
-  recording even when **Show AIDE in the menu bar** is off.
+  recording even when **Show Lever in the menu bar** is off.
 - **iPhone and iPad control:** add **Record meeting** to Control Center, the Lock Screen or the
-  Action button. It opens AIDE and records as **Record** does; while a meeting records it opens that
+  Action button. It opens Lever and records as **Record** does; while a meeting records it opens that
   meeting's note.
-- **Siri and Shortcuts** (iPhone, iPad): "Record a meeting in AIDE" does what the control does.
-  "Stop recording in AIDE" stops the recording without opening AIDE and says which meeting stopped
+- **Siri and Shortcuts** (iPhone, iPad): "Record a meeting in Lever" does what the control does.
+  "Stop recording in Lever" stops the recording without opening Lever and says which meeting stopped
   ("Stopped recording 'Standup'.", or "Nothing is recording.").
 
 Linux has no menu bar icon, controls or Shortcuts: use Record, <kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>R</kbd>
 or the command palette.
 
 Meeting notes live under `meetings/`, named after the day and the title, for example
-`meetings/2026-10-17-design-review`. You can rename or move the note: AIDE finds a meeting by an id
+`meetings/2026-10-17-design-review`. You can rename or move the note: Lever finds a meeting by an id
 in its frontmatter, not by its path.
 
 A meeting note has these sections:
@@ -76,7 +76,7 @@ A meeting note has these sections:
 | **Actions** | The action items you added, as todos. |
 | **Transcript** | What was said, as written down, with its corrections. |
 
-The generated parts are kept in their own blocks, and AIDE rewrites only those, so your own writing
+The generated parts are kept in their own blocks, and Lever rewrites only those, so your own writing
 is never touched. Text that came from elsewhere (the transcript, an event's description) sits in a
 code block, so nothing in it turns into a todo.
 
@@ -86,7 +86,7 @@ On a meeting note, choose **Record**. A bar over the note shows the elapsed time
 level meter, with **Pause**/**Resume** and **Stop**. While a meeting records, every window shows a
 small pill with its title and time that opens the note.
 
-Before the first recording on a device, AIDE asks **Record this meeting?**:
+Before the first recording on a device, Lever asks **Record this meeting?**:
 let everyone know it's being recorded and record only where that's allowed. The notice also says
 which backend the transcript goes to for the summary (never the audio); with **Automatic**, that it
 goes to the assistant's first ready one. It comes first wherever you start: a meeting note, an event's **Record** or **New meeting**. **Cancel**
@@ -101,7 +101,7 @@ whisper.cpp on Linux), and only the transcript goes to the backend that sums it 
 To tell the people in the meeting, choose **Copy notice** in the
 recording bar and paste it into the meeting's chat. It reads: "I'm recording this meeting for my
 notes. The audio stays on my device; its transcript goes to Claude Code to be summed up." (with
-your backend's name, or "an AI model" on **Automatic**). AIDE doesn't remind you again while it
+your backend's name, or "an AI model" on **Automatic**). Lever doesn't remind you again while it
 records.
 
 - **Sources:** the microphone, and on the Mac and Linux also what the computer plays, so the other
@@ -111,7 +111,7 @@ records.
 - **Record again** after Stop adds to the same recording; the timeline keeps counting.
 - One meeting records at a time. While it does, the assistant's mic is off.
 - Losing the microphone pauses the recording. If the disk fills up or writing falls behind, it
-  stops and keeps what it has. After a crash, AIDE recovers the recording at the next launch.
+  stops and keeps what it has. After a crash, Lever recovers the recording at the next launch.
 
 ## Import a recording
 
@@ -120,7 +120,7 @@ can play, up to 6 hours):
 
 - On a meeting note, **Import recording…** adds the file to that meeting.
 - **File › Import Recording…** on the Mac, **Import recording** in the Wiki's **More** menu on the
-  iPhone, or the command palette on Linux asks which meeting first: AIDE guesses when the file was
+  iPhone, or the command palette on Linux asks which meeting first: Lever guesses when the file was
   recorded (**Recorded around**, which you can change) and lists the events around then, or **A new
   meeting** named after the file.
 
@@ -148,7 +148,7 @@ speech model not downloaded), the note says **Not written down yet** with the re
 
 ### Who spoke
 
-On the Mac and Linux, when a recording has both the microphone and what the computer plays, AIDE
+On the Mac and Linux, when a recording has both the microphone and what the computer plays, Lever
 tells the two sides of a call apart by which was loud when each word was said: your lines start with
 `Me:`, the other side's with `Them:`. It's a guess from loudness, not from voices: everyone on the
 far side is one **Them**, and words said over each other go to the far side. A meeting in one room,
@@ -161,7 +161,7 @@ reads the lines with their names, so it can tell who agreed to what.
 
 ## Summed up
 
-Once the recording has stopped and is fully written down, AIDE sums it up on its own with the
+Once the recording has stopped and is fully written down, Lever sums it up on its own with the
 assistant's model (**Settings › Assistant › Model from**; see [AI and models](/docs/guides/ai/)).
 The model gets the title, start and attendees, the word list, the start of each linked note, the
 calendar's context and the transcript; a long meeting is summed up in parts.
@@ -202,7 +202,7 @@ section is written without its heading. **Settings › Meetings › Edit summary
 and makes it from the default (Summary, then Decisions) when it isn't there yet. To use another
 note, type its path in **Summary template** in the same place and press Return (**Apply** on Linux).
 
-A template AIDE can't use (no `##` headings, more than 8 sections, two with the same heading, a
+A template Lever can't use (no `##` headings, more than 8 sections, two with the same heading, a
 heading over 60 characters, or over 4 KB) gives the default summary, with a line in the note saying
 why. Changing the template counts as a change of context, so a summed-up meeting offers **Process
 again**.
@@ -224,7 +224,7 @@ it's due today. **Add all** adds every item in one go with what you typed; a due
 real date keeps **Add**, or **Add all**, from adding anything until you fix it.
 
 - **Dismiss** drops it.
-- AIDE remembers every item it ever proposed, so an item you dismissed or edited isn't proposed
+- Lever remembers every item it ever proposed, so an item you dismissed or edited isn't proposed
   again.
 - With the assistant set to **Apply right away (yolo)**, new items are added as soon as they're
   written.
@@ -250,7 +250,7 @@ is kept here, else **Transcript only** when something was written down.
 ## Privacy
 
 <Aside type="note">
-A meeting's audio never leaves the device that recorded it. It is kept in AIDE's own data folder on
+A meeting's audio never leaves the device that recorded it. It is kept in Lever's own data folder on
 that device (Application Support on the Mac and iPhone, `$XDG_DATA_HOME/aide` on Linux), and only
 the text goes into the note.
 </Aside>

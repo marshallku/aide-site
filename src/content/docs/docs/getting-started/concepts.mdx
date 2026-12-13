@@ -1,21 +1,21 @@
 ---
-title: How AIDE fits together
-description: The ideas behind AIDE — vaults and notes, scratch and the wiki, todos in notes, the Feed, plugins, the assistant — and where AI is and isn't used.
+title: How Lever fits together
+description: The ideas behind Lever — vaults and notes, scratch and the wiki, todos in notes, the Feed, plugins, the assistant — and where AI is and isn't used.
 sidebar:
     order: 5
 ---
 
-AIDE has a handful of ideas that every screen builds on. Knowing them makes the rest of the manual
+Lever has a handful of ideas that every screen builds on. Knowing them makes the rest of the manual
 quicker to read.
 
 ## The pieces
 
 ```text
-  iPhone · Mac · Linux apps          aidectl · Claude (MCP)
+  iPhone · Mac · Linux apps          leverctl · Claude (MCP)
              │                               │
              │ paired devices                │ this computer
              ▼                               ▼
-  ┌──────────────────────── AIDE server ────────────────────────┐
+  ┌──────────────────────── Lever server ────────────────────────┐
   │  notes · todos · Organize · Feed + triage · AI · push       │
   │                                                             │
   │  database: the event log, settings, note metadata           │
@@ -26,16 +26,16 @@ quicker to read.
   in a folder                    Google Calendar, Slack, Radar…
 ```
 
-In local mode there is no server box: the app opens the vault folder itself, and `aidectl` reaches it
+In local mode there is no server box: the app opens the vault folder itself, and `leverctl` reaches it
 through the running app. With a desktop host, the server, its database and the plugin runner run on
-your computer as part of the app. [Ways to run AIDE](/docs/getting-started/ways-to-run/) compares
+your computer as part of the app. [Ways to run Lever](/docs/getting-started/ways-to-run/) compares
 the three setups.
 
 ## Vaults and notes
 
 A **vault** is a folder of Markdown files. Every `.md` file is a note, images and other files go in
-`attachments/`, and AIDE keeps its own bookkeeping in a hidden `.aide/` folder. There's no export
-step: the files are your notes, and other editors such as Obsidian can open the same folder. AIDE
+`attachments/`, and Lever keeps its own bookkeeping in a hidden `.aide/` folder. There's no export
+step: the files are your notes, and other editors such as Obsidian can open the same folder. Lever
 picks up their edits and never overwrites them.
 
 Notes link to each other with `[[wikilinks]]`, embed images and drawings, and can carry frontmatter
@@ -51,7 +51,7 @@ Notes live in two places:
 - **Wiki** is your organized notes: topics, projects, and the periodic notes (daily, weekly, monthly,
   quarterly, yearly).
 
-**Organize** moves scratch into the wiki. You pick scratch notes and choose **Propose**; AIDE suggests
+**Organize** moves scratch into the wiki. You pick scratch notes and choose **Propose**; Lever suggests
 a home for each, a new page or a section appended to an existing one. Nothing changes until you check
 the proposals and **Apply** them, and applied notes are archived from Scratch, not deleted. See
 [Scratch and Organize](/docs/guides/scratch/).
@@ -89,7 +89,7 @@ The Feed needs a server or a desktop host. See [The Feed](/docs/guides/feed/) an
 
 Plugins come in two kinds:
 
-- **Server plugins** run beside the server in AIDE's plugin runner, each with its own limited token.
+- **Server plugins** run beside the server in Lever's plugin runner, each with its own limited token.
   They work while your devices are closed: the morning briefing, the evening recap, Google Calendar,
   Gmail, Slack, Radar and others. They are listed under **Settings › Core plugins** and
   are off until you turn them on. They need a desktop host or your own server.
@@ -117,7 +117,7 @@ AI is optional everywhere. You choose where the model runs:
 - **On your server:** **Settings › AI** picks **Rules (no AI)**, **Anthropic API key** or
   **My gateway** (a gateway you run with your own Claude login).
 
-Model output is never trusted as is: a reply that doesn't match what AIDE asked for is refused, and
+Model output is never trusted as is: a reply that doesn't match what Lever asked for is refused, and
 changes to your notes wait for your approval.
 
 | Feature | With AI | Without AI |

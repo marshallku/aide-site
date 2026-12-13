@@ -1,15 +1,15 @@
 ---
 title: Run your own server
-description: What a dedicated AIDE server adds over a desktop host, what it is made of, and what you configure to run one.
+description: What a dedicated Lever server adds over a desktop host, what it is made of, and what you configure to run one.
 sidebar:
     order: 2
 ---
 
 import { Aside } from "@astrojs/starlight/components";
 
-A dedicated server is the same AIDE server a [desktop host](/docs/self-hosting/desktop-host/) runs, on a
+A dedicated server is the same Lever server a [desktop host](/docs/self-hosting/desktop-host/) runs, on a
 machine that stays on. Your notes, the Feed and the server plugins are there whether or not your desktop
-is awake, and an iPhone can use AIDE without any desktop at all.
+is awake, and an iPhone can use Lever without any desktop at all.
 
 <Aside type="caution" title="Not available to download yet">
 The server's container image isn't published publicly yet, so you can't run your own server from the
@@ -32,13 +32,13 @@ when the image is out.
 
 | Part                  | What it does                                                                 |
 | --------------------- | ---------------------------------------------------------------------------- |
-| AIDE server (Go)      | Devices, notes, todos, the Feed and its triage, AI calls, Organize, push, MCP |
+| Lever server (Go)      | Devices, notes, todos, the Feed and its triage, AI calls, Organize, push, MCP |
 | PostgreSQL 17         | The event log, settings, paired devices and plugin data                       |
 | Notes folder          | Your notes as Markdown files, in the same format as a vault on your computer  |
 | Plugin runner         | The built-in server plugins, each with its own scoped token                   |
 
 The server keeps notes as files in `<AIDE_DATA_DIR>/notes` unless you set `AIDE_NOTES_DIR`, so the folder
-is a vault you could open in AIDE or another Markdown editor. Only one program may write to it at a time.
+is a vault you could open in Lever or another Markdown editor. Only one program may write to it at a time.
 
 The plugin runner runs beside the server and talks to it over HTTP, each plugin with a token minted by
 `aide plugin-token`. See [Build a server plugin](/docs/developers/server-plugins/).
@@ -62,7 +62,7 @@ limits failed attempts per client address.
 On the server, run `aide pair`. It prints a single-use pairing code (`XXXXX-XXXXX`) that expires after 10
 minutes. With `AIDE_PUBLIC_URL` set, it also prints an `aide://pair?server=…&code=…` link.
 
-In the app, on the **Get started** screen under **Your AIDE server**, enter the **Server** address and the
+In the app, on the **Get started** screen under **Your Lever server**, enter the **Server** address and the
 **Pairing code**, then choose **Connect**. Opening the link fills both in. You still choose **Connect**.
 
 A device that's already connected can make the next code: **Settings › Devices › Pair another device**.

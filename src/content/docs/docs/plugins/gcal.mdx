@@ -1,6 +1,6 @@
 ---
 title: Google Calendar
-description: Your Google calendars in AIDE's Calendar, today's agenda in your daily note, a reminder and AI prep notes before each event, and event details in meeting notes.
+description: Your Google calendars in Lever's Calendar, today's agenda in your daily note, a reminder and AI prep notes before each event, and event details in meeting notes.
 sidebar:
     order: 11
 ---
@@ -9,13 +9,13 @@ import { Aside, Steps } from "@astrojs/starlight/components";
 import PluginFacts from "#components/PluginFacts.astro";
 import PluginSettings from "#components/PluginSettings.astro";
 
-The Google Calendar plugin brings your Google calendars into AIDE: they show in the Calendar section, today's events go into your daily note, and a few minutes before each meeting you get a reminder and notes on what to prepare.
+The Google Calendar plugin brings your Google calendars into Lever: they show in the Calendar section, today's events go into your daily note, and a few minutes before each meeting you get a reminder and notes on what to prepare.
 
 <PluginFacts id="gcal" />
 
 ## What it does
 
-**Keeps your calendars in AIDE.** Every 5 minutes it reads your calendar list and the events from 7 days ago to 6 weeks ahead (at most 300 events per calendar), and the [Calendar](/docs/guides/calendar/) section shows them. If one calendar can't be read, its last good events stay and the calendar shows **Sync failed** with the reason.
+**Keeps your calendars in Lever.** Every 5 minutes it reads your calendar list and the events from 7 days ago to 6 weeks ahead (at most 300 events per calendar), and the [Calendar](/docs/guides/calendar/) section shows them. If one calendar can't be read, its last good events stay and the calendar shows **Sync failed** with the reason.
 
 **Writes today's agenda.** In a daily note made from a template with `{{slot gcal.today}}`, it lists the day's events from the calendars you show, all-day events first:
 
@@ -48,8 +48,8 @@ An event without a title is called "(No title)" in the agenda, reminders, prep n
 <Steps>
 
 1. Turn the plugin on: **Calendar** under **Settings › Core plugins**, then **Enabled** (on Linux, the switch on its row on the **Core plugins** page of Settings). See [Turn a plugin on](/docs/plugins/overview/#turn-a-plugin-on).
-2. Within a minute the plugin's status, under its settings, reads "Sign in to read your calendars…" with a **Sign in with Google** button. Choose it, pick your Google account and allow AIDE to see your calendars.
-    - **On the computer that runs the plugins** (the desktop host's own app): the browser comes back to AIDE by itself and says "AIDE is signed in to Google. You can close this tab."
+2. Within a minute the plugin's status, under its settings, reads "Sign in to read your calendars…" with a **Sign in with Google** button. Choose it, pick your Google account and allow Lever to see your calendars.
+    - **On the computer that runs the plugins** (the desktop host's own app): the browser comes back to Lever by itself and says "Lever is signed in to Google. You can close this tab."
     - **From a phone or another computer**: the browser ends on a page that doesn't load, at an address starting with `http://127.0.0.1`. Copy that whole address, paste it into the plugin's **Sign-in link** setting and save. The plugin picks it up within a few seconds.
 
     The status then reads "Connected to Google Calendar". A sign-in link works once, for 10 minutes; after that the button opens a new one.
@@ -59,8 +59,8 @@ An event without a title is called "(No title)" in the agenda, reminders, prep n
 
 </Steps>
 
-<Aside type="caution" title="Google may warn that it hasn't verified AIDE">
-Until Google finishes reviewing AIDE's sign-in, the consent page can say **Google hasn't verified this app**. To go on, choose **Advanced**, then **Go to AIDE (unsafe)**. AIDE asks only to read, and the token stays on the computer that runs the plugins. While the review is pending, Google also limits how many people can sign in with AIDE's client; if it turns you away, use [your own OAuth files](#your-own-oauth-files).
+<Aside type="caution" title="Google may warn that it hasn't verified Lever">
+Until Google finishes reviewing Lever's sign-in, the consent page can say **Google hasn't verified this app**. To go on, choose **Advanced**, then **Go to Lever (unsafe)**. Lever asks only to read, and the token stays on the computer that runs the plugins. While the review is pending, Google also limits how many people can sign in with Lever's client; if it turns you away, use [your own OAuth files](#your-own-oauth-files).
 </Aside>
 
 The token stays in the plugin's state folder on the computer that runs the plugins. The [morning briefing](/docs/plugins/briefing/) reads your calendar through this same sign-in.
@@ -75,9 +75,9 @@ The rest of the plugin's choices are in the **Calendars…** sheet, under the pl
 
 | In the sheet                                         | What it does                                                                                      | Default |
 | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------- | ------- |
-| Each calendar's switch                               | Shows the calendar in AIDE and in the daily agenda                                                 | What Google's own calendar list shows |
+| Each calendar's switch                               | Shows the calendar in Lever and in the daily agenda                                                 | What Google's own calendar list shows |
 | Each calendar's bell                                 | Reminders for that calendar's events                                                               | On for every calendar |
-| Each calendar's color dot                            | Its color in AIDE: Google's palette, a custom color, or **Use Google's color**                     | Google's color |
+| Each calendar's color dot                            | Its color in Lever: Google's palette, a custom color, or **Use Google's color**                     | Google's color |
 | **Remind before events**                             | Turns reminders on or off for all calendars                                                        | On |
 | **When**                                             | How long before: 5, 10, 15, 30 or 60 **min before**                                                | 10 min before |
 | **AI prep notes in the daily note**                  | Writes prep notes after each reminder                                                              | On |
@@ -91,7 +91,7 @@ In `plugins.json` on a desktop host (see [Local settings](/docs/plugins/overview
 
 | Key               | What it does                                                                                             |
 | ----------------- | -------------------------------------------------------------------------------------------------------- |
-| `credentials`     | Path to your own OAuth client file (see below). Empty: AIDE's.                                           |
+| `credentials`     | Path to your own OAuth client file (see below). Empty: Lever's.                                           |
 | `tokenFile`       | Path to your own token file (see below). Empty: the account you signed in with from the app.             |
 | `note`            | Where prep notes go: a note path with `{date}`, or `daily` for the daily note. Default `briefings/{date}`. |
 | `reminderMinutes` | Reminder time used until you choose one in the sheet. Default `10`.                                      |
@@ -126,7 +126,7 @@ A token file must be granted the read-only calendar scope (`https://www.googleap
 
 - Look at the plugin's status under its settings. "Sign in to read your calendars…" means it's still waiting for you to sign in.
 - "That sign-in link is old or already used; sign in again": the pasted address came from an earlier attempt. Choose **Sign in with Google** again and paste the new address.
-- "This build can't sign in to Google; set credentials in the plugins' config file": this copy of AIDE has no Google client built in. Use [your own OAuth files](#your-own-oauth-files).
+- "This build can't sign in to Google; set credentials in the plugins' config file": this copy of Lever has no Google client built in. Use [your own OAuth files](#your-own-oauth-files).
 - With your own files, the plugin can't start until it can read them. It tries again every 30 seconds, and the host log (its path is under **Log** in Settings › Host) says which file it couldn't read. Check the paths, and that the token was issued for the same OAuth client as `credentials.json`.
 
 ### Calendar asks me to sign in again
@@ -135,7 +135,7 @@ Google stopped taking the plugin's access (you removed it at [myaccount.google.c
 
 ### google: no refresh token came back
 
-Google didn't give a lasting token, usually because AIDE was allowed before. Remove AIDE's access at [myaccount.google.com/permissions](https://myaccount.google.com/permissions) and sign in again.
+Google didn't give a lasting token, usually because Lever was allowed before. Remove Lever's access at [myaccount.google.com/permissions](https://myaccount.google.com/permissions) and sign in again.
 
 ### Prep notes aren't in my daily note
 
