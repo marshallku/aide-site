@@ -5,7 +5,7 @@ sidebar:
     order: 13
 ---
 
-import { Aside, Steps } from "@astrojs/starlight/components";
+import { Aside, Steps, Badge } from "@astrojs/starlight/components";
 
 Mac과 Linux의 Lever는 같은 단축키를 써요. Linux에서 <kbd>Ctrl</kbd>을 쓰는 자리에 Mac에서는 <kbd>⌘</kbd>를 써요.
 Mac에서는 모든 단축키가 메뉴 막대에도 있고, 모든 명령은 단축키와 함께 명령 팔레트에 있어요.
@@ -388,7 +388,7 @@ Page Down, Insert, Delete, Backspace, Tab, Return, Esc, Space도 쓸 수 있어�
 ### Linux: config.toml
 
 Linux에서는 내 단축키가 앱의 다른 설정과 함께 `~/.config/aide/config.toml`(`AIDE_CONFIG`를 설정했다면 그
-파일)에 저장돼요. **설정 › 키보드**가 이 파일에 쓰면서 주석과 파일의 다른 내용은 그대로 두고, 직접 고쳐도
+파일. <Badge text="다음 릴리스" /> `~/.config/lever/config.toml`이 있으면 그 파일, `AIDE_CONFIG`보다 `LEVER_CONFIG`가 먼저)에 저장돼요. **설정 › 키보드**가 이 파일에 쓰면서 주석과 파일의 다른 내용은 그대로 두고, 직접 고쳐도
 돼요. 파일이 바뀌면 Lever가 다시 읽어요.
 
 ```toml

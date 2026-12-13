@@ -5,7 +5,7 @@ sidebar:
     order: 2
 ---
 
-import { Aside } from "@astrojs/starlight/components";
+import { Aside, Badge } from "@astrojs/starlight/components";
 
 A dedicated server is the same Lever server a [desktop host](/docs/self-hosting/desktop-host/) runs, on a
 machine that stays on. Your notes, the Feed and the server plugins are there whether or not your desktop
@@ -93,6 +93,8 @@ Everything else, desktop notifications included, keeps working.
 ## Environment variables
 
 These are the variables you'd set. The server refuses to start when one is malformed and says which.
+<Badge text="Next release" /> Each also answers to its Lever name, `LEVER_` in place of `AIDE_` (`LEVER_DATABASE_URL`, …); when
+both are set, the Lever one wins.
 
 | Variable                      | Default                     | What it does                                                                 |
 | ----------------------------- | --------------------------- | ---------------------------------------------------------------------------- |

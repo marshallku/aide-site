@@ -5,7 +5,7 @@ sidebar:
     order: 1
 ---
 
-import { Aside } from "@astrojs/starlight/components";
+import { Aside, Badge } from "@astrojs/starlight/components";
 
 `leverctl` reads and writes your Lever notes from a terminal, a script, an editor or a status bar. It goes through Lever's own note rules, so a write never overwrites an edit it didn't see. It knows nothing about any particular workflow: you compose `get`, `put`, `append` and `toggle` yourself.
 
@@ -41,6 +41,12 @@ It takes the first of these that names a target:
 
 Each source names a vault or a server, not both; one that names both stops with a usage error. A server's token comes from `AIDE_TOKEN`, else from `token=` in the config file.
 
+<Badge text="Next release" /> A variable you set on this page also answers to its Lever name: `LEVER_VAULT`, `LEVER_URL`,
+`LEVER_TOKEN`, `LEVERCTL_CONFIG`, and `LEVER_` or `LEVERCTL_` in place of `AIDE_` or `AIDECTL_` for the
+others. When both are set, the Lever one wins. What Lever sets for the programs it starts keeps the
+`AIDE_` names. An install from before the rename has no `leverctl`: the same commands
+are `aidectl`.
+
 **Inside a Lever terminal pane**, `leverctl` needs no flag and no token: it uses the notes of the window the pane belongs to, with your rights there. A coding agent in a pane keeps the board of the vault it works in. On a window that shows a server, the app passes the requests on with its own sign-in.
 - In a pane, anything that goes wrong is an error that says what to do; `leverctl` never falls back to the window in front or the config file there. A window that hasn't said where its notes are yet (open before 1.0.12) needs to be focused once. A session shown by two copies of the same vault asks for `--vault`.
 - Outside a pane, the Lever window last in front is next, while its app runs.
@@ -69,6 +75,8 @@ If the app has the vault open but its socket doesn't answer, `leverctl` stops in
 ### The config file
 
 `~/.config/aidectl/config`, or the file `AIDECTL_CONFIG` names. One `key=value` per line; lines starting with `#` are skipped. A missing default file is fine; a missing file named by `AIDECTL_CONFIG` is an error.
+<Badge text="Next release" /> When `~/.config/leverctl/config` exists, it's read instead of `~/.config/aidectl/config`; Lever
+never creates or moves either.
 
 ```ini
 # a notes folder on this computer (absolute, or starting with ~/)
@@ -880,7 +888,7 @@ Like `git` and `kubectl`, any other command `foo` runs an executable named `aide
 
 - **Where**: `~/.config/aidectl/plugins/` (or `AIDECTL_PLUGINS_DIR`) first, then each folder on `PATH`. The first file found with that name is the one used. Names are lowercase letters, digits, `-` and `_`, up to 64 characters.
 - **Trust**: an extension runs only if the file and every folder on its way (links resolved) belong to you or root and can't be written by others (sticky folders such as `/tmp` excepted). An unsafe file found first is refused, never skipped for a later one. Nothing ever runs from the vault.
-- **Environment**: the extension gets your environment without `AIDE_URL`, `AIDE_TOKEN`, `AIDE_VAULT` and `AIDECTL_*`, plus:
+- **Environment**: the extension gets your environment without `AIDE_URL`, `AIDE_TOKEN`, `AIDE_VAULT` and `AIDECTL_*` (nor, <Badge text="Next release" />, their `LEVER_` and `LEVERCTL_` names, which would win over these), plus:
 
 | Variable | Value |
 | --- | --- |
