@@ -5,7 +5,7 @@ sidebar:
     order: 2
 ---
 
-import { Aside, Steps } from "@astrojs/starlight/components";
+import { Aside, Badge, Steps } from "@astrojs/starlight/components";
 
 Lever speaks the Model Context Protocol, so Claude (or any MCP client) can search and read your notes, add todos, check them off and propose a plan for your day. There are two ways in: `leverctl mcp` for a client on the computer that hosts your vault, and a remote endpoint for the Claude app on your own server.
 
@@ -99,7 +99,8 @@ Read tools are always offered. Write tools need a token with changes allowed, or
 | `find_periodic_note` | read | The journal note containing a date, if it exists | `period` (`daily` … `yearly`), `date` (default today) |
 | `open_todos` | read | Open todos across notes, with note id, line, version, due, priority, tags | none |
 | `plan_context` | read | What to plan the day from, as Lever's assistant sees it: today and now in your time zone, open todos with their refs, how many were left out, todos done this week, your assistant memory and goals | none |
-| `create_note` | write | Create a note at a path | `path` (required), `body` |
+| `list_templates` | read | The note templates on offer (your `templates/` notes over the built-ins), each with the values it asks for, and the template set for a folder <Badge text="Next release" /> | `folder` |
+| `create_note` | write | Create a note at a path, or from a template (never over a note: `path_taken`); `dryRun` returns the path, body and the template's guidance without writing <Badge text="Next release" /> | `path` and `body`, or `template`, `title`, `folder`, `vars`, `dryRun` |
 | `append_to_note` | write | Append under a heading (created if missing), or at the end; needs no version | `id`, `text` (required), `heading` |
 | `set_todo_status` | write | Set a todo's status: `" "` open, `x` done, `/` doing, `-` cancelled, `>` moved, `<` scheduled | `noteId`, `line` (0-based), `version`, `status`, `text` (all required) |
 | `add_todo` | write | Add one open todo to today's daily note (under your task heading) or the inbox note, creating it if needed; fields go inline (`call Mina 📅 2026-10-30`) | `text` (required), `target` (`today` or `inbox`), `date` |

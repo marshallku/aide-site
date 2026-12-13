@@ -5,7 +5,7 @@ sidebar:
     order: 1
 ---
 
-import { Aside } from "@astrojs/starlight/components";
+import { Aside, Badge } from "@astrojs/starlight/components";
 
 `leverctl` reads and writes your Lever notes from a terminal, a script, an editor or a status bar. It goes through Lever's own note rules, so a write never overwrites an edit it didn't see. It knows nothing about any particular workflow: you compose `get`, `put`, `append` and `toggle` yourself.
 
@@ -157,6 +157,36 @@ leverctl edit <path>
 ```
 
 Opens the note in `$VISUAL`, else `$EDITOR`, else `vi`, and saves it back under the version it was read at. While your editor is open, `leverctl` lets go of the vault, so the app can open it. If the note changed meanwhile, nothing is written, your text stays in the temporary file it names, and the exit code is 4. Closing without changes writes nothing.
+
+### note new <Badge text="Next release" />
+
+```sh
+leverctl note new <title|path> [--template ID] [--var name=value]… [--folder F] [--dry-run] [--json] [--open]
+```
+
+Makes a note from a template: one of your vault's `templates/` notes, or a built-in (`blank`, `meeting-notes`, `one-on-one`, `decision-record`, `project`, `reading-note`, `weekly-review`). `--template` is an id from `leverctl templates`; without it the note starts from the template your settings set for its folder (`templates.folders`, such as `{"meetings": "meeting-notes"}`), else `blank`. Each `--var` fills a value the template asks for (`{{topic}}`); a value you leave out takes the template's default. The note goes in the template's folder, the folder you give in the path (`meetings/Kickoff`), or `--folder`. It never writes over a note: a path another note has exits 3. It prints the new note's path; `--json` prints the path, file, title, body, the template's guidance and the note. `--open` opens it in the app.
+
+`--dry-run` writes nothing and prints the path and file it would get, the body and the template's guidance (its `> !` lines, which never reach the note). An agent can read that first and fill the note in after.
+
+```sh
+leverctl note new "Kickoff" --template meeting-notes --var topic=Kickoff --var attendees="Mina, Joon" --dry-run
+```
+
+### templates <Badge text="Next release" />
+
+```sh
+leverctl templates [--json]
+```
+
+The templates on offer, your vault's `templates/` notes before the built-ins: id, name, group, folder, the values each asks for, and what's wrong with its `template:` block if anything, tab-separated (`--json`: every field, the body too).
+
+### schema <Badge text="Next release" />
+
+```sh
+leverctl schema [--json]
+```
+
+How this vault is laid out, for an agent about to write into it: the folders (with how many notes sit right in each), the journal's folders and name formats, the templates and the values they ask for, the frontmatter keys and tags in use (with how many notes use each, most used first), and the board's folder, columns and waiting tag.
 
 ### move
 
@@ -873,7 +903,7 @@ The extension commands found (see below): name, description, path, tab-separated
 | 0 | Done |
 | 1 | Error |
 | 2 | Usage: a wrong flag or argument, or no vault or server configured |
-| 3 | Path taken (`put --create-only`). For `terminal message` and `inbox`: not in a Lever pane. |
+| 3 | Path taken (`put --create-only`, `note new`). For `terminal message` and `inbox`: not in a Lever pane. |
 | 4 | Conflict: the note moved on; nothing was written. For `terminal wait-output --since`: the lines to go on from are gone (wait again without `--since`). |
 | 5 | Not found: the note, the heading for `append`, the action for `action run`, or the card for `board`. For `terminal message --to owner`: your tab has no owner. |
 | 6 | `board step`: two steps have that title (say which number), or the plan changed meanwhile |

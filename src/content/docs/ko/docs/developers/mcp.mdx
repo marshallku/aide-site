@@ -5,7 +5,7 @@ sidebar:
     order: 2
 ---
 
-import { Aside, Steps } from "@astrojs/starlight/components";
+import { Aside, Badge, Steps } from "@astrojs/starlight/components";
 
 Lever는 Model Context Protocol을 지원해서, Claude(또는 어떤 MCP 클라이언트든)가 노트를 검색하고 읽고, 할 일을 추가하고 체크하고, 하루 계획을 제안할 수 있어요. 들어오는 길은 두 가지예요. 보관소를 호스팅하는 컴퓨터의 클라이언트를 위한 `leverctl mcp`, 그리고 직접 운영하는 서버에서 Claude 앱을 위한 원격 엔드포인트예요.
 
@@ -99,7 +99,8 @@ MCP로 Claude가 보는 건 도구가 돌려준 것뿐이에요. 검색하거나
 | `find_periodic_note` | 읽기 | 날짜를 포함하는 저널 노트(있다면) | `period`(`daily` … `yearly`), `date`(기본 오늘) |
 | `open_todos` | 읽기 | 노트 전체의 열린 할 일과 노트 id, 줄, 버전, 마감, 우선순위, 태그 | 없음 |
 | `plan_context` | 읽기 | Lever 어시스턴트가 보는 하루 계획의 바탕: 내 시간대의 오늘과 지금, 참조가 붙은 열린 할 일, 빠진 개수, 이번 주에 끝낸 할 일, 어시스턴트 메모리와 목표 | 없음 |
-| `create_note` | 쓰기 | 경로에 노트 만들기 | `path`(필수), `body` |
+| `list_templates` | 읽기 | 쓸 수 있는 노트 템플릿(기본 제공보다 `templates/` 노트가 먼저)과 각각이 묻는 값, 폴더에 정해 둔 템플릿 <Badge text="다음 릴리스" /> | `folder` |
+| `create_note` | 쓰기 | 경로에, 또는 템플릿으로 노트 만들기(있는 노트는 덮어쓰지 않아요: `path_taken`). `dryRun`은 쓰지 않고 경로, 본문, 템플릿의 안내를 돌려줘요 <Badge text="다음 릴리스" /> | `path`와 `body`, 또는 `template`, `title`, `folder`, `vars`, `dryRun` |
 | `append_to_note` | 쓰기 | 제목 아래(없으면 만들어요)나 끝에 덧붙이기. 버전이 필요 없어요 | `id`, `text`(필수), `heading` |
 | `set_todo_status` | 쓰기 | 할 일 상태 정하기: `" "` 열림, `x` 완료, `/` 진행 중, `-` 취소, `>` 옮김, `<` 예약 | `noteId`, `line`(0부터), `version`, `status`, `text`(모두 필수) |
 | `add_todo` | 쓰기 | 오늘의 일일 노트(할 일 제목 아래)나 인박스 노트에 열린 할 일 하나 추가. 필요하면 노트를 만들어요. 필드는 줄 안에 써요(`call Mina 📅 2026-10-30`) | `text`(필수), `target`(`today` 또는 `inbox`), `date` |

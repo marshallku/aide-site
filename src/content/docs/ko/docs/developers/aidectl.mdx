@@ -5,7 +5,7 @@ sidebar:
     order: 1
 ---
 
-import { Aside } from "@astrojs/starlight/components";
+import { Aside, Badge } from "@astrojs/starlight/components";
 
 `leverctl`은 터미널, 스크립트, 에디터, 상태 표시줄에서 Lever 노트를 읽고 써요. Lever의 노트 규칙을 그대로 따르기 때문에, 보지 못한 편집을 덮어쓰는 일은 없어요. 특정 작업 방식은 정해 두지 않았어요. `get`, `put`, `append`, `toggle`을 직접 조합해서 쓰면 돼요.
 
@@ -153,6 +153,36 @@ leverctl edit <path>
 ```
 
 노트를 `$VISUAL`, 없으면 `$EDITOR`, 그것도 없으면 `vi`로 열고, 읽었던 버전 기준으로 다시 저장해요. 에디터가 열려 있는 동안 `leverctl`은 볼트를 놓아주기 때문에 앱이 볼트를 열 수 있어요. 그사이 노트가 바뀌었으면 아무것도 쓰지 않고, 작성한 텍스트는 안내한 임시 파일에 남겨 두고, 종료 코드 4로 끝나요. 바꾸지 않고 닫으면 아무것도 쓰지 않아요.
+
+### note new <Badge text="다음 릴리스" />
+
+```sh
+leverctl note new <title|path> [--template ID] [--var name=value]… [--folder F] [--dry-run] [--json] [--open]
+```
+
+템플릿으로 노트를 만들어요. 템플릿은 볼트의 `templates/` 노트나 기본 제공 템플릿(`blank`, `meeting-notes`, `one-on-one`, `decision-record`, `project`, `reading-note`, `weekly-review`)이에요. `--template`에는 `leverctl templates`가 보여 주는 id를 넣어요. 빼면 설정에서 그 폴더에 정해 둔 템플릿(`templates.folders`, 예: `{"meetings": "meeting-notes"}`)으로, 없으면 `blank`로 시작해요. `--var`마다 템플릿이 묻는 값(`{{topic}}`)을 채우고, 넣지 않은 값은 템플릿의 기본값을 써요. 노트는 템플릿의 폴더, 경로에 쓴 폴더(`meetings/Kickoff`), 또는 `--folder`에 들어가요. 있는 노트를 덮어쓰지 않아요. 다른 노트가 쓰는 경로면 종료 코드 3으로 끝나요. 새 노트의 경로를 출력하고, `--json`이면 경로, 파일, 제목, 본문, 템플릿의 안내, 노트를 출력해요. `--open`은 앱에서 열어요.
+
+`--dry-run`은 아무것도 쓰지 않고, 만들 경로와 파일, 본문, 템플릿의 안내(노트에는 들어가지 않는 `> !` 줄)를 출력해요. 에이전트는 이걸 먼저 읽고 나서 노트를 채울 수 있어요.
+
+```sh
+leverctl note new "Kickoff" --template meeting-notes --var topic=Kickoff --var attendees="Mina, Joon" --dry-run
+```
+
+### templates <Badge text="다음 릴리스" />
+
+```sh
+leverctl templates [--json]
+```
+
+쓸 수 있는 템플릿 목록이에요. 볼트의 `templates/` 노트가 기본 제공 템플릿보다 먼저 와요. id, 이름, 그룹, 폴더, 묻는 값, `template:` 블록에 문제가 있으면 그 내용을 탭으로 구분해 출력해요(`--json`: 본문을 포함한 모든 필드).
+
+### schema <Badge text="다음 릴리스" />
+
+```sh
+leverctl schema [--json]
+```
+
+볼트에 노트를 쓰려는 에이전트를 위해 이 볼트의 구성을 보여 줘요. 폴더(바로 안에 있는 노트 수와 함께), 저널의 폴더와 이름 형식, 템플릿과 묻는 값, 쓰이고 있는 frontmatter 키와 태그(각각 쓰는 노트 수, 많이 쓰는 순), 보드의 폴더, 열, 대기 태그예요.
 
 ### move
 
@@ -833,7 +863,7 @@ leverctl plugins list [--json]
 | 0 | 완료 |
 | 1 | 오류 |
 | 2 | 사용법: 잘못된 플래그나 인자, 또는 볼트나 서버가 설정되지 않음 |
-| 3 | 이미 있는 경로(`put --create-only`). `terminal message`와 `inbox`: Lever 페인 안이 아님. |
+| 3 | 이미 있는 경로(`put --create-only`, `note new`). `terminal message`와 `inbox`: Lever 페인 안이 아님. |
 | 4 | 충돌: 노트가 그사이 바뀌어서 아무것도 쓰지 않음. `terminal wait-output --since`: 이어서 볼 줄이 이미 없음(`--since` 없이 다시 기다리세요). |
 | 5 | 찾을 수 없음: 노트, `append`의 제목, `action run`의 동작, 또는 `board`의 카드. `terminal message --to owner`: 내 탭에 주인이 없음. |
 | 6 | `board step`: 두 단계가 같은 제목(번호로 말해 주세요), 또는 그사이 계획이 바뀜 |
