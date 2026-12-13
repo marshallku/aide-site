@@ -85,7 +85,8 @@ nothing extra. The iPhone needs Apple's push service, which the server reaches o
 
 With no setting, the server and a [computer hosting its vault](/docs/self-hosting/desktop-host/)
 use the official relay, `https://aide-push.marshallku.dev`, so iPhone and iPad pushes work out of the
-box. Set `AIDE_PUSH_RELAY_URL` to use another relay.
+box. <Badge text="Next release" /> The default becomes `https://lever-push.marshallku.dev`; the old host
+stays an alias of the same relay. Set `AIDE_PUSH_RELAY_URL` to use another relay.
 
 Without an APNs key, `AIDE_PUSH_RELAY_URL=off` turns iPhone pushes off.
 Everything else, desktop notifications included, keeps working.

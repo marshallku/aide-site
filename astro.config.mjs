@@ -9,7 +9,7 @@ const group = (label, ko, directory) => ({
 });
 
 export default defineConfig({
-    site: "https://aide.marshallku.dev",
+    site: "https://lever.marshallku.dev",
     trailingSlash: "ignore",
     redirects: {
         "/docs": "/docs/getting-started/introduction/",

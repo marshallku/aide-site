@@ -1,7 +1,7 @@
 name: Deploy
 
 # master → checks → ghcr.io/marshallku/aide-site:<sha> → the image tag in marshallku/manifest
-# (kubernetes/apps/aide-site/values.yaml) → ArgoCD rolls it out to aide.marshallku.dev.
+# (kubernetes/apps/aide-site/values.yaml) → ArgoCD rolls it out to lever.marshallku.dev.
 #
 # A newer push cancels an older run, and promote re-checks that its commit is still master's head
 # right before it writes, so a slow old build can never roll the site back.

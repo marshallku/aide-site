@@ -1,6 +1,6 @@
 # aide-site
 
-The homepage and manual of [Lever](https://aide.marshallku.dev), a personal assistant you own end to end.
+The homepage and manual of [Lever](https://lever.marshallku.dev), a personal assistant you own end to end.
 Astro + Starlight, English at `/` and Korean at `/ko/`.
 
 ```bash
