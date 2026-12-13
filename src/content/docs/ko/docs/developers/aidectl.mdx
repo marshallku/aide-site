@@ -52,7 +52,7 @@ import { Aside } from "@astrojs/starlight/components";
 - 페인은 자기를 띄운 Lever의 `leverctl`을 써요. 셸 시작 파일이 실행된 뒤 그 `leverctl`을 `PATH` 맨 앞에 두고,
   `$AIDECTL`에 전체 경로를 넣어 둬요. 그래서 Homebrew나 `~/.local/bin`의 예전 `leverctl`이 대신 실행되지 않아요.
   Lever의 `claude`와 `codex`만 그보다 앞에 와요.
-  `leverctl where`는 실행된 바이너리도 알려 줘요. 예전 것이면 `$AIDECTL`로 실행하세요.
+  `leverctl where`는 실행된 바이너리도 알려 줘요. 예전 것이면 `"$AIDECTL"`로 실행하세요.
 - `leverctl where`는 한 줄로 실행한 페인이 Claude Code와 Codex에게 Lever 맥락을 줄 수 있는지 알려 줘요.
   `agent context: on`, 또는 `off`와 그 이유예요([에이전트에게 주는 Lever 맥락](/ko/docs/guides/terminal/#에이전트에게-주는-lever-맥락)
   참고). 그 아래에는 둘 중 하나가 Lever를 건너뛰게 만드는 별칭, 셸 함수, 앞선 `PATH` 항목을 알려 줘요. `on`이어도 반드시

@@ -5,7 +5,7 @@ sidebar:
     order: 2
 ---
 
-import { Tabs, TabItem, Aside, Steps } from "@astrojs/starlight/components";
+import { Tabs, TabItem, Aside, Steps, Badge } from "@astrojs/starlight/components";
 
 Lever는 공개 저장소 [aide-releases](https://github.com/marshallku/aide-releases)에서 Mac용과 x86_64
 Linux용으로 배포돼요. 설치하면 명령줄 도구 `aidectl`과 [데스크톱 호스트](/ko/docs/self-hosting/desktop-host/)에
@@ -52,6 +52,15 @@ curl -fsSL https://github.com/marshallku/aide-releases/releases/latest/download/
 
 `~/.local/bin`이 `PATH`에 없으면 스크립트가 알려 줘요. `leverctl`을 이름만으로 실행하려면 `PATH`에
 추가하세요.
+
+<Badge text="다음 릴리스" /> 앱 파일 이름이 `Lever.app`으로 바뀌어요. cask와 설치 스크립트는
+`Lever.app`을 설치하고, 스크립트는 같은 폴더에 있는 `AIDE.app`을 새 앱으로 바꿔요. 스스로 업데이트하는
+`AIDE.app`은 다음에 시작할 때 이름을 `Lever.app`으로 바꾸고 그 자리에서 다시 열려요. 터미널 세션은 계속
+실행되고, `aidectl` 링크, 터미널 서버, 보관소의 호스트도 새 이름을 따라가요. 그 전에 시작한 셸에서도
+`aidectl`이 계속 동작하도록 `AIDE.app`이라는 링크가 옆에 남고, 그 셸들이 실행되는 터미널 서버가 끝나면
+앱이 지워요. 폴더에 이미 `Lever.app`이
+있거나 폴더에 쓸 수 없으면 이름을 그대로 두니, 그때는 설치 스크립트를 실행하세요. Homebrew로 설치했다면
+`brew upgrade`가 이름을 바꿔요. 그다음 `Lever.app`을 열면 이미 실행 중이던 셸을 위해 같은 링크를 남겨요.
 
 앱이 시작될 때, 예전에 받은 앱처럼 다른 Lever 복사본을 가리키는
 `~/.local/bin/aidectl` 링크를 지금 시작한 앱의 `aidectl`로 옮겨요. 파일이거나 다른 것(Homebrew의

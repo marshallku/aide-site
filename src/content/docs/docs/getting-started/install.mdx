@@ -5,7 +5,7 @@ sidebar:
     order: 2
 ---
 
-import { Tabs, TabItem, Aside, Steps } from "@astrojs/starlight/components";
+import { Tabs, TabItem, Aside, Steps, Badge } from "@astrojs/starlight/components";
 
 Lever is released for the Mac and for Linux on x86_64 from the public
 [aide-releases](https://github.com/marshallku/aide-releases) repository. Each install also gives you
@@ -52,6 +52,17 @@ The script:
 - links `~/.local/bin/aidectl` to the `aidectl` inside the app, so the app's updates bring it along.
 
 If `~/.local/bin` isn't on your `PATH`, the script says so. Add it to run `leverctl` by name.
+
+<Badge text="Next release" /> The app's file becomes `Lever.app`. The cask and the install script
+install `Lever.app`, and the script replaces an `AIDE.app` it finds in the same folder. An
+`AIDE.app` that updates itself renames itself `Lever.app` the next time it starts and opens again
+from there: your terminal sessions keep running, and the `aidectl` link, the terminal server and a
+vault's host follow the new name. A link named `AIDE.app` stays beside it, so `aidectl` keeps
+working in shells that started before; the app removes it once the terminal server they run in
+has ended. It leaves the name alone when a `Lever.app` is already in the
+folder, or when it can't write to the folder; run the install script then. A Homebrew install is
+renamed by `brew upgrade`: open `Lever.app` after it, and it leaves the same link for the shells
+that were already running.
 
 When the app starts, it moves a `~/.local/bin/aidectl` link that points into
 another copy of Lever, such as an old download, to the `aidectl` in the app you started. It leaves a
