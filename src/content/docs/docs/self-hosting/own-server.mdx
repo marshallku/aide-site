@@ -5,7 +5,7 @@ sidebar:
     order: 2
 ---
 
-import { Aside, Badge } from "@astrojs/starlight/components";
+import { Aside } from "@astrojs/starlight/components";
 
 A dedicated server is the same Lever server a [desktop host](/docs/self-hosting/desktop-host/) runs, on a
 machine that stays on. Your notes, the Feed and the server plugins are there whether or not your desktop
@@ -84,9 +84,8 @@ nothing extra. The iPhone needs Apple's push service, which the server reaches o
   notification's title and body over TLS and keeps neither.
 
 With no setting, the server and a [computer hosting its vault](/docs/self-hosting/desktop-host/)
-use the official relay, `https://aide-push.marshallku.dev`, so iPhone and iPad pushes work out of the
-box. <Badge text="Next release" /> The default becomes `https://lever-push.marshallku.dev`; the old host
-stays an alias of the same relay. Set `AIDE_PUSH_RELAY_URL` to use another relay.
+use the official relay, `https://lever-push.marshallku.dev`, so iPhone and iPad pushes work out of the
+box. The old host, `https://aide-push.marshallku.dev`, is an alias of the same relay. Set `AIDE_PUSH_RELAY_URL` to use another relay.
 
 Without an APNs key, `AIDE_PUSH_RELAY_URL=off` turns iPhone pushes off.
 Everything else, desktop notifications included, keeps working.
@@ -94,7 +93,7 @@ Everything else, desktop notifications included, keeps working.
 ## Environment variables
 
 These are the variables you'd set. The server refuses to start when one is malformed and says which.
-<Badge text="Next release" /> Each also answers to its Lever name, `LEVER_` in place of `AIDE_` (`LEVER_DATABASE_URL`, …); when
+Each also answers to its Lever name, `LEVER_` in place of `AIDE_` (`LEVER_DATABASE_URL`, …); when
 both are set, the Lever one wins.
 
 | Variable                      | Default                     | What it does                                                                 |

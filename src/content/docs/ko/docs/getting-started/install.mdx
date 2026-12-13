@@ -5,13 +5,13 @@ sidebar:
     order: 2
 ---
 
-import { Tabs, TabItem, Aside, Steps, Badge } from "@astrojs/starlight/components";
+import { Tabs, TabItem, Aside, Steps } from "@astrojs/starlight/components";
 
 Lever는 공개 저장소 [aide-releases](https://github.com/marshallku/aide-releases)에서 Mac용과 x86_64
 Linux용으로 배포돼요. 설치하면 명령줄 도구 `aidectl`과 [데스크톱 호스트](/ko/docs/self-hosting/desktop-host/)에
 필요한 모든 것이 함께 들어와요. 그래서 다른 걸 따로 설치하지 않아도 컴퓨터가 휴대폰에 노트를 제공할 수 있어요.
 
-<Badge text="다음 릴리스" /> 이 설명서와 릴리스 노트는
+이 설명서와 릴리스 노트는
 [lever.marshallku.dev](https://lever.marshallku.dev/ko/)에 있어요. aide.marshallku.dev 링크도 계속
 쓸 수 있고 여기의 같은 페이지가 열려요. 커뮤니티 플러그인 페이지는 어느 주소로 열어도 iPhone과
 iPad의 Lever에서 그 플러그인이 열려요.
@@ -140,7 +140,7 @@ curl -fsSL https://github.com/marshallku/aide-releases/releases/latest/download/
 | `--uninstall` | 스크립트가 설치한 것을 지워요. |
 | `--help` | 옵션 목록을 보여 줘요. |
 
-`AIDE_RELEASE_URL`(또는 <Badge text="다음 릴리스" /> 우선하는 `LEVER_RELEASE_URL`)을 설정하면 스크립트가 GitHub 대신 미러에서 내려받아요. 이때도 모든 파일을
+`AIDE_RELEASE_URL`(또는 우선하는 `LEVER_RELEASE_URL`)을 설정하면 스크립트가 GitHub 대신 미러에서 내려받아요. 이때도 모든 파일을
 `SHA256SUMS`와 대조해요.
 
 ## 처음 실행하기
@@ -314,7 +314,7 @@ curl -fsSL https://github.com/marshallku/aide-releases/releases/latest/download/
 가리키면 그것도 지워요.
 
 노트와 설정은 남아요. Lever가 대신 보관하는 보관소와 호스팅한 보관소의 서버 데이터는 `~/.local/share/aide`
-아래에, 앱 설정은 `~/.config/aide/config.toml`(<Badge text="다음 릴리스" /> 직접 만들었다면
+아래에, 앱 설정은 `~/.config/aide/config.toml`(직접 만들었다면
 `~/.config/lever/config.toml`)에 있어요. 직접 연 폴더는 절대 건드리지 않아요.
 
 </TabItem>

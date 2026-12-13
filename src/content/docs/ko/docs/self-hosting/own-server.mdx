@@ -5,7 +5,7 @@ sidebar:
     order: 2
 ---
 
-import { Aside, Badge } from "@astrojs/starlight/components";
+import { Aside } from "@astrojs/starlight/components";
 
 전용 서버는 [데스크톱 호스트](/ko/docs/self-hosting/desktop-host/)가 돌리는 것과 같은 Lever 서버를 항상 켜져
 있는 기기에서 돌리는 거예요. 데스크톱이 깨어 있든 아니든 노트, 피드, 서버 플러그인이 그대로 있고, iPhone은
@@ -81,8 +81,8 @@ Lever나 다른 Markdown 편집기로 열 수 있는 보관소예요. 한 번에
   본문을 보지만 어느 것도 저장하지 않아요.
 
 따로 설정하지 않으면 서버와 [보관소를 호스팅하는 컴퓨터](/ko/docs/self-hosting/desktop-host/)는
-공식 릴레이 `https://aide-push.marshallku.dev`를 써서, 바로 iPhone과 iPad로 푸시를 보내요.
-<Badge text="다음 릴리스" /> 기본값이 `https://lever-push.marshallku.dev`로 바뀌어요. 이전 주소도 같은 릴레이로 계속 이어져요. 다른 릴레이를 쓰려면
+공식 릴레이 `https://lever-push.marshallku.dev`를 써서, 바로 iPhone과 iPad로 푸시를 보내요.
+이전 주소 `https://aide-push.marshallku.dev`도 같은 릴레이로 이어져요. 다른 릴레이를 쓰려면
 `AIDE_PUSH_RELAY_URL`에 지정하세요.
 
 APNs 키가 없을 때 `AIDE_PUSH_RELAY_URL=off`로 두면 iPhone 푸시가 꺼져요. 데스크톱 알림을 비롯한 나머지는
@@ -91,7 +91,7 @@ APNs 키가 없을 때 `AIDE_PUSH_RELAY_URL=off`로 두면 iPhone 푸시가 꺼�
 ## 환경 변수
 
 직접 설정하게 될 변수들이에요. 형식이 잘못된 변수가 있으면 서버가 시작을 거부하고 어느 변수인지 알려 줘요.
-<Badge text="다음 릴리스" /> 각 변수는 `AIDE_` 대신 `LEVER_`를 붙인 Lever 이름(`LEVER_DATABASE_URL` 등)으로도 받아요. 둘 다
+각 변수는 `AIDE_` 대신 `LEVER_`를 붙인 Lever 이름(`LEVER_DATABASE_URL` 등)으로도 받아요. 둘 다
 설정하면 Lever 이름이 이겨요.
 
 | 변수                          | 기본값                      | 하는 일                                                                      |

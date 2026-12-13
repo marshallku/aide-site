@@ -5,7 +5,7 @@ sidebar:
     order: 13
 ---
 
-import { Aside, Steps, Badge } from "@astrojs/starlight/components";
+import { Aside, Steps } from "@astrojs/starlight/components";
 
 Lever on the Mac and Linux has the same shortcuts, with <kbd>⌘</kbd> on the Mac where Linux uses
 <kbd>Ctrl</kbd>. On the Mac each one is also in the menu bar, and every command is in the command
@@ -406,7 +406,7 @@ it, as recording does.
 ### On Linux: config.toml
 
 On Linux, your shortcuts live in `~/.config/aide/config.toml` (the file `AIDE_CONFIG` names, when
-set; <Badge text="Next release" /> `~/.config/lever/config.toml` when that file exists, and `LEVER_CONFIG` before `AIDE_CONFIG`), next to the app's other settings. **Settings › Keyboard** writes them there, keeping your
+set; `~/.config/lever/config.toml` when that file exists, and `LEVER_CONFIG` before `AIDE_CONFIG`), next to the app's other settings. **Settings › Keyboard** writes them there, keeping your
 comments and everything else in the file, and you can edit them by hand. Lever reads the file again
 when it changes.
 

@@ -2,6 +2,50 @@
     "note": "AIDE's feature catalogue, as scripts/sync-from-aide.mjs last read it.",
     "releases": [
         {
+            "version": "1.0.36",
+            "items": [
+                {
+                    "id": "appearance",
+                    "title": {
+                        "en": "Appearance",
+                        "ko": "화면 스타일"
+                    },
+                    "manual": "guides/appearance",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Drag a side panel as wide as you like: it stops where the main area keeps 360 points, narrows with the window and comes back when the window widens.",
+                        "ko": "옆 패널을 원하는 만큼 넓혀요. 가운데 영역에 360포인트가 남는 데서 멈추고, 창을 좁히면 함께 좁아졌다가 창을 넓히면 돌아와요."
+                    }
+                },
+                {
+                    "id": "features-hub",
+                    "title": {
+                        "en": "Features",
+                        "ko": "기능"
+                    },
+                    "manual": "getting-started/install",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Settings and variables answer to Lever's names too: LEVER_ variables (LEVER_ wins over AIDE_), ~/.config/lever/config.toml and ~/.config/leverctl/config when you make them; the AIDE names keep working.",
+                        "ko": "설정과 환경 변수가 Lever 이름도 받아요: LEVER_ 변수(AIDE_보다 우선), 직접 만든 ~/.config/lever/config.toml과 ~/.config/leverctl/config. AIDE 이름도 그대로 동작해요."
+                    }
+                },
+                {
+                    "id": "features-hub",
+                    "title": {
+                        "en": "Features",
+                        "ko": "기능"
+                    },
+                    "manual": "getting-started/install",
+                    "kind": "changed",
+                    "text": {
+                        "en": "The website moved to lever.marshallku.dev: the manual, release notes and community plugin pages open there, and links to aide.marshallku.dev keep working.",
+                        "ko": "웹사이트가 lever.marshallku.dev로 이전했어요. 설명서, 릴리스 노트, 커뮤니티 플러그인 페이지가 그곳에서 열리고, aide.marshallku.dev 링크도 계속 쓸 수 있어요."
+                    }
+                }
+            ]
+        },
+        {
             "version": "1.0.35",
             "items": [
                 {

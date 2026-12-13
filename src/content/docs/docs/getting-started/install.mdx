@@ -5,14 +5,14 @@ sidebar:
     order: 2
 ---
 
-import { Tabs, TabItem, Aside, Steps, Badge } from "@astrojs/starlight/components";
+import { Tabs, TabItem, Aside, Steps } from "@astrojs/starlight/components";
 
 Lever is released for the Mac and for Linux on x86_64 from the public
 [aide-releases](https://github.com/marshallku/aide-releases) repository. Each install also gives you
 `aidectl`, the command-line tool, and everything the [desktop host](/docs/self-hosting/desktop-host/)
 needs, so a computer can serve your notes to your phone without installing anything else.
 
-<Badge text="Next release" /> This manual and the release notes live at
+This manual and the release notes live at
 [lever.marshallku.dev](https://lever.marshallku.dev/). Links to aide.marshallku.dev keep working and
 open the same page here, and a community plugin's page on either address opens the plugin in Lever on
 the iPhone and iPad.
@@ -143,7 +143,7 @@ curl -fsSL https://github.com/marshallku/aide-releases/releases/latest/download/
 | `--uninstall` | Removes what the script installed. |
 | `--help` | Lists the options. |
 
-Setting `AIDE_RELEASE_URL` (or <Badge text="Next release" /> `LEVER_RELEASE_URL`, which wins) makes the script download from a mirror instead of GitHub; every file is
+Setting `AIDE_RELEASE_URL` (or `LEVER_RELEASE_URL`, which wins) makes the script download from a mirror instead of GitHub; every file is
 still checked against `SHA256SUMS`.
 
 ## First launch
@@ -329,7 +329,7 @@ entry, the D-Bus service, the icon, every host runtime under `~/.local/lib/aide`
 and `lever://` handlers if they still name Lever.
 
 Your notes and settings stay: vaults Lever keeps for you and hosted vaults' server data are under
-`~/.local/share/aide`, and the app's settings are in `~/.config/aide/config.toml` (<Badge text="Next release" /> or
+`~/.local/share/aide`, and the app's settings are in `~/.config/aide/config.toml` (or
 `~/.config/lever/config.toml` if you made it). Folders you opened yourself are never touched.
 
 </TabItem>
