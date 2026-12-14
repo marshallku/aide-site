@@ -2,6 +2,50 @@
     "note": "AIDE's feature catalogue, as scripts/sync-from-aide.mjs last read it.",
     "releases": [
         {
+            "version": "1.0.40",
+            "items": [
+                {
+                    "id": "terminal",
+                    "title": {
+                        "en": "Terminal",
+                        "ko": "터미널"
+                    },
+                    "manual": "guides/terminal",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Subagents in an agent chat are cards: each shows its type, task, time, model, tool count and tokens, its last step while it runs and two lines of its result, with Show result for all of it and Show steps for what it did. Three or more side by side get a header saying how many still run.",
+                        "ko": "에이전트 채팅의 하위 에이전트가 카드로 보여요. 종류, 할 일, 걸린 시간, 모델, 도구 사용 횟수와 토큰을 보여 주고, 실행 중에는 마지막 단계를, 끝나면 결과 두 줄을 보여 줘요. 결과 보기로 결과 전체를, 단계 보기로 한 일을 볼 수 있어요. 세 개 이상이 나란히 실행되면 위에 몇 개가 아직 실행 중인지 보여요."
+                    }
+                },
+                {
+                    "id": "terminal",
+                    "title": {
+                        "en": "Terminal",
+                        "ko": "터미널"
+                    },
+                    "manual": "guides/terminal",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Tool rows in an agent chat say what each call did: the command, the file and lines read, the pattern searched and where, then how it went (tests passed and failed, the exit code, lines and matches found). Reads and searches in a row fold into one Explored row, and diffs show line numbers.",
+                        "ko": "에이전트 채팅의 도구 줄이 호출마다 무엇을 했는지 보여 줘요. 실행한 명령, 읽은 파일과 줄, 찾은 패턴과 위치 뒤에 결과(통과하고 실패한 테스트 수, 종료 코드, 찾은 줄과 일치 수)가 붙어요. 연이은 읽기와 검색은 살펴봄 한 줄로 접히고, 변경 내용에는 줄 번호가 보여요."
+                    }
+                },
+                {
+                    "id": "terminal",
+                    "title": {
+                        "en": "Terminal",
+                        "ko": "터미널"
+                    },
+                    "manual": "guides/terminal",
+                    "kind": "changed",
+                    "text": {
+                        "en": "The agent chat's message box is roomier: two to eight lines, with the mic and Send inside it (Stop while the agent works and nothing is typed) and \"Message Claude…\" while empty. Prompts queued while the agent works show as chips above it, each with ✕ to take it out of the queue.",
+                        "ko": "에이전트 채팅의 메시지 칸이 넉넉해졌어요. 두 줄에서 여덟 줄까지 늘어나고, 마이크와 보내기 버튼이 칸 안에 있어요(에이전트가 일하는 중이고 입력한 글이 없으면 중지). 비어 있을 때는 \"Claude에게 메시지…\"라고 보여요. 에이전트가 일하는 동안 대기열에 넣은 프롬프트는 칸 위에 칩으로 보이고, ✕로 대기열에서 뺄 수 있어요."
+                    }
+                }
+            ]
+        },
+        {
             "version": "1.0.39",
             "items": [
                 {
