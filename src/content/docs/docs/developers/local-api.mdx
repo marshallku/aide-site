@@ -5,7 +5,7 @@ sidebar:
     order: 3
 ---
 
-import { Aside } from "@astrojs/starlight/components";
+import { Aside, Badge } from "@astrojs/starlight/components";
 
 While the Lever app on the Mac or Linux has a vault open, it serves that vault's notes on a Unix socket. Any program you run on the same computer can read and write notes there with plain HTTP, with no server and no token, and gets the same answers a server would give. [`leverctl`](/docs/developers/aidectl/) is built on it; this page is for when you want to call it yourself.
 
@@ -119,7 +119,7 @@ On the Mac and Linux, the app's socket also drives its [Browser](/docs/guides/br
 
 | Route | What it does |
 | --- | --- |
-| `GET /browser/tabs` | `{"tabs": [{"id", "url", "title", "loading", "mode"}], "active"}`: `mode` is `automation` or `protected`, `active` the shown tab's index (`-1` with none). Addresses and titles are empty while a tab is protected |
+| `GET /browser/tabs` | `{"tabs": [{"id", "url", "title", "loading", "mode", "agent"}], "active"}`: `mode` is `automation` or `protected`, `agent` whether agents may use the tab <Badge text="Next release" />, `active` the shown tab's index (`-1` with none). Addresses and titles are empty while a tab is protected, and for a tab agents may not use |
 | `POST /browser/{op}` | Runs the op with the JSON body as its parameters (an empty body is `{}`) and answers `200` with its result |
 
 `tab_id` in the body names a tab; without it, an op acts on the tab the browser shows. The ops:
@@ -132,11 +132,14 @@ On the Mac and Linux, the app's socket also drives its [Browser](/docs/guides/br
 - `grab`: waits up to two minutes for you to click an element and answers `{"prompt"}`, its description.
 - Passwords: `secret/list` (`origin`), `secret/fill` (`credential_id`), `secret/save` (`username`), `secret/delete` (`credential_id`). A password is never in a request or an answer.
 
+<Badge text="Next release" /> An op on a page needs a tab agents may use ([Which tabs agents may use](/docs/guides/browser/#which-tabs-agents-may-use)), checked when it starts and again when it answers, so a page that redirected to another site is refused. `net` and `console` answer only those tabs' records, from after the tab last left a page agents couldn't use. Protection is checked first: a reading op on a protected tab answers `tab_protected`.
+
 While a tab is protected, reading ops answer `409` `tab_protected`, writes answer only `{"status", "protected": true}`, and an error carries a fixed message for its code, never the page's text.
 
 | Status | `code` | When |
 | --- | --- | --- |
 | `400` | `invalid_params` | A parameter is missing or wrong |
+| `403` | `agent_off` | The tab isn't one agents may use <Badge text="Next release" /> |
 | `404` | `unknown_method`, `tab_closed`, `not_found` | No such op, tab, or credential |
 | `409` | `plugin_off` | The Browser is turned off |
 | `409` | `no_tab` | No tab is open |

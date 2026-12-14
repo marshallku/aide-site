@@ -129,6 +129,22 @@ Agents use the browser through `leverctl`, against the Lever app that has your v
     instructions.
 </Aside>
 
+### Which tabs agents may use
+
+<Badge text="Next release" /> Agents may use a tab only while it's blank or shows a page on this computer (`localhost`,
+`127.0.0.1`, `[::1]`, `0.0.0.0` or `[::]`, on any port), or a site you listed. Any other tab answers `agent_off`, also
+when a local page redirects to another site while an agent works in it. Agents still see that the
+tab exists, without its address or title.
+
+- **Let AI use this tab** in the toolbar's **⋯** menu lets agents use the tab on the site it shows
+  now. Turning it off takes the tab back, a local one too.
+- **Sites agents may use** in **Settings › Core plugins**, under **Browser**, lists more sites, separated by
+  commas: `example.com` (any port), `example.com:8443` or `*.example.com` (its subdomains).
+- While an agent has used a tab, the toolbar shows **AI is using this tab**. Click it to take the
+  tab back.
+
+A protected tab stays closed to agents whatever this says.
+
 ## Limits
 
 - What agents see of the network is what the page's scripts fetch and the pages it loads. Images,
