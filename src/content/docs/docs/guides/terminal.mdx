@@ -61,7 +61,8 @@ You don't need the keys to split. On the Mac and Linux:
 
 - Point at a pane. Its top right corner shows **Split right**, **Split down** and **⋯**. Hover over a
   button to see its shortcut.
-- **⋯**, or a right click on the pane, opens the pane's menu: **Split right**, **Split down**, **Zoom
+- **⋯**, or a right click on the pane, opens the pane's menu: **Say a prompt to this agent** for an
+  agent <Badge text="Next release" />, **Split right**, **Split down**, **Zoom
   pane**, **Swap with the next pane**, **Move to a new tab**, **Rename pane…**, **Show as chat** or
   **Show as terminal** for an agent, and **Close pane**. Each item shows its shortcut, so you can learn
   them as you go. Some items only appear when the tab has more than one pane.
@@ -71,6 +72,10 @@ You don't need the keys to split. On the Mac and Linux:
   **New Codex**, **Shell** or **Resume…** to reopen a past conversation. **New Grok** and **New
   Gemini** appear once you've used them on that computer. Press <kbd>Return</kbd> for a shell, or
   <kbd>Esc</kbd> to change your mind. An agent you start here opens as its chat.
+- The choices sit on a card in the middle of the new half, and the pane you split keeps working
+  beside it: click that pane and type as usual. **Resume…** resumes the conversation you pick in the
+  new half, not in a new tab <Badge text="Next release" />; in a tab from another computer it still
+  opens a new tab.
 - A split from the keys, the command palette or `leverctl` still opens a shell straight away.
 - Asking what to start needs a terminal server from the same release; an older one gets a shell.
 
@@ -1415,7 +1420,9 @@ It needs a terminal server from the same release.
 - When the agent waits on a dialog on its own screen, the pane shows the terminal above the box
   with **The agent is waiting on the terminal**. Answer it there, or choose **Show terminal**.
 - When the agent ends, the chat says **Agent ended**. **Resume** opens its conversation again,
-  and **Show terminal** goes back to the shell.
+  and **Show terminal** goes back to the shell. An agent that ends while its pane is on another tab
+  or space says so when you come back <Badge text="Next release" />.
+- A message you've typed but not sent stays in the box when you switch to **Terminal** and back <Badge text="Next release" />.
 - The right panel's **Chat** view shows the chat of the agent pane you're in. Pin it to keep one
   agent there while you move around.
 - One window's connection follows at most eight chats. Past that, the pane says **Too many chats
@@ -2035,6 +2042,10 @@ The screens follow the Mac's and Linux's terminal:
   down**, **Zoom pane** (one pane fills the screen until you pick it again) and **Show pane
   numbers** (tap a number to go to that pane). Showing a pane or bringing up the keyboard doesn't
   take its size over from another computer; tapping or typing in it does.
+- In a tab of several panes, the pane you're in shows **Split right**, **Split down** and **⋯** at
+  its top, next to the **Terminal** | **Chat** switch <Badge text="Next release" />. They're always there rather than on hover,
+  since a finger can't hover. **Split right** and **Split down** ask what to start in the new pane:
+  **New Claude**, **New Codex** or **Shell**. **⋯** has the same pane menu as the Mac's.
 - The **Session** menu has **New tab**, **Rename tab…**, **Close pane** and **Reconnect**. **Close
   pane** asks first, and names the program still running there.
 - The list includes the host's [spaces](#spaces), each with its git
