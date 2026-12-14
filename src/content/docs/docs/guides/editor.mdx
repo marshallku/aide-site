@@ -203,10 +203,10 @@ The command palette also has **New page…**, **Organize scratch notes…**, thi
 
 A template is a note that new notes start from. On the Mac, Linux and an iPad <Badge text="Next release" />:
 
-- An empty tab shows a row over the editor: **Blank**, then up to three templates you used last on this device, then **Templates…**. **Blank** hides the row, and you write the note as usual.
+- An empty tab shows a row over the editor: **Blank**, then up to three templates you used last on this device (until you've used one, **Meeting notes**, **Project** and **Decision record** <Badge text="Next release" />), then **Templates…**. **Blank** hides the row, and you write the note as usual.
 - **Templates…**, **New note from template…** in the command palette, or `/template` (or `/템플릿`) in Scratch's field opens the template picker. Text after `/template` becomes the new note's title.
 - The picker lists the templates by group, with the journal's templates under **Journal**. Type to narrow the list. A template whose settings have a problem shows the problem in place of its description, and it still works.
-- Choose a template to see its form: the **Title**, then a field for each variable it asks for, prefilled with the defaults. Below them is a preview of the note it makes and the path it gets. **Create** makes the note and opens it. When a note at that path exists already, the path turns red and **Create** stays off until you change the title.
+- Choose a template to see its form: the **Title**, then a field for each variable it asks for, prefilled with the defaults. Below them is a preview of the note's text as you'll read it (without its frontmatter <Badge text="Next release" />) and the path it gets. **Create** makes the note and opens it. When a note at that path exists already, the path turns red and **Create** stays off until you change the title.
 - **Wiki › New page** starts the page from its folder's default template, when the folder has one.
 
 <Badge text="Next release" /> On an iPhone, type `/template` in Scratch's field (the text after it becomes the title), or choose **More › New note from template…** in the Wiki. The picker opens as a sheet over the whole screen: tap a template, fill in its form above the same preview, and **Create** opens the new note. **Cancel** closes the sheet.
@@ -245,11 +245,11 @@ Team: {{team}}
 {{cursor}}
 ```
 
-- `name`, `group` and `description` are how the picker shows it. `folder` is where its notes go, and `title` is the title used when you don't type one.
+- `name`, `group` and `description` are how the picker shows it. `folder` is where its notes go, and `title` is the title used when you don't type one (<Badge text="Next release" /> Untitled when it comes out empty, or as nothing a file name can hold).
 - `{{title}}` is the new note's title. The [date variables](/docs/guides/periodic-notes/#variables) of the journal's templates work here too, such as `{{date}}` and `{{date:dddd}}`.
 - Each entry under `vars` is a field in the picker's form: `{{team}}` becomes what you type there.
-- `{{cursor}}` is where the cursor starts in the new note.
-- Lines starting `> ! ` are guidance for the person writing. The picker shows them beside the preview, and they're left out of the note.
+- `{{cursor}}` is where the cursor starts in the new note. `title` and `cursor` are the note's own, so they can't be variables.
+- Lines starting `> ! ` are guidance for whoever writes the note. They're left out of the note. <Badge text="Next release" /> The picker's preview leaves them out too; an agent making the note gets them from `leverctl note new … --dry-run` and follows them.
 
 ### A folder's default template
 
