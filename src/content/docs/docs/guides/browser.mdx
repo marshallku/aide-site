@@ -87,6 +87,26 @@ and your clipboard, as before.
 A pick ends after two minutes, when the page navigates or its tab closes, when another pick starts,
 or when you press <kbd>Esc</kbd>. Design mode is off while a tab is protected.
 
+#### Include styles and screenshot
+
+<Badge text="Next release" />
+
+On the desktop, the toolbar's menu (**⋯**) has **Include styles and screenshot**. With it
+on, each element you pick also brings **Design details**, after its description:
+
+- its source file and line, when the page is a dev build that marks its elements (React, Vue and
+  Svelte dev data, or attributes such as `data-source` that dev plugins add);
+- a screenshot of just that element, saved as a file in Lever's cache folder (the newest 20 are
+  kept). The details give the file's path, so an agent on this computer can open it;
+- the element's computed styles from a fixed list (layout, size, spacing, border, type and colour),
+  leaving out those at their defaults;
+- its HTML, trimmed to 4 KB.
+
+Values that look like secrets (keys and tokens) are masked, and password fields' values are never
+included. The setting is remembered with the browser's tabs (on Linux, `design_details` under
+`[browser]` in `config.toml`). Picks an agent asks for with
+`leverctl browser grab` stay as they were.
+
 ## Passwords and protected mode
 
 Passwords are kept in the Keychain on the Mac and in the Secret Service (your keyring) on Linux,
