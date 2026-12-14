@@ -5,7 +5,7 @@ sidebar:
     order: 14
 ---
 
-import { Aside } from "@astrojs/starlight/components";
+import { Aside, Badge } from "@astrojs/starlight/components";
 
 On the Mac and Linux, Lever has a terminal of its own, so you can keep a shell next to your notes. On
 the iPhone, which has no local shell, the SSH section opens terminals to your servers instead.
@@ -1734,15 +1734,17 @@ how to keep its plan on the [agent board](/docs/guides/agent-board/), and which 
 on. Nothing is written to the agents' own settings: the context is for that session only, and an
 agent you start anywhere else runs as it always does.
 
-- **Claude Code** starts with Lever's plugin `aide` for the session: the `aide:aide-board` skill, and
-  a short note at the start of each session naming the pane, the pane's own `leverctl` and its card.
+- **Claude Code** starts with Lever's plugin `aide` for the session: the `aide:aide-board` skill, the
+  `aide:aide-notes` skill <Badge text="Next release" /> for writing notes the way your vault is laid
+  out, and a short note at the start of each session naming the pane, the pane's own `leverctl` and
+  its card.
   Your own plugins, MCP servers and hooks stay as they are.
   At the end of a turn that ran tools, if the pane's card is still in
   **To do** or **Doing** and unchanged since your message, Claude is asked once to update it before
   it stops ([Agent board](/docs/guides/agent-board/#how-agents-learn-it)).
 - **Codex** gets a few lines of instructions after any of your own `developer_instructions` (from
   the command line, the profile you chose or `config.toml`), pointing it at `leverctl guide board`
-  for the details. Your `AGENTS.md` files are read as usual. A project whose own
+  for the details, and at `leverctl guide notes` before it makes a note <Badge text="Next release" />. Your `AGENTS.md` files are read as usual. A project whose own
   `.codex/config.toml` sets `developer_instructions` is left as it is.
   It also gets Lever's `notify` program, which runs yours after it, unless you chose another one
   for that run ([Set up agent hooks…](#set-up-agent-hooks)).
@@ -1770,9 +1772,9 @@ what Lever decided when that session started.
 
 #### Plugin skills
 
-Claude Code and Codex started in a pane learn the board for that session
-without this, while **Give agents Lever's context** is on: Claude Code as the skill, Codex as a pointer
-to `leverctl guide board` (see [Lever's context for agents](#levers-context-for-agents)). These skills
+Claude Code and Codex started in a pane learn the board (and how to write notes <Badge text="Next release" />) for that session
+without this, while **Give agents Lever's context** is on: Claude Code as the skills, Codex as pointers
+to `leverctl guide board` and `leverctl guide notes` (see [Lever's context for agents](#levers-context-for-agents)). These skills
 are for the other plugins, for Grok, and for agents you start outside Lever. On the Mac and on Linux, Lever can give Claude Code, Codex and Grok the skills of the plugins you turn
 on: short instructions that teach an agent how to use a plugin with `leverctl`. It's off until you
 turn on **Give plugins' skills to your coding agents** under **Settings › Terminal › Plugin skills**.
@@ -1781,6 +1783,7 @@ turn on **Give plugins' skills to your coding agents** under **Settings › Term
 |---|---|---|
 | **Agent board** | `aide-board` | Keeping its plan on the [agent board](/docs/guides/agent-board/) with `leverctl board`. Given while the board is on. |
 | **Browser** (core plugin) | `aide-browser` | Driving Lever's browser with `leverctl browser` and `leverctl secret`. |
+| **Notes** <Badge text="Next release" /> | `aide-notes` | Writing notes the way your vault is laid out: it reads the vault's folders, journal formats, templates, frontmatter keys and tags once (`leverctl schema`), starts each note from a template (`leverctl note new`), shows you the path and the body from a dry run, and makes the note only after you say yes. It never writes over a note and leaves `templates/` alone unless you ask. Given in every workspace. |
 | **Terminal** | `aide-terminal` | Watching other panes: reading them, waiting for a line or for another agent to finish or ask something (`leverctl terminal wait-output`, `wait-agent`), and following events; and reporting to the agent that started it, or reading its own workers' reports, through the panes' inboxes (`leverctl terminal message --to owner`, `inbox`). It only reads, waits and leaves messages; it treats what it reads as data. Given in every workspace. |
 | **GitHub**, **Jira**, **Linear** | `aide-github`, `aide-jira`, `aide-linear` | Reading your open work from the plugin's section of `work/now`. They only read; they can't change anything in the tool. |
 

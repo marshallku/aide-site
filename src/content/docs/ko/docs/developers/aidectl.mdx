@@ -5,7 +5,7 @@ sidebar:
     order: 1
 ---
 
-import { Aside } from "@astrojs/starlight/components";
+import { Aside, Badge } from "@astrojs/starlight/components";
 
 `leverctl`은 터미널, 스크립트, 에디터, 상태 표시줄에서 Lever 노트를 읽고 써요. Lever의 노트 규칙을 그대로 따르기 때문에, 보지 못한 편집을 덮어쓰는 일은 없어요. 특정 작업 방식은 정해 두지 않았어요. `get`, `put`, `append`, `toggle`을 직접 조합해서 쓰면 돼요.
 
@@ -276,10 +276,13 @@ leverctl board start <card> --worktree [--repo DIR] [--branch B] [--from REF] [-
 
 ```sh
 leverctl guide board
+leverctl guide notes
 ```
 
-에이전트가 [에이전트 보드](/ko/docs/guides/agent-board/)에 계획을 남기는 방법을 출력해요. `aide-board` 스킬의 글이라,
-스킬이 없는 에이전트도 읽을 수 있어요. 터미널 페인에서 시작한 Codex에게는 이 명령을 알려 줘요.
+`guide board`는 에이전트가 [에이전트 보드](/ko/docs/guides/agent-board/)에 계획을 남기는 방법을 출력해요. `aide-board` 스킬의
+글이라, 스킬이 없는 에이전트도 읽을 수 있어요. `guide notes` <Badge text="다음 릴리스" />는 `aide-notes` 스킬을 출력해요.
+에이전트가 볼트의 구조를 파악하고, 내가 먼저 확인한 미리 실행을 거쳐 템플릿으로 노트를 만드는 방법이에요. 터미널 페인에서
+시작한 Codex에게는 두 명령을 모두 알려 줘요.
 
 ### toggle
 
