@@ -1437,11 +1437,10 @@ It needs a terminal server from the same release.
 - Type in **Message the agent** under the chat. <kbd>Return</kbd> sends, and
   <kbd>⇧</kbd><kbd>Return</kbd> starts a new line. **Stop** sends <kbd>Esc</kbd> to the agent
   while it works, and the microphone says a prompt to it.
-- While the agent works, a row under the last message shows what it's doing and the last six
-  lines of its pane. One line instead: a spinner, what it's doing
-  and how long it has been working.
-- A tool's output stays folded under its row, which says how many
-  lines it has: choose the row to open it. A tool that failed opens on its own, marked in red.
+- While the agent works, one line under the last message shows a spinner, what it's doing and how
+  long it has been working.
+- A tool's output stays folded under its row, which says how many lines it has: choose the row to
+  open it. A tool that failed opens on its own, marked in red.
   An edit is one row with its diff, and files are named relative to the agent's folder. The
   agent's lookups of its own tools fold into one **Show details** row, and a subagent that ran in
   the background shows as done once it finishes.
@@ -1490,6 +1489,26 @@ Choose the context meter to see the input, cache and output tokens and the windo
 now**, which sends `/compact` to the agent like a message you type. Lever never compacts on its
 own. On the iPad the details open as a sheet, and the iPhone's strip is shorter: the model, the
 mode, the percentage, the cost and the queue. A terminal server from an earlier release shows no strip.
+
+##### Tool rows
+
+<Badge text="Next release" />
+
+Each tool row says what the call did and, at its end, how it went, on the Mac, Linux, the iPad and
+the iPhone:
+
+- A command shows as `$ npm test`, a read as the file and the lines it read (`src/app.ts:10-40`), a
+  search as its pattern and folder (`"TODO" in src`), a web page as its host and a web search as
+  its query.
+- At the end of the row: how many tests passed and failed when the output counts them, the exit
+  code of a command that failed, how many lines a read returned, and how many matches or files a
+  search found. Failed tests show in red.
+- Reads and searches one after another fold into one **Explored** row, such as **Explored 2 files,
+  1 search** with the names they looked at. Choose it to see each call.
+- A diff shows each line's number in the file.
+
+With a terminal server from an earlier release, the rows keep their shorter summaries and say how
+many lines the output has instead.
 
 ##### Subagents
 
