@@ -1472,6 +1472,27 @@ own screen, the chat shows the dialog's last lines with keys to answer it: **↑
 **2**, **3**, **⏎** and **esc**. A computer that keeps chats off for other devices shows the
 terminal with **This server keeps chats off**.
 
+##### The status strip
+
+<Badge text="Next release" />
+
+A strip right above the box shows what Claude Code's status line does, on the Mac, Linux, the iPad
+and the iPhone:
+
+- The model, such as **Opus 5.5**.
+- The permission mode: **Default**, **Accept edits**, **Plan** (in purple) or **Bypass**. Choose it
+  to switch to the next mode, as <kbd>⇧</kbd><kbd>Tab</kbd> does in the terminal.
+- How full the context is: a bar, a percentage and the tokens used of the window (**≈** when Lever
+  estimates the window). It turns orange at 80 % and red at 95 %, where a line suggests compacting
+  with **Compact now**.
+- What the session has cost so far, once Claude Code's status line has reported it, and how many
+  messages wait in the agent's queue.
+
+Choose the context meter to see the input, cache and output tokens and the window, with **Compact
+now**, which sends `/compact` to the agent like a message you type. Lever never compacts on its
+own. On the iPad the details open as a sheet, and the iPhone's strip is shorter: the model, the
+mode, the percentage, the cost and the queue. A terminal server from an earlier release shows no strip.
+
 #### Jump to an agent
 
 Two commands take you to an agent wherever it is, switching the window to its space when needed:
