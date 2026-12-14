@@ -5,7 +5,7 @@ sidebar:
     order: 2
 ---
 
-import { Tabs, TabItem, Aside, Steps, Badge } from "@astrojs/starlight/components";
+import { Tabs, TabItem, Aside, Steps } from "@astrojs/starlight/components";
 
 Lever is released for the Mac and for Linux on x86_64 from the public
 [aide-releases](https://github.com/marshallku/aide-releases) repository. Each install also gives you
@@ -53,7 +53,7 @@ The script:
 
 If `~/.local/bin` isn't on your `PATH`, the script says so. Add it to run `leverctl` by name.
 
-<Badge text="Next release" /> The app's file becomes `Lever.app`. The cask and the install script
+The app's file becomes `Lever.app`. The cask and the install script
 install `Lever.app`, and the script replaces an `AIDE.app` it finds in the same folder. An
 `AIDE.app` that updates itself renames itself `Lever.app` the next time it starts and opens again
 from there: your terminal sessions keep running, and the `aidectl` link, the terminal server and a

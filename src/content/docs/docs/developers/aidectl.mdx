@@ -5,7 +5,7 @@ sidebar:
     order: 1
 ---
 
-import { Aside, Badge } from "@astrojs/starlight/components";
+import { Aside } from "@astrojs/starlight/components";
 
 `leverctl` reads and writes your Lever notes from a terminal, a script, an editor or a status bar. It goes through Lever's own note rules, so a write never overwrites an edit it didn't see. It knows nothing about any particular workflow: you compose `get`, `put`, `append` and `toggle` yourself.
 
@@ -158,7 +158,7 @@ leverctl edit <path>
 
 Opens the note in `$VISUAL`, else `$EDITOR`, else `vi`, and saves it back under the version it was read at. While your editor is open, `leverctl` lets go of the vault, so the app can open it. If the note changed meanwhile, nothing is written, your text stays in the temporary file it names, and the exit code is 4. Closing without changes writes nothing.
 
-### note new <Badge text="Next release" />
+### note new
 
 ```sh
 leverctl note new <title|path> [--template ID] [--var name=value]… [--folder F] [--dry-run] [--json] [--open]
@@ -172,7 +172,7 @@ Makes a note from a template: one of your vault's `templates/` notes, or a built
 leverctl note new "Kickoff" --template meeting-notes --var topic=Kickoff --var attendees="Mina, Joon" --dry-run
 ```
 
-### templates <Badge text="Next release" />
+### templates
 
 ```sh
 leverctl templates [--json]
@@ -180,7 +180,7 @@ leverctl templates [--json]
 
 The templates on offer, your vault's `templates/` notes before the built-ins: id, name, group, folder, the values each asks for, and what's wrong with its `template:` block if anything, tab-separated (`--json`: every field, the body too).
 
-### schema <Badge text="Next release" />
+### schema
 
 ```sh
 leverctl schema [--json]

@@ -2,6 +2,63 @@
     "note": "AIDE's feature catalogue, as scripts/sync-from-aide.mjs last read it.",
     "releases": [
         {
+            "version": "1.0.37",
+            "items": [
+                {
+                    "id": "templates",
+                    "title": {
+                        "en": "Note templates",
+                        "ko": "노트 템플릿"
+                    },
+                    "manual": "guides/editor",
+                    "kind": "new",
+                    "text": {
+                        "en": "Start a note from a template: a meeting, a project, a decision or your own, with its fields filled in.",
+                        "ko": "템플릿으로 노트를 시작해요. 회의, 프로젝트, 결정 기록이나 직접 만든 템플릿을, 입력란을 채워서요."
+                    }
+                },
+                {
+                    "id": "terminal",
+                    "title": {
+                        "en": "Terminal",
+                        "ko": "터미널"
+                    },
+                    "manual": "guides/terminal",
+                    "kind": "changed",
+                    "text": {
+                        "en": "An agent pane shows its conversation as a chat on the Mac, Linux, the iPad and the iPhone: switch a Claude Code, Codex, Grok Build or Gemini CLI pane between Terminal and Chat, type to the agent in the box under it, and choose how agents open in Settings › Terminal › Open agents as chat.",
+                        "ko": "Mac, Linux, iPad, iPhone에서 에이전트 페인이 대화를 채팅으로 보여 줘요. Claude Code, Codex, Grok Build, Gemini CLI 페인을 터미널과 채팅 사이에서 전환하고, 아래 입력란에 써서 에이전트에게 보내요. 에이전트를 어떻게 열지는 설정 › 터미널 › 에이전트를 채팅으로 열기에서 골라요."
+                    }
+                },
+                {
+                    "id": "terminal",
+                    "title": {
+                        "en": "Terminal",
+                        "ko": "터미널"
+                    },
+                    "manual": "guides/terminal",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Split panes with the mouse: point at a pane for Split right, Split down and ⋯, or right-click it, and the menu shows each action's shortcut. A new split asks what to start: Claude, Codex, a shell or a conversation to resume.",
+                        "ko": "마우스로 페인을 나눠요. 페인에 포인터를 올리면 오른쪽으로 분할, 아래로 분할, ⋯가 나오고, 오른쪽 클릭해도 같은 메뉴가 열려요. 메뉴에는 동작마다 단축키가 함께 보여요. 새로 나눈 페인은 무엇을 시작할지 물어요. Claude, Codex, 셸, 이어 갈 대화 중에서 골라요."
+                    }
+                },
+                {
+                    "id": "features-hub",
+                    "title": {
+                        "en": "Features",
+                        "ko": "기능"
+                    },
+                    "manual": "getting-started/install",
+                    "kind": "changed",
+                    "text": {
+                        "en": "On a Mac the app is Lever.app: an AIDE.app from install.sh or its own updates renames itself at its next start, keeping your terminal sessions, and install.sh and Homebrew install Lever.app.",
+                        "ko": "Mac에서 앱 이름이 Lever.app이 됐어요. install.sh나 앱 업데이트로 설치한 AIDE.app은 다음 실행 때 터미널 세션을 그대로 둔 채 스스로 이름을 바꾸고, install.sh와 Homebrew는 Lever.app으로 설치해요."
+                    }
+                }
+            ]
+        },
+        {
             "version": "1.0.36",
             "items": [
                 {
