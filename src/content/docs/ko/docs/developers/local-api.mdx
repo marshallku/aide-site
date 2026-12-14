@@ -5,7 +5,7 @@ sidebar:
     order: 3
 ---
 
-import { Aside, Badge } from "@astrojs/starlight/components";
+import { Aside } from "@astrojs/starlight/components";
 
 Mac이나 Linux의 Lever 앱은 보관소를 열어 두는 동안 그 보관소의 노트를 Unix 소켓으로 제공해요. 같은 컴퓨터에서 실행하는 프로그램이라면 서버도 토큰도 없이 평범한 HTTP로 노트를 읽고 쓸 수 있고, 서버가 주는 것과 같은 응답을 받아요. [`leverctl`](/ko/docs/developers/aidectl/)도 이 위에서 만들어졌어요. 이 페이지는 직접 호출하고 싶을 때를 위한 거예요.
 
@@ -119,7 +119,7 @@ Mac과 Linux에서는 **설정 › 코어 플러그인**에서 켜 둔 [브라�
 
 | 경로 | 하는 일 |
 | --- | --- |
-| `GET /browser/tabs` | `{"tabs": [{"id", "url", "title", "loading", "mode", "agent"}], "active"}`: `mode`는 `automation`이나 `protected`, `agent`는 에이전트가 그 탭을 쓸 수 있는지 <Badge text="다음 릴리스" />, `active`는 보이는 탭의 순서예요(탭이 없으면 `-1`). 보호된 탭이 있는 동안, 그리고 에이전트가 쓸 수 없는 탭은 주소와 제목이 비어 있어요 |
+| `GET /browser/tabs` | `{"tabs": [{"id", "url", "title", "loading", "mode", "agent"}], "active"}`: `mode`는 `automation`이나 `protected`, `agent`는 에이전트가 그 탭을 쓸 수 있는지, `active`는 보이는 탭의 순서예요(탭이 없으면 `-1`). 보호된 탭이 있는 동안, 그리고 에이전트가 쓸 수 없는 탭은 주소와 제목이 비어 있어요 |
 | `POST /browser/{op}` | JSON 본문을 매개변수로 op를 실행하고(빈 본문은 `{}`) 결과와 함께 `200`으로 답해요 |
 
 본문의 `tab_id`로 탭을 고르고, 없으면 브라우저가 보여 주는 탭에서 동작해요. op는 다음과 같아요.
@@ -132,14 +132,14 @@ Mac과 Linux에서는 **설정 › 코어 플러그인**에서 켜 둔 [브라�
 - `grab`: 요소를 클릭할 때까지 최대 2분 기다렸다가 그 설명을 `{"prompt"}`로 답해요.
 - 비밀번호: `secret/list`(`origin`), `secret/fill`(`credential_id`), `secret/save`(`username`), `secret/delete`(`credential_id`). 비밀번호는 요청에도 응답에도 담기지 않아요.
 
-<Badge text="다음 릴리스" /> 페이지에 하는 op는 에이전트가 쓸 수 있는 탭에서만 돼요([에이전트가 쓸 수 있는 탭](/ko/docs/guides/browser/#에이전트가-쓸-수-있는-탭)). 시작할 때와 답할 때 두 번 확인하므로, 다른 사이트로 리디렉션된 페이지는 거부돼요. `net`과 `console`은 그런 탭의 기록 중 에이전트가 쓸 수 없는 페이지를 마지막으로 떠난 뒤의 기록만 답해요. 보호 여부를 먼저 확인하므로, 보호된 탭에 하는 읽기 op는 `tab_protected`로 답해요.
+페이지에 하는 op는 에이전트가 쓸 수 있는 탭에서만 돼요([에이전트가 쓸 수 있는 탭](/ko/docs/guides/browser/#에이전트가-쓸-수-있는-탭)). 시작할 때와 답할 때 두 번 확인하므로, 다른 사이트로 리디렉션된 페이지는 거부돼요. `net`과 `console`은 그런 탭의 기록 중 에이전트가 쓸 수 없는 페이지를 마지막으로 떠난 뒤의 기록만 답해요. 보호 여부를 먼저 확인하므로, 보호된 탭에 하는 읽기 op는 `tab_protected`로 답해요.
 
 탭이 보호되는 동안 읽는 op는 `409` `tab_protected`로 답하고, 쓰는 op는 `{"status", "protected": true}`만 답해요. 오류에는 코드마다 정해진 메시지만 담기고, 페이지 텍스트는 담기지 않아요.
 
 | 상태 | `code` | 언제 |
 | --- | --- | --- |
 | `400` | `invalid_params` | 매개변수가 없거나 틀렸어요 |
-| `403` | `agent_off` | 에이전트가 쓸 수 없는 탭이에요 <Badge text="다음 릴리스" /> |
+| `403` | `agent_off` | 에이전트가 쓸 수 없는 탭이에요 |
 | `404` | `unknown_method`, `tab_closed`, `not_found` | 그런 op, 탭, 자격 증명이 없어요 |
 | `409` | `plugin_off` | 브라우저가 꺼져 있어요 |
 | `409` | `no_tab` | 열린 탭이 없어요 |

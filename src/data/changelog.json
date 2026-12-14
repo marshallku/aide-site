@@ -2,6 +2,102 @@
     "note": "AIDE's feature catalogue, as scripts/sync-from-aide.mjs last read it.",
     "releases": [
         {
+            "version": "1.0.39",
+            "items": [
+                {
+                    "id": "terminal",
+                    "title": {
+                        "en": "Terminal",
+                        "ko": "터미널"
+                    },
+                    "manual": "guides/terminal",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Claude's usage shows behind a proxy too: while Claude Code runs, the status bar takes Claude's limits from Claude Code itself, and when they can't be read it says why and links to the manual.",
+                        "ko": "프록시를 거쳐도 Claude 사용량이 보여요. Claude Code가 실행 중이면 상태 표시줄이 Claude Code에서 직접 한도를 받아 오고, 읽을 수 없으면 이유와 설명서 링크를 보여 줘요."
+                    }
+                },
+                {
+                    "id": "terminal",
+                    "title": {
+                        "en": "Terminal",
+                        "ko": "터미널"
+                    },
+                    "manual": "guides/terminal",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Agent chats read more easily: tool output stays folded unless a tool fails, an edit and its diff are one row, files are named relative to the agent's folder, a background subagent shows as done when it ends, and one line shows what the agent is doing and for how long.",
+                        "ko": "에이전트 채팅이 더 읽기 쉬워졌어요. 도구 출력은 실패할 때만 저절로 열리고, 편집과 diff는 한 행이고, 파일은 에이전트 폴더 기준으로 나오고, 백그라운드 서브에이전트는 끝나면 완료로 보이고, 한 줄에 에이전트가 하는 일과 시간이 보여요."
+                    }
+                },
+                {
+                    "id": "terminal",
+                    "title": {
+                        "en": "Terminal",
+                        "ko": "터미널"
+                    },
+                    "manual": "guides/terminal",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Agent chats show what Claude Code's status line did: a strip above the chat box with the model, the permission mode (click it to switch), how full the context is with Compact now, the cost so far and queued messages.",
+                        "ko": "에이전트 채팅에도 Claude Code 상태 줄의 정보가 보여요. 입력란 위 줄에 모델, 권한 모드(눌러서 전환), 컨텍스트가 얼마나 찼는지와 지금 압축, 지금까지 비용, 대기 중인 메시지가 나와요."
+                    }
+                },
+                {
+                    "id": "browser",
+                    "title": {
+                        "en": "Browser",
+                        "ko": "브라우저"
+                    },
+                    "manual": "guides/browser",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Grab is now Design mode: an element you click goes into your agent's message as a draft for you to edit and send, never sent on its own.",
+                        "ko": "Grab이 디자인 모드가 됐어요. 클릭한 요소가 에이전트에게 보낼 메시지 초안에 들어가고, 다듬어서 직접 보내요. 저절로 보내지지 않아요."
+                    }
+                },
+                {
+                    "id": "browser",
+                    "title": {
+                        "en": "Browser",
+                        "ko": "브라우저"
+                    },
+                    "manual": "guides/browser",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Preview opens the dev server a terminal pane started in the browser beside it, from the pane's menu or the command palette.",
+                        "ko": "미리보기로 터미널 페인이 띄운 개발 서버를 옆 브라우저에서 열어요. 페인 메뉴나 명령 팔레트에서 쓸 수 있어요."
+                    }
+                },
+                {
+                    "id": "browser",
+                    "title": {
+                        "en": "Browser",
+                        "ko": "브라우저"
+                    },
+                    "manual": "guides/browser",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Design mode can also hand over the element's HTML, computed styles, a screenshot and its source file: turn on Include styles and screenshot in the browser toolbar's menu.",
+                        "ko": "디자인 모드에서 요소의 HTML, 계산된 스타일, 스크린샷과 소스 파일도 넘길 수 있어요. 브라우저 도구 막대 메뉴에서 스타일과 스크린샷 포함을 켜세요."
+                    }
+                },
+                {
+                    "id": "browser",
+                    "title": {
+                        "en": "Browser",
+                        "ko": "브라우저"
+                    },
+                    "manual": "guides/browser",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Agents use only tabs on this computer, sites you list in Settings, and tabs you turn on with Let AI use this tab; AI is using this tab in the toolbar takes a tab back.",
+                        "ko": "에이전트는 이 컴퓨터의 탭, 설정에 적은 사이트, AI가 이 탭 사용 허용을 켠 탭만 사용해요. 툴바의 AI가 이 탭을 사용 중을 누르면 탭을 돌려받아요."
+                    }
+                }
+            ]
+        },
+        {
             "version": "1.0.38",
             "items": [
                 {

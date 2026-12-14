@@ -5,7 +5,7 @@ sidebar:
     order: 16
 ---
 
-import { Aside, Badge, Steps } from "@astrojs/starlight/components";
+import { Aside, Steps } from "@astrojs/starlight/components";
 
 The Browser is a web browser built into Lever on the Mac and Linux. You browse in it like any other
 browser, and a coding agent in your terminal can drive the same pages with
@@ -35,7 +35,7 @@ The Browser isn't in the Mac App Store build or on the iPhone.
   showing it, it shows **Outline** there instead; the panel keeps Browser as its view, so it's back in
   the other sections.
 - Type an address in the toolbar to open a page. The toolbar also has back, forward, reload, a new
-  tab and **Design mode** <Badge text="Next release" />.
+  tab and **Design mode**.
 - Tabs: open, close and select them in the tab strip. On the Mac, a tab's right-click menu has
   **Move left**, **Move right** and **Close tab**.
 - A page takes the keyboard only when you click in it or press <kbd>Return</kbd> in the address
@@ -52,7 +52,7 @@ scroll position. A protected tab always comes back only to its site.
 
 ### Preview a pane's server
 
-<Badge text="Next release" /> When a terminal pane starts a dev server, choose **Preview** in the pane's menu (**⋯** or a right
+When a terminal pane starts a dev server, choose **Preview** in the pane's menu (**⋯** or a right
 click on the pane), or **Preview this pane's server** in the command palette for the focused pane.
 The page opens in the browser in the right panel, beside the terminal (from another section, in the
 Browser section).
@@ -68,7 +68,7 @@ Browser section).
 
 ### Design mode
 
-<Badge text="Next release" /> **Design mode** (called Grab before) lets you point at an element on the page instead of describing
+**Design mode** (called Grab before) lets you point at an element on the page instead of describing
 it. Turn it on, then click an element: a description of it (its tag, a selector, its text and
 position, marked as untrusted page content) goes to your agent in the same window. That's the agent
 in the terminal pane you have focused, or else the one you used last.
@@ -88,8 +88,6 @@ A pick ends after two minutes, when the page navigates or its tab closes, when a
 or when you press <kbd>Esc</kbd>. Design mode is off while a tab is protected.
 
 #### Include styles and screenshot
-
-<Badge text="Next release" />
 
 On the desktop, the toolbar's menu (**⋯**) has **Include styles and screenshot**. With it
 on, each element you pick also brings **Design details**, after its description:
@@ -151,7 +149,7 @@ Agents use the browser through `leverctl`, against the Lever app that has your v
 
 ### Which tabs agents may use
 
-<Badge text="Next release" /> Agents may use a tab only while it's blank or shows a page on this computer (`localhost`,
+Agents may use a tab only while it's blank or shows a page on this computer (`localhost`,
 `127.0.0.1`, `[::1]`, `0.0.0.0` or `[::]`, on any port), or a site you listed. Any other tab answers `agent_off`, also
 when a local page redirects to another site while an agent works in it. Agents still see that the
 tab exists, without its address or title.
