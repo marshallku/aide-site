@@ -5,7 +5,7 @@ sidebar:
     order: 14
 ---
 
-import { Aside } from "@astrojs/starlight/components";
+import { Aside, Badge } from "@astrojs/starlight/components";
 
 Mac과 Linux의 Lever에는 자체 터미널이 있어서, 노트 옆에 셸을 띄워 둘 수 있어요. 로컬 셸이 없는 iPhone에서는
 대신 SSH 섹션에서 서버로 터미널을 열어요.
@@ -485,6 +485,27 @@ iPhone에서는 호스트의 Lever 화면(**box의 Lever**처럼) 제목 아래�
 
 에이전트도 큰 작업을 시작하기 전에 `leverctl agent usage`로 같은 한도를 읽을 수 있어요
 ([leverctl](/ko/docs/developers/aidectl/#agent) 참고).
+
+#### Claude 사용량 한도
+
+<Badge text="다음 릴리스" /> Lever 탭에서 Claude Code가 실행 중이면, 상태 표시줄이 컨텍스트를 재는 것과 같은
+상태 줄 보고로 Claude Code에서 직접 Claude의 한도를 받아 와요. 그래서 위의 로그인 정보를 읽을 수 없는 프록시나
+회사 게이트웨이를 거쳐도 보여요. Claude Code는 Claude Pro나 Max 로그인에서, 세션의 첫 답변 뒤에 한도를 알려
+줘요. 보고는 15분 동안 유효하고, 그 뒤나 실행 중인 Claude Code가 없을 때는 위처럼 로그인 정보를 읽어요. Lever
+밖에서 시작한 Claude Code는 [`leverctl agent install-hooks`](/ko/docs/developers/aidectl/#agent)로 상태 줄을
+설정하면 한도를 알려 줘요.
+
+Claude Code가 답했는데 한도를 보내지 않았으면 `Claude —`가 이유를 알려 줘요.
+
+- **프록시를 거치면 Claude 사용량이 전달되지 않아요**: Claude Code가 Anthropic이 아닌 다른 서버
+  (`ANTHROPIC_BASE_URL`)와 통신하고, 그 답에는 한도가 없어요. 그 서버가 보여 주는 곳에서 확인하거나 운영하는
+  사람에게 물어보세요.
+- **이 로그인으로는 Claude Code가 사용량 한도를 알려주지 않아요**: API 키이거나 이런 한도가 없는 플랜이에요.
+
+**Claude 사용량이 왜 안 보이나요?**를 누르면 이 부분이 열려요. 사용량 표시를 오른쪽 클릭(iPad에서는 길게
+터치)해서 고르거나, iPhone에서는 호스트의 한도 아래에서 탭하세요. [설정 점검…](#설정-점검)은 Claude 사용량을 어디서
+가져오는지 알려 줘요. **Claude 사용량 출처: 상태 줄**(Claude Code의 보고), **로그인**, 또는 이유와 함께
+**없음**이에요.
 
 #### 토큰과 비용 보고서
 
