@@ -1527,6 +1527,22 @@ iPhone:
 Three or more subagents launched together get a header such as **3 subagents · 1 running**. A
 terminal server from an earlier release shows the cards without their steps.
 
+##### The message box
+
+<Badge text="Next release" />
+
+The box under the chat is larger, on the Mac, Linux, the iPad and the iPhone:
+
+- It starts two lines tall and grows to eight as you type. Its text is the chat's size.
+- While empty it reads **Message Claude…**, with the name of the agent in the pane.
+- On the Mac and Linux, the microphone sits inside it on the left; the iPhone keeps its voice prompt's microphone above the box, and on the iPad the bottom bar's microphone does it. On the right, **Stop** shows while the agent works and
+  the box is empty. Once you type, **Send** takes its place: a message sent while the agent works
+  waits in its queue, as in the terminal.
+- Messages waiting in Claude Code's queue show as dimmed chips above the text. **✕** on a chip takes
+  that message out. Claude Code only gives its queue back all at once, so Lever takes every waiting
+  message back and sends the others again in their order. **✕** does nothing while the agent
+  asks for a permission: the keys would go to its question instead.
+
 #### Jump to an agent
 
 Two commands take you to an agent wherever it is, switching the window to its space when needed:
