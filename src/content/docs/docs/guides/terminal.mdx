@@ -1438,7 +1438,13 @@ It needs a terminal server from the same release.
   <kbd>⇧</kbd><kbd>Return</kbd> starts a new line. **Stop** sends <kbd>Esc</kbd> to the agent
   while it works, and the microphone says a prompt to it.
 - While the agent works, a row under the last message shows what it's doing and the last six
-  lines of its pane.
+  lines of its pane. <Badge text="Next release" /> One line instead: a spinner, what it's doing
+  and how long it has been working.
+- <Badge text="Next release" /> A tool's output stays folded under its row, which says how many
+  lines it has: choose the row to open it. A tool that failed opens on its own, marked in red.
+  An edit is one row with its diff, and files are named relative to the agent's folder. The
+  agent's lookups of its own tools fold into one **Show details** row, and a subagent that ran in
+  the background shows as done once it finishes.
 - When Claude Code asks for a permission, the same buttons as in the Agents list (**Allow once**,
   **Deny**) show above the box.
 - When the agent waits on a dialog on its own screen, the pane shows the terminal above the box
