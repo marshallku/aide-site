@@ -2,6 +2,115 @@
     "note": "AIDE's feature catalogue, as scripts/sync-from-aide.mjs last read it.",
     "releases": [
         {
+            "version": "1.0.38",
+            "items": [
+                {
+                    "id": "templates",
+                    "title": {
+                        "en": "Note templates",
+                        "ko": "노트 템플릿"
+                    },
+                    "manual": "guides/editor",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Note templates come to the iPad and the iPhone: the iPad has the Mac's row and picker, and the iPhone opens it from /template in Scratch or Wiki's More menu.",
+                        "ko": "노트 템플릿을 iPad와 iPhone에서도 써요. iPad에는 Mac과 같은 줄과 선택기가 있고, iPhone에서는 Scratch의 /template나 위키의 더 보기 메뉴에서 열어요."
+                    }
+                },
+                {
+                    "id": "templates",
+                    "title": {
+                        "en": "Note templates",
+                        "ko": "노트 템플릿"
+                    },
+                    "manual": "guides/editor",
+                    "kind": "changed",
+                    "text": {
+                        "en": "An agent in a Lever pane writes notes your way: it learns how your notes are laid out, starts from a template and shows you the note before it makes it.",
+                        "ko": "Lever 패널의 에이전트가 내 방식대로 노트를 써요. 노트가 어떻게 정리되어 있는지 파악하고, 템플릿으로 시작해, 만들기 전에 노트를 먼저 보여줘요."
+                    }
+                },
+                {
+                    "id": "templates",
+                    "title": {
+                        "en": "Note templates",
+                        "ko": "노트 템플릿"
+                    },
+                    "manual": "guides/editor",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Until you use a template, a new note's row offers Meeting notes, Project and Decision record, and a tip shows the row the first time.",
+                        "ko": "템플릿을 한 번 쓰기 전까지 새 노트 위 줄에 회의록, 프로젝트, 결정 기록이 나오고, 처음에는 팁이 그 줄을 알려 줘요."
+                    }
+                },
+                {
+                    "id": "templates",
+                    "title": {
+                        "en": "Note templates",
+                        "ko": "노트 템플릿"
+                    },
+                    "manual": "guides/editor",
+                    "kind": "changed",
+                    "text": {
+                        "en": "The template preview shows the note's text, without its frontmatter or the guidance meant for agents.",
+                        "ko": "템플릿 미리보기는 프런트매터와 에이전트용 안내 없이 노트의 본문을 보여 줘요."
+                    }
+                },
+                {
+                    "id": "terminal",
+                    "title": {
+                        "en": "Terminal",
+                        "ko": "터미널"
+                    },
+                    "manual": "guides/terminal",
+                    "kind": "changed",
+                    "text": {
+                        "en": "The pane launcher is easier to read and leaves the other half usable: its choices sit on a card in the middle of the new half, the pane beside it still takes clicks, and Resume… resumes the conversation you pick in that half instead of a new tab.",
+                        "ko": "페인 런처가 읽기 쉬워지고 다른 쪽 절반도 그대로 쓸 수 있어요. 선택지는 새 절반 가운데의 카드에 모여 있고, 옆 페인은 계속 클릭을 받아요. 이어서 하기…로 고른 대화는 새 탭 대신 그 절반에서 이어져요."
+                    }
+                },
+                {
+                    "id": "terminal",
+                    "title": {
+                        "en": "Terminal",
+                        "ko": "터미널"
+                    },
+                    "manual": "guides/terminal",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Split panes on the iPad: in a tab of several panes the focused one shows Split right, Split down and ⋯ at its top, sized for a finger, and a split asks what to start. On the Mac, ⋯ on an agent pane has Say a prompt to this agent.",
+                        "ko": "iPad에서도 페인을 나눠요. 페인이 여러 개인 탭에서는 포커스된 페인 위쪽에 오른쪽으로 분할, 아래로 분할, ⋯가 손가락 크기로 보이고, 나눌 때 무엇을 시작할지 물어요. Mac에서는 에이전트 페인의 ⋯에 이 에이전트에게 프롬프트 말하기가 있어요."
+                    }
+                },
+                {
+                    "id": "terminal",
+                    "title": {
+                        "en": "Terminal",
+                        "ko": "터미널"
+                    },
+                    "manual": "guides/terminal",
+                    "kind": "changed",
+                    "text": {
+                        "en": "An unsent message stays in an agent's chat box when you switch to Terminal and back, and an agent that ended while its pane was out of sight shows Agent ended and Resume when you come back to it.",
+                        "ko": "에이전트 채팅 입력란에 보내지 않은 메시지는 터미널로 갔다 돌아와도 남아 있어요. 페인이 보이지 않는 동안 끝난 에이전트도 다시 돌아오면 '에이전트가 끝났어요'와 계속을 보여 줘요."
+                    }
+                },
+                {
+                    "id": "local-agents",
+                    "title": {
+                        "en": "Agents on this computer",
+                        "ko": "이 컴퓨터의 에이전트"
+                    },
+                    "manual": "guides/agent-board",
+                    "kind": "changed",
+                    "text": {
+                        "en": "First steps and the command palette have Set up your agent: the lines to copy, Plugin skills and what an agent can then do, in one sheet.",
+                        "ko": "첫 단계와 명령 팔레트에 에이전트 설정하기가 생겼어요. 복사할 줄, 플러그인 스킬, 그다음 에이전트가 할 수 있는 일을 한 시트에서 봐요."
+                    }
+                }
+            ]
+        },
+        {
             "version": "1.0.37",
             "items": [
                 {

@@ -5,7 +5,7 @@ sidebar:
     order: 15
 ---
 
-import { Badge } from "@astrojs/starlight/components";
+
 
 When Claude Code, Codex or Grok works on a task with more than one step, it writes its plan into your notes as a card: a short title, its steps, and a line that says what it's doing now. You see the work in your notes without reading the agent's terminal, and you can tick a step yourself at any time.
 
@@ -33,7 +33,7 @@ You can edit the note as usual. An agent's change is always made on the note as 
 
 The `aide-board` skill tells an agent when to add a card, how to keep its steps and status line current, when to move it to waiting, and how to finish it with a one-line outcome. On the Mac and Linux, Lever gives it to your coding agents with the other [plugin skills](/docs/guides/terminal/#plugin-skills) once **Give plugins' skills to your coding agents** is on. Claude Code and Codex started in a terminal pane learn it for that session without that setting, while **Give agents Lever's context** is on: Claude Code gets the skill itself, and Codex is told to read it with `leverctl guide board` (see [Lever's context for agents](/docs/guides/terminal/#levers-context-for-agents)).
 
-<Badge text="Next release" /> **Set up your agent…** in the command palette (or First steps' **Set up your agent**) puts it in one place: the line that gives an agent started outside Lever its tools, with **Copy**, and whether plugin skills are on, with **Open Plugin skills** to turn them on. See [Your first ten minutes](/docs/getting-started/first-ten-minutes/#first-steps).
+ **Set up your agent…** in the command palette (or First steps' **Set up your agent**) puts it in one place: the line that gives an agent started outside Lever its tools, with **Copy**, and whether plugin skills are on, with **Open Plugin skills** to turn them on. See [Your first ten minutes](/docs/getting-started/first-ten-minutes/#first-steps).
 
 In a Lever terminal pane, the card is linked to the agent's pane, and its link `aide://card/<vault>/<card>` opens that pane (see [Cards linked to panes](/docs/guides/terminal/#cards-linked-to-panes)). The agents use `leverctl board`; the [leverctl reference](/docs/developers/aidectl/#board) lists its commands. In a pane they need no flag or token: `leverctl` uses the pane's window's notes, and read-only agents can still use the board. Elsewhere on the same computer they need no token either: with the vault's window in front, or with `leverctl --vault <folder>`; **Settings › Agents on this computer** gives Claude Code and Codex in any terminal Lever's tools for the vault ([MCP](/docs/developers/mcp/)). Run `leverctl board list` to see the open cards yourself, or `leverctl board show <card>` for one card and its steps.
 

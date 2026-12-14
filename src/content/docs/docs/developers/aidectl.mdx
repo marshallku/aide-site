@@ -5,7 +5,7 @@ sidebar:
     order: 1
 ---
 
-import { Aside, Badge } from "@astrojs/starlight/components";
+import { Aside } from "@astrojs/starlight/components";
 
 `leverctl` reads and writes your Lever notes from a terminal, a script, an editor or a status bar. It goes through Lever's own note rules, so a write never overwrites an edit it didn't see. It knows nothing about any particular workflow: you compose `get`, `put`, `append` and `toggle` yourself.
 
@@ -285,7 +285,7 @@ leverctl guide notes
 
 `guide board` prints how an agent keeps its plan on the [agent board](/docs/guides/agent-board/): the
 text of the `aide-board` skill, for an agent that doesn't have the skill. `guide notes`
-<Badge text="Next release" /> prints the `aide-notes` skill: how an agent learns your vault's layout
+ prints the `aide-notes` skill: how an agent learns your vault's layout
 and makes a note from a template, a dry run you approve first. Codex started in a terminal pane is
 pointed at both.
 
