@@ -5,7 +5,7 @@ sidebar:
     order: 1
 ---
 
-import { Aside, Tabs, TabItem } from "@astrojs/starlight/components";
+import { Aside, Badge, Tabs, TabItem } from "@astrojs/starlight/components";
 
 Every note in Lever is a Markdown file, and you edit it in one live-preview editor that is the same on the iPhone, the Mac and Linux. What you type stays plain Markdown; the editor only styles it and hides the syntax on lines your cursor isn't on.
 
@@ -198,6 +198,66 @@ The iPhone shows one note at a time, pushed from the list you opened it from. Th
 | <kbd>⌘</kbd><kbd>T</kbd> | <kbd>Ctrl</kbd><kbd>T</kbd> | **Today**: today's daily note |
 
 The command palette also has **New page…**, **Organize scratch notes…**, this week's, month's, quarter's and year's notes for each period you've turned on, **Copy link to this note** (an `aide://note/…` link), **Pin this note** or **Unpin this note**, **Close other tabs**, each section, **Settings** and the commands of your device plugins. See [Keyboard shortcuts](/docs/guides/shortcuts/) for the full list.
+
+## Templates <Badge text="Next release" />
+
+A template is a note that new notes start from. On the Mac and Linux:
+
+- An empty tab shows a row over the editor: **Blank**, then up to three templates you used last on this computer, then **Templates…**. **Blank** hides the row, and you write the note as usual.
+- **Templates…**, **New note from template…** in the command palette, or `/template` (or `/템플릿`) in Scratch's field opens the template picker. Text after `/template` becomes the new note's title.
+- The picker lists the templates by group, with the journal's templates under **Journal**. Type to narrow the list. A template whose settings have a problem shows the problem in place of its description, and it still works.
+- Choose a template to see its form: the **Title**, then a field for each variable it asks for, prefilled with the defaults. Below them is a preview of the note it makes and the path it gets. **Create** makes the note and opens it. When a note at that path exists already, the path turns red and **Create** stays off until you change the title.
+- **Wiki › New page** starts the page from its folder's default template, when the folder has one.
+
+The iPhone and iPad get the picker in a later release.
+
+### Built-in templates and your own
+
+Lever comes with **Blank**, **Meeting notes**, **Project**, **Decision record**, **1:1**, **Weekly review** and **Reading note**. Every note under `templates/` in your vault is a template too, named by its path: `templates/standup.md` is `standup`.
+
+**Edit** in a template's form opens its note. A built-in template shows **Edit a copy** instead, which first writes it to `templates/<id>.md` (for example `templates/meeting-notes.md`). From then on your copy is the one offered.
+
+### Writing a template
+
+A template is an ordinary note. Its frontmatter can hold a `template:` block, which the notes it makes don't keep:
+
+```yaml
+---
+template:
+  name: Standup
+  group: Work
+  description: What I did, what's next, what's in the way.
+  folder: standups
+  title: "{{date}} standup"
+  vars:
+    - name: team
+      label: Team
+      default: Platform
+---
+# {{title}}
+
+> ! Keep each answer to one line.
+
+Team: {{team}}
+
+{{cursor}}
+```
+
+- `name`, `group` and `description` are how the picker shows it. `folder` is where its notes go, and `title` is the title used when you don't type one.
+- `{{title}}` is the new note's title. The [date variables](/docs/guides/periodic-notes/#variables) of the journal's templates work here too, such as `{{date}}` and `{{date:dddd}}`.
+- Each entry under `vars` is a field in the picker's form: `{{team}}` becomes what you type there.
+- `{{cursor}}` is where the cursor starts in the new note.
+- Lines starting `> ! ` are guidance for the person writing. The picker shows them beside the preview, and they're left out of the note.
+
+### A folder's default template
+
+In `.aide/settings.json`, `templates.folders` names the template a folder's new pages start from. `""` is the default for the whole vault:
+
+```json
+{ "templates": { "folders": { "projects": "project", "": "blank" } } }
+```
+
+The nearest folder wins: a new page under `projects/2027` starts from `project`.
 
 ## Saving and conflicts
 
