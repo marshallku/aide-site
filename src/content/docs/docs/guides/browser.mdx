@@ -50,9 +50,25 @@ path), so nothing a page put in its address is kept. With **Keep full history** 
 toolbar's menu), each tab comes back to the page it was on, with its back and forward history and
 scroll position. A protected tab always comes back only to its site.
 
-### Design mode <Badge text="Next release" />
+### Preview a pane's server
 
-**Design mode** (called Grab before) lets you point at an element on the page instead of describing
+<Badge text="Next release" /> When a terminal pane starts a dev server, choose **Preview** in the pane's menu (**⋯** or a right
+click on the pane), or **Preview this pane's server** in the command palette for the focused pane.
+The page opens in the browser in the right panel, beside the terminal (from another section, in the
+Browser section).
+
+- It opens the last local address the pane printed, such as `http://localhost:5173/` or
+  `127.0.0.1:3000`. `0.0.0.0` opens as `localhost`.
+- If a tab already shows that server (the same scheme, host and port), that tab comes forward
+  instead of a new one opening, unless it's a protected tab.
+- **Preview** is offered only while the browser is on and the pane runs on this computer, not in a
+  vault hosted on another one. With no address in the pane's recent output, the palette entry says
+  why it's unavailable.
+- Desktop only, as the browser is.
+
+### Design mode
+
+<Badge text="Next release" /> **Design mode** (called Grab before) lets you point at an element on the page instead of describing
 it. Turn it on, then click an element: a description of it (its tag, a selector, its text and
 position, marked as untrusted page content) goes to your agent in the same window. That's the agent
 in the terminal pane you have focused, or else the one you used last.
