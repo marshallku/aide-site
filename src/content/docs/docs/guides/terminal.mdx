@@ -80,6 +80,24 @@ You don't need the keys to split. On the Mac and Linux:
 - A split from the keys, the command palette or `leverctl` still opens a shell straight away.
 - Asking what to start needs a terminal server from the same release; an older one gets a shell.
 
+#### Drag a pane onto another
+
+<Badge text="Next release" />
+
+In a tab of several panes, drag a pane by its header (the corner with **Split right**, **Split down**
+and **⋯**) onto another pane of the tab. This works on the Mac, Linux and a wide iPad, where you drag
+the header of the pane you're in.
+
+- While you drag, the part of the other pane where yours will go lights up.
+- Let go near one of its edges (left, right, top or bottom) and your pane moves there, splitting that
+  pane in two.
+- Let go in its middle and the two panes swap places.
+- The pane keeps what runs in it: a shell, an agent or a long job carries on where it lands.
+- Press <kbd>Esc</kbd> (Mac and Linux), or let go outside the other panes, to leave the tab as it was.
+- A drop that would leave a pane smaller than 20 columns or 5 rows is refused, as a split is.
+- A zoomed pane doesn't drag. The iPhone shows one pane at a time, so it has nothing to drag onto.
+- Dragging needs a terminal server from the same release. With an older one, a header doesn't drag.
+
 #### Move between panes, resize and zoom
 
 From the keyboard, the **Go** menu or the command palette:
@@ -2163,6 +2181,8 @@ The screens follow the Mac's and Linux's terminal:
   its top, next to the **Terminal** | **Chat** switch. They're always there rather than on hover,
   since a finger can't hover. **Split right** and **Split down** ask what to start in the new pane:
   **New Claude**, **New Codex** or **Shell**. **⋯** has the same pane menu as the Mac's.
+- From the next release, drag that pane by its header onto another pane to split it or swap the two:
+  see [Drag a pane onto another](#drag-a-pane-onto-another).
 - The **Session** menu has **New tab**, **Rename tab…**, **Close pane** and **Reconnect**. **Close
   pane** asks first, and names the program still running there.
 - The list includes the host's [spaces](#spaces), each with its git
