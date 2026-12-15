@@ -5,7 +5,7 @@ sidebar:
     order: 1
 ---
 
-import { Aside } from "@astrojs/starlight/components";
+import { Aside, Badge } from "@astrojs/starlight/components";
 
 `leverctl` reads and writes your Lever notes from a terminal, a script, an editor or a status bar. It goes through Lever's own note rules, so a write never overwrites an edit it didn't see. It knows nothing about any particular workflow: you compose `get`, `put`, `append` and `toggle` yourself.
 
@@ -134,7 +134,7 @@ leverctl get topics/k8s | sed 's/old/new/' | leverctl put topics/k8s --base-vers
 ### append
 
 ```sh
-leverctl append <path> [--heading H] [--create-heading] [--if-absent] [--text T] [--json]
+leverctl append <path> [--heading H] [--create-heading] [--if-absent] [--create] [--text T] [--json]
 ```
 
 Adds text (from `--text`, else standard input) at the end of a heading's section, or at the end of the note without `--heading`. It needs no version: if someone edits the note at the same moment, Lever reads it again and retries.
@@ -144,6 +144,7 @@ Adds text (from `--text`, else standard input) at the end of a heading's section
 | `--heading H` | Append under the heading whose text is `H`. Without `--create-heading`, a missing heading is "not found" (exit 5). |
 | `--create-heading` | Add `## H` at the end of the note when the heading is missing. |
 | `--if-absent` | Skip the append when the same lines already stand together in that section; prints `already there`. |
+| `--create` | Make the note first when it is missing. <Badge text="Next release" /> |
 | `--json` | Print `id`, `path`, `version` and `appended` (true or false). |
 
 ```sh
@@ -275,6 +276,20 @@ The [agent board](/docs/guides/agent-board/): coding agents keep their plan here
 - `adopt` makes one of your todos a card, as **Give to an agent** in the app does: the todo at that line of that note (1-based, as `show` prints it) moves, with its memo and subtasks, to its project's note under the `board` folder, and the line where it was becomes `[>]`. `--text` (the todo's text as `todos` prints it) must still be what the line reads, or nothing happens (exit 5). `--project` sets its project on the way; `--agent` names the agent, else the pane's, else `agent`. It prints the card's id and, inside a terminal pane, links the pane. A subtask of an open todo goes with its parent (exit 6), and a repeating todo or a card can't be adopted (exit 2). Cards you handed over from the app have the agent `agent` until an agent picks them up.
 
 Every change is made on the note as just read and saved only if nobody changed it meanwhile; if you ticked a step in the note at that moment, leverctl reads it again and makes its change on top of yours, never over it. A card you moved to a note outside the `board` folder is no card any more.
+
+### persona
+
+<Badge text="Next release" />
+
+```sh
+leverctl persona list [--json]
+leverctl persona run <id> [--card C] [--prompt T] [--space S | --split right|down] [--pane P] [--cwd D] [--json]
+```
+
+[Personas](/docs/guides/personas/): agents your vault defines under `personas/`. Both need a Lever terminal pane (or `--socket`).
+
+- `list` prints each persona's id, name, agent and note (`built-in` for Lever's own), with a note's problem at the end of its line. `--json` prints the whole answer.
+- `run` starts the persona in a new tab of this pane's space (or `--space S`), or with `--split` beside this pane (or `--pane P`), and sends its first prompt once the agent is ready: `--prompt`, else the persona's `start`, and with `--card` a line handing it that board card. It prints `<name> (<agent>) in pane <pane>`. A space of another vault is refused.
 
 ### guide
 

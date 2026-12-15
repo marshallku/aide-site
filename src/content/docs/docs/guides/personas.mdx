@@ -1,0 +1,107 @@
+---
+title: Personas
+description: A note under personas/ says who a coding agent is, and leverctl persona run starts it in a terminal pane.
+sidebar:
+    order: 15
+---
+
+import { Aside, Badge } from "@astrojs/starlight/components";
+
+<Badge text="Next release" />
+
+A persona is a coding agent with a fixed job: a reviewer, a morning triage, a release check. One note says who it is (its
+role, which agent runs it, the model, the tools it may use and where it keeps what it learns), and `leverctl persona run`
+starts it in a [terminal](/docs/guides/terminal/) pane, handed a card or a first prompt.
+
+## Start one
+
+In a Lever terminal pane, list the personas you have, then run one:
+
+```sh
+leverctl persona list
+leverctl persona run reviewer
+```
+
+`list` prints each persona's id, name and agent, and the note it comes from (`built-in` for the ones Lever ships). A
+note with a mistake in it shows what's wrong at the end of its line, and running it is refused until you fix it.
+
+`run` opens a new tab in the pane's space with the persona's agent and sends it the persona's first prompt once the
+agent is ready for input. To run it somewhere else:
+
+| Flag | Effect |
+| --- | --- |
+| `--split right` or `--split down` | Open it beside this pane instead of in a new tab. |
+| `--pane P` | Split beside pane `P` instead of this one. |
+| `--space S` | Open the new tab in space `S`. You can give `--space` or `--split`, not both. |
+| `--card C` | Hand it the [board](/docs/guides/agent-board/) card `C`: the first prompt ends with a line telling it the card is its own. |
+| `--prompt T` | Send `T` as the first prompt instead of the persona's own. |
+| `--cwd D` | Start it in folder `D`. |
+| `--json` | Print the whole answer. |
+
+A coding agent in a pane can run a persona too, for example to have its change reviewed by the other model family; the
+`aide-terminal` skill tells it to do that only when you asked for it.
+
+If the agent doesn't become ready within 10 minutes, a notice says that the persona didn't start, and the first prompt
+isn't sent.
+
+## Built-in personas
+
+| Id | Name | What it does |
+| --- | --- | --- |
+| `reviewer` | Reviewer | Reviews the staged change, else the last commit. It runs on the other agent than the pane you start it from (Codex from a Claude Code pane, Claude Code from a Codex pane, else Codex), only reads, and writes its review under `reviews/`. |
+| `morning-triage` | Morning triage | Reads today's note, the board and your overdue todos, then plans three priorities as a card. It only reads and adds. |
+| `release-check` | Release check | Checks what changed since the last release against the project's release steps. It never tags, pushes or releases. |
+
+To change a built-in, write a note with its id, such as `personas/reviewer.md`; your note replaces the built-in.
+
+## Write your own
+
+A persona is a note right under the `personas` folder. Its file name is its id: lower-case letters, digits and `-`, at
+most 40 characters. The frontmatter says how it runs and the body is its role, the instructions the agent gets:
+
+```markdown
+---
+persona:
+    name: Reviewer
+    description: Reviews the staged change from the other model family.
+    agent: other
+    model: { claude: opus, codex: gpt-5.5 }
+    tools: [Read, Grep, Glob, "Bash(git diff *)"]
+    sandbox: read-only
+    memory: persona-memory/reviewer
+    start: Review what is staged.
+---
+
+You are a code reviewer. You read; you never change a file.
+```
+
+| Key | Meaning |
+| --- | --- |
+| `name`, `description` | What `list` shows. |
+| `agent` | `claude`, `codex`, or `other`: the opposite of the pane you start it from, else Codex. |
+| `model` | One model, or one for each agent (`{ claude: …, codex: … }`). One string needs a fixed `agent`. Left out, the agent uses its own default. |
+| `tools` | Claude Code only: the tools it has. A tool left out isn't there. Left out, Claude Code keeps its own tools. |
+| `sandbox` | Codex only: `read-only` or `workspace-write`. It replaces your own Codex sandbox setting for the run. Left out, your setting applies. |
+| `memory` | A note it may read and add to (`leverctl get`, `leverctl append --create`), made by its first addition. The default is `persona-memory/<id>`. A persona whose `tools` leave out Bash has no memory, since those commands need Bash. |
+| `start` | The first prompt a run sends when you don't give `--prompt`. |
+
+Lines in the body that start with `> !` are notes to whoever edits the persona; the agent doesn't get them. The role is
+at most 16 KB.
+
+<Aside>
+A persona has no setting for permissions: Claude Code's permission prompts and rules still apply, and `tools` only
+picks which tools are there. Codex's `sandbox` is the exception: it replaces your own Codex sandbox setting, so
+`workspace-write` lets Codex write in the folder even when your setting is read-only. Check that key in a persona
+note you didn't write. A tool such as `"Bash(git diff *)"` makes Bash available; Claude Code's own
+permission prompts still decide each command, so it may ask you before running one the pattern doesn't name.
+</Aside>
+
+## How a run keeps its persona
+
+Each run takes a copy of the persona as it was. Editing the note changes the next run, never a persona that is already
+running. When Lever restores your panes, for example after a restart, a resumed agent comes back as the same persona.
+
+If something stops the agent from starting as the persona (its copy is gone, or the installed Claude Code or Codex is
+too old to take one), the pane says why and doesn't start a plain agent in its place.
+
+A run in a space that belongs to another vault is refused: a persona works on the notes of the vault it came from.

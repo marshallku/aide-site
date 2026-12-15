@@ -5,7 +5,7 @@ sidebar:
     order: 1
 ---
 
-import { Aside } from "@astrojs/starlight/components";
+import { Aside, Badge } from "@astrojs/starlight/components";
 
 `leverctl`은 터미널, 스크립트, 에디터, 상태 표시줄에서 Lever 노트를 읽고 써요. Lever의 노트 규칙을 그대로 따르기 때문에, 보지 못한 편집을 덮어쓰는 일은 없어요. 특정 작업 방식은 정해 두지 않았어요. `get`, `put`, `append`, `toggle`을 직접 조합해서 쓰면 돼요.
 
@@ -130,7 +130,7 @@ leverctl get topics/k8s | sed 's/old/new/' | leverctl put topics/k8s --base-vers
 ### append
 
 ```sh
-leverctl append <path> [--heading H] [--create-heading] [--if-absent] [--text T] [--json]
+leverctl append <path> [--heading H] [--create-heading] [--if-absent] [--create] [--text T] [--json]
 ```
 
 텍스트(`--text`, 없으면 표준 입력)를 제목 섹션의 끝에, `--heading`이 없으면 노트 끝에 덧붙여요. 버전은 필요 없어요. 같은 순간에 누가 노트를 편집하면 Lever가 다시 읽고 재시도해요.
@@ -140,6 +140,7 @@ leverctl append <path> [--heading H] [--create-heading] [--if-absent] [--text T]
 | `--heading H` | 텍스트가 `H`인 제목 아래에 덧붙여요. `--create-heading`이 없으면 제목이 없을 때 "찾을 수 없음"(종료 코드 5)이에요. |
 | `--create-heading` | 제목이 없으면 노트 끝에 `## H`를 추가해요. |
 | `--if-absent` | 그 섹션에 같은 줄들이 이미 붙어 있으면 덧붙이지 않고 `already there`를 출력해요. |
+| `--create` | 노트가 없으면 먼저 만들어요. <Badge text="다음 릴리스" /> |
 | `--json` | `id`, `path`, `version`, `appended`(true 또는 false)를 출력해요. |
 
 ```sh
@@ -271,6 +272,20 @@ leverctl board start <card> --worktree [--repo DIR] [--branch B] [--from REF] [-
 - `adopt`는 앱의 **에이전트에게 맡기기**처럼 내 할 일 하나를 카드로 만들어요. 그 노트의 그 줄(`show`가 출력하는 것처럼 1부터 세요)에 있는 할 일이 메모와 하위 할 일과 함께 `board` 폴더 아래 그 프로젝트의 노트로 옮겨지고, 원래 있던 줄은 `[>]`가 돼요. `--text`(`todos`가 출력하는 할 일의 텍스트)가 지금 그 줄과 같아야 하고, 다르면 아무것도 하지 않아요(종료 코드 5). `--project`는 옮기면서 프로젝트를 정하고, `--agent`는 에이전트를 정해요. 없으면 페인의 에이전트, 그것도 없으면 `agent`예요. 카드 ID를 출력하고, 터미널 페인 안이면 그 페인을 연결해요. 열린 할 일의 하위 할 일은 부모와 함께 가야 하고(종료 코드 6), 반복하는 할 일이나 카드는 맡길 수 없어요(종료 코드 2). 앱에서 맡긴 카드는 에이전트가 맡기 전까지 에이전트가 `agent`예요.
 
 변경은 모두 방금 읽은 노트를 바탕으로 만들고, 그사이 아무도 노트를 바꾸지 않았을 때만 저장해요. 그 순간 노트에서 단계를 체크했다면 leverctl이 다시 읽고 그 위에 변경을 더해요. 덮어쓰지 않아요. `board` 폴더 밖의 노트로 옮긴 카드는 더 이상 카드가 아니에요.
+
+### persona
+
+<Badge text="다음 릴리스" />
+
+```sh
+leverctl persona list [--json]
+leverctl persona run <id> [--card C] [--prompt T] [--space S | --split right|down] [--pane P] [--cwd D] [--json]
+```
+
+[페르소나](/ko/docs/guides/personas/): 볼트가 `personas/` 아래에 정의한 에이전트예요. 둘 다 Lever 터미널 페인(또는 `--socket`)이 필요해요.
+
+- `list`는 페르소나마다 아이디, 이름, 에이전트, 노트(Lever에 들어 있는 것은 `built-in`)를 출력하고, 노트에 문제가 있으면 그 줄 끝에 적어요. `--json`은 응답 전체를 출력해요.
+- `run`은 페르소나를 이 페인의 스페이스(또는 `--space S`)의 새 탭에서, `--split`이면 이 페인(또는 `--pane P`) 옆에서 시작하고, 에이전트가 준비되면 첫 프롬프트를 보내요. `--prompt`, 없으면 페르소나의 `start`이고, `--card`가 있으면 그 보드 카드를 넘기는 줄이 붙어요. `<name> (<agent>) in pane <pane>`을 출력해요. 다른 볼트의 스페이스는 거절돼요.
 
 ### guide
 

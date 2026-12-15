@@ -5,6 +5,8 @@ sidebar:
     order: 15
 ---
 
+import { Badge } from "@astrojs/starlight/components";
+
 
 
 When Claude Code, Codex or Grok works on a task with more than one step, it writes its plan into your notes as a card: a short title, its steps, and a line that says what it's doing now. You see the work in your notes without reading the agent's terminal, and you can tick a step yourself at any time.
@@ -50,6 +52,12 @@ Cards show on **Todos › Board**, in columns with a lane per project, each with
 ## Giving work to an agent
 
 To hand one of your todos to a coding agent, choose **Give to an agent** in its menu in **Today** or **All**, or in a card's menu on the Board. It becomes a card in its project's board note with the agent `agent`, in the column its status gives it: **To do** for a todo you haven't started. Ask an agent in a terminal pane to pick up the work you handed over: with the skill it finds those cards with `leverctl board list`, links its pane with `leverctl board link` and moves the card to **Doing** as it starts. An agent you ask to take one of your todos directly can make it a card itself with `leverctl board adopt`. You move cards yourself too: see [The Board](/docs/guides/todos/#the-board).
+
+### Handing a card to a persona
+
+<Badge text="Next release" />
+
+`leverctl persona run reviewer --card <card>` starts a [persona](/docs/guides/personas/), an agent with a fixed role, in a new terminal tab and hands it that card.
 
 ## A worktree for a card
 
