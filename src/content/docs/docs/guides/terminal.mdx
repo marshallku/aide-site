@@ -314,9 +314,17 @@ another pane. Files are read only here; what you point at can go into the prompt
   (everything the branch changed since it left the default branch, such as `main`). The list refreshes every few seconds while it
   shows; **Refresh** reads it at once.
 - **Files** shows the checkout's files as a tree, a folder opening in place, each changed file marked.
+- **Git** shows the branch and how many commits it is ahead of and behind its upstream, the commits
+  since the default branch (or the recent ones on the default branch itself) with their author and
+  age, and the stashes. Click a commit or a stash to list the files it changed, then a file to see
+  its diff against the commit before. **Back** returns to the list. A commit's diff is history, so
+  **Ask agent…**, **Comment…** and **Open in $EDITOR** aren't offered on it.
 - Click a file to read it, or a change to see its diff, highlighted for the common languages. Switch
   between **File** and **Diff** at the top, and **Back** returns to the list. A binary or very large
   file says so instead.
+- **Blame**, at the top of a file, shows who last changed each line and how long ago, beside the
+  lines; point at one for the commit and its message. Lines you haven't committed say so. It stays on
+  for the next file until you turn it off.
 - **Ask agent…** (⌥⌘L on the Mac, Ctrl+Alt+L on Linux), at the top of a file or diff or in its
   right-click menu: select lines, say what you want, and press Return. `@path:lines` and your words go
   into the prompt of the agent running in that checkout, for you to read and send yourself. With
@@ -331,8 +339,8 @@ another pane. Files are read only here; what you point at can go into the prompt
   list them with how much each one changed, and pick one to see its changes and files. Only the Code
   view switches: the pane stays in its own folder.
 - On a vault opened from another computer, Code reads that computer's checkouts, as its terminal
-  does. It needs a terminal server from the same release for the worktree list and **Since the
-  default branch**.
+  does. It needs a terminal server from the same release for the worktree list, **Since the
+  default branch** and **Git**.
 - Not yet on the iPad or the iPhone.
 
 #### Agents in the right panel
