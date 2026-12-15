@@ -5,7 +5,7 @@ sidebar:
     order: 14
 ---
 
-import { Aside } from "@astrojs/starlight/components";
+import { Aside, Badge } from "@astrojs/starlight/components";
 
 On the Mac and Linux, Lever has a terminal of its own, so you can keep a shell next to your notes. On
 the iPhone, which has no local shell, the SSH section opens terminals to your servers instead.
@@ -299,6 +299,31 @@ the field. Empty leaves them all out, and the Work graph out of the command pale
 - On the iPhone, **Work graph** at the top of a host's **Agents** sheet shows that host's graph; tap
   an agent to open its pane. Files there are the host's, so a double-click shows the path instead.
 - `leverctl terminal graph` prints the same (see [leverctl](/docs/developers/aidectl/#terminal)).
+
+#### Code
+
+<Badge text="Next release" />
+
+Beside the Terminal section on the Mac and Linux, the right panel's **Code** view shows the git
+checkout the pane you're in is working in: what changed, the files, and any file or its diff. It's
+offered while that pane's folder is in a git checkout, and follows you as you `cd` or move to
+another pane. Everything in it is read only.
+
+- **Changes** lists the changed files with their status (`M`, `A`, `D`, `?`, `U` for a conflict) and the lines added and
+  removed. The menu beside it picks **Working tree**, **Staged**, or **Since the default branch**
+  (everything the branch changed since it left the default branch, such as `main`). The list refreshes every few seconds while it
+  shows; **Refresh** reads it at once.
+- **Files** shows the checkout's files as a tree, a folder opening in place, each changed file marked.
+- Click a file to read it, or a change to see its diff, highlighted for the common languages. Switch
+  between **File** and **Diff** at the top, and **Back** returns to the list. A binary or very large
+  file says so instead.
+- The name at the top is the worktree's branch. When the repository has other worktrees, click it to
+  list them with how much each one changed, and pick one to see its changes and files. Only the Code
+  view switches: the pane stays in its own folder.
+- On a vault opened from another computer, Code reads that computer's checkouts, as its terminal
+  does. It needs a terminal server from the same release for the worktree list and **Since the
+  default branch**.
+- Not yet on the iPad or the iPhone.
 
 #### Agents in the right panel
 
