@@ -13,7 +13,29 @@ A persona is a coding agent with a fixed job: a reviewer, a morning triage, a re
 role, which agent runs it, the model, the tools it may use and where it keeps what it learns), and `leverctl persona run`
 starts it in a [terminal](/docs/guides/terminal/) pane, handed a card or a first prompt.
 
-## Start one
+## Starting a persona
+
+The terminal offers your personas without a command, the vault's notes and the built-ins together:
+
+- **In a split.** Split a pane and the launcher that asks what starts in the new half lists **Personas** under the
+  agents. Choose one to start it there.
+- **Start persona…** opens a list of your personas with what each one does; the one you choose starts in a new tab of
+  the space you're in. It's in the command palette and in the menu of the status bar's **+** (on the Mac, click the arrow
+  beside **+**; on Linux, right-click or press and hold **+**).
+- **New persona…**, next to it, asks for a name, makes `personas/<id>.md` from a template and opens it, so you can write
+  the role.
+
+The pane's header and the **Agents** list show the persona's name next to the agent. A persona whose note has a mistake
+shows what's wrong in the list; choosing it tells you why instead of starting it.
+
+On the iPad, the pane header's launcher has the same **Personas**, and the **Session** menu and the command palette list
+them too. On the iPhone, which has no launcher, the **Session** menu lists them and starts the one you choose in a new
+tab on the computer the terminal runs on. **New persona…** is on the Mac and Linux only; on a phone or a tablet, write the
+note under `personas/` in the editor.
+
+These need a terminal server from the same release; with an older one, none of them shows.
+
+## Start one from the command line
 
 In a Lever terminal pane, list the personas you have, then run one:
 
