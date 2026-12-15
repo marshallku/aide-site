@@ -5,7 +5,7 @@ sidebar:
     order: 14
 ---
 
-import { Aside, Badge } from "@astrojs/starlight/components";
+import { Aside } from "@astrojs/starlight/components";
 
 On the Mac and Linux, Lever has a terminal of its own, so you can keep a shell next to your notes. On
 the iPhone, which has no local shell, the SSH section opens terminals to your servers instead.
@@ -64,7 +64,7 @@ You don't need the keys to split. On the Mac and Linux:
 - **⋯**, or a right click on the pane, opens the pane's menu: **Say a prompt to this agent** for an
   agent, [**Preview**](/docs/guides/browser/#preview-a-panes-server) for a pane that printed a
   local server's address, **Split right**, **Split down**, **Zoom
-  pane**, **Swap with the next pane**, **Move to a new tab**, **Rename pane…**, **Show as chat** or
+  pane**, **Swap with the next pane**, **Move to a new tab**, **Move to a new window**, **Rename pane…**, **Show as chat** or
   **Show as terminal** for an agent, and **Close pane**. Each item shows its shortcut, so you can learn
   them as you go. Some items only appear when the tab has more than one pane.
 - Where a program uses the mouse itself, such as Claude Code, Codex or vim, it keeps the right click:
@@ -82,8 +82,6 @@ You don't need the keys to split. On the Mac and Linux:
 
 #### Drag a pane onto another
 
-<Badge text="Next release" />
-
 In a tab of several panes, drag a pane by its header (the corner with **Split right**, **Split down**
 and **⋯**) onto another pane of the tab. This works on the Mac, Linux and a wide iPad, where you drag
 the header of the pane you're in.
@@ -99,8 +97,6 @@ the header of the pane you're in.
 - Dragging needs a terminal server from the same release. With an older one, a header doesn't drag.
 
 #### Move a pane to a new window
-
-<Badge text="Next release" />
 
 In a tab of several panes, a pane's **⋯** menu (or its right-click menu) has **Move to a new window**.
 The pane leaves its tab for a tab of its own, which opens in a new window with the pane ready to
@@ -1498,16 +1494,14 @@ in each pane of a split, with the right panel's **Chat** view and **Open agents 
 **Settings › Terminal**.
 
 On the iPhone, tapping an agent pane in a Lever session, or its row in the sessions list, opens its
-chat full screen, with the box above the keyboard and the voice prompt's microphone over it (inside the
-box from the next release: see **Saying a prompt in the box** below).
+chat full screen, with the box above the keyboard and the voice prompt's microphone inside it (see **Saying a prompt in the
+box** below).
 **Terminal** at the top right goes to the pane's terminal. While the agent waits on a dialog on its
 own screen, the chat shows the dialog's last lines with keys to answer it: **↑**, **↓**, **1**,
 **2**, **3**, **⏎** and **esc**. A computer that keeps chats off for other devices shows the
 terminal with **This server keeps chats off**.
 
 ##### Answering a menu in the chat
-
-<Badge text="Next release" />
 
 When the agent waits on a numbered menu on its own screen, such as Codex asking to run a command or
 Claude Code asking a question, the chat shows the question, the lines above it (the command, say)
@@ -1578,8 +1572,8 @@ The box under the chat is larger, on the Mac, Linux, the iPad and the iPhone:
 
 - It starts two lines tall and grows to eight as you type. Its text is the chat's size.
 - While empty it reads **Message Claude…**, with the name of the agent in the pane.
-- On the Mac and Linux, the microphone sits inside it on the left; the iPhone keeps its voice prompt's microphone above the box, and on the iPad the bottom bar's microphone does it
-  (on both, inside the box from the next release: see below). On the right, **Stop** shows while the agent works and
+- On the Mac and Linux, the microphone sits inside it on the left; on the iPhone and the iPad the voice prompt's microphone sits
+  inside it too (see below). On the right, **Stop** shows while the agent works and
   the box is empty. Once you type, **Send** takes its place: a message sent while the agent works
   waits in its queue, as in the terminal.
 - Messages waiting in Claude Code's queue show as dimmed chips above the text. **✕** on a chip takes
@@ -1588,8 +1582,6 @@ The box under the chat is larger, on the Mac, Linux, the iPad and the iPhone:
   asks for a permission: the keys would go to its question instead.
 
 ##### Saying a prompt in the box
-
-<Badge text="Next release" />
 
 On the iPhone and the iPad, the microphone sits inside the box on the left, as on the Mac and Linux.
 Tap it to start and again to stop, or hold it while you speak and let go. While it listens it turns
@@ -2201,7 +2193,7 @@ The screens follow the Mac's and Linux's terminal:
   its top, next to the **Terminal** | **Chat** switch. They're always there rather than on hover,
   since a finger can't hover. **Split right** and **Split down** ask what to start in the new pane:
   **New Claude**, **New Codex** or **Shell**. **⋯** has the same pane menu as the Mac's.
-- From the next release, drag that pane by its header onto another pane to split it or swap the two:
+- Drag that pane by its header onto another pane to split it or swap the two:
   see [Drag a pane onto another](#drag-a-pane-onto-another).
 - The **Session** menu has **New tab**, **Rename tab…**, **Close pane** and **Reconnect**. **Close
   pane** asks first, and names the program still running there.

@@ -2,6 +2,63 @@
     "note": "AIDE's feature catalogue, as scripts/sync-from-aide.mjs last read it.",
     "releases": [
         {
+            "version": "1.0.41",
+            "items": [
+                {
+                    "id": "terminal",
+                    "title": {
+                        "en": "Terminal",
+                        "ko": "터미널"
+                    },
+                    "manual": "guides/terminal",
+                    "kind": "changed",
+                    "text": {
+                        "en": "On the iPhone and the iPad the agent chat's mic is inside its message box, as on the Mac and Linux: tap it or hold it to say a prompt, and what you say shows in the box instead of a bar above it.",
+                        "ko": "iPhone과 iPad에서도 Mac과 Linux처럼 에이전트 채팅의 마이크가 메시지 칸 안에 있어요. 탭하거나 길게 눌러 프롬프트를 말하면, 말한 내용이 칸 위의 막대 대신 칸 안에 보여요."
+                    }
+                },
+                {
+                    "id": "terminal",
+                    "title": {
+                        "en": "Terminal",
+                        "ko": "터미널"
+                    },
+                    "manual": "guides/terminal",
+                    "kind": "changed",
+                    "text": {
+                        "en": "When an agent waits on a numbered menu on its own screen (Codex's approvals, Claude Code's questions), its chat shows the question with one button per option, the highlighted one marked. A tap answers it. Claude Code's \"Type something.\" option is answered from the message box, in your own words.",
+                        "ko": "에이전트가 자기 화면의 번호 메뉴(Codex의 승인, Claude Code의 질문)에서 기다리면, 채팅에 질문과 선택지마다 버튼이 보이고 강조된 선택지가 표시돼요. 버튼을 누르면 바로 답해요. Claude Code의 \"Type something.\" 선택지는 메시지 상자에 직접 쓴 말로 답해요."
+                    }
+                },
+                {
+                    "id": "terminal",
+                    "title": {
+                        "en": "Terminal",
+                        "ko": "터미널"
+                    },
+                    "manual": "guides/terminal",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Drag a pane by its header onto another pane: on an edge it moves there, splitting that pane; in the middle the two swap places. Escape or letting go outside the panes cancels. Mac, Linux and iPad.",
+                        "ko": "페인을 헤더로 끌어 다른 페인에 놓을 수 있어요. 가장자리에 놓으면 그 페인을 나눠 그쪽으로 옮기고, 가운데에 놓으면 두 페인의 자리를 바꿔요. Esc를 누르거나 페인 밖에서 놓으면 취소돼요. Mac, Linux, iPad에서 쓸 수 있어요."
+                    }
+                },
+                {
+                    "id": "terminal",
+                    "title": {
+                        "en": "Terminal",
+                        "ko": "터미널"
+                    },
+                    "manual": "guides/terminal",
+                    "kind": "changed",
+                    "text": {
+                        "en": "In a tab of several panes, a pane's ⋯ menu has Move to a new window: the pane moves into a tab of its own, which opens in a new window, its program still running, while the window it left keeps the rest. Mac, Linux and iPad.",
+                        "ko": "페인이 여럿인 탭에서 페인의 ⋯ 메뉴에 새 창으로 옮기기가 생겼어요. 그 페인은 프로그램이 계속 실행된 채 자기만의 탭으로 옮겨져 새 창에서 열리고, 원래 창에는 나머지 페인이 남아요. Mac, Linux, iPad에서 쓸 수 있어요."
+                    }
+                }
+            ]
+        },
+        {
             "version": "1.0.40",
             "items": [
                 {
