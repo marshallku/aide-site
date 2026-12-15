@@ -307,7 +307,7 @@ the field. Empty leaves them all out, and the Work graph out of the command pale
 Beside the Terminal section on the Mac and Linux, the right panel's **Code** view shows the git
 checkout the pane you're in is working in: what changed, the files, and any file or its diff. It's
 offered while that pane's folder is in a git checkout, and follows you as you `cd` or move to
-another pane. Everything in it is read only.
+another pane. Files are read only here; what you point at can go into the prompt of the agent in that checkout.
 
 - **Changes** lists the changed files with their status (`M`, `A`, `D`, `?`, `U` for a conflict) and the lines added and
   removed. The menu beside it picks **Working tree**, **Staged**, or **Since the default branch**
@@ -317,6 +317,16 @@ another pane. Everything in it is read only.
 - Click a file to read it, or a change to see its diff, highlighted for the common languages. Switch
   between **File** and **Diff** at the top, and **Back** returns to the list. A binary or very large
   file says so instead.
+- **Ask agent…** (⌥⌘L on the Mac, Ctrl+Alt+L on Linux), at the top of a file or diff or in its
+  right-click menu: select lines, say what you want, and press Return. `@path:lines` and your words go
+  into the prompt of the agent running in that checkout, for you to read and send yourself. With
+  nothing selected it points at the whole file. When several agents run there, pick one; the pane
+  you're in comes first. With no agent in the checkout it's dimmed and says so.
+- **Comment…** (⌥⌘C on the Mac, Ctrl+Alt+C on Linux) adds a comment on the selected lines of a diff.
+  The comments gather under the code, and **Send review** puts them all in the agent's prompt as one
+  message, a line for each.
+- **Open in $EDITOR**, at the top of a file or by right-clicking a file in Changes or Files, opens it
+  in a split beside the pane, in the editor your shell's `VISUAL` or `EDITOR` names.
 - The name at the top is the worktree's branch. When the repository has other worktrees, click it to
   list them with how much each one changed, and pick one to see its changes and files. Only the Code
   view switches: the pane stays in its own folder.
