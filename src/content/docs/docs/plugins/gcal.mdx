@@ -127,7 +127,7 @@ A token file must be granted the read-only calendar scope (`https://www.googleap
 - Look at the plugin's status under its settings. "Sign in to read your calendars…" means it's still waiting for you to sign in.
 - "That sign-in link is old or already used; sign in again": the pasted address came from an earlier attempt. Choose **Sign in with Google** again and paste the new address.
 - "This build can't sign in to Google; set credentials in the plugins' config file": this copy of Lever has no Google client built in. Use [your own OAuth files](#your-own-oauth-files).
-- With your own files, the plugin can't start until it can read them. It tries again every 30 seconds, and the host log (its path is under **Log** in Settings › Host) says which file it couldn't read. Check the paths, and that the token was issued for the same OAuth client as `credentials.json`.
+- With your own files, the plugin can't start until it can read them. It tries again every 30 seconds, and the host log (its path is under **Log** in **Settings › Share these notes with your other devices**) says which file it couldn't read. Check the paths, and that the token was issued for the same OAuth client as `credentials.json`.
 
 ### Calendar asks me to sign in again
 
