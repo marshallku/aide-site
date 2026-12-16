@@ -1290,6 +1290,29 @@ quits Lever, as below. When you quit Lever with **Keep shells running after Leve
 quits** off, a **This computer** window ends only the spaces it shows; a host's terminal ends
 nothing there.
 
+#### Switch machines
+
+<Badge text="Next release" />
+
+The switcher (<kbd>Ctrl</kbd><kbd>f</kbd> in a pane, [Switch, go back, mark](#switch-go-back-mark)) has
+**Machines** after **Tabs** on the Mac and Linux. With nothing typed it lists:
+
+- **Machines**: this computer, and the vault's host while you're on a vault another computer hosts.
+- **SSH on** the host: the hosts in the host's own `~/.ssh/config`.
+- **SSH from this computer**: the hosts in this computer's `~/.ssh/config`.
+
+Each row says whether it's open: **This window**, **Window open**, **Tab open**, or what choosing it does,
+**Opens a window** or **Opens a tab**. Press <kbd>Return</kbd> on a computer to bring its terminal window to
+the front, or to open one on it when there's none. A host under **SSH on** the host opens a tab in the
+host's terminal running the host's own `ssh` to it, named **ssh** and the host (**ssh buildbox**), so the
+connection starts on the host, where its keys and network are. The host's SSH hosts need the host's
+Lever from this version; with an older one that group is empty.
+
+A window's title and the first chip of its status bar also say which machine it's on: **Local ·** and
+this computer's name, **Server ·** and the host's, or **SSH ·** and the SSH host's (**Local · Mac mini**,
+**Server · Studio**, **SSH · buildbox**), in place of **Terminal on**. The iPad's bar says **Server ·**
+too. The iPad and the iPhone have no **Machines**: their terminal is only the host's.
+
 ### Open remote Lever…
 
 Open another computer's Lever terminal sessions in this window, beside your own tabs, over SSH. The
