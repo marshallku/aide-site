@@ -2,6 +2,24 @@
     "note": "AIDE's feature catalogue, as scripts/sync-from-aide.mjs last read it.",
     "releases": [
         {
+            "version": "1.0.44",
+            "items": [
+                {
+                    "id": "terminal",
+                    "title": {
+                        "en": "Terminal",
+                        "ko": "터미널"
+                    },
+                    "manual": "guides/terminal",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Agent chats show more of what the agent does, on the Mac, Linux, the iPad and the iPhone: the commands Codex is running, the newest output of a Gemini CLI command and of a Claude Code command in the background, how long each turn took, Claude Code's notices (a hook that kept the turn going or failed, a paused goal), the answers you gave Claude Code's questions, and MCP tools as server › tool. On the iPhone, long output lines wrap.",
+                        "ko": "Mac, Linux, iPad, iPhone의 에이전트 채팅이 에이전트가 하는 일을 더 보여 줘요: Codex가 실행 중인 명령, Gemini CLI 명령과 Claude Code 백그라운드 명령의 최근 출력, 턴마다 걸린 시간, Claude Code의 알림(턴을 이어 가게 하거나 실패한 훅, 일시 중지된 목표), Claude Code의 질문에 한 답, 그리고 MCP 도구를 서버 › 도구로 보여 줘요. iPhone에서는 긴 출력 줄이 줄바꿈돼요."
+                    }
+                }
+            ]
+        },
+        {
             "version": "1.0.43",
             "items": [
                 {
