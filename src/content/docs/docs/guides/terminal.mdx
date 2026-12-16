@@ -5,7 +5,7 @@ sidebar:
     order: 14
 ---
 
-import { Aside } from "@astrojs/starlight/components";
+import { Aside, Badge } from "@astrojs/starlight/components";
 
 On the Mac and Linux, Lever has a terminal of its own, so you can keep a shell next to your notes. On
 the iPhone, which has no local shell, the SSH section opens terminals to your servers instead.
@@ -1704,6 +1704,31 @@ The chat shows more of what the agent does, on the Mac, Linux, the iPad and the 
 - When a hook stops Claude Code from ending its turn, a **Hook:** line says what the hook told it.
 
 With a terminal server from an earlier release, the rows show no output while a command runs.
+
+##### More while the agent works
+
+<Badge text="Next release" />
+
+The chat shows more of a turn as it goes, on the Mac, Linux, the iPad and the iPhone:
+
+- While Codex works, the line under the last message lists the commands its screen shows running,
+  each as `$ cargo test`. Codex shows no output while a command runs, so neither does the chat.
+- While Gemini CLI runs a command, the newest lines of its output show under its row, as its
+  screen shows them.
+- A command Claude Code runs in the background shows the newest lines of its output under its row
+  while it runs, read from the file Claude Code writes it to. The three newest background commands
+  show theirs.
+- When a turn of Claude Code, Codex or Grok Build ends, a line says how long it took, such as
+  **Worked for 1:21**.
+- Claude Code's own notices show as lines in the chat, such as a hook that kept the turn going or
+  a paused goal. A hook that failed without stopping the agent shows as **Hook error:** with the
+  hook's name and what it printed. Warnings are marked with a warning sign.
+- A question Claude Code asked you shows its questions on the row, and your answers open under it.
+- A tool from an MCP server shows its server and its name, such as **github › create_issue**.
+- On the iPhone, long output lines wrap instead of running past the screen's edge.
+
+With a terminal server from an earlier release, Codex's commands, the output, turn times, notices,
+questions and answers don't show; MCP names and wrapped lines do.
 
 ##### The message box
 
