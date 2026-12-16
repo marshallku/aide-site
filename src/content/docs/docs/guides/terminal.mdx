@@ -80,6 +80,15 @@ You don't need the keys to split. On the Mac and Linux:
 - A split from the keys, the command palette or `leverctl` still opens a shell straight away.
 - Asking what to start needs a terminal server from the same release; an older one gets a shell.
 
+#### Pane titles
+
+<Badge text="Next release" />
+
+In a tab of several panes, each pane keeps its title in its top right corner: the agent's mark and
+the program's title, or the pane's name. **Split right**, **Split down** and **⋯** join it while
+you point at the pane. A tab with one pane shows its title only while you point at it, as the tab
+already names it. On the Mac and Linux.
+
 #### Drag a pane onto another
 
 In a tab of several panes, drag a pane by its header (the corner with **Split right**, **Split down**
@@ -817,6 +826,15 @@ the command palette. Marks and the switcher's preview
 need the terminal server from this version: an older one shows **The terminal server needs
 updating** until it restarts.
 
+#### The switcher's width
+
+<Badge text="Next release" />
+
+The switcher keeps one width, taken from the window, whichever list it shows and whatever you type:
+a long space, tab or agent name is cut short at its end rather than widening it. Each row starts with
+an icon (a grid for a space, a terminal for a tab, the agent's mark for an agent, a server for a
+machine), and the keys it takes are listed along its bottom. On the Mac and Linux.
+
 #### The switcher key
 
 One key reaches the switcher from any pane, as comux's <kbd>Ctrl</kbd><kbd>f</kbd> does. While a pane
@@ -1304,7 +1322,8 @@ Each row says whether it's open: **This window**, **Window open**, **Tab open**,
 the front, or to open one on it when there's none. A host under **SSH on** the host opens a tab in the
 host's terminal running the host's own `ssh` to it, named **ssh** and the host (**ssh buildbox**), so the
 connection starts on the host, where its keys and network are. The host's SSH hosts need the host's
-Lever from this version; with an older one that group is empty.
+Lever from this version; with an older one that group is empty. A machine row has no last lines to
+show, so the preview under the list goes away while one is selected.
 
 A window's title and the first chip of its status bar also say which machine it's on: **Local ·** and
 this computer's name, **Server ·** and the host's, or **SSH ·** and the SSH host's (**Local · Mac mini**,

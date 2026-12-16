@@ -5,6 +5,8 @@ sidebar:
     order: 12
 ---
 
+import { Badge } from "@astrojs/starlight/components";
+
 **Settings › Appearance** changes how Lever looks on this device, with a live preview of the editor
 at the top of the page. **Settings › Language** picks the language of the app and of what plugins
 write for you.
@@ -71,6 +73,17 @@ A panel is at least 200 points wide (pixels on Linux), and it can grow until the
 with 360. If the window gets too narrow for a panel's width, the panel gets narrower, and it goes
 back to its width when the window is wide enough again. On Linux the widths are `panel_width` and
 `right_panel_width` under `[layout]` in `config.toml`.
+
+### When the window is narrow
+
+<Badge text="Next release" />
+
+When the window is too narrow for both panels at their least and a main area of 360, the right panel
+hides first, then the left one, and each comes back as the window widens again. A hidden panel's
+toggle (or a place opened in it) shows it anyway, and when there's room for only one panel the other
+one hides to make room; that one's toggle takes the room back. A panel shown this way stays until the
+window is wide enough for it, you hide it with the toggle again or the other panel's toggle takes the room, and your choice to show each panel
+is kept either way.
 
 ## Status items (Mac and Linux)
 
