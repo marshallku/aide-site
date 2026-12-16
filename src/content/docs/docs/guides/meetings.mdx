@@ -5,7 +5,7 @@ sidebar:
     order: 10
 ---
 
-import { Aside } from "@astrojs/starlight/components";
+import { Aside, Badge } from "@astrojs/starlight/components";
 
 A meeting in Lever is a note. You make it from a calendar event or on the spot, record the meeting
 into it, and Lever writes down what was said on your device, sums it up with your assistant's model,
@@ -131,7 +131,7 @@ An imported file is written down and summed up like a live recording.
 What was said is written down on the device that holds the recording, in 30-second pieces as the
 recording goes, by the same engines as the assistant's voice: Apple's on-device speech recognition
 on the Mac and iPhone, whisper.cpp on Linux. Nothing is sent anywhere for this. The language is the
-one in **Settings › Assistant › Voice › Language**.
+one in **Settings › Assistant › Voice › Language**, unless you choose another for meetings.
 
 Each meeting has a word list (`meeting-glossary` in its frontmatter): attendees, titles of the linked
 notes, and names from the event's title and description. The recognizer is told to expect those
@@ -145,6 +145,20 @@ sure it was of each word, the transcript keeps that too.
 When it can't write a meeting down (no engine for the language, permission refused, on Linux the
 speech model not downloaded), the note says **Not written down yet** with the reason and
 **Retry**. On Linux, get the speech model under **Settings › Assistant › Voice**.
+
+### Transcription language
+
+<Badge text="Next release" />
+
+**Settings › Meetings › Transcription language** chooses the language meetings are written down in,
+so a Mac set to English can still write a Korean meeting down in Korean. **Automatic** is the voice
+language above. The Mac, iPad and iPhone list the languages the device can recognize on its own;
+Linux lists 30 common languages whisper.cpp knows. The choice is kept on each device and applies from the
+next 30-second piece.
+
+If the device can't write the chosen language down, the setting says so and meetings are written down
+in the voice language instead. A meeting is written down in one language: words in another language
+come out as the recognizer hears them in the chosen one.
 
 ### Who spoke
 
