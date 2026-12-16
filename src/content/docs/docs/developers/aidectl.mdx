@@ -5,7 +5,7 @@ sidebar:
     order: 1
 ---
 
-import { Aside, Badge } from "@astrojs/starlight/components";
+import { Aside } from "@astrojs/starlight/components";
 
 `leverctl` reads and writes your Lever notes from a terminal, a script, an editor or a status bar. It goes through Lever's own note rules, so a write never overwrites an edit it didn't see. It knows nothing about any particular workflow: you compose `get`, `put`, `append` and `toggle` yourself.
 
@@ -144,7 +144,7 @@ Adds text (from `--text`, else standard input) at the end of a heading's section
 | `--heading H` | Append under the heading whose text is `H`. Without `--create-heading`, a missing heading is "not found" (exit 5). |
 | `--create-heading` | Add `## H` at the end of the note when the heading is missing. |
 | `--if-absent` | Skip the append when the same lines already stand together in that section; prints `already there`. |
-| `--create` | Make the note first when it is missing. <Badge text="Next release" /> |
+| `--create` | Make the note first when it is missing. |
 | `--json` | Print `id`, `path`, `version` and `appended` (true or false). |
 
 ```sh
@@ -278,8 +278,6 @@ The [agent board](/docs/guides/agent-board/): coding agents keep their plan here
 Every change is made on the note as just read and saved only if nobody changed it meanwhile; if you ticked a step in the note at that moment, leverctl reads it again and makes its change on top of yours, never over it. A card you moved to a note outside the `board` folder is no card any more.
 
 ### persona
-
-<Badge text="Next release" />
 
 ```sh
 leverctl persona list [--json]

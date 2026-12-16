@@ -5,9 +5,7 @@ sidebar:
     order: 15
 ---
 
-import { Aside, Badge } from "@astrojs/starlight/components";
-
-<Badge text="Next release" />
+import { Aside } from "@astrojs/starlight/components";
 
 A persona is a coding agent with a fixed job: a reviewer, a morning triage, a release check. One note says who it is (its
 role, which agent runs it, the model, the tools it may use and where it keeps what it learns), and `leverctl persona run`
@@ -36,8 +34,6 @@ note under `personas/` in the editor.
 These need a terminal server from the same release; with an older one, none of them shows.
 
 ### From a board card
-
-<Badge text="Next release" />
 
 **Hand to persona…** in a card's menu on the [Board](/docs/guides/agent-board/), or in its details, opens the same list.
 The persona you choose starts in a new terminal tab with the card as its work: its first prompt ends with a line telling

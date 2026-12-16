@@ -5,7 +5,7 @@ sidebar:
     order: 15
 ---
 
-import { Badge } from "@astrojs/starlight/components";
+
 
 
 
@@ -54,8 +54,6 @@ Cards show on **Todos › Board**, in columns with a lane per project, each with
 To hand one of your todos to a coding agent, choose **Give to an agent** in its menu in **Today** or **All**, or in a card's menu on the Board. It becomes a card in its project's board note with the agent `agent`, in the column its status gives it: **To do** for a todo you haven't started. Ask an agent in a terminal pane to pick up the work you handed over: with the skill it finds those cards with `leverctl board list`, links its pane with `leverctl board link` and moves the card to **Doing** as it starts. An agent you ask to take one of your todos directly can make it a card itself with `leverctl board adopt`. You move cards yourself too: see [The Board](/docs/guides/todos/#the-board).
 
 ### Handing a card to a persona
-
-<Badge text="Next release" />
 
 **Hand to persona…** in a card's menu (or in its details) lists your [personas](/docs/guides/personas/), agents with a fixed role, and starts the one you choose in a new terminal tab with that card as its work, its pane linked to the card. It's on the Mac, Linux, the iPad and the iPhone; see [From a board card](/docs/guides/personas/#from-a-board-card). From a terminal, `leverctl persona run reviewer --card <card>` does the same. Moving a card or mentioning a persona never hands it over.
 

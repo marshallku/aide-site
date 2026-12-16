@@ -302,8 +302,6 @@ the field. Empty leaves them all out, and the Work graph out of the command pale
 
 #### Code
 
-<Badge text="Next release" />
-
 Beside the Terminal section on the Mac and Linux, the right panel's **Code** view shows the git
 checkout the pane you're in is working in: what changed, the files, and any file or its diff. It's
 offered while that pane's folder is in a git checkout, and follows you as you `cd` or move to
@@ -477,7 +475,7 @@ tabs**), and you can give the tabs other keys in **Settings › Keyboard**.
 When the window is narrow, only the tabs scroll: every tab stays whole,
 the one on screen is kept in view, and a trackpad or the mouse wheel over them scrolls them sideways.
 While some tabs are out of view, a **+N** button after them carries the mark of the most pressing
-agent among those (▲ needs you, then ✓ done, then ● working), so a blocked tab out of sight still
+agent among those (needs you, then done, then working), so a blocked tab out of sight still
 shows; click it for a menu of every tab, and choose one to go to it. **+** for a new tab stays in
 view too. Everything on the right stays whole. Only when even that doesn't fit
 beside a little room for the tabs does it give way, in this order: the reset times, the names in the
@@ -793,7 +791,7 @@ Get back to where you just were, to a pane you marked, or to any tab by a few le
   how many match what you typed. On **Agents**, with nothing typed, the agents come in groups: **Needs
   you** (waiting for your answer, then finished while you weren't looking), **Working**, then
   **Idle**, each the most recently changed first; <kbd>↑</kbd> and <kbd>↓</kbd> pass over the
-  headings. A row has the state's mark (● working, ✓ done, ▲ needs you, ○ waiting or idle), its title,
+  headings. A row has the state's mark (working, done, needs you, waiting, idle or not updating), its title,
   its space and tab, what it's at (**Not updating** while Lever can't confirm its state, what it waits
   for while it needs you, otherwise what it's doing) and, from 80%, how full its context is. Typing
   ranks them all in one list, matching what the rows show as well as the state and how full the
@@ -997,7 +995,7 @@ On a Mac, put `aide-mux` on your `PATH` first (below), or give its whole path:
   bottom right and takes no input. <kbd>x</kbd> closes it.
 - The bottom row is Lever's status bar, as you set it up in **Settings › Terminal › Status bar**
   (on Linux, `[terminal.status_bar]` in `config.toml`): the space, its tabs with their agents' marks
-  (▲ needs you, ✓ done, ● working), `Z` on a zoomed tab and `!` on a tab whose pane rang its bell
+  (needs you, done, working), `Z` on a zoomed tab and `!` on a tab whose pane rang its bell
   while you were elsewhere, then the flags, the bell with your unread notifications, the agents of
   every space (working, needing you, done) and the clock. It moves to the top if you put it there.
   Plan usage isn't shown here yet. A tab with more panes than fit shows the pane you're in, and a
@@ -1421,8 +1419,6 @@ need you beside the heading. Each row shows the agent's state and how long it ha
 tab's name, and under it what it asks while it needs you, else the step it's on, else the last line
 it printed, with a small gauge of its context when Lever knows it.
 
-<Badge text="Next release" />
-
 An agent's state has the same mark wherever it shows (its tab, the status bar, this list, the
 switcher, notifications and the board) on every device: a turning arc while it works (still when
 Reduce Motion or animations are off), an orange circle with **!** when it needs you, a green check
@@ -1463,7 +1459,7 @@ circle while it's **Not updating**.
   **Say when an agent looks done** in [Settings › Terminal › Agents](#settings--terminal--agents).
 - With none, the list says **No agents running**.
 - Click a space's or host's heading to fold it; a folded heading still
-  shows how many of its agents need you (▲), are done (✓) and are working (●). Going to a space opens
+  shows how many of its agents need you, are done and are working, each with its mark. Going to a space opens
   it until you leave it again; a heading you fold or open yourself stays that way.
 - The context gauge turns to the warning colour once the context is 80%
   full or more.
@@ -1566,7 +1562,7 @@ It needs a terminal server from the same release.
   **Deny**) show above the box.
 - When the agent waits on a dialog on its own screen, the pane shows the terminal above the box
   with **The agent is waiting on the terminal**. Answer it there, or choose **Show terminal**.
-- <Badge text="Next release" /> When the agent ends, the pane goes back to its terminal and the shell. **Chat** on the switch
+- When the agent ends, the pane goes back to its terminal and the shell. **Chat** on the switch
   then says **Agent ended**, and **Resume** there opens its conversation again. An agent that ends
   while its pane is on another tab or space says so when you come back.
 - A message you've typed but not sent stays in the box when you switch to **Terminal** and back.
@@ -1592,8 +1588,6 @@ terminal with **This server keeps chats off**.
 
 ##### Back to the terminal
 
-<Badge text="Next release" />
-
 The **Terminal** | **Chat** switch shows on every agent pane that has a chat: a single pane, each
 pane of a split, a zoomed pane, the right panel's **Chat** view, the iPad and the iPhone. In the
 right panel it switches the pane the chat belongs to. Your choice stays with the pane until you
@@ -1604,8 +1598,6 @@ terminal and its chat; on Linux it's <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>G</kbd>
 has it as **Switch terminal and chat**.
 
 ##### End session
-
-<Badge text="Next release" />
 
 **End session** in the chat's **⋯** menu (on the Mac and Linux, also in the pane header's **⋯**
 and as **End agent session** in the command palette) quits the agent the way you would in its
@@ -1681,8 +1673,6 @@ Three or more subagents launched together get a header such as **3 subagents · 
 terminal server from an earlier release shows the cards without their steps.
 
 ##### Commands while they run
-
-<Badge text="Next release" />
 
 The chat shows more of what the agent does, on the Mac, Linux, the iPad and the iPhone:
 

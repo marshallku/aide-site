@@ -2,6 +2,172 @@
     "note": "AIDE's feature catalogue, as scripts/sync-from-aide.mjs last read it.",
     "releases": [
         {
+            "version": "next",
+            "items": [
+                {
+                    "id": "terminal",
+                    "title": {
+                        "en": "Terminal",
+                        "ko": "터미널"
+                    },
+                    "manual": "guides/terminal",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Each terminal window says which machine it is on, in its title and the first chip of its bar: Local, Server (the vault's host) or SSH. The switcher (Ctrl+F) has Machines: this computer, the host, the host's own SSH hosts and this computer's, each marked open or not; choosing one brings its window to the front or opens one, and a host's SSH host opens a tab there running the host's ssh. Mac and Linux; the iPad's chip says Server too.",
+                        "ko": "터미널 창마다 제목과 상태 표시줄 첫 칩에 어느 기기의 터미널인지 보여 줘요: 로컬, 서버(보관함의 호스트), SSH. 스위처(Ctrl+F)에 머신이 생겼어요: 이 컴퓨터, 호스트, 호스트의 SSH 호스트와 이 컴퓨터의 SSH 호스트를 열려 있는지와 함께 보여 주고, 고르면 그 창을 앞으로 가져오거나 새로 열어요. 호스트의 SSH 호스트를 고르면 호스트에서 ssh를 실행하는 탭이 열려요. Mac과 Linux; iPad의 칩도 서버라고 보여 줘요."
+                    }
+                },
+                {
+                    "id": "settings-search",
+                    "title": {
+                        "en": "Search settings",
+                        "ko": "설정 검색"
+                    },
+                    "manual": "getting-started/install",
+                    "kind": "changed",
+                    "text": {
+                        "en": "On Linux, Settings is one list like the Mac's: Search settings and Features at the top, then each group, where a row opens its page. Appearance holds Window in the Mac's order, and the wallpaper's Every and Dim take the Mac's names.",
+                        "ko": "Linux의 설정도 Mac처럼 목록 하나예요. 맨 위에 설정 검색과 기능이 있고, 그 아래 묶음마다 줄을 고르면 그 페이지가 열려요. 화면 스타일에는 Mac과 같은 순서로 창이 있고, 배경화면의 반복 간격과 어둡게도 Mac과 같은 이름이에요."
+                    }
+                }
+            ]
+        },
+        {
+            "version": "1.0.42",
+            "items": [
+                {
+                    "id": "meetings",
+                    "title": {
+                        "en": "Meetings",
+                        "ko": "회의"
+                    },
+                    "manual": "guides/meetings",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Settings › Meetings › Transcription language writes meetings down in a language of your choosing, such as Korean on a Mac set to English. Automatic keeps the voice language. Mac, Linux, iPad and iPhone.",
+                        "ko": "설정 › 회의 › 받아쓰기 언어에서 회의를 받아쓸 언어를 고를 수 있어요. 영어로 설정한 Mac에서도 한국어로 받아쓸 수 있어요. 자동은 음성 언어를 따라요. Mac, Linux, iPad, iPhone."
+                    }
+                },
+                {
+                    "id": "terminal",
+                    "title": {
+                        "en": "Terminal",
+                        "ko": "터미널"
+                    },
+                    "manual": "guides/terminal",
+                    "kind": "changed",
+                    "text": {
+                        "en": "In an agent's chat, End session in the ⋯ menu (and End agent session in the command palette) quits the agent with its own /exit or /quit, asking first while it works, and Kill… closes the pane if it doesn't quit. The Terminal and Chat switch shows in every layout, and ⇧⌘J (Ctrl+Shift+G on Linux) switches the pane you're in; a pane whose agent ended goes back to its terminal. Mac, Linux, iPad and iPhone.",
+                        "ko": "에이전트 채팅의 ⋯ 메뉴에 있는 세션 끝내기(명령 팔레트의 에이전트 세션 끝내기)는 에이전트 자신의 /exit나 /quit으로 종료하고, 일하는 중이면 먼저 물어봐요. 종료되지 않으면 강제 종료…로 페인을 닫아요. 터미널과 채팅 전환은 모든 배치에서 보이고, ⇧⌘J(Linux에서는 Ctrl+Shift+G)로 지금 있는 페인을 바꿔요. 에이전트가 끝난 페인은 터미널로 돌아가요. Mac, Linux, iPad, iPhone."
+                    }
+                },
+                {
+                    "id": "terminal",
+                    "title": {
+                        "en": "Terminal",
+                        "ko": "터미널"
+                    },
+                    "manual": "guides/terminal",
+                    "kind": "changed",
+                    "text": {
+                        "en": "A Code view in the right panel beside a pane in a git checkout (Mac and Linux): its changes with +/- (working tree, staged, or since the default branch), its files, and a file or its diff, read only. Its switcher lists the repository's other worktrees with their changes and shows one without leaving the pane.",
+                        "ko": "git 체크아웃 안의 페인 옆, 오른쪽 패널에 코드 보기가 생겨요(Mac, Linux). 바뀐 파일과 +/-(작업 트리, 스테이징됨, 기본 브랜치 이후), 파일 목록, 파일이나 그 차이를 읽기 전용으로 보여 줘요. 전환기는 저장소의 다른 워크트리를 바뀐 내용과 함께 나열하고, 페인을 떠나지 않고 그중 하나를 보여 줘요."
+                    }
+                },
+                {
+                    "id": "terminal",
+                    "title": {
+                        "en": "Terminal",
+                        "ko": "터미널"
+                    },
+                    "manual": "guides/terminal",
+                    "kind": "changed",
+                    "text": {
+                        "en": "In Code's file or diff, select lines and choose Ask agent… (Ctrl+Alt+L, ⌥⌘L on the Mac): @path:lines and your words go into the prompt of the agent in that checkout, for you to send. Comment on lines of a diff, then Send review gives the agent one prompt with every comment. Open in $EDITOR opens the file in a split beside the pane. Mac and Linux.",
+                        "ko": "코드 보기의 파일이나 차이에서 줄을 선택하고 에이전트에게 묻기…(Ctrl+Alt+L, Mac에서는 ⌥⌘L)를 고르면 @경로:줄과 입력한 말이 그 체크아웃의 에이전트 입력창에 들어가요. 보내는 건 직접 해요. 차이의 줄에 코멘트를 달고 리뷰 보내기를 누르면 모든 코멘트가 담긴 프롬프트 하나가 에이전트에게 가요. $EDITOR에서 열기는 페인 옆 분할에 파일을 열어요. Mac, Linux."
+                    }
+                },
+                {
+                    "id": "terminal",
+                    "title": {
+                        "en": "Terminal",
+                        "ko": "터미널"
+                    },
+                    "manual": "guides/terminal",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Code has a Git tab (Mac and Linux): the branch with how far it is ahead of and behind its upstream, the commits since the default branch with author and age, and the stashes. A commit or a stash lists its files and opens each diff, read only. Blame on an open file shows who last changed each line and when.",
+                        "ko": "Code에 Git 탭이 생겼어요(Mac, Linux): 브랜치와 업스트림보다 앞서거나 뒤처진 커밋 수, 기본 브랜치 이후의 커밋과 작성자·시점, 스태시를 보여줘요. 커밋이나 스태시를 누르면 바뀐 파일이 나오고, 파일마다 diff를 읽기 전용으로 열어요. 열린 파일에서 줄별 작성자를 켜면 각 줄을 마지막으로 누가 언제 바꿨는지 보여요."
+                    }
+                },
+                {
+                    "id": "terminal",
+                    "title": {
+                        "en": "Terminal",
+                        "ko": "터미널"
+                    },
+                    "manual": "guides/terminal",
+                    "kind": "changed",
+                    "text": {
+                        "en": "An agent's state has one set of marks everywhere it shows (tabs, the status bar, the Agents list, the switcher, notifications, the board): a turning arc while it works (still with Reduce Motion), an orange circle when it needs you, a green check when it's done, an open circle while it waits, a minus circle while it's idle, a dashed circle while it isn't updating. Mac, Linux, iPad and iPhone.",
+                        "ko": "에이전트의 상태는 어디서 보이든(탭, 상태 막대, 에이전트 목록, 전환기, 알림, 보드) 같은 표시를 써요. 작업 중에는 도는 호(동작 줄이기를 켜면 멈춰 있어요), 확인이 필요하면 주황색 원, 끝나면 초록색 체크, 입력을 기다리면 빈 원, 쉬는 중이면 가로줄이 든 원, 업데이트되지 않으면 점선 원이에요. Mac, Linux, iPad, iPhone."
+                    }
+                },
+                {
+                    "id": "terminal",
+                    "title": {
+                        "en": "Terminal",
+                        "ko": "터미널"
+                    },
+                    "manual": "guides/terminal",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Code can change the checkout too (Mac and Linux, on this computer or the vault's host): stage or unstage a file, or one hunk of its diff, discard a change after confirming, commit with a message, and push, pull or publish the branch. If an agent is mid-turn in that checkout, Lever asks before changing its files.",
+                        "ko": "이제 Code에서 체크아웃을 바꿀 수도 있어요(Mac, Linux, 이 컴퓨터나 보관함 호스트에서): 파일이나 diff의 hunk 하나를 스테이지하거나 스테이지 해제하고, 확인을 거쳐 변경을 버리고, 메시지를 적어 커밋하고, 브랜치를 푸시·풀·게시해요. 그 체크아웃에서 에이전트가 작업 중이면 파일을 바꾸기 전에 먼저 물어봐요."
+                    }
+                },
+                {
+                    "id": "local-agents",
+                    "title": {
+                        "en": "Agents on this computer",
+                        "ko": "이 컴퓨터의 에이전트"
+                    },
+                    "manual": "guides/agent-board",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Personas: a note under personas/ says who an agent is (its role, agent, model, tools and memory note). leverctl persona run reviewer starts one in a terminal pane, handed a card or a prompt; Reviewer, Morning triage and Release check come built in.",
+                        "ko": "페르소나: personas/ 아래 노트 하나가 에이전트의 역할, 에이전트, 모델, 도구, 메모 노트를 정해요. leverctl persona run reviewer로 터미널 패널에서 시작하고 카드나 프롬프트를 넘길 수 있어요. 리뷰어, 아침 정리, 릴리스 점검이 기본으로 들어 있어요."
+                    }
+                },
+                {
+                    "id": "local-agents",
+                    "title": {
+                        "en": "Agents on this computer",
+                        "ko": "이 컴퓨터의 에이전트"
+                    },
+                    "manual": "guides/agent-board",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Start a persona without a command: a new pane's launcher lists your personas, and Start persona… (the + menu and the command palette) picks one for a new tab; New persona… makes its note from a template. The pane's header and the Agents list name the persona; on the iPhone and iPad, the Session menu lists them.",
+                        "ko": "명령 없이 페르소나 시작: 새 페인의 런처에 페르소나가 나오고, 페르소나 시작…(+ 메뉴와 명령 팔레트)으로 하나를 골라 새 탭에서 시작해요. 새 페르소나…는 템플릿으로 노트를 만들어요. 페인 헤더와 에이전트 목록에 페르소나 이름이 보이고, iPhone과 iPad에서는 세션 메뉴에 나와요."
+                    }
+                },
+                {
+                    "id": "local-agents",
+                    "title": {
+                        "en": "Agents on this computer",
+                        "ko": "이 컴퓨터의 에이전트"
+                    },
+                    "manual": "guides/agent-board",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Hand to persona… on a board card (its menu and its details): the persona you pick starts in a new tab with the card as its work, linked to the card like an agent that took it. It never happens on its own: moving a card or mentioning a persona hands nothing.",
+                        "ko": "보드 카드의 페르소나에게 맡기기…(카드 메뉴와 세부 정보): 고른 페르소나가 그 카드를 할 일로 삼아 새 탭에서 시작하고, 카드를 맡은 에이전트처럼 카드에 연결돼요. 저절로 일어나지는 않아요. 카드를 옮기거나 페르소나를 언급해도 아무것도 맡기지 않아요."
+                    }
+                }
+            ]
+        },
+        {
             "version": "1.0.41",
             "items": [
                 {
