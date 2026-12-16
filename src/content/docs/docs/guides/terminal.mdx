@@ -65,7 +65,7 @@ You don't need the keys to split. On the Mac and Linux:
   agent, [**Preview**](/docs/guides/browser/#preview-a-panes-server) for a pane that printed a
   local server's address, **Split right**, **Split down**, **Zoom
   pane**, **Swap with the next pane**, **Move to a new tab**, **Move to a new window**, **Rename pane…**, **Show as chat** or
-  **Show as terminal** for an agent, and **Close pane**. Each item shows its shortcut, so you can learn
+  **Show as terminal** for an agent, **End session** for an agent shown as chat, and **Close pane**. Each item shows its shortcut, so you can learn
   them as you go. Some items only appear when the tab has more than one pane.
 - Where a program uses the mouse itself, such as Claude Code, Codex or vim, it keeps the right click:
   hold <kbd>Shift</kbd> as you right-click to get the menu.
@@ -1520,9 +1520,9 @@ It needs a terminal server from the same release.
   **Deny**) show above the box.
 - When the agent waits on a dialog on its own screen, the pane shows the terminal above the box
   with **The agent is waiting on the terminal**. Answer it there, or choose **Show terminal**.
-- When the agent ends, the chat says **Agent ended**. **Resume** opens its conversation again,
-  and **Show terminal** goes back to the shell. An agent that ends while its pane is on another tab
-  or space says so when you come back.
+- <Badge text="Next release" /> When the agent ends, the pane goes back to its terminal and the shell. **Chat** on the switch
+  then says **Agent ended**, and **Resume** there opens its conversation again. An agent that ends
+  while its pane is on another tab or space says so when you come back.
 - A message you've typed but not sent stays in the box when you switch to **Terminal** and back.
 - The right panel's **Chat** view shows the chat of the agent pane you're in. Pin it to keep one
   agent there while you move around.
@@ -1543,6 +1543,31 @@ box** below).
 own screen, the chat shows the dialog's last lines with keys to answer it: **↑**, **↓**, **1**,
 **2**, **3**, **⏎** and **esc**. A computer that keeps chats off for other devices shows the
 terminal with **This server keeps chats off**.
+
+##### Back to the terminal
+
+<Badge text="Next release" />
+
+The **Terminal** | **Chat** switch shows on every agent pane that has a chat: a single pane, each
+pane of a split, a zoomed pane, the right panel's **Chat** view, the iPad and the iPhone. In the
+right panel it switches the pane the chat belongs to. Your choice stays with the pane until you
+change it.
+
+On the Mac, <kbd>⇧</kbd><kbd>⌘</kbd><kbd>J</kbd> switches the pane you're in between its
+terminal and its chat; on Linux it's <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>G</kbd>. The command palette
+has it as **Switch terminal and chat**.
+
+##### End session
+
+<Badge text="Next release" />
+
+**End session** in the chat's **⋯** menu (on the Mac and Linux, also in the pane header's **⋯**
+and as **End agent session** in the command palette) quits the agent the way you would in its
+terminal: `/exit` for Claude Code, `/quit` for Codex, Grok Build and Gemini CLI. While the agent is
+working, Lever asks first. Once the agent has quit, the pane shows its terminal and the shell.
+
+An agent that hasn't quit after a few seconds says **The agent hasn't ended**, with **Kill…**:
+after you confirm, Lever closes the pane, which ends the agent and its shell.
 
 ##### Answering a menu in the chat
 
