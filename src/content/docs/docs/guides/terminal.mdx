@@ -1642,6 +1642,28 @@ iPhone:
 Three or more subagents launched together get a header such as **3 subagents · 1 running**. A
 terminal server from an earlier release shows the cards without their steps.
 
+##### Commands while they run
+
+<Badge text="Next release" />
+
+The chat shows more of what the agent does, on the Mac, Linux, the iPad and the iPhone:
+
+- A command's row counts the time while it runs and shows how long it took once it's done, from a
+  second up. A command longer than one line, or too long for the row, shows in full when you open
+  the row, above its output.
+- While Claude Code runs a command, the row shows the newest lines of its output, as the terminal
+  shows them.
+- A command Claude Code runs in the background is marked **In background**. Its row stays running
+  until the command ends, then shows its exit code, or that it was stopped. If the session ends or
+  you clear it first, the row shows the command as ended.
+- A Codex command shows its exit code when it failed and how long it ran.
+- A tool the chat has no summary for, such as one from an MCP server, shows what the agent passed
+  it, one `name: value` per line.
+- A subagent's card shows its last three steps while it runs.
+- When a hook stops Claude Code from ending its turn, a **Hook:** line says what the hook told it.
+
+With a terminal server from an earlier release, the rows show no output while a command runs.
+
 ##### The message box
 
 The box under the chat is larger, on the Mac, Linux, the iPad and the iPhone:
