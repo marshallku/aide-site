@@ -41,8 +41,7 @@ host instead.
 <Steps>
 
 1. Open the vault you want to host.
-2. Open Settings. On the Mac, go to **Settings › Notes › Host this vault…**. On Linux, go to
-   **Settings › General › Notes › Host this vault…**.
+2. Open Settings and go to **Settings › Share these notes with your other devices › Host this vault…**.
 3. Choose **Start hosting**. The window shows **Starting the host…** while the server and its database
    start. The first start takes the longest.
 
@@ -230,8 +229,8 @@ passed on yet), Stop hosting refuses and says why. **Stop anyway** stops it and 
 - **iPhone pushes go through a relay.** A host has no Apple push key of its own. The Mac and Linux apps fetch their notifications themselves. A
   host sends iPhone and iPad pushes through the official push relay by default, which passes each title and body to
   Apple and keeps neither. On Linux, start Lever with `AIDE_PUSH_RELAY_URL=off` to send none. Turning off
-  **Also push "need to know"** (**Settings › Notifications** on the Mac) or **Also notify "need to know"**
-  (**Settings › General › Notifications** on Linux) stops the "need to know" pushes, including the
+  **Also push "need to know"** on the Mac or **Also notify "need to know"** on Linux (both in
+  **Settings › Notifications**) stops the "need to know" pushes, including the
   assistant's; **Act on** events and reminders still arrive.
 - **One host per vault.** Another Lever, or a server pointed at the same folder, finds the vault taken.
 - **Don't sync a hosted vault between computers** with Syncthing, iCloud or git: only one program may
