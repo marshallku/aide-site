@@ -5,7 +5,7 @@ sidebar:
     order: 2
 ---
 
-import { Tabs, TabItem, Aside, Steps } from "@astrojs/starlight/components";
+import { Tabs, TabItem, Aside, Badge, Steps } from "@astrojs/starlight/components";
 
 Lever는 공개 저장소 [aide-releases](https://github.com/marshallku/aide-releases)에서 Mac용과 x86_64
 Linux용으로 배포돼요. 설치하면 명령줄 도구 `aidectl`과 [데스크톱 호스트](/ko/docs/self-hosting/desktop-host/)에
@@ -201,6 +201,17 @@ iPhone에서는 **해 보기**가 그 기능의 탭을 열고, iPhone과 iPad에
 | 캘린더(Linux, 이 기기에 둔 노트) | **아직 캘린더가 없어요** | **캘린더 추가**가 **설정 › 캘린더**를 열어요 |
 
 Mac, iPhone, iPad에서는 시스템의 캘린더를 써요. Lever가 캘린더를 읽지 못하면 어디서 허용하는지 알려 줘요.
+
+### Linux의 설정도 Mac처럼
+
+<Badge text="다음 릴리스" />
+
+Linux의 **설정**이 Mac처럼 목록 하나가 돼요. 맨 위에 **설정 검색**과 **기능**이 있고, 그 아래에 묶음마다
+설정 줄이 있어요. 줄을 고르면 그 설정의 페이지가 열리고, 뒤로 화살표를 누르면 목록으로 돌아와요.
+**업데이트**, **보관소**, **이 보관소 호스팅…**, **알림**, 플러그인, **config.toml에만 있는 설정**은 목록에서
+각자의 제목 아래에 그대로 있어요. **설정 › 화면 스타일**에는 Mac과 같은 순서로 **창**(패널 위치, 패널 보기,
+노트를 새 탭에서 열기, 상태 항목, 창 불투명도)이 있고, 배경화면의 **간격**과 **색조**는 Mac과 같은 이름인
+**반복 간격**과 **어둡게**로 바뀌어요.
 
 ## 업데이트
 
