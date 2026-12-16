@@ -307,18 +307,32 @@ the field. Empty leaves them all out, and the Work graph out of the command pale
 Beside the Terminal section on the Mac and Linux, the right panel's **Code** view shows the git
 checkout the pane you're in is working in: what changed, the files, and any file or its diff. It's
 offered while that pane's folder is in a git checkout, and follows you as you `cd` or move to
-another pane. Files are read only here; what you point at can go into the prompt of the agent in that checkout.
+another pane. You can stage, commit, push and pull from it, though there's no editor here, and what you
+point at can go into the prompt of the agent in that checkout.
 
 - **Changes** lists the changed files with their status (`M`, `A`, `D`, `?`, `U` for a conflict) and the lines added and
   removed. The menu beside it picks **Working tree**, **Staged**, or **Since the default branch**
   (everything the branch changed since it left the default branch, such as `main`). The list refreshes every few seconds while it
   shows; **Refresh** reads it at once.
+- **Stage** at the end of a change in **Working tree** stages the file, and **Unstage** in **Staged**
+  takes it back out. In a file's diff each hunk has its own **Stage** and **Discard…** (or **Unstage**
+  in **Staged**), to take one part of a file and leave the rest. **Discard…**, also in a change's
+  right-click menu, throws away changes you haven't staged, so it asks first; it can't be undone. An
+  untracked file is staged whole.
+- Under the list, write a **Commit message** and click **Commit** to commit what's staged. The short id
+  of the new commit shows under it.
+- If an agent in that checkout is in the middle of a turn, a line under the list names it, and staging,
+  discarding, committing or pulling asks before going ahead, as changing files under it can collide
+  with its edits.
 - **Files** shows the checkout's files as a tree, a folder opening in place, each changed file marked.
 - **Git** shows the branch and how many commits it is ahead of and behind its upstream, the commits
   since the default branch (or the recent ones on the default branch itself) with their author and
   age, and the stashes. Click a commit or a stash to list the files it changed, then a file to see
   its diff against the commit before. **Back** returns to the list. A commit's diff is history, so
   **Ask agent…**, **Comment…** and **Open in $EDITOR** aren't offered on it.
+- **Pull** and **Push**, beside the branch on **Git**, update it from its upstream and send its commits
+  there. Pull only fast-forwards: a branch that diverged stays as it is, and git's words say why. A branch
+  with no upstream has **Publish** instead, which pushes it to `origin` and tracks it there.
 - Click a file to read it, or a change to see its diff, highlighted for the common languages. Switch
   between **File** and **Diff** at the top, and **Back** returns to the list. A binary or very large
   file says so instead.
@@ -340,7 +354,8 @@ another pane. Files are read only here; what you point at can go into the prompt
   view switches: the pane stays in its own folder.
 - On a vault opened from another computer, Code reads that computer's checkouts, as its terminal
   does. It needs a terminal server from the same release for the worktree list, **Since the
-  default branch** and **Git**.
+  default branch**, **Git**, and to stage, commit, push or pull. Connected by SSH through **Open
+  remote Lever…**, Code only reads.
 - Not yet on the iPad or the iPhone.
 
 #### Agents in the right panel
