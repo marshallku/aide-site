@@ -5,7 +5,7 @@ sidebar:
     order: 9
 ---
 
-import { Aside } from "@astrojs/starlight/components";
+import { Aside, Badge } from "@astrojs/starlight/components";
 
 The assistant plans your day with you. You tell it what you want ("Plan my day", "I lost the
 afternoon, what can move?"), and it answers with a short reply and concrete changes to your todos:
@@ -294,6 +294,24 @@ desktop character, so they don't have this setting.
 On Linux the character floats over other windows on Hyprland, KDE and other wlroots desktops when
 gtk4-layer-shell is installed; elsewhere it's a small ordinary window. Closing Lever's last window quits Lever, and the character goes with it; your shells keep running while **Keep shells running after Lever quits** is on (the default).
 
+### When the character shows
+
+<Badge text="Next release" />
+
+**Settings › Assistant › Show the character** (Mac and Linux) replaces **Show on the desktop** and
+**Only in the bar** with one choice, and keeps what you had set:
+
+| Choice | The character |
+| --- | --- |
+| **Always** | Stays on the desktop |
+| **When it has something to say** (the default) | Comes out with a speech bubble, and goes a moment after you've seen to the last one |
+| **Hidden** on Linux, **Only in the menu bar** on the Mac | Never comes out, and isn't over the conversation in the window either. Notifications still come, and the menu bar icon or [your bar](#show-the-assistant-in-your-bar) has the bubbles |
+
+Proposals that wait for you don't bring it out; only a bubble does, until you've seen to it or it's
+over (a meeting's when the meeting starts). The Go menu's command and its
+shortcut switch between **Always** and the choice you had before. A script can do it too:
+`leverctl assistant show`, `hide` or `toggle`.
+
 ## Show the assistant in your bar
 
 On the Mac and Linux, a status bar or menu bar can show the assistant too: what it's doing, how many
@@ -319,6 +337,22 @@ and turning that on turns this off.
 time something changes, and keeps going while Lever quits and starts again, so a bar can run it once
 and leave it. It shows the bubble's title (cut at 30 characters), else how many proposals wait, else
 `idle`, `thinking` or `listening`, and `offline` while Lever isn't running.
+
+### Any bar or script
+
+<Badge text="Next release" />
+
+Lever doesn't need a particular bar. Whatever can run a command can show the assistant:
+
+```sh
+leverctl assistant watch --format '{mark} {count} {text}' | while read -r mark count text; do
+    echo "$mark ($count): $text" # or the command that sets your bar's text
+done
+```
+
+`mark` is `offline`, `listening`, `told` (it has something to say), `thinking`, `waiting` or `idle`,
+`count` is how many things wait for you, and `text` is a short line to show. For clicks and
+keyboard shortcuts, run `leverctl assistant open`, `dismiss`, `show`, `hide` or `toggle`.
 
 ### Waybar
 

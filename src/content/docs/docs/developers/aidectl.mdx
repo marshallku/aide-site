@@ -5,7 +5,7 @@ sidebar:
     order: 1
 ---
 
-import { Aside } from "@astrojs/starlight/components";
+import { Aside, Badge } from "@astrojs/starlight/components";
 
 `leverctl` reads and writes your Lever notes from a terminal, a script, an editor or a status bar. It goes through Lever's own note rules, so a write never overwrites an edit it didn't see. It knows nothing about any particular workflow: you compose `get`, `put`, `append` and `toggle` yourself.
 
@@ -593,6 +593,31 @@ window in front. `poke` makes the character wiggle. `dismiss` sees to the bubble
 its **Done**, **Tomorrow** or **Add**. Without `--key` they take the bubble shown now. For `dismiss` and
 `act`, a key that's no longer the bubble shown is refused (exit 1), so a click on an old bubble never
 takes a new one.
+
+#### Showing and hiding the character
+
+<Badge text="Next release" />
+
+```sh
+leverctl assistant show [always|speaking|hidden]
+leverctl assistant hide
+leverctl assistant toggle
+leverctl assistant status --watch [--json | --waybar | --format T]
+```
+
+`show` sets [**Settings › Assistant › Show the character**](/docs/guides/assistant/#when-the-character-shows):
+`always` (what `show` alone does), `speaking` (only when it has something to say) or `hidden`, which
+is also `hide`. `toggle` switches between `always` and the choice before it. `status --watch` is
+`watch`.
+
+`--json` has four more fields, and `--format` takes the first three too:
+
+- `mark`: the first of `offline`, `listening`, `told`, `thinking`, `waiting` and `idle` that applies
+- `count`: how many things wait for you, proposals and bubbles together
+- `text`: the line without a flag
+- `shows`: when the character shows, `always`, `speaking` or `hidden` (not in the `offline` line)
+
+Without the app, `--json` prints `{"count":0,"mark":"offline","state":"offline","text":"offline"}`.
 
 ### terminal
 
