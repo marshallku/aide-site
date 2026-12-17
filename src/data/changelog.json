@@ -2,6 +2,37 @@
     "note": "AIDE's feature catalogue, as scripts/sync-from-aide.mjs last read it.",
     "releases": [
         {
+            "version": "1.0.45",
+            "items": [
+                {
+                    "id": "meetings",
+                    "title": {
+                        "en": "Meetings",
+                        "ko": "회의"
+                    },
+                    "manual": "guides/meetings",
+                    "kind": "changed",
+                    "text": {
+                        "en": "While a meeting records, a menu in its recording bar shows the language it's written down in and changes it for that meeting only, from the next part written down. As in Settings goes back to Settings › Meetings › Transcription language. Mac, Linux, iPad and iPhone.",
+                        "ko": "회의를 녹음하는 동안 녹음 막대의 메뉴에서 받아쓰는 언어를 보고, 그 회의만 다음 부분부터 다른 언어로 받아쓰게 바꿀 수 있어요. 설정대로를 고르면 설정 › 회의 › 받아쓰기 언어를 다시 따라요. Mac, Linux, iPad, iPhone."
+                    }
+                },
+                {
+                    "id": "terminal",
+                    "title": {
+                        "en": "Terminal",
+                        "ko": "터미널"
+                    },
+                    "manual": "guides/terminal",
+                    "kind": "changed",
+                    "text": {
+                        "en": "A Gemini CLI turn in the agent chat ends with how long it took, as Claude Code's, Codex's and Grok Build's do. Mac, Linux, iPad and iPhone.",
+                        "ko": "에이전트 채팅에서 Gemini CLI의 차례도 Claude Code, Codex, Grok Build처럼 걸린 시간을 알려 주며 끝나요. Mac, Linux, iPad, iPhone."
+                    }
+                }
+            ]
+        },
+        {
             "version": "1.0.44",
             "items": [
                 {
