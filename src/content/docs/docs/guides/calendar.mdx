@@ -5,7 +5,7 @@ sidebar:
     order: 8
 ---
 
-import { Tabs, TabItem } from "@astrojs/starlight/components";
+import { Badge, Tabs, TabItem } from "@astrojs/starlight/components";
 
 The Calendar section shows your events next to your notes and todos, so you can plan a day in one
 place and start a meeting note from an event. The same events appear under **Todos › Today** and
@@ -104,6 +104,9 @@ used last.
 - **Day** and **Week** lay the events out on a 24-hour timeline. Click a day in Week to open it in
   Day.
 - **Month** shows a grid; click a day to open it in Day.
+
+In Week, the weekdays and the all-day events stay above the timeline while you scroll it, on Linux
+too. <Badge text="Next release" />
 
 **Today** jumps back to today, and the arrows beside it move one day, week or month. You can also
 swipe sideways: with a finger on the iPhone, with two fingers on a Mac or Linux trackpad. The
