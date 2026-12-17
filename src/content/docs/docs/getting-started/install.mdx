@@ -5,7 +5,7 @@ sidebar:
     order: 2
 ---
 
-import { Tabs, TabItem, Aside, Steps } from "@astrojs/starlight/components";
+import { Tabs, TabItem, Aside, Steps, Badge } from "@astrojs/starlight/components";
 
 Lever is released for the Mac and for Linux on x86_64 from the public
 [aide-releases](https://github.com/marshallku/aide-releases) repository. Each install also gives you
@@ -30,7 +30,10 @@ You need macOS 14 Sonoma or later, on Apple silicon or Intel.
 brew install --cask marshallku/tap/aide
 ```
 
-The cask installs `AIDE.app` into `/Applications` and links `aidectl` onto your `PATH`.
+<Badge text="Next release" /> The cask is called `lever`: `brew install --cask marshallku/tap/lever`.
+
+The cask installs the app into `/Applications` as `Lever.app` and links `leverctl` and `aidectl` onto
+your `PATH`.
 
 The app is called Lever; its file is still `AIDE.app`. The command is
 `leverctl` too: the cask, the install script and the app link `leverctl` to `aidectl`, which keeps
@@ -277,10 +280,29 @@ Some installs don't update from inside the app:
 
 | Install | How to update |
 | --- | --- |
-| Homebrew, at `/Applications/AIDE.app` | The app shows the command: `brew upgrade --cask aide` |
+| Homebrew, at `/Applications/Lever.app` | The app shows the command: `brew upgrade --cask aide` (<Badge text="Next release" /> `brew upgrade --cask lever`) |
 | Mac, opened straight from the download (macOS runs it from a temporary copy) | Move Lever to your Applications folder, then update from there |
 | Mac, in a folder Lever can't write to | Run the install script again |
 | iPhone (TestFlight) | Through TestFlight; **Settings › Updates** has **Open TestFlight** |
+
+### Moving from the `aide` cask
+
+<Badge text="Next release" />
+
+If you installed with `brew install --cask marshallku/tap/aide`, `brew upgrade` keeps updating it
+under that name. Homebrew trusts a tap's casks one name at a time, so moving to `lever` is a step
+you take once: while Lever is still installed under `aide`, **Settings › Updates** shows it as one
+line to copy into a terminal:
+
+```bash
+brew trust --cask marshallku/tap/lever && brew fetch --cask marshallku/tap/lever && brew uninstall --cask aide && brew install --cask marshallku/tap/lever
+```
+
+It downloads `lever` before removing `aide`, so a failed download leaves Lever installed. Lever quits
+while it runs, as it does for every `brew upgrade`. The app returns to `/Applications/Lever.app`,
+`leverctl` and `aidectl` are linked again, and your notes and settings stay. From then on,
+`brew upgrade` updates `lever`. Installing `lever` without removing `aide` first stops with
+"there is already an App at '/Applications/Lever.app'" and changes nothing.
 
 To go back to an earlier release by hand, run the install script with `--version X.Y.Z`. If you use a
 desktop host, going back one release is safe: each release leaves the host's database in a state the
@@ -309,6 +331,9 @@ With Homebrew:
 ```bash
 brew uninstall --cask aide
 ```
+
+<Badge text="Next release" /> An install moved to the new name, or made from it, is `lever`:
+`brew uninstall --cask lever`.
 
 With the install script:
 
