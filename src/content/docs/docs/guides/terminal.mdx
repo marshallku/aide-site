@@ -5,7 +5,7 @@ sidebar:
     order: 14
 ---
 
-import { Aside } from "@astrojs/starlight/components";
+import { Aside, Badge } from "@astrojs/starlight/components";
 
 On the Mac and Linux, Lever has a terminal of its own, so you can keep a shell next to your notes. On
 the iPhone, which has no local shell, the SSH section opens terminals to your servers instead.
@@ -672,8 +672,16 @@ A space is a set of tabs of its own, started in a folder you pick, such as one p
 window shows one space at a time and switches between them; the shells of the others keep running.
 
 - Your vault's own tabs are its first space, named after the vault.
-- **Spaces** at the top of the section's panel lists them, each with its git branch and how many
-  tabs it has. Click one to show it.
+- The section's panel lists them. With the **Tabs** list (the default), each space is a heading over
+  its tabs: click it to fold them, right-click it for **Open space** and the rest, and use **+**
+  beside the list's title for a new space. With **Left list** at **Agents**, **Spaces** at the top
+  of the panel lists them, each with its git branch and how many tabs it has. Click one to show it.
+
+  <Badge text="Next release" />
+
+  On Linux the **Tabs** list has the panel to itself too (until then **Spaces** sits over it), and
+  on both, pointing at a space's heading shows its branch and how many tabs it has.
+
 - **Spaces** and the list under it scroll on their own, and their
   titles stay in place. With many spaces, **Spaces** takes up to half the panel. Drag the line
   between them to give either more room; Lever remembers the height. Double-click the line to go
@@ -863,7 +871,7 @@ The switcher key isn't on the iPhone.
 A space made for a project (`leverctl terminal space new --project`, or **Open space** below) joins
 that project's todos:
 
-- The space menu, and a space's menu in **Spaces**, have **Show todos**: **Todos › Board** opens on
+- The space menu, and a space's menu in the **Tabs** list or **Spaces**, have **Show todos**: **Todos › Board** opens on
   that project's lane alone. It's there while the agent board is on. It
   opens on the first of **All**, **Mine** and **Agents** that has any of the project's work, and on
   **All** when none has.
@@ -878,13 +886,13 @@ A worktree is a second checkout of your repository on a branch of its own, so an
 one branch while you stay on another (comux's worktrees). Lever makes one with its own space:
 
 1. In the repository's space, choose **New worktree…** from the space menu, a space's menu in
-   **Spaces**, or the command palette.
+   the **Tabs** list or **Spaces**, or the command palette.
 2. **Repository** is the git checkout of the pane you're in. Type the new **Branch** and, if it
    shouldn't start where your checkout is now, **Start from** (a branch, tag or commit).
 3. Choose **Create**. The worktree goes in a folder beside the repository, `<repository>-<branch>`
    (`/` in the branch becomes `-`), and its space, named after the branch, opens there.
 
-- A worktree's space has the branch icon in **Spaces** and in the space pill.
+- A worktree's space has the branch icon beside its name in the bar, and in **Spaces**.
 - **Settings › Terminal › Worktrees** can give a repository a command its new worktrees run first,
   such as `pnpm install`: it runs in the new space's first pane, where you can watch it or press
   <kbd>Ctrl</kbd><kbd>C</kbd>, and then the pane is your shell. The command gets the worktree's

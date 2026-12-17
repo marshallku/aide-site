@@ -5,7 +5,7 @@ sidebar:
     order: 15
 ---
 
-import { Aside } from "@astrojs/starlight/components";
+import { Aside, Badge } from "@astrojs/starlight/components";
 
 A persona is a coding agent with a fixed job: a reviewer, a morning triage, a release check. One note says who it is (its
 role, which agent runs it, the model, the tools it may use and where it keeps what it learns), and `leverctl persona run`
@@ -20,6 +20,11 @@ The terminal offers your personas without a command, the vault's notes and the b
 - **Start persona…** opens a list of your personas with what each one does; the one you choose starts in a new tab of
   the space you're in. It's in the command palette and in the menu of the status bar's **+** (on the Mac, click the arrow
   beside **+**; on Linux, right-click or press and hold **+**).
+
+  <Badge text="Next release" />
+
+  On Linux the arrow is beside **+** too.
+
 - **New persona…**, next to it, asks for a name, makes `personas/<id>.md` from a template and opens it, so you can write
   the role.
 

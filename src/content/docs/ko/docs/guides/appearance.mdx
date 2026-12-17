@@ -5,6 +5,8 @@ sidebar:
     order: 12
 ---
 
+import { Badge } from "@astrojs/starlight/components";
+
 
 
 **설정 › 화면 스타일**에서는 이 기기에서 Lever가 어떻게 보일지 바꿔요. 페이지 맨 위에서 편집기를 실시간으로
@@ -40,6 +42,13 @@ sidebar:
 배율, Lever는 언제나 이를 따라요)를 기준으로 노트까지 Lever가 보여 주는 모든 글자를 키우거나 줄여요.
 **작게**는 12%쯤 작게, **크게**는 12%쯤 크게예요. Mac과 iPhone은 시스템 크기를 그대로 써요(iPhone은
 Dynamic Type).
+
+<Badge text="다음 릴리스" />
+
+Linux에서 Lever의 글자는 데스크톱 글꼴 크기 대신 Mac과 같은 13px에서 시작하고, GNOME의 글자 배율은 그대로
+적용돼요. 데스크톱의 글꼴 크기에서 시작하려면 **데스크톱 글자 크기 따르기**를 켜세요. 전에 **작게**나 **크게**를
+골랐다면 이미 켜져 있고, 글자 크기는 그대로예요. `config.toml`에서는 `[appearance]`의
+`text_follows_desktop`이에요.
 
 ## 배경화면
 
