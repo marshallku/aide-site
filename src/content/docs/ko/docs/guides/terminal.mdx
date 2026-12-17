@@ -5,7 +5,7 @@ sidebar:
     order: 14
 ---
 
-import { Aside } from "@astrojs/starlight/components";
+import { Aside, Badge } from "@astrojs/starlight/components";
 
 Mac과 Linux의 Lever에는 자체 터미널이 있어서, 노트 옆에 셸을 띄워 둘 수 있어요. 로컬 셸이 없는 iPhone에서는
 대신 SSH 섹션에서 서버로 터미널을 열어요.
@@ -1546,6 +1546,8 @@ Mac, Linux, iPad, iPhone의 채팅에서 차례가 진행되는 모습이 더 �
 - Claude Code가 백그라운드에서 실행한 명령은 실행되는 동안 Claude Code가 출력을 쓰는 파일에서 읽은
   마지막 줄들이 행 아래에 보여요. 가장 최근의 백그라운드 명령 세 개까지 보여요.
 - Claude Code, Codex, Grok Build의 차례가 끝나면 **1:21 동안 작업함**처럼 걸린 시간이 한 줄로 보여요.
+- <Badge text="다음 릴리스" /> Gemini CLI의 차례에도 그 줄이 보여요. 보낸 메시지부터 마지막 답까지 걸린
+  시간이에요. 1.0.45 이하의 터미널 서버에서는 보이지 않아요.
 - 훅이 차례를 이어 가게 했거나 목표가 일시 중지됐다는 것처럼 Claude Code가 남기는 알림이 채팅에 줄로
   보여요. 에이전트를 멈추지 않고 실패한 훅은 훅 이름과 출력한 내용과 함께 **훅 오류:** 줄로 보여요.
   경고에는 경고 표시가 붙어요.
