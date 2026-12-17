@@ -5,7 +5,7 @@ sidebar:
     order: 9
 ---
 
-import { Aside, Badge } from "@astrojs/starlight/components";
+import { Aside } from "@astrojs/starlight/components";
 
 The assistant plans your day with you. You tell it what you want ("Plan my day", "I lost the
 afternoon, what can move?"), and it answers with a short reply and concrete changes to your todos:
@@ -254,8 +254,8 @@ A todo it picked is never handed to it again, even after Undo, and one it said i
 
 ## On the desktop
 
-On the Mac and Linux, **Settings › Assistant › Show on the desktop** (off by default) floats the
-assistant's character over every window. Click it for the same conversation as the right panel. It
+On the Mac and Linux, the assistant's character can float over every window: all the time, or only when
+it has something to say ([When the character shows](#when-the-character-shows)). Click it for the same conversation as the right panel. It
 steps aside while a Lever window is in front, unless it's open, listening or has something to say;
 **Also while Lever is in front** keeps it out there too. You can also show or hide it from the Go
 menu with **Show Assistant on the Desktop** (<kbd>⌥</kbd><kbd>⌘</kbd><kbd>A</kbd>; on Linux
@@ -274,7 +274,7 @@ isn't the one in use, and with Reduce Motion on (on Linux, animations off) it on
 
 What the assistant says first also shows in a speech bubble beside the character, with **Open
 conversation** (and **Done** and **Tomorrow** for a nudge), so you see it even with system
-notifications off. With **Show on the desktop** off, the character comes out only for a bubble.
+notifications off. With **Show the character** at **When it has something to say**, the character comes out only for a bubble.
 
 If the character covers something you need, rest the pointer on it for
 a second: it moves to the same spot on the other side of the screen (from near the middle, to its
@@ -296,10 +296,8 @@ gtk4-layer-shell is installed; elsewhere it's a small ordinary window. Closing L
 
 ### When the character shows
 
-<Badge text="Next release" />
-
-**Settings › Assistant › Show the character** (Mac and Linux) replaces **Show on the desktop** and
-**Only in the bar** with one choice, and keeps what you had set:
+**Settings › Assistant › Show the character** (Mac and Linux) is one choice. Up to 1.0.46 it was two
+switches, **Show on the desktop** and **Only in the bar**; what you had set there carries over.
 
 | Choice | The character |
 | --- | --- |
@@ -316,8 +314,8 @@ shortcut switch between **Always** and the choice you had before. A script can d
 
 On the Mac and Linux, a status bar or menu bar can show the assistant too: what it's doing, how many
 proposals wait, and the speech bubble's title. Clicks on it open the conversation or see to the
-bubble. It's the app's one assistant, whichever Lever window is in front, and it shows whether
-**Show on the desktop** is on or off. Lever has to be running; the iPhone and iPad have no bar to
+bubble. It's the app's one assistant, whichever Lever window is in front, and it shows whatever
+**Show the character** is set to. Lever has to be running; the iPhone and iPad have no bar to
 show it in, and the Mac App Store build has no local API for a bar to read.
 
 On the Mac, Lever's own menu bar icon is that bar: its glyph shows
@@ -327,11 +325,10 @@ you beside it, and its menu starts with the speech bubble and its buttons (**Ope
 Count in the Dock icon** (on by default) puts the same count on Lever's Dock icon. This works in the
 Mac App Store build too. Linux has no menu bar or Dock of its own, so there your bar (below) shows it.
 
-To keep the character off the desktop altogether, turn on **Settings ›
-Assistant › Only in the bar** (Mac and Linux). The character then doesn't come out even to speak:
+To keep the character off the desktop altogether, set **Settings › Assistant › Show the character** to
+**Hidden** on Linux or **Only in the menu bar** on the Mac. The character then doesn't come out even to speak:
 the bubbles wait in the bar (on the Mac the menu bar icon, which stays shown while this is on) and
-**Open conversation** opens it in the window's right panel. It turns **Show on the desktop** off,
-and turning that on turns this off.
+**Open conversation** opens it in the window's right panel.
 
 [`leverctl assistant watch`](/docs/developers/aidectl/#assistant) prints a line now and another each
 time something changes, and keeps going while Lever quits and starts again, so a bar can run it once
@@ -339,8 +336,6 @@ and leave it. It shows the bubble's title (cut at 30 characters), else how many 
 `idle`, `thinking` or `listening`, and `offline` while Lever isn't running.
 
 ### Any bar or script
-
-<Badge text="Next release" />
 
 Lever doesn't need a particular bar. Whatever can run a command can show the assistant:
 

@@ -2,6 +2,94 @@
     "note": "AIDE's feature catalogue, as scripts/sync-from-aide.mjs last read it.",
     "releases": [
         {
+            "version": "next",
+            "items": [
+                {
+                    "id": "periodic-notes",
+                    "title": {
+                        "en": "Daily notes",
+                        "ko": "데일리 노트"
+                    },
+                    "manual": "guides/periodic-notes",
+                    "kind": "changed",
+                    "text": {
+                        "en": "The Wiki's calendar on Linux looks as it does on the Mac: Journal heads the tiles and the calendar, weekdays are one letter (point at one for its name), and week numbers are in the accent color.",
+                        "ko": "Linux의 위키 달력이 Mac과 같은 모습이에요. 저널 제목 아래에 타일과 달력이 있고, 요일은 한 글자로 보이고(포인터를 올리면 이름이 보여요), 주 번호는 강조색이에요."
+                    }
+                },
+                {
+                    "id": "todos",
+                    "title": {
+                        "en": "Todos",
+                        "ko": "할 일"
+                    },
+                    "manual": "guides/todos",
+                    "kind": "changed",
+                    "text": {
+                        "en": "On Linux, Todos looks and works as on the Mac: + asks for a new todo in place of the field above the list, the view menu holds Show, Group by, Order by and Refresh, and sections are plain lists under a rule.",
+                        "ko": "Linux에서도 할 일이 Mac처럼 보이고 움직여요. 목록 위 입력란 대신 +를 눌러 할 일을 추가하고, 보기 메뉴에 표시, 그룹 기준, 정렬 기준, 새로고침이 모여 있어요. 섹션은 구분선 아래 목록으로 보여요."
+                    }
+                },
+                {
+                    "id": "terminal",
+                    "title": {
+                        "en": "Terminal",
+                        "ko": "터미널"
+                    },
+                    "manual": "guides/terminal",
+                    "kind": "changed",
+                    "text": {
+                        "en": "On Linux the terminal's Tabs list stands alone, as on the Mac: each space is a heading over its tabs, New space is the + beside its title, and a heading's menu opens, renames and ends the space. The bar shows the space's name as plain text, and + has a menu beside it once you have personas. Point at a space's heading, on the Mac too, for its branch and how many tabs it has.",
+                        "ko": "Linux 터미널의 탭 목록이 Mac처럼 패널을 혼자 써요. 스페이스가 탭 위의 제목이 되고, 새 스페이스는 목록 제목 옆 +로 만들고, 제목의 메뉴로 스페이스를 열고 이름을 바꾸고 끝내요. 상태 표시줄에는 스페이스 이름이 일반 글자로 보이고, 페르소나가 있으면 + 옆에 메뉴가 있어요. 스페이스 제목에 포인터를 올리면 브랜치와 탭 수가 보여요(Mac도)."
+                    }
+                },
+                {
+                    "id": "calendar",
+                    "title": {
+                        "en": "Calendar",
+                        "ko": "캘린더"
+                    },
+                    "manual": "guides/calendar",
+                    "kind": "changed",
+                    "text": {
+                        "en": "On Linux the calendar looks as it does on the Mac: Week keeps its weekdays and all-day events above the hours, and an event's details have Meeting note, Join, Copy link and Open at the top.",
+                        "ko": "Linux의 캘린더가 Mac과 같은 모습이에요. 주 보기에서 요일과 종일 일정이 시간표 위에 고정되고, 일정 세부 정보의 맨 위에 회의 노트, 참여, 링크 복사, 열기 버튼이 있어요."
+                    }
+                },
+                {
+                    "id": "appearance",
+                    "title": {
+                        "en": "Appearance",
+                        "ko": "화면 스타일"
+                    },
+                    "manual": "guides/appearance",
+                    "kind": "changed",
+                    "text": {
+                        "en": "On Linux Lever's text is the Mac's size (13 px) instead of the desktop font's. GNOME's text scaling still enlarges it, and Settings › Appearance › Text has Follow the desktop's text size. A Smaller or Larger you chose before keeps its size.",
+                        "ko": "Linux에서 Lever의 글자가 데스크톱 글꼴 크기 대신 Mac과 같은 크기(13px)예요. GNOME의 글자 크기 조절은 그대로 적용되고, 설정 › 화면 스타일 › 텍스트에 데스크톱 글자 크기 따르기가 있어요. 전에 고른 작게나 크게는 그 크기 그대로예요."
+                    }
+                }
+            ]
+        },
+        {
+            "version": "1.0.47",
+            "items": [
+                {
+                    "id": "character",
+                    "title": {
+                        "en": "Character on the desktop",
+                        "ko": "데스크톱 캐릭터"
+                    },
+                    "manual": "guides/assistant",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Choose when the character shows: always, only when it has something to say, or hidden (on a Mac, only in the menu bar). leverctl assistant show, hide and toggle do it from a script, and leverctl assistant watch tells any bar what it's doing.",
+                        "ko": "캐릭터가 언제 보일지 고를 수 있어요. 항상, 할 말이 있을 때만, 숨김(Mac에서는 메뉴 막대에만) 중에서요. 스크립트에서는 leverctl assistant show, hide, toggle로 바꾸고, leverctl assistant watch가 어떤 바에든 하는 일을 알려 줘요."
+                    }
+                }
+            ]
+        },
+        {
             "version": "1.0.46",
             "items": [
                 {

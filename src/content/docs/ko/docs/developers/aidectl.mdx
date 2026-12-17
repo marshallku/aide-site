@@ -5,7 +5,7 @@ sidebar:
     order: 1
 ---
 
-import { Aside, Badge } from "@astrojs/starlight/components";
+import { Aside } from "@astrojs/starlight/components";
 
 `leverctl`은 터미널, 스크립트, 에디터, 상태 표시줄에서 Lever 노트를 읽고 써요. Lever의 노트 규칙을 그대로 따르기 때문에, 보지 못한 편집을 덮어쓰는 일은 없어요. 특정 작업 방식은 정해 두지 않았어요. `get`, `put`, `append`, `toggle`을 직접 조합해서 쓰면 돼요.
 
@@ -573,8 +573,6 @@ Lever를 다시 실행해도 계속 이어져요. 플래그가 없으면 말풍�
 아닌 키를 거절해요(종료 코드 1). 그래서 예전 말풍선을 클릭해도 새 말풍선이 처리되지 않아요.
 
 #### 캐릭터 보이고 숨기기
-
-<Badge text="다음 릴리스" />
 
 ```sh
 leverctl assistant show [always|speaking|hidden]

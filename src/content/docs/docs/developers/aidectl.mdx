@@ -5,7 +5,7 @@ sidebar:
     order: 1
 ---
 
-import { Aside, Badge } from "@astrojs/starlight/components";
+import { Aside } from "@astrojs/starlight/components";
 
 `leverctl` reads and writes your Lever notes from a terminal, a script, an editor or a status bar. It goes through Lever's own note rules, so a write never overwrites an edit it didn't see. It knows nothing about any particular workflow: you compose `get`, `put`, `append` and `toggle` yourself.
 
@@ -595,8 +595,6 @@ its **Done**, **Tomorrow** or **Add**. Without `--key` they take the bubble show
 takes a new one.
 
 #### Showing and hiding the character
-
-<Badge text="Next release" />
 
 ```sh
 leverctl assistant show [always|speaking|hidden]
