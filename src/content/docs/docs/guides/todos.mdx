@@ -5,7 +5,7 @@ sidebar:
     order: 4
 ---
 
-import { LinkCard } from "@astrojs/starlight/components";
+import { Badge, LinkCard } from "@astrojs/starlight/components";
 
 A todo in Lever is a checkbox line in a note, so there's no separate todo database: `- [ ] Call the bank` in any note is a todo, and the Todos screen gathers every open one from all your notes. Checking it off anywhere changes that line in its note.
 
@@ -215,6 +215,10 @@ With the [agent board](/docs/guides/agent-board/) on, the switch is **Today**, *
 
 With the agent board on, **Show** picks whose work **Today** and **All** list: **Mine** (the default) shows only your own todos, as above, and **Everyone** adds your agents' work after them. **Show** is in the preset menu in the Todos header (on Linux, the **Group and order** button next to it). Your choice is remembered on the device.
 
+<Badge text="Next release" />
+
+On Linux, **Show** is in the preset menu too, as on the Mac.
+
 With **Everyone**, the list ends with an **Agents** section that has one row per project, like an epic, in the Board's lane order with **No project** last. An agent todo outside a board note (a todo with an `agent` field) counts as one of its project's cards here, and opening it opens its note at that line (a click selects it first on the Mac, Linux and a full-width iPad, as a card does). Each row shows the project's name, how many of its cards' agents **need you** in their panes right now, how many are to do, doing, waiting and done this week, and its progress, such as **3/6** (the cards done out of all of them). A card's own steps aren't counted.
 
 - Click the arrow at the start of a row to see its cards under it: each card's title, its column (and what its agent needs from you, when it asks), its agent and its steps done, such as **1/2**. Open a card and it opens as its [card link](/docs/guides/terminal/#cards-linked-to-panes) does: its agent's pane when a terminal here shows it, else the card selected on the [Board](#the-board). On the Mac, Linux and an iPad at full width, a click selects the card and <kbd>Return</kbd> or a double-click opens it. The steps themselves stay on the card.
@@ -256,6 +260,10 @@ editor, on the Mac, the iPhone and Linux alike:
 ### Adding todos
 
 **+** (**Add todo**) asks **Add to today** and adds the line under the **Todo** heading of today's daily note, creating the note or the heading if needed. In the Scribble and GTD presets it asks **Add to inbox** and adds it to your inbox note instead. In Time blocking you can type the block first: `09:00 - 10:00 Focus`. The heading and the inbox note are set in **Settings › Todos**.
+
+<Badge text="Next release" />
+
+On Linux, **+** in the Todos header asks the same way, in place of the field that was above the list. Press <kbd>Enter</kbd> to add the todo.
 
 With Siri or Shortcuts on the iPhone, iPad and Mac, the **Add todo** action (say "Add todo in Lever" to Siri) asks for the todo and, if you like, a time, and adds it under today's daily note's **Todo** heading (or the one set in **Settings › Todos › Add under heading**) ("Added to today's todos."). A time becomes the todo's time block, in your time zone: `18:00 Dinner`. On the iPhone and iPad it runs in the background without opening Lever; on the Mac it opens Lever to write. A todo that is already open in today's note isn't added again ("Already in today's todos."), so Siri or Shortcuts trying again doesn't add it twice. On Linux, `leverctl todo add` does the same from a terminal or a key binding.
 
@@ -510,6 +518,10 @@ In Eisenhower, a todo is important when its priority is high or highest, and urg
 ### Group and order by priority
 
 The same menu also has **Group by** and **Order by** (on Linux, the **Group and order** button next to it). Each is remembered on the device, so your phone and your computer can show **All** differently.
+
+<Badge text="Next release" />
+
+On Linux, **Group by** and **Order by** are in the preset menu too, and **Refresh** is at its end.
 
 - **Group by › Priority** puts every open todo under its priority: **Highest**, **High**, **Medium**, **No priority**, **Low**, then **Lowest**, leaving out the empty ones. Inside each, the soonest come first: by due date, else scheduled date, else the date of the daily note the todo is in. **To decide** and **Someday / maybe** still come after them.
 - **Order by › Priority** keeps the preset's groups and puts the highest priority first in each. Time blocking's blocks keep their time order. It's off while you group by priority, which orders them already.
