@@ -5,7 +5,7 @@ sidebar:
     order: 2
 ---
 
-import { Tabs, TabItem, Aside, Steps, Badge } from "@astrojs/starlight/components";
+import { Tabs, TabItem, Aside, Steps } from "@astrojs/starlight/components";
 
 Lever는 공개 저장소 [aide-releases](https://github.com/marshallku/aide-releases)에서 Mac용과 x86_64
 Linux용으로 배포돼요. 설치하면 명령줄 도구 `aidectl`과 [데스크톱 호스트](/ko/docs/self-hosting/desktop-host/)에
@@ -26,10 +26,8 @@ macOS 14 Sonoma 이상이 필요해요. Apple silicon과 Intel 모두 돼요.
 **Homebrew로 설치:**
 
 ```bash
-brew install --cask marshallku/tap/aide
+brew install --cask marshallku/tap/lever
 ```
-
-<Badge text="다음 릴리스" /> cask 이름이 `lever`가 돼요: `brew install --cask marshallku/tap/lever`.
 
 cask가 앱을 `/Applications`에 `Lever.app`으로 설치하고 `leverctl`과 `aidectl`을 `PATH`에 연결해요.
 
@@ -262,14 +260,12 @@ Lever가 쓰는 도중에 스스로 다시 시작하는 일은 없어요. 내려
 
 | 설치 방식 | 업데이트 방법 |
 | --- | --- |
-| Homebrew, `/Applications/Lever.app` | 앱이 명령을 보여 줘요: `brew upgrade --cask aide` (<Badge text="다음 릴리스" /> `brew upgrade --cask lever`) |
+| Homebrew, `/Applications/Lever.app` | 앱이 명령을 보여 줘요: `brew upgrade --cask lever`, 아직 `aide`로 설치돼 있으면 아래의 한 번만 하는 이전 명령 |
 | Mac, 내려받은 곳에서 바로 연 경우(macOS가 임시 사본으로 실행해요) | Lever를 응용 프로그램 폴더로 옮긴 뒤 거기서 업데이트하세요 |
 | Mac, Lever가 쓸 수 없는 폴더에 있는 경우 | 설치 스크립트를 다시 실행하세요 |
 | iPhone(TestFlight) | TestFlight에서 업데이트해요. **설정 › 업데이트**에 **TestFlight 열기**가 있어요 |
 
 ### `aide` cask에서 옮기기
-
-<Badge text="다음 릴리스" />
 
 `brew install --cask marshallku/tap/aide`로 설치했다면 `brew upgrade`가 그 이름으로 계속 업데이트해요.
 Homebrew는 탭의 cask를 이름 하나씩 신뢰하기 때문에 `lever`로 옮기는 건 한 번만 직접 하면 돼요. 아직
@@ -309,11 +305,10 @@ Lever에는 다른 사람들의 소프트웨어가 들어 있고, 각각 자기 
 Homebrew로 설치했다면:
 
 ```bash
-brew uninstall --cask aide
+brew uninstall --cask lever
 ```
 
-<Badge text="다음 릴리스" /> 새 이름으로 옮겼거나 새 이름으로 설치했다면 cask 이름은 `lever`예요:
-`brew uninstall --cask lever`.
+아직 옛 이름으로 설치돼 있다면 cask 이름은 `aide`예요: `brew uninstall --cask aide`. 아래의 `--zap`도 마찬가지예요.
 
 설치 스크립트로 설치했다면:
 
@@ -334,7 +329,7 @@ Support/AIDE)`.
 Homebrew로 이것까지 지우려면 `--zap`을 붙여요.
 
 ```bash
-brew uninstall --zap --cask aide
+brew uninstall --zap --cask lever
 ```
 
 `~/Library/Application Support/com.marshallku.aide`(Lever가 대신 보관하는 보관소),

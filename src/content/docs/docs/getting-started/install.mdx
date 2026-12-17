@@ -5,7 +5,7 @@ sidebar:
     order: 2
 ---
 
-import { Tabs, TabItem, Aside, Steps, Badge } from "@astrojs/starlight/components";
+import { Tabs, TabItem, Aside, Steps } from "@astrojs/starlight/components";
 
 Lever is released for the Mac and for Linux on x86_64 from the public
 [aide-releases](https://github.com/marshallku/aide-releases) repository. Each install also gives you
@@ -27,10 +27,8 @@ You need macOS 14 Sonoma or later, on Apple silicon or Intel.
 **With Homebrew:**
 
 ```bash
-brew install --cask marshallku/tap/aide
+brew install --cask marshallku/tap/lever
 ```
-
-<Badge text="Next release" /> The cask is called `lever`: `brew install --cask marshallku/tap/lever`.
 
 The cask installs the app into `/Applications` as `Lever.app` and links `leverctl` and `aidectl` onto
 your `PATH`.
@@ -280,14 +278,12 @@ Some installs don't update from inside the app:
 
 | Install | How to update |
 | --- | --- |
-| Homebrew, at `/Applications/Lever.app` | The app shows the command: `brew upgrade --cask aide` (<Badge text="Next release" /> `brew upgrade --cask lever`) |
+| Homebrew, at `/Applications/Lever.app` | The app shows the command: `brew upgrade --cask lever`, or the one-time move below while it's installed as `aide` |
 | Mac, opened straight from the download (macOS runs it from a temporary copy) | Move Lever to your Applications folder, then update from there |
 | Mac, in a folder Lever can't write to | Run the install script again |
 | iPhone (TestFlight) | Through TestFlight; **Settings › Updates** has **Open TestFlight** |
 
 ### Moving from the `aide` cask
-
-<Badge text="Next release" />
 
 If you installed with `brew install --cask marshallku/tap/aide`, `brew upgrade` keeps updating it
 under that name. Homebrew trusts a tap's casks one name at a time, so moving to `lever` is a step
@@ -329,11 +325,10 @@ settings. Otherwise the host keeps running in the background after the app is go
 With Homebrew:
 
 ```bash
-brew uninstall --cask aide
+brew uninstall --cask lever
 ```
 
-<Badge text="Next release" /> An install moved to the new name, or made from it, is `lever`:
-`brew uninstall --cask lever`.
+An install still under the old name is `aide`: `brew uninstall --cask aide`, and the same with `--zap` below.
 
 With the install script:
 
@@ -354,7 +349,7 @@ a hosted vault's server data in ~/Library/Application Support/AIDE)`.
 To remove those too with Homebrew, add `--zap`:
 
 ```bash
-brew uninstall --zap --cask aide
+brew uninstall --zap --cask lever
 ```
 
 It also trashes `~/Library/Application Support/com.marshallku.aide` (the vault Lever keeps for you),

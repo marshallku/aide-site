@@ -2,6 +2,24 @@
     "note": "AIDE's feature catalogue, as scripts/sync-from-aide.mjs last read it.",
     "releases": [
         {
+            "version": "1.0.46",
+            "items": [
+                {
+                    "id": "features-hub",
+                    "title": {
+                        "en": "Features",
+                        "ko": "기능"
+                    },
+                    "manual": "getting-started/install",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Homebrew installs Lever as lever (brew install --cask marshallku/tap/lever). An install under the old aide name keeps updating, and Settings › Updates shows the one line that moves it to lever, keeping your data. Mac.",
+                        "ko": "Homebrew에서 Lever의 이름이 lever가 돼요(brew install --cask marshallku/tap/lever). 예전 aide 이름으로 설치한 것도 계속 업데이트되고, 설정 › 업데이트에 데이터를 그대로 두고 lever로 옮기는 한 줄이 보여요. Mac."
+                    }
+                }
+            ]
+        },
+        {
             "version": "1.0.45",
             "items": [
                 {

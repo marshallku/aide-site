@@ -403,7 +403,7 @@ const ko: Copy = {
 
 export const COPY: Record<Lang, Copy> = { en, ko };
 
-export const BREW = "brew install --cask marshallku/tap/aide";
+export const BREW = "brew install --cask marshallku/tap/lever";
 export const INSTALLER =
     "curl -fsSL https://github.com/marshallku/aide-releases/releases/latest/download/install.sh | bash";
 // The libraries the Linux app takes from the distribution; install.sh names the same when one is missing.
