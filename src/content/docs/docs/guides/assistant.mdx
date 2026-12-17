@@ -5,7 +5,7 @@ sidebar:
     order: 9
 ---
 
-import { Aside } from "@astrojs/starlight/components";
+import { Aside, Badge } from "@astrojs/starlight/components";
 
 The assistant plans your day with you. You tell it what you want ("Plan my day", "I lost the
 afternoon, what can move?"), and it answers with a short reply and concrete changes to your todos:
@@ -447,8 +447,9 @@ You can say a message instead of typing it:
   anything.** when it heard no words, or **Stopped writing down:** and the reason, such as **Siri and
   Dictation are disabled** on a Mac with Siri and Dictation turned off (turn Dictation on in **System
   Settings › Keyboard**).
-- On the Mac and Linux you can also hold the desktop character. On the Mac, **Settings › Assistant ›
-  Voice › Hold to talk** sets a shortcut that works in any app (none by default). On Linux,
+- On the Mac and Linux you can also hold the desktop character; let go, and its conversation opens
+  (on the Mac <Badge text="Next release" />). On the Mac, **Settings › Assistant › Voice › Hold to talk** sets
+  a shortcut that works in any app (none by default). On Linux,
   <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>Space</kbd> works in Lever; for a shortcut anywhere, bind
   `aide-desktop --voice` in your desktop's keyboard settings.
 - On the iPhone, say "Talk to Lever" to Siri or Shortcuts. On the iPhone
