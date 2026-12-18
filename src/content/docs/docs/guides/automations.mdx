@@ -5,6 +5,9 @@ sidebar:
     order: 18
 ---
 
+import { Badge } from "@astrojs/starlight/components";
+
+
 **Automations** lists everything Lever runs by itself on a schedule
 or when something happens: the server's plugins, the plugins on this device, your
 [triggers](/docs/guides/triggers/) and the [assistant's](/docs/guides/assistant/) morning and
@@ -33,7 +36,8 @@ minutes) and **On events**. Each row shows:
 - The last run: done, failed with the reason, missed, or running now.
 - What happens when its time is missed, such as "If missed, it runs within 3 hours" or "If missed,
   it waits for the next time".
-- **Runs** opens the earlier runs, with how long each took and which notes it wrote.
+- **Runs** opens the earlier runs, with how long each took and which notes it wrote. A [scheduled
+  persona](/docs/guides/personas/#run-on-a-schedule)'s run has **Open pane**, which shows its terminal pane. <Badge text="Next release" />
 
 A vault kept only on this device has no server, so the list says so and shows what runs on this
 device.

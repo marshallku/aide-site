@@ -5,6 +5,9 @@ sidebar:
     order: 15
 ---
 
+import { Badge } from "@astrojs/starlight/components";
+
+
 
 
 
@@ -56,6 +59,9 @@ To hand one of your todos to a coding agent, choose **Give to an agent** in its 
 ### Handing a card to a persona
 
 **Hand to persona…** in a card's menu (or in its details) lists your [personas](/docs/guides/personas/), agents with a fixed role, and starts the one you choose in a new terminal tab with that card as its work, its pane linked to the card. It's on the Mac, Linux, the iPad and the iPhone; see [From a board card](/docs/guides/personas/#from-a-board-card). From a terminal, `leverctl persona run reviewer --card <card>` does the same. Moving a card or mentioning a persona never hands it over.
+
+A persona can also run on a schedule, such as a morning triage on weekdays: see [Run on a
+schedule](/docs/guides/personas/#run-on-a-schedule). Its runs show on the board like any other agent. <Badge text="Next release" />
 
 ## A worktree for a card
 
