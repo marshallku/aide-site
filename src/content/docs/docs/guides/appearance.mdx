@@ -5,10 +5,6 @@ sidebar:
     order: 12
 ---
 
-import { Badge } from "@astrojs/starlight/components";
-
-
-
 **Settings › Appearance** changes how Lever looks on this device, with a live preview of the editor
 at the top of the page. **Settings › Language** picks the language of the app and of what plugins
 write for you.
@@ -40,17 +36,12 @@ editor and around the app.
 
 These apply to the editor and the reader on this device.
 
-**Text size** is on Linux only. It scales everything Lever shows,
-the notes too, from your desktop's own text size: GNOME's font and its text scaling, which Lever
-follows in every case. **Smaller** is about 12% smaller and **Larger** about 12% larger. The Mac
-and the iPhone keep their system's sizes (on the iPhone, Dynamic Type).
-
-<Badge text="Next release" />
-
-Lever's text on Linux starts at the Mac's size, 13 px, instead of your desktop font's, and GNOME's
-text scaling still enlarges it. To start from your desktop's font size, turn on **Follow the desktop's text
-size**. If you chose **Smaller** or **Larger** before, it's on for you and your text keeps its size.
-In `config.toml` it's `text_follows_desktop` under `[appearance]`.
+**Text size** is on Linux only. Lever's text there starts at the Mac's size, 13 px, and GNOME's
+text scaling still enlarges it; **Smaller** is about 12% smaller and **Larger** about 12% larger,
+the notes included. To start from your desktop's font size instead, turn on **Follow the desktop's
+text size**; if you chose **Smaller** or **Larger** before 1.0.48, it's on for you and your text kept
+its size. In `config.toml` it's `text_follows_desktop` under `[appearance]`. The Mac and the iPhone
+keep their system's sizes (on the iPhone, Dynamic Type).
 
 ## Wallpaper
 

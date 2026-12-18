@@ -5,6 +5,89 @@
             "version": "next",
             "items": [
                 {
+                    "id": "scratch",
+                    "title": {
+                        "en": "Scratch",
+                        "ko": "스크래치"
+                    },
+                    "manual": "guides/scratch",
+                    "kind": "changed",
+                    "text": {
+                        "en": "In a new tab, \"Start typing: it becomes a scratch note.\" is on the editor's first line, where your typing goes, on the Mac and Linux.",
+                        "ko": "Mac과 Linux에서 새 탭의 \"입력하면 스크래치 노트가 돼요.\" 안내가 입력이 들어가는 편집기 첫 줄에 보여요."
+                    }
+                },
+                {
+                    "id": "todos",
+                    "title": {
+                        "en": "Todos",
+                        "ko": "할 일"
+                    },
+                    "manual": "guides/todos",
+                    "kind": "changed",
+                    "text": {
+                        "en": "A todo's chips are easier to read in light mode: orange, teal and the other colors are darker on their tint, on every device. On Android, a todo that couldn't be added waits in Add todo, as on the other devices.",
+                        "ko": "밝은 모드에서 할 일의 칩이 더 잘 읽혀요: 모든 기기에서 주황, 청록 등 각 색이 배경 위에서 더 진해요. Android에서도 다른 기기처럼 추가하지 못한 할 일이 할 일 추가에서 기다려요."
+                    }
+                },
+                {
+                    "id": "attention",
+                    "title": {
+                        "en": "Attention",
+                        "ko": "살펴볼 것"
+                    },
+                    "manual": "guides/todos",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Attention says when in a short date in your language, such as \"Overdue since Nov 28\", with the year only when it isn't this year. Todos, Review and the agent's messages read dates the same way.",
+                        "ko": "살펴볼 것이 날짜를 앱 언어의 짧은 형식으로 보여 줘요(예: \"11월 28일부터 기한 지남\"). 연도는 올해가 아닐 때만 붙어요. 할 일, 회고, 에이전트 메시지도 같은 방식으로 날짜를 보여 줘요."
+                    }
+                },
+                {
+                    "id": "terminal",
+                    "title": {
+                        "en": "Terminal",
+                        "ko": "터미널"
+                    },
+                    "manual": "guides/terminal",
+                    "kind": "changed",
+                    "text": {
+                        "en": "An empty Notifications list shows no Clear all and no key hints, on the Mac and Linux.",
+                        "ko": "Mac과 Linux에서 알림 목록이 비어 있으면 모두 지우기와 키 안내가 보이지 않아요."
+                    }
+                },
+                {
+                    "id": "browser",
+                    "title": {
+                        "en": "Browser",
+                        "ko": "브라우저"
+                    },
+                    "manual": "guides/browser",
+                    "kind": "changed",
+                    "text": {
+                        "en": "On the Mac, the browser's notices float over the page, so the page stays where it is while you pick an element.",
+                        "ko": "Mac에서 브라우저의 안내가 페이지 위에 떠서, 요소를 고르는 동안 페이지가 움직이지 않아요."
+                    }
+                },
+                {
+                    "id": "calendar",
+                    "title": {
+                        "en": "Calendar",
+                        "ko": "캘린더"
+                    },
+                    "manual": "guides/calendar",
+                    "kind": "changed",
+                    "text": {
+                        "en": "A day with many all-day events shows three and \"n more\", so the hours stay in view. Until an event with a video call ends, Join video call is a button by its title, and its description is shown as formatted text on Linux too. On the Mac the view picker and Today sit in one row.",
+                        "ko": "종일 일정이 많은 날은 세 개와 \"n개 더\"만 보여서 시간표가 화면에 남아요. 화상 통화가 있는 일정은 끝나기 전까지 제목 옆에 화상 통화 참여 버튼이 있고, 설명은 Linux에서도 서식대로 보여요. Mac에서는 보기 선택과 오늘이 한 줄에 있어요."
+                    }
+                }
+            ]
+        },
+        {
+            "version": "1.0.48",
+            "items": [
+                {
                     "id": "periodic-notes",
                     "title": {
                         "en": "Daily notes",
