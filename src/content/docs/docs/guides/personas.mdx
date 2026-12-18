@@ -114,9 +114,9 @@ You are a code reviewer. You read; you never change a file.
 | `name`, `description` | What `list` shows. |
 | `agent` | `claude`, `codex`, or `other`: the opposite of the pane you start it from, else Codex. |
 | `model` | One model, or one for each agent (`{ claude: …, codex: … }`). One string needs a fixed `agent`. Left out, the agent uses its own default. |
-| `tools` | Claude Code only: the tools it has. A tool left out isn't there. Left out, Claude Code keeps its own tools. In the next release a listed tool or command, such as `"Bash(git diff *)"`, also runs without asking. |
-| `deny` | Next release, Claude Code only: what it never runs, in the same form as `tools`, such as `"Bash(rm *)"`. It holds even with `permissions: bypass`. |
-| `permissions` | Next release: `bypass` runs the agent in its own bypass mode (Claude Code's `--dangerously-skip-permissions`, Codex's `--dangerously-bypass-approvals-and-sandbox`), whether you start it or a schedule does. Left out, the agent asks as usual. |
+| `tools` | Claude Code only: the tools it has. A tool left out isn't there. Left out, Claude Code keeps its own tools. A listed tool or command, such as `"Bash(git diff *)"`, also runs without asking. |
+| `deny` | Claude Code only: what it never runs, in the same form as `tools`, such as `"Bash(rm *)"`. It holds even with `permissions: bypass`. |
+| `permissions` | `bypass` runs the agent in its own bypass mode (Claude Code's `--dangerously-skip-permissions`, Codex's `--dangerously-bypass-approvals-and-sandbox`), whether you start it or a schedule does. Left out, the agent asks as usual. |
 | `sandbox` | Codex only: `read-only` or `workspace-write`. It replaces your own Codex sandbox setting for the run. Left out, your setting applies. |
 | `memory` | A note it may read and add to (`leverctl get`, `leverctl append --create`), made by its first addition. The default is `persona-memory/<id>`. A persona whose `tools` leave out Bash has no memory, since those commands need Bash. |
 | `start` | The first prompt a run sends when you don't give `--prompt`. |
@@ -125,7 +125,7 @@ Lines in the body that start with `> !` are notes to whoever edits the persona; 
 at most 16 KB.
 
 <Aside>
-Claude Code's own permission prompts and rules still apply to a persona; in the next release its `tools` and `deny`
+Claude Code's own permission prompts and rules still apply to a persona; its `tools` and `deny`
 are added to them for the run, and `permissions: bypass` turns the prompts off. Codex takes no list of allowed or
 denied commands for one run, so `tools` and `deny` don't limit a Codex persona: only `sandbox` does. A persona with `deny` that would run as Codex doesn't start, and Lever says why, so the list is never dropped unnoticed. Codex's `sandbox`
 also matters another way: it replaces your own Codex sandbox setting, so
@@ -135,8 +135,6 @@ permission prompts still decide each command, so it may ask you before running o
 </Aside>
 
 ## Run on a schedule
-
-<Badge text="Next release" />
 
 **Schedule persona…**, next to **Start persona…** in the **+** menu and in the command palette, runs a persona on its
 own: on weekdays, every day or once a week at a time you pick, or when today's [daily

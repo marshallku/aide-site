@@ -2,7 +2,7 @@
     "note": "AIDE's feature catalogue, as scripts/sync-from-aide.mjs last read it.",
     "releases": [
         {
-            "version": "next",
+            "version": "1.0.49",
             "items": [
                 {
                     "id": "scratch",
@@ -44,6 +44,19 @@
                     }
                 },
                 {
+                    "id": "meetings",
+                    "title": {
+                        "en": "Meetings",
+                        "ko": "회의"
+                    },
+                    "manual": "guides/meetings",
+                    "kind": "changed",
+                    "text": {
+                        "en": "When a meeting is summed up, a notification says so with how many action items wait for you, and opens its note. When it can't be, the notification says why and has Process again. On the Mac and Linux the character says it too. Settings › Meetings › Meeting summaries turns the notification off. A Mac hosting your notes tells your iPhone and iPad. Mac, Linux, iPad and iPhone.",
+                        "ko": "회의 요약이 끝나면 승인을 기다리는 실행 항목 수와 함께 알림이 오고, 누르면 회의 노트가 열려요. 요약하지 못하면 알림이 이유를 알려 주고 다시 처리를 할 수 있어요. Mac과 Linux에서는 캐릭터도 말해 줘요. 알림은 설정 › 회의 › 회의 요약에서 끌 수 있어요. 노트를 호스팅하는 Mac은 iPhone과 iPad에도 알려요. Mac, Linux, iPad, iPhone."
+                    }
+                },
+                {
                     "id": "terminal",
                     "title": {
                         "en": "Terminal",
@@ -54,6 +67,32 @@
                     "text": {
                         "en": "An empty Notifications list shows no Clear all and no key hints, on the Mac and Linux.",
                         "ko": "Mac과 Linux에서 알림 목록이 비어 있으면 모두 지우기와 키 안내가 보이지 않아요."
+                    }
+                },
+                {
+                    "id": "terminal",
+                    "title": {
+                        "en": "Terminal",
+                        "ko": "터미널"
+                    },
+                    "manual": "guides/terminal",
+                    "kind": "changed",
+                    "text": {
+                        "en": "A Codex agent's subagents show in its chat as cards, as Claude Code's do: running while they work, done with their time and result when they finish. The chat stays on the agent's own conversation while they run, with no stray Worked for line.",
+                        "ko": "Codex 에이전트의 하위 에이전트도 Claude Code처럼 채팅에 카드로 보여요. 일하는 동안은 실행 중으로, 끝나면 걸린 시간과 결과와 함께 완료로 보여요. 하위 에이전트가 실행되는 동안에도 채팅은 에이전트 자신의 대화를 따라가고, 엉뚱한 ‘… 동안 작업함’ 줄이 생기지 않아요."
+                    }
+                },
+                {
+                    "id": "local-agents",
+                    "title": {
+                        "en": "Agents on this computer",
+                        "ko": "이 컴퓨터의 에이전트"
+                    },
+                    "manual": "guides/agent-board",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Schedule persona… (the + menu and the command palette, Mac and Linux) runs a persona on weekdays, every day or once a week at a time you pick, or when today's daily note is made, in a new terminal tab. Runs show in the Agents list and in Automations with their outcome and Open pane; nobody answers their prompts, so the agent refuses what the persona doesn't allow. A persona's deny list (Claude) holds even when it runs with permissions: bypass.",
+                        "ko": "페르소나 예약 실행…(+ 메뉴와 명령 팔레트, Mac과 Linux)으로 페르소나를 평일, 매일, 매주 한 번 정한 시간에, 또는 오늘 데일리 노트가 만들어질 때 새 터미널 탭에서 실행해요. 실행은 에이전트 목록과 자동 실행에 결과와 페인 열기로 보여요. 아무도 확인 요청에 답하지 않으니, 에이전트는 페르소나가 허용하지 않은 일을 거절해요. 페르소나의 deny 목록(Claude)은 permissions: bypass로 실행할 때도 지켜져요."
                     }
                 },
                 {
@@ -80,6 +119,19 @@
                     "text": {
                         "en": "A day with many all-day events shows three and \"n more\", so the hours stay in view. Until an event with a video call ends, Join video call is a button by its title, and its description is shown as formatted text on Linux too. On the Mac the view picker and Today sit in one row.",
                         "ko": "종일 일정이 많은 날은 세 개와 \"n개 더\"만 보여서 시간표가 화면에 남아요. 화상 통화가 있는 일정은 끝나기 전까지 제목 옆에 화상 통화 참여 버튼이 있고, 설명은 Linux에서도 서식대로 보여요. Mac에서는 보기 선택과 오늘이 한 줄에 있어요."
+                    }
+                },
+                {
+                    "id": "appearance",
+                    "title": {
+                        "en": "Appearance",
+                        "ko": "화면 스타일"
+                    },
+                    "manual": "guides/appearance",
+                    "kind": "changed",
+                    "text": {
+                        "en": "The right panel shows fewer icons: the rest are in its More (⋯) menu and the command palette, and the view you pick stays on the strip with its name. Drag an icon to reorder, or choose which ones show in More › Customize…. Mac, iPad and Linux.",
+                        "ko": "오른쪽 패널의 아이콘이 줄었어요. 나머지는 더 보기(⋯) 메뉴와 명령 팔레트에 있고, 고른 보기는 이름과 함께 줄에 남아요. 아이콘을 끌어 순서를 바꾸거나 더 보기 › 사용자화…에서 보일 아이콘을 고르세요. Mac, iPad, Linux."
                     }
                 }
             ]

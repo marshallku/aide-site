@@ -54,7 +54,7 @@ params = { command = 'echo "$AIDE_EVENT_KIND" >> "$HOME/aide-today.log"' }
 | Key | What it does |
 |---|---|
 | `name` | Required, unique in the file. |
-| `action` | An action id, as in [Keyboard shortcuts](/docs/guides/shortcuts/#action-ids), `spawn` to run a command, or `persona` to start a [persona](/docs/guides/personas/#run-on-a-schedule) <Badge text="Next release" />. |
+| `action` | An action id, as in [Keyboard shortcuts](/docs/guides/shortcuts/#action-ids), `spawn` to run a command, or `persona` to start a [persona](/docs/guides/personas/#run-on-a-schedule). |
 | `when` | The event: `event_kind` (an exact kind, `*`, or a kind followed by `.*` for everything under it), plus any payload field that must equal a value. |
 | `cron` | A schedule instead of `when`: six fields, `sec min hour day month weekday`, in local time. |
 | `condition` | An expression that must be true, such as `event.path != "inbox/skip" && context.app_focused`. |
@@ -74,7 +74,7 @@ doesn't parse keeps the last good set.
 |---|---|
 | `app.started`, `vault.opened` | Lever starts; a vault's first window opens. |
 | `action.<id>.completed`, `action.<id>.failed` | A command palette action ran. |
-| `note.created`, `note.changed` | A note appeared or changed (`path`, and `journal = "daily"` for today's daily note <Badge text="Next release" />). |
+| `note.created`, `note.changed` | A note appeared or changed (`path`, and `journal = "daily"` for today's daily note). |
 | `terminal.bell`, `terminal.exited`, `terminal.title` | A terminal pane rang, its shell ended, or its title changed. |
 | `agent.state` | A [coding agent](/docs/guides/terminal/#coding-agents) in one of the window's panes changed state: `tab`, `pane`, `kind` (`claude`, `codex`, …), `from` and `to`, and `wait` while it needs you. |
 | `focus.ended` | A focus ended (`reason`: `elapsed`, `stopped`, `done`, `replaced`, `skipped`). |
