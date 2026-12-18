@@ -2,6 +2,24 @@
     "note": "AIDE's feature catalogue, as scripts/sync-from-aide.mjs last read it.",
     "releases": [
         {
+            "version": "1.0.51",
+            "items": [
+                {
+                    "id": "local-agents",
+                    "title": {
+                        "en": "Agents on this computer",
+                        "ko": "이 컴퓨터의 에이전트"
+                    },
+                    "manual": "guides/agent-board",
+                    "kind": "changed",
+                    "text": {
+                        "en": "A plugin with access to every note can no longer change persona notes (personas/), since one with permissions: bypass lets an agent run without asking; a plugin that edits personas asks for notes:write:personas by name.",
+                        "ko": "모든 노트 접근 권한이 있는 플러그인도 이제 페르소나 노트(personas/)는 바꿀 수 없어요. permissions: bypass가 적힌 노트 하나로 에이전트가 묻지 않고 실행될 수 있기 때문이에요. 페르소나를 고치는 플러그인은 notes:write:personas를 이름으로 요청해요."
+                    }
+                }
+            ]
+        },
+        {
             "version": "1.0.49",
             "items": [
                 {

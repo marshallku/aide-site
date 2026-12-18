@@ -67,7 +67,7 @@ plugins (`briefing`, `gcal`, `slack`…) if those run against the same server.
 | `ai:run`                           | `POST /ai/run`: asking the owner's AI model                                                                    |
 | `calendar:read`                    | Reading the calendars the vault's desktop host shares                          |
 
-A plugin granted every note (`notes:write:*`) can read the [persona notes](/docs/guides/personas/) in `personas/` but not change them, since one could let an agent run without asking: a plugin that edits personas asks for `notes:write:personas` by name. <Badge text="Next release" variant="note" />
+A plugin granted every note (`notes:write:*`) can read the [persona notes](/docs/guides/personas/) in `personas/` but not change them, since one could let an agent run without asking: a plugin that edits personas asks for `notes:write:personas` by name.
 
 Prefixes match whole segments: a path prefix on `/` (`daily` covers `daily/2026-10-22`, not `daily-log`) and a topic
 prefix on `.` (`leftovers` covers `leftovers.daily`). A note outside the plugin's read scope answers `404`, as if it

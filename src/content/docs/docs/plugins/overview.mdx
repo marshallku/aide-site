@@ -174,7 +174,7 @@ Each server plugin's token is limited to scopes, listed on its page under **Toke
 | `events:publish:<topic>`        | Post events to the Feed under topics that start with that name.                |
 | `ai:run`                        | Ask the AI from Settings › AI, with only the notes it may already read.        |
 
-A plugin granted every note (`notes:write:*`) can read the [persona notes](/docs/guides/personas/) in `personas/` but not change them, since one could let an agent run without asking: a plugin that edits personas asks for `notes:write:personas` by name. <Badge text="Next release" variant="note" />
+A plugin granted every note (`notes:write:*`) can read the [persona notes](/docs/guides/personas/) in `personas/` but not change them, since one could let an agent run without asking: a plugin that edits personas asks for `notes:write:personas` by name.
 
 A plugin you turned off can't use its token at all: the server refuses every request until you turn it on again.
 

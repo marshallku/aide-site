@@ -129,7 +129,7 @@ A call outside the approved set fails with `not allowed: …`.
 | `attachments:write`    | Adding new attachments (create-only). Implies read                                                                             |
 | `status` | Up to 3 items at the bottom of the rail, in this vault's windows (Mac, Linux; see [Status items](#status-items)) |
 
-A plugin granted every note (`notes:write:*`) can read the [persona notes](/docs/guides/personas/) in `personas/` but not change them, since one could let an agent run without asking: a plugin that edits personas asks for `notes:write:personas` by name. <Badge text="Next release" variant="note" />
+A plugin granted every note (`notes:write:*`) can read the [persona notes](/docs/guides/personas/) in `personas/` but not change them, since one could let an agent run without asking: a plugin that edits personas asks for `notes:write:personas` by name.
 
 A prefix matches whole path segments: `notes:read:daily` covers `daily` and `daily/2026-10-22`, not `daily-log`.
 Ask for the narrowest prefix that does the job; the public index's review asks for that too.
