@@ -5,7 +5,7 @@ sidebar:
     order: 10
 ---
 
-import { Aside } from "@astrojs/starlight/components";
+import { Aside, Badge } from "@astrojs/starlight/components";
 
 A meeting in Lever is a note. You make it from a calendar event or on the spot, record the meeting
 into it, and Lever writes down what was said on your device, sums it up with your assistant's model,
@@ -230,6 +230,22 @@ again**.
 If the transcript or the context changes afterwards, the note says **Changed since it was summed
 up.** with **Process again**. A failure says **Not summed up** with the reason and **Process
 again**.
+
+### When it's done
+
+<Badge text="Next release" />
+
+When a meeting is summed up, a notification says **Meeting summed up:** and the meeting's title,
+with how many action items wait for you ("1 action item to approve."). Choosing it opens the note
+at its summary and proposed action items. When it can't be summed up, the notification says
+**Couldn't sum up** the meeting, with the reason and **Process again**.
+
+- On a Mac or Linux the character says it too, in its speech bubble, with **Open note** (and
+  **Process again** after a failure).
+- **Settings › Meetings › Meeting summaries** turns the notification off; it's on at first.
+- Only the device that summed the meeting up tells you, once. Opening Lever again or another
+  device syncing the note doesn't tell you a second time.
+- A Mac hosting your notes tells your iPhone and iPad too, as its own **Meeting summaries** says.
 
 ## Add action items
 
