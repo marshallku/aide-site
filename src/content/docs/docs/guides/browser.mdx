@@ -5,7 +5,7 @@ sidebar:
     order: 16
 ---
 
-import { Aside, Steps } from "@astrojs/starlight/components";
+import { Aside, Badge, Steps } from "@astrojs/starlight/components";
 
 The Browser is a web browser built into Lever on the Mac and Linux. You browse in it like any other
 browser, and a coding agent in your terminal can drive the same pages with
@@ -78,6 +78,8 @@ in the terminal pane you have focused, or else the one you used last.
 - If the pane shows its terminal, the description is typed at the agent's prompt without
   <kbd>Return</kbd>.
 - It is never sent for you: edit it and send it yourself. The browser says where it went.
+  On the Mac that notice floats over the page's corner, so the page doesn't move under you.
+  <Badge text="Next release" />
 - With no agent pane in the window, the browser says so and offers **Copy**, which copies the
   description to your clipboard.
 

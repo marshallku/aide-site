@@ -5,7 +5,7 @@ sidebar:
     order: 16
 ---
 
-import { Aside, Steps } from "@astrojs/starlight/components";
+import { Aside, Badge, Steps } from "@astrojs/starlight/components";
 
 브라우저는 Mac과 Linux의 Lever에 들어 있는 웹 브라우저예요. 여느 브라우저처럼 직접 쓰면서, 터미널의 코딩
 에이전트도 [`leverctl browser`](/ko/docs/developers/aidectl/#browser)로 같은 페이지를 다룰 수 있어요. 페이지를
@@ -72,6 +72,7 @@ Lever를 다시 시작하면 탭이 각자 그 사이트의 첫 주소(경로를
   가져가서 이어서 쓸 수 있어요.
 - 페인이 터미널을 보여 주고 있으면 에이전트의 입력란에 <kbd>Return</kbd> 없이 적혀요.
 - 저절로 보내지 않아요. 다듬어서 직접 보내세요. 어디로 갔는지는 브라우저가 알려 줘요.
+  Mac에서는 이 안내가 페이지 모서리 위에 떠서 페이지가 움직이지 않아요. <Badge text="다음 릴리스" />
 - 창에 에이전트 페인이 없으면 브라우저가 그렇다고 알려 주고 **복사**를 보여 줘요. 누르면 설명이
   클립보드에 복사돼요.
 
