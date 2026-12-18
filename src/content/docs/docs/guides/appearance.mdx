@@ -5,6 +5,8 @@ sidebar:
     order: 12
 ---
 
+import { Badge } from "@astrojs/starlight/components";
+
 **Settings › Appearance** changes how Lever looks on this device, with a live preview of the editor
 at the top of the page. **Settings › Language** picks the language of the app and of what plugins
 write for you.
@@ -82,6 +84,23 @@ toggle (or a place opened in it) shows it anyway, and when there's room for only
 one hides to make room; that one's toggle takes the room back. A panel shown this way stays until the
 window is wide enough for it, you hide it with the toggle again or the other panel's toggle takes the room, and your choice to show each panel
 is kept either way.
+
+### The right panel's icons
+
+<Badge text="Next release" />
+
+The right panel's views are icons across its top. The view on screen shows its name beside its icon;
+point at any other icon for its name. A few views have icons there (Outline, Backlinks, Assistant,
+Terminal, Agents and Notifications at first); the rest are in the **More** (⋯) menu at the end, each
+with its icon and name, and in the command palette as **Show … in the right panel**. A view you
+open from More, the palette, a link or an agent gets an icon at the end while it's on screen.
+
+- **Reorder**: drag an icon onto another's place.
+- **Choose which ones show**: **More › Customize…** lists the views with a switch each and
+  **Move up** and **Move down**; **Reset to default** brings back the first set.
+
+The choice is kept on each device (on the iPad too). On Linux it's `right_panel_strip` under
+`[layout]` in `config.toml`.
 
 ## Status items (Mac and Linux)
 
