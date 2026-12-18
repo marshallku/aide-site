@@ -159,6 +159,8 @@ and told why:
 - With Codex, a command its sandbox stops fails instead of asking.
 - A persona with `permissions: bypass` runs everything, as it does when you start it, except what its `deny` names
   (Claude Code). Give it a `deny` list for the commands you never want run while you're away.
+- A plugin can't change a persona note unless it asked for `notes:write:personas` by name; access to every note
+  isn't enough. <Badge text="Next release" variant="note" />
 
 If Lever isn't running at the time, that run is skipped; the next one runs as usual. While a run is still going, the next
 time it's due is skipped too. A schedule whose persona note was deleted or renamed fails each run, saying so (one named after a built-in persona, such as `reviewer`, goes back to the built-in); renaming

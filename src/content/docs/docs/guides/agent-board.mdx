@@ -63,6 +63,9 @@ To hand one of your todos to a coding agent, choose **Give to an agent** in its 
 A persona can also run on a schedule, such as a morning triage on weekdays: see [Run on a
 schedule](/docs/guides/personas/#run-on-a-schedule). Its runs show on the board like any other agent.
 
+Only a plugin that asked for `notes:write:personas` by name can change a persona's note; access to every note isn't
+enough. <Badge text="Next release" variant="note" />
+
 ## A worktree for a card
 
 On the Mac and Linux, **Start in a worktree…** in a card's menu on the Board (or in its details) gives the card its own branch, `<project>/<card>-<title>`, in a git worktree beside the repository, and a terminal space working there. Start an agent in that space: its shells have `AIDE_BOARD_CARD`, so `leverctl board add` puts the agent's plan on this card instead of adding another, and `leverctl board link` with no card links its pane to it. Lever doesn't link the card for the agent. When you end the space with **Also remove the worktree**, Lever asks whether to move the card to **Waiting**, where you review it, or leave it. An agent can start one too, with `leverctl board start <card> --worktree`. See [Worktrees](/docs/guides/terminal/#worktrees).

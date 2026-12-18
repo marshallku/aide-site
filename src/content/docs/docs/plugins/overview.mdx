@@ -5,7 +5,7 @@ sidebar:
     order: 1
 ---
 
-import { Aside } from "@astrojs/starlight/components";
+import { Aside, Badge } from "@astrojs/starlight/components";
 
 Plugins add work Lever does for you: a morning briefing, your Google calendars, a git mirror of your notes, a weekly scan for benefits. Some run beside your Lever server around the clock; others run inside the app on one device.
 
@@ -169,10 +169,12 @@ Each server plugin's token is limited to scopes, listed on its page under **Toke
 | Scope                           | What the plugin may do                                                         |
 | ------------------------------- | ------------------------------------------------------------------------------ |
 | `notes:read:<folder>`           | Read notes under that folder. `notes:read:*` reads every note.                 |
-| `notes:write:<folder>`          | Create and change notes under that folder. `notes:write:*` covers every folder. |
+| `notes:write:<folder>`          | Create and change notes under that folder. `notes:write:*` covers every folder but `personas/`. |
 | `events:read:aide.notes`        | Be told when a note is created or changed, so it can react (fill a new daily). |
 | `events:publish:<topic>`        | Post events to the Feed under topics that start with that name.                |
 | `ai:run`                        | Ask the AI from Settings › AI, with only the notes it may already read.        |
+
+A plugin granted every note (`notes:write:*`) can read the [persona notes](/docs/guides/personas/) in `personas/` but not change them, since one could let an agent run without asking: a plugin that edits personas asks for `notes:write:personas` by name. <Badge text="Next release" variant="note" />
 
 A plugin you turned off can't use its token at all: the server refuses every request until you turn it on again.
 

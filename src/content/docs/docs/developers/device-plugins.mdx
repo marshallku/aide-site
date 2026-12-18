@@ -5,7 +5,7 @@ sidebar:
     order: 4
 ---
 
-import { Aside, Steps } from "@astrojs/starlight/components";
+import { Aside, Badge, Steps } from "@astrojs/starlight/components";
 
 A device plugin is a small folder of files (below) that Lever loads into a sandboxed web view on the iPhone, the Mac
 and the Linux app. It can add a tab, a view in the desktop's right panel, a sheet on notes, palette commands and
@@ -128,6 +128,8 @@ A call outside the approved set fails with `not allowed: …`.
 | `attachments:read`     | Reading the images and documents notes embed                                                                                   |
 | `attachments:write`    | Adding new attachments (create-only). Implies read                                                                             |
 | `status` | Up to 3 items at the bottom of the rail, in this vault's windows (Mac, Linux; see [Status items](#status-items)) |
+
+A plugin granted every note (`notes:write:*`) can read the [persona notes](/docs/guides/personas/) in `personas/` but not change them, since one could let an agent run without asking: a plugin that edits personas asks for `notes:write:personas` by name. <Badge text="Next release" variant="note" />
 
 A prefix matches whole path segments: `notes:read:daily` covers `daily` and `daily/2026-10-22`, not `daily-log`.
 Ask for the narrowest prefix that does the job; the public index's review asks for that too.
