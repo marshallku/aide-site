@@ -1562,6 +1562,7 @@ On the Mac, Linux, the iPad and the iPhone, a pane running Claude Code, Codex, G
 CLI can show its conversation as a chat instead of its screen: your messages, the agent's replies, its folded
 thinking, the commands and tools it runs, the edits it makes as coloured diffs, and its to-dos.
 It needs a terminal server from the same release.
+Antigravity and other agents stay terminal panes, as the chat can't read their conversations.
 
 - The **Terminal** | **Chat** switch at the pane's top right changes one pane. Lever remembers the
   choice for that pane on this computer. **Open agents as chat** in **Settings › Terminal** (on
@@ -1720,7 +1721,11 @@ With a terminal server from an earlier release, the rows show no output while a 
 The chat shows more of a turn as it goes, on the Mac, Linux, the iPad and the iPhone:
 
 - While Codex works, the line under the last message lists the commands its screen shows running,
-  each as `$ cargo test`. Codex shows no output while a command runs, so neither does the chat.
+  each as `$ cargo test`. Codex shows no output while a command runs, so neither does the chat, and
+  its reply shows once it has finished writing it.
+- The line also lists them when Codex runs several calls at once. <Badge text="Next release" variant="note" />
+- While Grok Build runs a command, the newest lines of its output show under its row as it prints
+  them, and its times and turn lengths are right. <Badge text="Next release" variant="note" />
 - While Gemini CLI runs a command, the newest lines of its output show under its row, as its
   screen shows them.
 - A command Claude Code runs in the background shows the newest lines of its output under its row
