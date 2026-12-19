@@ -90,7 +90,8 @@ plugin icon for any other. Keys are case-sensitive, and an unknown value type (a
 - **Tabs** are sections in the main area, beside Scratch, Wiki and the rest. Each tab runs its own page;
   `aide.tab` holds the id of the tab being drawn.
 - **Panels** are views of the right panel on the Mac and Linux. A panel's page runs while it is the view shown and
-  starts fresh the next time. An iPhone has no side panel, so a panel-only plugin shows nothing there.
+  starts fresh the next time. On the iPhone a panel is under **More** in a terminal session's context sheet, so
+  draw it to fit a phone's width too. <Badge text="Next release" variant="note" />
 - **Sheets** open from the plugin menu in the note editor, with the note saved first. `aide.close()` closes one.
 - **The settings page** opens from the plugin's detail screen; `aide.close()` goes back.
 
@@ -189,7 +190,9 @@ Some details:
   changed to it.
 - **`net.fetch`** takes an `https` URL to an approved host; a response over 1 MB fails.
 - **`panel.open`** works from a tab, a sheet, a panel, the settings page or a command the owner ran, never from a
-  scheduled run. It fails on a device without a right panel (`this device has no side panel`).
+  scheduled run. It fails on a device without a right panel (`this device has no side panel`). On the iPhone it
+  opens the context sheet on the panel: the session's on screen, else a sheet of the plugins' panels over the tab
+  that's open, closing any sheet already up first. <Badge text="Next release" variant="note" />
 
 ### Events
 
