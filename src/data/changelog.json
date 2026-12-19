@@ -2,6 +2,50 @@
     "note": "AIDE's feature catalogue, as scripts/sync-from-aide.mjs last read it.",
     "releases": [
         {
+            "version": "next",
+            "items": [
+                {
+                    "id": "terminal",
+                    "title": {
+                        "en": "Terminal",
+                        "ko": "터미널"
+                    },
+                    "manual": "guides/terminal",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Grok Build chats show a running command's output as it prints, and their times and turn lengths are right; Codex chats show the running command when Codex batches several calls, and no longer show its AGENTS.md instructions as a message you sent. Mac, Linux, iPad and iPhone.",
+                        "ko": "Grok Build 채팅에서 실행 중인 명령의 출력이 찍히는 대로 보이고, 시간과 턴 길이도 바르게 나와요. Codex 채팅은 Codex가 여러 호출을 묶어 실행할 때도 실행 중인 명령을 보여 주고, AGENTS.md 지침을 내가 보낸 메시지처럼 보여 주지 않아요. Mac, Linux, iPad, iPhone."
+                    }
+                },
+                {
+                    "id": "terminal",
+                    "title": {
+                        "en": "Terminal",
+                        "ko": "터미널"
+                    },
+                    "manual": "guides/terminal",
+                    "kind": "changed",
+                    "text": {
+                        "en": "The iPad's terminal right panel has Code: a paired Mac's checkout's changes, files and Git history, diffs, staging, commits and Ask agent, as on the Mac. iPad.",
+                        "ko": "iPad의 터미널 오른쪽 패널에도 코드가 생겼어요. 페어링한 Mac의 체크아웃 변경 사항, 파일, Git 기록, diff, 스테이징, 커밋, 에이전트에게 묻기를 Mac처럼 쓸 수 있어요. iPad."
+                    }
+                },
+                {
+                    "id": "features-hub",
+                    "title": {
+                        "en": "Features",
+                        "ko": "기능"
+                    },
+                    "manual": "getting-started/install",
+                    "kind": "changed",
+                    "text": {
+                        "en": "An install from the old Homebrew aide cask says so when Lever opens and in Settings › Updates, with one command to copy that moves it to the lever cask and keeps your notes and settings. Mac.",
+                        "ko": "예전 Homebrew aide cask로 설치한 경우 Lever를 열 때와 Settings › Updates에서 알려 주고, 복사해 실행할 명령 한 줄로 노트와 설정을 그대로 둔 채 lever cask로 옮겨요. Mac."
+                    }
+                }
+            ]
+        },
+        {
             "version": "1.0.51",
             "items": [
                 {

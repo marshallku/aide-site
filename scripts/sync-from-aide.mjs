@@ -1,11 +1,13 @@
 // Copies what the site shares with AIDE from a checkout of the (private) AIDE repo, so the build
 // itself never needs it: the design tokens as CSS, the app mark, the icon set, the assistant's
 // characters, the plugins' manifests the manual documents, the feature catalogue the Changelog lists,
-// and the public plugin index's list. Run it when AIDE changes:
+// the public plugin index's list and the move from the `aide` cask (public/move.sh, which the app
+// tells `aide` cask installs to run). Run it when AIDE changes:
 // `AIDE_REPO=~/dev/aide node scripts/sync-from-aide.mjs`.
 //
-// `--check` copies nothing: it exits 1 when the plugins' manifests differ from src/data/plugins.json,
-// so a plugin change in AIDE can't land without the manual (AIDE's scripts/docs-check.sh runs it).
+// `--check` copies nothing: it exits 1 when the plugins' manifests differ from src/data/plugins.json
+// or AIDE's move script from public/move.sh, so neither changes in AIDE without the site (AIDE's
+// scripts/docs-check.sh runs it).
 import { execFileSync } from "node:child_process";
 import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
@@ -21,8 +23,17 @@ const AIDE = resolve(process.env.AIDE_REPO ?? join(homedir(), "dev/aide"));
 const ASSETS = join(ROOT, "src/assets/aide");
 
 const PLUGINS = join(ROOT, "src/data/plugins.json");
+const MOVE = { from: join(AIDE, "scripts/move-to-lever.sh"), to: join(ROOT, "public/move.sh") };
 
 if (process.argv.includes("--check")) {
+    const served = existsSync(MOVE.to) ? readFileSync(MOVE.to, "utf8") : "";
+    if (readFileSync(MOVE.from, "utf8") !== served) {
+        console.error(
+            `AIDE's scripts/move-to-lever.sh differs from public/move.sh: in aide-site, run ` +
+                `\`AIDE_REPO=${AIDE} node scripts/sync-from-aide.mjs\` and commit it.`,
+        );
+        process.exit(1);
+    }
     const current = existsSync(PLUGINS) ? readFileSync(PLUGINS, "utf8") : "{}";
     let now;
     try {
@@ -96,6 +107,8 @@ for (const id of ["mochi", "piyo"]) {
     copyFileSync(join(AIDE, `design/characters/${id}.json`), join(ASSETS, `${id}.json`));
 }
 copyFileSync(join(AIDE, "design/characters/rig.mjs"), join(ROOT, "src/scripts/rig.mjs"));
+
+copyFileSync(MOVE.from, MOVE.to);
 
 writeFileSync(PLUGINS, pluginsJson(AIDE));
 writeFileSync(

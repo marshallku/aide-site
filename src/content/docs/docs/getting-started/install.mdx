@@ -5,7 +5,7 @@ sidebar:
     order: 2
 ---
 
-import { Tabs, TabItem, Aside, Steps } from "@astrojs/starlight/components";
+import { Aside, Badge, Steps, Tabs, TabItem } from "@astrojs/starlight/components";
 
 Lever is released for the Mac and for Linux on x86_64 from the public
 [aide-releases](https://github.com/marshallku/aide-releases) repository. Each install also gives you
@@ -287,18 +287,33 @@ Some installs don't update from inside the app:
 
 If you installed with `brew install --cask marshallku/tap/aide`, `brew upgrade` keeps updating it
 under that name. Homebrew trusts a tap's casks one name at a time, so moving to `lever` is a step
-you take once: while Lever is still installed under `aide`, **Settings › Updates** shows it as one
-line to copy into a terminal:
+you take once. Copy this line into Terminal:
+
+```bash
+curl -fsSL https://lever.marshallku.dev/move.sh | bash
+```
+
+It downloads `lever` before removing `aide`, so a failed download leaves Lever installed. Then it
+quits Lever (your terminal sessions keep running unless you turned off **Keep shells running after Lever quits**), removes the `aide` cask without its data, installs
+`lever` and opens Lever again (macOS may first ask whether to open it, as for any download). The app returns to `/Applications/Lever.app`, `leverctl` and `aidectl`
+are linked again, and your notes, settings and app data stay. It prints each step and what it kept.
+From then on, `brew upgrade` updates `lever`. Run on an install that already moved, it says so and
+changes nothing. It also stops without changing anything when Lever isn't installed with the `aide`
+cask, and without removing anything when Lever doesn't quit within a minute.
+
+While Lever is still installed under `aide`, **Settings › Updates**
+shows this line with **Copy**. The rail also shows the update button, and its popover,
+**Lever has a new Homebrew name**, opens by itself once each time Lever starts, with the line,
+**Copy**, **How the move works** and **Not now**, which hides it until Lever starts again. <Badge text="Next release" variant="note" />
+
+The script runs these Homebrew commands, which you can also run yourself:
 
 ```bash
 brew trust --cask marshallku/tap/lever && brew fetch --cask marshallku/tap/lever && brew uninstall --cask aide && brew install --cask marshallku/tap/lever
 ```
 
-It downloads `lever` before removing `aide`, so a failed download leaves Lever installed. Lever quits
-while it runs, as it does for every `brew upgrade`. The app returns to `/Applications/Lever.app`,
-`leverctl` and `aidectl` are linked again, and your notes and settings stay. From then on,
-`brew upgrade` updates `lever`. Installing `lever` without removing `aide` first stops with
-"there is already an App at '/Applications/Lever.app'" and changes nothing.
+Installing `lever` without removing `aide` first stops with "there is already an App at
+'/Applications/Lever.app'" and changes nothing.
 
 To go back to an earlier release by hand, run the install script with `--version X.Y.Z`. If you use a
 desktop host, going back one release is safe: each release leaves the host's database in a state the
