@@ -364,7 +364,8 @@ same changes, files, Git history, staging, commits and Ask agent.
   does. It needs a terminal server from the same release for the worktree list, **Since the
   default branch**, **Git**, and to stage, commit, push or pull. Connected by SSH through **Open
   remote Lever…**, Code only reads.
-- Not yet on the iPhone; the iPad has it when paired, as above.
+- On the iPhone, **Code** is in a session's [context sheet](#lever-sessions-on-a-host): it reads the
+  checkout of the pane on screen, and stages and commits when the computer is paired. <Badge text="Next release" variant="note" />
 
 #### Agents in the right panel
 
@@ -2224,6 +2225,8 @@ ones its own Terminal shows, over the paired connection, with the same bar as a
   computer's usage),
   [Notifications](#notifications-in-the-right-panel) and the [Work graph](#work-graph). Tap a row or a
   node to open its pane's tab. Until the terminal connects, the panel says "The terminal isn't connected".
+  Its **Card** shows the card the agent in the pane you're in works on, or the card you picked on
+  the board when that agent has none. <Badge text="Next release" variant="note" />
 - Switching to another vault closes the computer's terminal; **Terminal** leaves the ribbon when the
   vault isn't hosted by a paired computer that shares its terminal.
 - With a keyboard, the iPad's menu bar has the Mac's **Terminal** menu, and **Go**
@@ -2363,6 +2366,13 @@ The screens follow the Mac's and Linux's terminal:
   **Needs you** and its agents are that session's until you pick **All spaces**.
 - The switcher button (⇧⌘O with a keyboard) opens [the switcher](#switch-go-back-mark) as on the Mac:
   **Spaces**, **Agents** and **Tabs** with their counts, the agents in groups.
+- **Context**, beside the switcher button, opens the right panel as a sheet about the pane on
+  screen, at half height (the whole screen on a small iPhone such as the iPhone SE; drag it up or
+  down). Its chips switch between **Code** (that pane's checkout, as in [Code](#code)), **Card**
+  (the card its agent works on, with **Open note** and **Open pane**) and **Agents** (that agent with
+  its context and card, and **All agents** for the Agents sheet); **More** lists any other view the
+  right panel offers, such as **Chat**. The view you pick stays for next time. An iPad in a narrow window has it too.
+  <Badge text="Next release" variant="note" />
 
 - A tab split into panes shows its focused pane; **Panes** in the bar lists the others to switch to.
   The iPhone shows splits other computers make, but doesn't split itself.
