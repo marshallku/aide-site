@@ -2,7 +2,7 @@
     "note": "AIDE's feature catalogue, as scripts/sync-from-aide.mjs last read it.",
     "releases": [
         {
-            "version": "next",
+            "version": "1.0.52",
             "items": [
                 {
                     "id": "terminal",
@@ -28,6 +28,19 @@
                     "text": {
                         "en": "The iPad's terminal right panel has Code: a paired Mac's checkout's changes, files and Git history, diffs, staging, commits and Ask agent, as on the Mac. iPad.",
                         "ko": "iPad의 터미널 오른쪽 패널에도 코드가 생겼어요. 페어링한 Mac의 체크아웃 변경 사항, 파일, Git 기록, diff, 스테이징, 커밋, 에이전트에게 묻기를 Mac처럼 쓸 수 있어요. iPad."
+                    }
+                },
+                {
+                    "id": "terminal",
+                    "title": {
+                        "en": "Terminal",
+                        "ko": "터미널"
+                    },
+                    "manual": "guides/terminal",
+                    "kind": "changed",
+                    "text": {
+                        "en": "When the computer that sized a terminal pane leaves it (it disconnects or shows another tab), the iPhone and iPad show Sized for another screen with Fit to this phone instead of leaving the pane cut off, and typing or Fit during a rotation no longer gives the pane a stray 80×24 size.",
+                        "ko": "터미널 페인의 크기를 정하던 컴퓨터가 그 페인을 떠나면(연결이 끊기거나 다른 탭을 보면), iPhone과 iPad는 페인을 잘린 채로 두지 않고 다른 화면 크기에 맞춤과 이 iPhone에 맞추기를 보여 줘요. 화면을 돌리는 중에 입력하거나 맞추기를 눌러도 더 이상 페인이 80×24로 바뀌지 않아요."
                     }
                 },
                 {
