@@ -2,6 +2,50 @@
     "note": "AIDE's feature catalogue, as scripts/sync-from-aide.mjs last read it.",
     "releases": [
         {
+            "version": "1.0.53",
+            "items": [
+                {
+                    "id": "terminal",
+                    "title": {
+                        "en": "Terminal",
+                        "ko": "터미널"
+                    },
+                    "manual": "guides/terminal",
+                    "kind": "changed",
+                    "text": {
+                        "en": "On the iPhone a session's Context button opens the right panel as a sheet: Code, Card and Agents for the pane on screen, its agent's linked card and that agent, with the rest under More. On the iPad the terminal's Card follows the focused agent. iPhone and iPad.",
+                        "ko": "iPhone에서 세션의 컨텍스트 버튼을 누르면 오른쪽 패널이 시트로 열려요. 화면에 보이는 페인의 코드, 그 에이전트가 연결한 카드, 그 에이전트를 보여 주고 나머지는 더 보기에 있어요. iPad에서는 터미널의 카드가 포커스된 에이전트를 따라가요. iPhone, iPad."
+                    }
+                },
+                {
+                    "id": "terminal",
+                    "title": {
+                        "en": "Terminal",
+                        "ko": "터미널"
+                    },
+                    "manual": "guides/terminal",
+                    "kind": "changed",
+                    "text": {
+                        "en": "On the iPhone the context sheet's More has Work graph and your plugins' panels, and a plugin that opens one of its panels shows it in the context sheet. iPhone and iPad.",
+                        "ko": "iPhone의 컨텍스트 시트에서 더 보기에 작업 그래프와 플러그인 패널이 있고, 플러그인이 자기 패널을 열면 컨텍스트 시트에 보여요. iPhone과 iPad."
+                    }
+                },
+                {
+                    "id": "terminal",
+                    "title": {
+                        "en": "Terminal",
+                        "ko": "터미널"
+                    },
+                    "manual": "guides/terminal",
+                    "kind": "changed",
+                    "text": {
+                        "en": "In the iPhone's Context sheet, Code opens a file or its diff as a page sized for the phone: tap a line's number to pick it, tap another for a range, and Ask agent… types those lines into the pane's agent without sending. iPhone.",
+                        "ko": "iPhone의 컨텍스트 시트에서 코드는 파일이나 그 차이를 휴대폰에 맞춘 페이지로 열어요. 줄 번호를 탭해 그 줄을 고르고, 다른 줄 번호를 탭해 범위를 고른 뒤 에이전트에게 묻기…를 누르면 그 줄들이 페인의 에이전트에 보내지 않은 채로 입력돼요. iPhone."
+                    }
+                }
+            ]
+        },
+        {
             "version": "1.0.52",
             "items": [
                 {
