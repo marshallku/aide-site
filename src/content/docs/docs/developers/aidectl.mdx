@@ -5,7 +5,7 @@ sidebar:
     order: 1
 ---
 
-import { Aside } from "@astrojs/starlight/components";
+import { Aside, Badge } from "@astrojs/starlight/components";
 
 `leverctl` reads and writes your Lever notes from a terminal, a script, an editor or a status bar. It goes through Lever's own note rules, so a write never overwrites an edit it didn't see. It knows nothing about any particular workflow: you compose `get`, `put`, `append` and `toggle` yourself.
 
@@ -852,6 +852,44 @@ Only one `sync` or `remove` runs at a time on a computer: another waits up to 10
 says another one is running and changes nothing, so try it again when that one is done. A server
 a skill can't name is refused before anything changes: a host over 100 characters, a URL over
 1024, or one with `` ` ``, `$`, `!` or `{` in it.
+
+### session
+
+```sh
+leverctl session list [--recent] [--limit N] [--json]
+leverctl session find <text…> [--limit N] [--json]
+leverctl session show <id> [--json]
+leverctl session go <id>
+```
+
+Find an agent session by what it works on, then go back to it. The terminal server keeps a short
+record of each [coding agent](/docs/guides/terminal/#coding-agents) session: its title (the one the
+agent set, else Claude Code's, else the first prompt), the board card it's linked to, what it does
+now, where it runs (space › tab, branch, folder) and the first and last five prompts typed in it.
+A session whose agent quits stays findable for 14 days (at most 500 of them), in a file on this
+computer only. <Badge text="Next release" />
+
+- `list` prints the sessions running now, the latest change first, then the ones that ended. With
+  `--recent`, only those that finished a turn or ended, the latest first.
+- `find` prints the best matches: every word must be in the title, the card, what it does now, where
+  it runs or a prompt. A single word also matches a title loosely (its letters in order). When the
+  words were found in a prompt, that prompt ends the line after `>`.
+- `show` prints one session with its folder, branch, conversation and prompts.
+- `go` shows a running session's pane, as `terminal focus` does, and resumes one that ended in a new
+  tab, in a space working in its folder.
+
+`<id>` is the first column: a pane number while it runs, `claude:` or `codex:` and its conversation
+id once it ended (the conversation id alone works too). Each session is one short line, so an
+agent can read many of them cheaply:
+
+```text
+1794000000001 blocked claude 3m · Fix login · Approve: Bash: make test · work › Tests
+codex:0f8fad5b-d9cb-469f-a165-70867728950e ended codex 5h · Vault migration · docs > move the vault to the mac host
+```
+
+`--json` prints the server's answer as it is. Inside a Lever terminal pane it asks that pane's own
+terminal server, as `agent list` does. A terminal server from before this release can't answer and
+says so: restart it from **Settings › Terminal**.
 
 ### browser
 
