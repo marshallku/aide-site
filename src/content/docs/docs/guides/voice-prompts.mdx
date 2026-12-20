@@ -5,7 +5,7 @@ sidebar:
     order: 17
 ---
 
-import { Aside, Tabs, TabItem } from "@astrojs/starlight/components";
+import { Aside, Badge, Tabs, TabItem } from "@astrojs/starlight/components";
 
 A voice prompt lets you talk to a [coding agent](/docs/guides/terminal/#coding-agents) the way you
 would to a person, false starts and all, and gives the agent a prompt it can work from. You say it;
@@ -56,6 +56,21 @@ The pill names the target as the agent and the pane's folder, such as **Claude �
 agent and the tab's name when the pane has no folder (**Codex · build**). If that agent quits, another
 program takes its place, or the terminal server restarts or the connection drops, the target is gone
 and nothing is typed.
+
+## Go to a session by voice
+
+A voice prompt can also take you somewhere instead of reaching an agent. Say **"go to the login
+session"**, **"switch to the session working on the vault migration"** or **"open the release
+agent"** and Lever looks the words up the way the [switcher](/docs/guides/terminal/) (<kbd>⌃F</kbd>
+on the Mac, <kbd>Ctrl+F</kbd> on Linux) does: when one session clearly comes first it goes straight
+there, as **Return** in the switcher would (an ended session resumes in a new tab); otherwise the
+switcher opens on **Sessions** with what you said already typed, for you to pick. In Korean, say
+**"로그인 세션으로 가줘"**, **"볼트 마이그레이션 작업하는 세션으로 옮겨줘"** or **"릴리스 세션 열어줘"**. <Badge text="Next release" />
+
+The words need **session** or **agent** (**세션**, **에이전트**): "switch to the main branch" is still a
+prompt for the agent. While the switcher is open, anything you say becomes its search. Either way no
+model sees the words and nothing is typed into a pane. This works on the Mac, Linux, the iPad and the
+iPhone.
 
 ## Start a voice prompt
 

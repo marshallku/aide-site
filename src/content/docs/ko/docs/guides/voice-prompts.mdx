@@ -5,7 +5,7 @@ sidebar:
     order: 17
 ---
 
-import { Aside, Tabs, TabItem } from "@astrojs/starlight/components";
+import { Aside, Badge, Tabs, TabItem } from "@astrojs/starlight/components";
 
 음성 프롬프트로는 [코딩 에이전트](/ko/docs/guides/terminal/#코딩-에이전트)에게 사람에게 말하듯 말을 고쳐
 가며 말해도, 에이전트가 바로 일할 수 있는 프롬프트가 들어가요. 말하면 Lever가 기기에서 받아쓰고, 취소한 말을
@@ -52,6 +52,19 @@ import { Aside, Tabs, TabItem } from "@astrojs/starlight/components";
 필은 받을 곳을 에이전트와 페인의 폴더 이름으로 보여 줘요(**Claude · aide**). 페인에 폴더가 없으면 에이전트와 탭
 이름이에요(**Codex · build**). 에이전트가 종료되거나, 다른 프로그램이 그 자리를 차지하거나, 터미널 서버가 다시
 시작되거나 연결이 끊기면 받을 곳이 사라진 것으로 보고 아무것도 입력하지 않아요.
+
+## 말로 세션 옮기기
+
+음성 프롬프트로 에이전트에게 말하는 대신 다른 세션으로 옮겨 갈 수도 있어요. **"로그인 세션으로 가줘"**,
+**"볼트 마이그레이션 작업하는 세션으로 옮겨줘"**, **"릴리스 세션 열어줘"**처럼 말하면 Lever가
+[스위처](/ko/docs/guides/terminal/)(Mac은 <kbd>⌃F</kbd>, Linux는 <kbd>Ctrl+F</kbd>)와 같은 방식으로 찾아요. 한
+세션이 확실히 앞서면 스위처에서 **Return**을 누른 것처럼 바로 그 세션으로 가요(끝난 세션은 새 탭에서 다시
+열려요). 그렇지 않으면 말한 내용이 입력된 채로 스위처가 **Sessions**에서 열리고, 직접 고르면 돼요. 영어로는
+**"go to the login session"**, **"switch to the session working on the vault migration"**처럼 말하면 돼요. <Badge text="다음 릴리스" />
+
+**세션**이나 **에이전트**(**session**, **agent**)라는 말이 있어야 해요. "main 브랜치로 바꿔줘"는 그대로
+에이전트에게 가는 프롬프트예요. 스위처가 열려 있을 때는 무엇을 말하든 스위처의 검색어가 돼요. 어느 쪽이든
+모델은 그 말을 보지 않고 페인에도 아무것도 입력되지 않아요. Mac, Linux, iPad, iPhone에서 돼요.
 
 ## 음성 프롬프트 시작하기
 
