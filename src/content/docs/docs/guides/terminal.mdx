@@ -805,25 +805,33 @@ Get back to where you just were, to a pane you marked, or to any tab by a few le
 (comux's <kbd>Ctrl</kbd><kbd>f</kbd>, `;` and marks):
 
 - **Switch space, tab or agent…** (<kbd>⇧</kbd><kbd>⌘</kbd><kbd>O</kbd>, <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>O</kbd>
-  on Linux) opens a list of your spaces, agents and tabs. Type to narrow it the way **Open a note…**
-  does; <kbd>←</kbd> and <kbd>→</kbd> switch between **Spaces**, **Agents** and **Tabs** (turn on
-  **All spaces** for every space's tabs), <kbd>↑</kbd> and <kbd>↓</kbd> move, <kbd>Return</kbd> goes
-  there and <kbd>F2</kbd> renames a space. Beside the list, or under it in a narrow window, the selected
-  one's last lines show.
+  on Linux) opens a list of your agent sessions, spaces and tabs, starting on **Sessions**. Type to
+  narrow it the way **Open a note…** does; <kbd>←</kbd> and <kbd>→</kbd> switch between **Spaces**,
+  **Sessions** and **Tabs** (turn on **All spaces** for every space's tabs), <kbd>↑</kbd> and
+  <kbd>↓</kbd> move, <kbd>Return</kbd> goes there and <kbd>F2</kbd> renames a space. Beside the list,
+  or under it in a narrow window, the selected one's last lines show.
   The list grows taller with the window, up to a limit: on a large screen it
-  shows more rows and more of the selected one's last lines, in the same text size.
-- **Spaces**, **Agents** and **Tabs** each show how many they have, or
-  how many match what you typed. On **Agents**, with nothing typed, the agents come in groups: **Needs
-  you** (waiting for your answer, then finished while you weren't looking), **Working**, then
-  **Idle**, each the most recently changed first; <kbd>↑</kbd> and <kbd>↓</kbd> pass over the
-  headings. A row has the state's mark (working, done, needs you, waiting, idle or not updating), its title,
-  its space and tab, what it's at (**Not updating** while Lever can't confirm its state, what it waits
-  for while it needs you, otherwise what it's doing) and, from 80%, how full its context is. Typing
-  ranks them all in one list, matching what the rows show as well as the state and how full the
-  context is. With an agent selected, the preview says how full its context is when the agent reports
-  it (when the size of its window isn't known, a token count such as `131k`, or
-  for Claude Code a share of an estimated window marked `~`) and how
-  long it has been in its state, and shows its card under its last lines when its pane works on one.
+  shows more rows and more of the selected one's last lines, in the same text size. <Badge text="Next release" />
+- **Spaces**, **Sessions** and **Tabs** each show how many they have, or how many match what you
+  typed. With nothing typed, **Sessions** is an overview of every agent session: a line of counts,
+  **Need you**, **Just finished**, **Working** and **Idle**, over the sessions in groups: **Needs
+  you** (waiting for your answer), **Just finished** (finished while you weren't looking, or ended in
+  the last 3 hours), **Working**, **Idle**, then **Recently ended**, each the newest first;
+  <kbd>↑</kbd> and <kbd>↓</kbd> pass over the headings. Click a count, or press
+  <kbd>⌘</kbd><kbd>1</kbd> to <kbd>⌘</kbd><kbd>4</kbd> (<kbd>Ctrl</kbd><kbd>1</kbd> to
+  <kbd>Ctrl</kbd><kbd>4</kbd> on Linux), to list only that group; press it again for all of them. <Badge text="Next release" />
+- A session's row has its title (what the session is about, else its card's or its tab's name), how
+  long it has been in its state, the state in its colour, what it's at (**Not updating** while Lever
+  can't confirm its state, what it asks while it needs you, otherwise what it's doing), its space
+  and tab and, from 80%, how full its context is. Typing ranks them all in one list, finding a
+  session by its title, what it's at, its place, its branch and folder and the prompts you gave it;
+  when only a prompt matched, the row shows that prompt. <Badge text="Next release" />
+- With a session selected, the preview shows its title and your last prompt over its last lines,
+  says how full its context is when the agent reports it (when the size of its window isn't known,
+  a token count such as `131k`, or for Claude Code a share of an estimated window marked `~`) and
+  how long it has been in its state, and shows its card under its last lines when its pane works on
+  one. <kbd>Return</kbd> on an ended session resumes it in a new tab of its space, as
+  [Reopen a past conversation](#reopen-a-past-conversation) does. On the iPhone, a host's switcher lists the same sessions and rows. <Badge text="Next release" />
 - **List tabs…** opens the same list on **Tabs** with the tab you were on before selected, so it
   and then <kbd>Return</kbd> flip between two tabs.
 - **Back to the previous place**, **Forward to the next place** and **Last place** walk the places
@@ -845,9 +853,9 @@ updating** until it restarts.
 #### The switcher's width
 
 The switcher keeps one width whatever the window's size, whichever list it shows and whatever you
-type, and is narrower only in a window too narrow for it: a long space, tab or agent name is cut
+type, and is narrower only in a window too narrow for it: a long space, tab or session name is cut
 short at its end rather than widening it. Each row starts with
-an icon (a grid for a space, a terminal for a tab, the agent's mark for an agent, a server for a
+an icon (a grid for a space, a terminal for a tab, the agent's mark for a session, a server for a
 machine), and the keys it takes are listed along its bottom. On the Mac and Linux. <Badge text="Next release" />
 
 #### The switcher's preview
@@ -2386,7 +2394,7 @@ The screens follow the Mac's and Linux's terminal:
   session you're in, with its **Cards**; the sheet opens on **This space** each time, so its counts,
   **Needs you** and its agents are that session's until you pick **All spaces**.
 - The switcher button (⇧⌘O with a keyboard) opens [the switcher](#switch-go-back-mark) as on the Mac:
-  **Spaces**, **Agents** and **Tabs** with their counts, the agents in groups.
+  **Spaces**, **Sessions** and **Tabs** with their counts, the sessions in groups by state.
 - **Context**, beside the switcher button, opens the right panel as a sheet about the pane on
   screen, at half height (the whole screen on a small iPhone such as the iPhone SE; drag it up or
   down). Its chips switch between **Code** (that pane's checkout, as in [Code](#code)), **Card**
