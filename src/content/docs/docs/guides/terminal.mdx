@@ -1377,10 +1377,13 @@ name), with **Reconnect**. Reconnecting shows the session as it is now, splits, 
 Lever made meanwhile included, with each pane's shell still running. A session that ended meanwhile
 says so (**demo isn't on box any more**), with **Close**.
 
-A pane shown on two computers has one size: the one you typed or clicked in last sizes it. On the
-other one the pane keeps that size, cut off or with empty space around it, and says who sizes it in its
-corner (**Sized by mac-mini**). Clicking or typing in the pane gives it this window's size again. This
-works the same for your own panes when another Lever opens them.
+A pane shown on two computers has one size: once you've clicked or typed in it on both, it fits the
+smaller screen, and stays that size while you switch between them, so it doesn't jump at every
+keystroke. The larger one shows it with empty space around it, and says who sizes it in its corner
+(**Sized by mac-mini**). Only looking at a pane doesn't change its size; clicking or typing in it does.
+When the smaller one leaves the pane (it disconnects or shows another tab), the pane grows to this
+window's size again. This works the same for your own panes when another Lever opens them.
+<Badge text="Next release" />
 
 SSH is your system's `ssh`, with your own keys, agent and `~/.ssh/config`. Lever never asks for a
 password and never relaxes host key checking:
@@ -2391,7 +2394,7 @@ The screens follow the Mac's and Linux's terminal:
   drag the line between two panes to resize them. The **Session** menu adds **Split right**, **Split
   down**, **Zoom pane** (one pane fills the screen until you pick it again) and **Show pane
   numbers** (tap a number to go to that pane). Showing a pane or bringing up the keyboard doesn't
-  take its size over from another computer; tapping or typing in it does.
+  change its size; tapping or typing in it makes the pane fit the iPad too.
 - In a tab of several panes, the pane you're in shows **Split right**, **Split down** and **⋯** at
   its top, next to the **Terminal** | **Chat** switch. They're always there rather than on hover,
   since a finger can't hover. **Split right** and **Split down** ask what to start in the new pane:
@@ -2408,12 +2411,14 @@ The screens follow the Mac's and Linux's terminal:
   space also has **End**, which asks first. A vault's own session can't be ended from the iPhone.
 - Leaving the screen or the app only lets go of the session: its shells keep running on the other
   computer. Coming back shows each pane as it is now.
-- A pane has one size. Opening it on the iPhone doesn't change it: if a computer sized it last,
+- A pane has one size. Opening it on the iPhone doesn't change it: if a computer sizes it,
   the iPhone shows it at that size, cut off or with space around it, with **Sized by** that
   computer (**Sized by mac-mini**) and **Fit to this phone**. Typing, pasting, tapping into the
-  pane or **Fit to this phone** gives it the iPhone's size until that computer takes it back. If that
-  computer leaves the pane (it disconnects or shows another tab), the pane keeps its size with
-  **Sized for another screen** and **Fit to this phone**.
+  pane or **Fit to this phone** makes it fit the iPhone too: it takes the smaller of the two
+  screens and keeps it while you use both, instead of changing size each time one of them types.
+  When the other computer leaves the pane, it gets the iPhone's size. If the iPhone hasn't used the
+  pane and that computer leaves it (it disconnects or shows another tab), the pane keeps its size with
+  **Sized for another screen** and **Fit to this phone**. <Badge text="Next release" />
 - Programs that use the mouse get your taps as clicks and a two-finger drag as the scroll wheel.
 - Pictures that programs draw in the terminal (kitty images) aren't shown on the iPhone.
 - The terminal draws in JetBrains Mono Nerd Font, which the app
