@@ -2,6 +2,102 @@
     "note": "AIDE's feature catalogue, as scripts/sync-from-aide.mjs last read it.",
     "releases": [
         {
+            "version": "1.0.54",
+            "items": [
+                {
+                    "id": "terminal",
+                    "title": {
+                        "en": "Terminal",
+                        "ko": "터미널"
+                    },
+                    "manual": "guides/terminal",
+                    "kind": "changed",
+                    "text": {
+                        "en": "In the iPhone's Context sheet, a changed file's page has Previous file and Next file at its foot, which open the change before or after it without going back to the list. iPhone and iPad.",
+                        "ko": "iPhone의 컨텍스트 시트에서 변경된 파일 페이지 아래에 이전 파일과 다음 파일이 있어, 목록으로 돌아가지 않고 앞이나 뒤의 변경을 열어요. iPhone과 iPad."
+                    }
+                },
+                {
+                    "id": "terminal",
+                    "title": {
+                        "en": "Terminal",
+                        "ko": "터미널"
+                    },
+                    "manual": "guides/terminal",
+                    "kind": "changed",
+                    "text": {
+                        "en": "On Linux a pane's switch between Terminal and Chat is as tall as the Split right, Split down and ⋯ buttons beside it, and so are the right panel's Chat switch and Code's tabs. Linux.",
+                        "ko": "Linux에서 페인의 터미널과 채팅 전환 버튼이 옆의 오른쪽으로 분할, 아래로 분할, ⋯ 버튼과 같은 높이가 돼요. 오른쪽 패널의 채팅 전환 버튼과 코드의 탭도 마찬가지예요. Linux."
+                    }
+                },
+                {
+                    "id": "terminal",
+                    "title": {
+                        "en": "Terminal",
+                        "ko": "터미널"
+                    },
+                    "manual": "guides/terminal",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Buttons and switches in one row are the same height: headers and a pane's top corner on the Mac and Linux, and the terminal's bar, its switcher and the Agents list's switches, a size smaller. On the iPad and iPhone the terminal bar's new tab, mic and bell take a whole fingertip's target. Mac, Linux, iPad and iPhone.",
+                        "ko": "한 줄에 있는 버튼과 전환 버튼의 높이가 같아요. Mac과 Linux의 헤더와 페인 위 모서리가 그렇고, 터미널 막대와 전환기, 에이전트 목록의 전환 버튼은 한 단계 작은 크기로 맞춰져요. iPad와 iPhone에서는 터미널 막대의 새 탭, 마이크, 알림 버튼을 손가락 끝 전체 크기로 누를 수 있어요. Mac, Linux, iPad, iPhone."
+                    }
+                },
+                {
+                    "id": "terminal",
+                    "title": {
+                        "en": "Terminal",
+                        "ko": "터미널"
+                    },
+                    "manual": "guides/terminal",
+                    "kind": "changed",
+                    "text": {
+                        "en": "The palette on the Mac and iPad, a first-use tip and a board card landing in its new column fade and grow into place, the iPad's floating side panels slide in when tapped, and suggestion pills ease their hover. With Reduce Motion, or animations off on Linux, nothing moves or grows, and a keyboard shortcut always acts at once. Mac, Linux, iPad and iPhone.",
+                        "ko": "Mac과 iPad의 명령 팔레트, 처음 사용 팁, 새 열로 옮긴 보드 카드가 서서히 커지며 나타나고, iPad의 떠 있는 사이드 패널은 탭하면 미끄러져 들어오며, 제안 알약은 포인터를 올리면 부드럽게 바뀌어요. 동작 줄이기를 켜거나 Linux에서 애니메이션을 끄면 움직이거나 커지지 않고, 키보드 단축키는 언제나 바로 실행돼요. Mac, Linux, iPad, iPhone."
+                    }
+                },
+                {
+                    "id": "terminal",
+                    "title": {
+                        "en": "Terminal",
+                        "ko": "터미널"
+                    },
+                    "manual": "guides/terminal",
+                    "kind": "changed",
+                    "text": {
+                        "en": "The terminal switcher (Ctrl+F) has one width whatever the window's size, narrower only in a window too narrow for it; a taller window still gives it more rows and preview lines. Mac, Linux and iPad.",
+                        "ko": "터미널 스위처(Ctrl+F)는 창 크기와 상관없이 같은 너비를 지키고, 그 너비보다 좁은 창에서만 좁아져요. 창이 길어지면 여전히 목록 줄과 미리 보기 줄이 더 많이 보여요. Mac, Linux, iPad."
+                    }
+                },
+                {
+                    "id": "appearance",
+                    "title": {
+                        "en": "Appearance",
+                        "ko": "화면 스타일"
+                    },
+                    "manual": "guides/appearance",
+                    "kind": "changed",
+                    "text": {
+                        "en": "The right panel shows at most six icons on the Mac, Linux and iPad, with the views you chose past the sixth in More. The Wiki's journal tiles and the Linux search field rest one step lighter, inside a thin outline, and a tile darkens under the pointer. On the iPhone a card's sheet and the Context sheet list their actions as full-width rows with an arrow, and a code page names the file only once. Mac, Linux, iPad and iPhone.",
+                        "ko": "오른쪽 패널은 Mac, Linux, iPad에서 아이콘을 여섯 개까지 보여 주고, 여섯 번째 뒤로 고른 보기는 더 보기에 있어요. 위키의 저널 타일과 Linux 검색 칸은 한 단계 밝은 바탕에 얇은 테두리로 보이고, 타일은 포인터를 올리면 조금 어두워져요. iPhone에서 카드 시트와 컨텍스트 시트는 동작을 화살표가 있는 가로 전체 행으로 보여 주고, 코드 페이지는 파일 이름을 한 번만 보여 줘요. Mac, Linux, iPad, iPhone."
+                    }
+                },
+                {
+                    "id": "appearance",
+                    "title": {
+                        "en": "Appearance",
+                        "ko": "화면 스타일"
+                    },
+                    "manual": "guides/appearance",
+                    "kind": "changed",
+                    "text": {
+                        "en": "On the Mac and Linux, only a screen's own views (Todos' Today, Board and All, the calendar's Day, Week and Month) fill the chosen one with your accent colour; switches inside a pane, a panel or Settings, such as Terminal and Chat or File and Diff, raise the chosen one in a neutral tone. Tab, space and bar names are in the regular weight and the chosen one in medium, week numbers and section titles are grey (a section's colour stays on its count), small text on the Mac and Linux is a point larger, and an empty section's title is as large as a page title with an ordinary button under it. Mac, Linux, iPad and iPhone.",
+                        "ko": "Mac과 Linux에서는 화면의 최상위 보기(할 일의 오늘, 보드, 전체와 캘린더의 일, 주, 월)만 선택한 항목을 강조 색으로 채워요. 페인, 패널, 설정 안의 전환 버튼(터미널과 채팅, 파일과 차이 등)은 선택한 항목을 중립 톤으로 띄워 보여 줘요. 탭, 스페이스, 막대의 이름은 보통 굵기로, 선택한 항목은 중간 굵기로 보이고, 주 번호와 섹션 제목은 회색이에요(섹션의 색은 개수 표시에 남아요). Mac과 Linux의 작은 글자는 1포인트 커졌고, 빈 섹션의 제목은 페이지 제목만큼 크고 그 아래 버튼은 일반 버튼이에요. Mac, Linux, iPad, iPhone."
+                    }
+                }
+            ]
+        },
+        {
             "version": "1.0.53",
             "items": [
                 {
