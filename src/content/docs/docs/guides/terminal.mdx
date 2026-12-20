@@ -809,7 +809,7 @@ Get back to where you just were, to a pane you marked, or to any tab by a few le
   does; <kbd>←</kbd> and <kbd>→</kbd> switch between **Spaces**, **Agents** and **Tabs** (turn on
   **All spaces** for every space's tabs), <kbd>↑</kbd> and <kbd>↓</kbd> move, <kbd>Return</kbd> goes
   there and <kbd>F2</kbd> renames a space. Under the list, the selected one's last lines show.
-  The list grows with the window, up to a limit: on a large screen it
+  The list grows taller with the window, up to a limit: on a large screen it
   shows more rows and more of the selected one's last lines, in the same text size.
 - **Spaces**, **Agents** and **Tabs** each show how many they have, or
   how many match what you typed. On **Agents**, with nothing typed, the agents come in groups: **Needs
@@ -843,10 +843,11 @@ updating** until it restarts.
 
 #### The switcher's width
 
-The switcher keeps one width, taken from the window, whichever list it shows and whatever you type:
-a long space, tab or agent name is cut short at its end rather than widening it. Each row starts with
+The switcher keeps one width whatever the window's size, whichever list it shows and whatever you
+type, and is narrower only in a window too narrow for it: a long space, tab or agent name is cut
+short at its end rather than widening it. Each row starts with
 an icon (a grid for a space, a terminal for a tab, the agent's mark for an agent, a server for a
-machine), and the keys it takes are listed along its bottom. On the Mac and Linux.
+machine), and the keys it takes are listed along its bottom. On the Mac and Linux. <Badge text="Next release" />
 
 #### The switcher key
 
