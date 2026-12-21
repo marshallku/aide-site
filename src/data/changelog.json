@@ -2,6 +2,24 @@
     "note": "AIDE's feature catalogue, as scripts/sync-from-aide.mjs last read it.",
     "releases": [
         {
+            "version": "1.0.55",
+            "items": [
+                {
+                    "id": "voice-prompt",
+                    "title": {
+                        "en": "Voice prompt",
+                        "ko": "음성 프롬프트"
+                    },
+                    "manual": "guides/voice-prompts",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Say go to the login session, or switch to the session working on the vault migration, and Lever goes to that session when one clearly comes first (an ended one resumes in a new tab), else opens the switcher on Sessions with what you said; said while the switcher (Ctrl+F) shows, the words become its search. Nothing is typed into a pane. Mac, Linux, iPad and iPhone.",
+                        "ko": "로그인 세션으로 가줘, 볼트 마이그레이션 작업하는 세션으로 옮겨줘처럼 말하면 확실히 앞서는 세션이 있을 때 그 세션으로 바로 가요(끝난 세션은 새 탭에서 다시 열려요). 아니면 말한 내용이 입력된 채로 스위처가 Sessions에서 열려요. 스위처(Ctrl+F)가 열려 있을 때 말하면 그 말이 검색어가 돼요. 패인에는 아무것도 입력되지 않아요. Mac, Linux, iPad, iPhone."
+                    }
+                }
+            ]
+        },
+        {
             "version": "1.0.54",
             "items": [
                 {
