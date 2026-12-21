@@ -2,6 +2,24 @@
     "note": "AIDE's feature catalogue, as scripts/sync-from-aide.mjs last read it.",
     "releases": [
         {
+            "version": "1.0.56",
+            "items": [
+                {
+                    "id": "terminal",
+                    "title": {
+                        "en": "Terminal",
+                        "ko": "터미널"
+                    },
+                    "manual": "guides/terminal",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Every row of the terminal's Tabs and Agents lists keeps at least two lines (its name, then what it's doing or its folder), and a list longer than the panel shortens rows to two lines instead of one, the selected tab's too, so selecting a tab no longer moves the rows. Mac, Linux and iPad.",
+                        "ko": "터미널의 탭 목록과 에이전트 목록의 줄은 모두 적어도 두 줄(이름, 그리고 하고 있는 일이나 폴더)로 보여요. 목록이 패널보다 길면 줄을 한 줄이 아니라 두 줄로 줄이고, 선택한 탭의 줄도 마찬가지라 탭을 골라도 줄이 움직이지 않아요. Mac, Linux, iPad."
+                    }
+                }
+            ]
+        },
+        {
             "version": "1.0.55",
             "items": [
                 {
