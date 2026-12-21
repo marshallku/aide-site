@@ -2,6 +2,24 @@
     "note": "AIDE's feature catalogue, as scripts/sync-from-aide.mjs last read it.",
     "releases": [
         {
+            "version": "1.0.57",
+            "items": [
+                {
+                    "id": "terminal",
+                    "title": {
+                        "en": "Terminal",
+                        "ko": "터미널"
+                    },
+                    "manual": "guides/terminal",
+                    "kind": "changed",
+                    "text": {
+                        "en": "On the iPhone a swipe in from the terminal's left edge opens the spaces drawer under your finger, and a swipe in from the right edge opens the pane's context (Card, Agents, Code, More, a plugin's panel) as a drawer from that side instead of a sheet from the bottom; a swipe back, a tap beside it or Done closes it, and with Reduce Motion the drawers fade. iPhone.",
+                        "ko": "iPhone에서 터미널의 왼쪽 가장자리에서 안쪽으로 밀면 스페이스 서랍이 손가락을 따라 열리고, 오른쪽 가장자리에서 밀면 페인의 컨텍스트(카드, 에이전트, 코드, 더 보기, 플러그인 패널)가 아래에서 올라오는 시트 대신 그쪽에서 나오는 서랍으로 열려요. 반대로 밀거나 옆을 탭하거나 완료를 누르면 닫히고, 동작 줄이기를 켜면 서랍이 미끄러지지 않고 나타나고 사라져요. iPhone."
+                    }
+                }
+            ]
+        },
+        {
             "version": "1.0.56",
             "items": [
                 {
