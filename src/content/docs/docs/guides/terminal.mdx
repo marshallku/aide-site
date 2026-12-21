@@ -319,7 +319,7 @@ On an iPad paired with a computer, the terminal's right panel has **Code** too, 
 same changes, files, Git history, staging, commits and Ask agent.
 
 - **Changes** lists the changed files with their status (`M`, `A`, `D`, `?`, `U` for a conflict) and the lines added and
-  removed. The menu beside it picks **Working tree**, **Staged**, or **Since the default branch**
+  removed. The menu beside it picks **Working tree** (changes not staged yet), **Staged**, or **Since the default branch**
   (everything the branch changed since it left the default branch, such as `main`). The list refreshes every few seconds while it
   shows; **Refresh** reads it at once.
 - **Stage** at the end of a change in **Working tree** stages the file, and **Unstage** in **Staged**
@@ -359,7 +359,8 @@ same changes, files, Git history, staging, commits and Ask agent.
   in a split beside the pane, in the editor your shell's `VISUAL` or `EDITOR` names.
 - The name at the top is the worktree's branch. When the repository has other worktrees, click it to
   list them with how much each one changed, and pick one to see its changes and files. Only the Code
-  view switches: the pane stays in its own folder.
+  view switches: the pane stays in its own folder. While **Changes** shows, the list and its counts are
+  read again every half minute, so a worktree an agent makes or changes shows up. <Badge text="Next release" />
 - On a vault opened from another computer, Code reads that computer's checkouts, as its terminal
   does. It needs a terminal server from the same release for the worktree list, **Since the
   default branch**, **Git**, and to stage, commit, push or pull. Connected by SSH through **Open
