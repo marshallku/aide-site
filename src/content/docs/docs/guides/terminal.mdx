@@ -1660,6 +1660,44 @@ working, Lever asks first. Once the agent has quit, the pane shows its terminal 
 An agent that hasn't quit after a few seconds says **The agent hasn't ended**, with **Kill…**:
 after you confirm, Lever closes the pane, which ends the agent and its shell.
 
+##### Stopping, ending and starting again in the chat
+
+<Badge text="Next release" /> You no longer need the terminal to stop an agent, quit it or start a
+new session, on the Mac, Linux, the iPad and the iPhone.
+
+<kbd>⌃</kbd><kbd>C</kbd> in the chat (<kbd>Ctrl</kbd><kbd>C</kbd> on Linux, and on an iPad with a
+hardware keyboard) works as it does in the agent's own terminal:
+
+- On Linux, it copies the text you've selected, if there is any. On the Mac and iPad, copying stays
+  <kbd>⌘</kbd><kbd>C</kbd>.
+- While the agent works, it stops the turn, as **Stop** does. What you've typed stays.
+- With something typed in the box, it clears the box. Undo brings the text back.
+- Otherwise it says **Press ⌃C again to end the session** (**Ctrl+C** on Linux), and a second press within two seconds
+  ends it.
+
+**New session**, beside **End session** in the chat's **⋯** menu (on the Mac and Linux, also in the
+pane header's **⋯** and as **New agent session** in the command palette), ends the agent and starts
+the same one again in the same pane and folder, with the options you started it with, such as
+`--dangerously-skip-permissions`. While the agent is working, Lever asks first. The chat stays up and
+says **Starting a new session…**, and you can already type your first message.
+
+- It's a new process, so it picks up an updated CLI and changed settings or MCP servers. Claude Code's
+  `/clear` empties the conversation and keeps the same process running.
+- The old conversation is kept. [Open it again](#reopen-a-past-conversation) as any other.
+- When Lever can't tell how the agent was started, it says so and leaves the agent running.
+- Variables you set in front of the command, as in `FOO=bar claude`, aren't kept, and neither is an
+  option of the CLI that Lever doesn't know yet.
+
+When you end a session from the chat, by its menu, by <kbd>⌃</kbd><kbd>C</kbd> or by sending `/exit`
+or `/quit`, the chat stays with **Agent ended** and three buttons: **New session**, **Resume** and
+**Show terminal**. **Kill…** now leaves the pane open with a new shell.
+
+On the iPhone, **⋯** sits in the message box's own row of buttons, beside **Stop** and Send, so your
+thumb reaches all of them.
+
+A computer whose terminal server is older than this release has no **New session**, and **Kill…** there
+still closes the pane.
+
 ##### Answering a menu in the chat
 
 When the agent waits on a numbered menu on its own screen, such as Codex asking to run a command or
