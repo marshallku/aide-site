@@ -21,7 +21,10 @@ iPad의 Lever에서 그 플러그인이 열려요.
 <Tabs syncKey="os">
 <TabItem label="Mac">
 
-macOS 14 Sonoma 이상이 필요해요. Apple silicon과 Intel 모두 돼요.
+macOS 14 Sonoma 이상이 필요해요. Apple silicon과 Intel 모두 돼요. [브라우저](/ko/docs/guides/browser/)는
+Apple silicon이 필요하고, Intel Mac에서도 나머지는 모두 돼요. <Badge text="다음 릴리스" />
+
+내려받는 파일은 약 340MB이고, 그중 약 160MB가 브라우저의 Chromium이에요. <Badge text="다음 릴리스" />
 
 **Homebrew로 설치:**
 
@@ -72,7 +75,8 @@ curl -fsSL https://github.com/marshallku/aide-releases/releases/latest/download/
 <TabItem label="Linux">
 
 릴리스는 glibc 2.39 이상(Ubuntu 24.04 기준)의 x86_64용으로 빌드돼요. 다른 아키텍처에서는 설치
-스크립트가 멈춰요.
+스크립트가 멈춰요. 내려받는 파일은 약 250MB이고, 그중 약 165MB가
+[브라우저](/ko/docs/guides/browser/)의 Chromium이에요. <Badge text="다음 릴리스" />
 
 **1. 라이브러리를 설치해요.** Lever는 배포판의 GTK 스택을 써요. GTK 4.14 이상, libadwaita 1.5 이상,
 WebKitGTK 6.0, libheif, GTK 4용 VTE, GStreamer good·bad 플러그인이 필요해요.
@@ -109,6 +113,12 @@ curl -fsSL https://github.com/marshallku/aide-releases/releases/latest/download/
 | 아이콘 | `~/.local/share/icons/hicolor/scalable/apps/com.marshallku.aide.svg` |
 | `aide://`와 `lever://` 링크 처리기 | `~/.config/mimeapps.list`에 `xdg-mime`으로 설정 |
 | 데스크톱 호스트 런타임(서버, 플러그인 러너, Postgres) | `~/.local/lib/aide/host-X.Y.Z` |
+| 브라우저의 Chromium | `~/.local/libexec/aide/browser-X.Y.Z` <Badge text="다음 릴리스" /> |
+
+AppArmor 프로필이 있는 프로그램만 user namespace를 쓸 수 있는 시스템(Ubuntu 24.04 이후의 기본값)에서는
+브라우저의 샌드박스에 프로필이 필요해요. 스크립트가 `/etc/apparmor.d/aide-browser`에 설치하고, 이때 `sudo`가
+비밀번호를 한 번 물어요. `sudo`가 없으면 실행할 명령을 출력하고, 그 명령을 실행하기 전까지 브라우저는 시작되지
+않아요. 이 프로필은 이후 버전에도 그대로 적용돼요. <Badge text="다음 릴리스" />
 
 라이브러리가 빠져 있으면 스크립트가 그 이름과 위의 명령을 보여 줘요. Lever는 데스크톱의 앱 실행기에서
 시작하세요. 데스크톱 항목은 `~/.local/bin`이 `PATH`에 있든 없든 동작해요.
@@ -359,8 +369,8 @@ curl -fsSL https://github.com/marshallku/aide-releases/releases/latest/download/
 ```
 
 설치할 때 쓴 `--prefix`를 똑같이 넘기세요. 스크립트는 앱, `aidectl`, `leverctl` 링크, 데스크톱 항목, D-Bus 서비스, 아이콘,
-`~/.local/lib/aide` 아래의 모든 호스트 런타임을 지우고, `aide://`와 `lever://` 처리기가 아직 Lever를
-가리키면 그것도 지워요.
+`~/.local/lib/aide` 아래의 모든 호스트 런타임, `~/.local/libexec/aide` 아래의 브라우저를 지우고, `aide://`와 `lever://` 처리기가 아직 Lever를
+가리키면 그것도 지워요. 브라우저의 AppArmor 프로필은 남고, 스크립트가 그렇다고 알려 줘요. `sudo rm /etc/apparmor.d/aide-browser`로 지울 수 있어요. <Badge text="다음 릴리스" />
 
 노트와 설정은 남아요. Lever가 대신 보관하는 보관소와 호스팅한 보관소의 서버 데이터는 `~/.local/share/aide`
 아래에, 앱 설정은 `~/.config/aide/config.toml`(직접 만들었다면
