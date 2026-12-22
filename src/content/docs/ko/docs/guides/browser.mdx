@@ -11,6 +11,7 @@ import { Aside, Badge, Steps } from "@astrojs/starlight/components";
 에이전트도 [`leverctl browser`](/ko/docs/developers/aidectl/#browser)로 같은 페이지를 다룰 수 있어요. 페이지를
 열고, 읽고, 클릭하고 입력하고, 네트워크와 콘솔 기록을 볼 수 있어요. 저장해 둔 비밀번호로 로그인도 하지만,
 비밀번호 자체는 볼 수 없어요.
+대부분의 영상 사이트가 쓰는 H.264 영상과 AAC 오디오도 재생해요. <Badge text="다음 릴리스" />
 
 ## 켜기
 
@@ -219,8 +220,6 @@ Ubuntu 24.04 이후에서는 AppArmor 프로필이 있는 프로그램만 Chromi
 
 ## 한계
 
-- H.264 영상은 아직 지원하지 않아요. 그래서 H.264가 필요한 사이트의 영상은 재생되지 않아요.
-  <Badge text="다음 릴리스" />
 - 에이전트가 보는 네트워크 기록은 페이지가 Chromium의 네트워크 스택으로 보내는 모든 요청이에요. 하위 리소스와
   beacon도 포함돼요. WebSocket 프레임과 service worker가 직접 보내는 요청은 기록되지 않고, 요청 본문도 남지
   않아요. 자격 증명처럼 보이는 텍스트는 가려져요. <Badge text="다음 릴리스" />

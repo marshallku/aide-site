@@ -11,6 +11,7 @@ The Browser is Lever's own Chromium on the Mac and Linux. You browse in its wind
 browser, and a coding agent in your terminal can drive the same pages with
 [`leverctl browser`](/docs/developers/aidectl/#browser): open them, read them, click and fill, and
 read their network and console. It can sign in with passwords you saved without ever seeing them.
+It plays H.264 and AAC video and audio, which most video sites need. <Badge text="Next release" />
 
 ## Turn it on
 
@@ -234,7 +235,6 @@ script printed. See [Install](/docs/getting-started/install/). <Badge text="Next
 
 ## Limits
 
-- Video in H.264 isn't supported yet, so sites that need it won't play their video. <Badge text="Next release" />
 - What agents see of the network is every request a page makes through Chromium's network stack,
   subresources and beacons included. WebSocket frames and a service worker's own requests aren't
   recorded, and request bodies aren't kept. Text that looks like a credential is redacted. <Badge text="Next release" />
