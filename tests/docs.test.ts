@@ -1,4 +1,4 @@
-import { existsSync, readdirSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join, relative } from "node:path";
 
 import { describe, expect, it } from "vitest";
@@ -19,7 +19,42 @@ function pages(root: string): string[] {
 
 const page = (root: string, slug: string) => ["md", "mdx"].some((ext) => existsSync(join(root, `${slug}.${ext}`)));
 
+const CODE =
+    /^---\n[\s\S]*?\n---\n|^[ \t]*(`{3,}|~{3,})[\s\S]*?^[ \t]*\1[ \t]*$|(`+)(?!`)(?:(?!\n[ \t]*\n)[\s\S])*?[^`]\2(?!`)/gm;
+const MARK = /[\p{P}\p{S}]/u;
+const LETTER = /[\p{L}\p{N}]/u;
+
+/** The `**bold**` labels Markdown shows with their asterisks: one ending in punctuation right before a letter, or the reverse, or with a space inside. */
+function rawBold(source: string): string[] {
+    return source
+        .replace(CODE, "`")
+        .split(/\n[ \t]*\n/)
+        .flatMap((block) => {
+            const pieces = block.split("**");
+            return pieces.filter((label, at) => {
+                if (at % 2 === 0 || at === pieces.length - 1) return false;
+                const [before, after] = [pieces[at - 1].slice(-1), pieces[at + 1].slice(0, 1)];
+                return (
+                    /^\s|\s$/.test(label) ||
+                    (MARK.test(label.slice(-1)) && LETTER.test(after)) ||
+                    (MARK.test(label.slice(0, 1)) && LETTER.test(before))
+                );
+            });
+        });
+}
+
 describe("the manual", () => {
+    it("writes a bold label as <strong> where Markdown would show its asterisks", () => {
+        const raw = [EN, KO].flatMap((root) =>
+            pages(root).flatMap((slug) =>
+                rawBold(readFileSync(join(root, `${slug}.mdx`), "utf8")).map(
+                    (label) => `${relative(DOCS, root)}/${slug}: ${label}`,
+                ),
+            ),
+        );
+        expect(raw).toEqual([]);
+    });
+
     it("has every English page in Korean too, and nothing only in Korean", () => {
         expect(pages(KO)).toEqual(pages(EN));
     });

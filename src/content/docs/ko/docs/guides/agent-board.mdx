@@ -44,7 +44,7 @@ Lever 터미널 페인 안에서는 카드가 에이전트의 페인에 연결�
 
 에이전트는 따로 말하지 않아도 카드를 최신으로 둬요. `leverctl board add`가 카드를 에이전트의 페인에 연결하면, 그 뒤 `plan`, `step`, `move`, `note`, `done`, `show`에서는 카드를 빼도 돼요(`leverctl board step 1 done`, `leverctl board note "…"`, `leverctl board done`). 그래서 에이전트가 ID를 기억하지 않아도 돼요. 도구를 쓴 Claude Code 턴이 끝날 때 페인의 카드가 아직 **할 일**이나 **진행 중**에 있고 내 메시지 뒤로 바뀐 게 없으면, Lever가 멈추기 전에 카드를 최신으로 두라고 Claude에게 한 번 요청해요. 끝낸 단계를 체크하고, 지금 하는 일을 적고, 질문과 함께 **대기**로 옮기거나 카드를 끝내요. 답만 한 턴이나 이미 대기 중이거나 끝난 카드에는 묻지 않아요. Codex에는 이런 훅이 없어서 시작할 때 안내만 받아요. 에이전트는 자기 일을 보드에 두라는 안내를 받아요. 보드가 켜져 있으면 페인에서 에이전트가 `leverctl todo add`를 실행해도 페인에 연결된 카드가 생기고, `leverctl todo add --for-owner`만 내 노트에 할 일을 넣어요.
 
-에이전트는 `leverctl board add`와 `leverctl board show`가 출력하는 카드 링크로 카드를 알려 줘요. 터미널 페인에서 Mac은 <kbd>⌘</kbd>-클릭, Linux는 <kbd>Ctrl</kbd>-클릭, iPhone은 탭하면 보드에서 카드가 열려요. 에이전트 목록에서는 페인이 카드를 맡은 줄에 **카드:**와 카드 제목이 보이고, 메뉴의 **카드 열기**로 보드에서 카드를 볼 수 있어요([에이전트 목록](/ko/docs/guides/terminal/#에이전트-목록) 참고).
+에이전트는 `leverctl board add`와 `leverctl board show`가 출력하는 카드 링크로 카드를 알려 줘요. 터미널 페인에서 Mac은 <kbd>⌘</kbd>-클릭, Linux는 <kbd>Ctrl</kbd>-클릭, iPhone은 탭하면 보드에서 카드가 열려요. 에이전트 목록에서는 페인이 카드를 맡은 줄에 <strong>카드:</strong>와 카드 제목이 보이고, 메뉴의 **카드 열기**로 보드에서 카드를 볼 수 있어요([에이전트 목록](/ko/docs/guides/terminal/#에이전트-목록) 참고).
 
 ## 어디서 보나요
 
@@ -58,7 +58,7 @@ Lever 터미널 페인 안에서는 카드가 에이전트의 페인에 연결�
 
 ### 페르소나에게 카드 넘기기
 
-카드 메뉴(또는 카드 세부 정보)의 **페르소나에게 맡기기…**는 정해진 역할을 가진 에이전트인 [페르소나](/ko/docs/guides/personas/)를 보여 주고, 고른 페르소나를 새 터미널 탭에서 그 카드를 할 일로 삼아 시작하며 페인을 카드에 연결해요. Mac, Linux, iPad, iPhone에서 쓸 수 있어요. [보드 카드에서](/ko/docs/guides/personas/#보드-카드에서)를 보세요. 터미널에서는 `leverctl persona run reviewer --card <card>`가 같은 일을 해요. 카드를 옮기거나 페르소나를 언급해도 넘어가지 않아요.
+카드 메뉴(또는 카드 세부 정보)의 <strong>페르소나에게 맡기기…</strong>는 정해진 역할을 가진 에이전트인 [페르소나](/ko/docs/guides/personas/)를 보여 주고, 고른 페르소나를 새 터미널 탭에서 그 카드를 할 일로 삼아 시작하며 페인을 카드에 연결해요. Mac, Linux, iPad, iPhone에서 쓸 수 있어요. [보드 카드에서](/ko/docs/guides/personas/#보드-카드에서)를 보세요. 터미널에서는 `leverctl persona run reviewer --card <card>`가 같은 일을 해요. 카드를 옮기거나 페르소나를 언급해도 넘어가지 않아요.
 
 평일 아침 정리처럼 페르소나를 예약해 실행할 수도 있어요. [예약 실행](/ko/docs/guides/personas/#예약-실행)을 보세요. 그 실행도 다른
 에이전트처럼 보드에 나와요.
@@ -67,7 +67,7 @@ Lever 터미널 페인 안에서는 카드가 에이전트의 페인에 연결�
 
 ## 카드용 워크트리
 
-Mac과 Linux에서 보드에 있는 카드의 메뉴(또는 카드 세부 정보)에서 **워크트리에서 시작…**을 고르면, 카드만의 브랜치 `<project>/<card>-<title>`를 저장소 옆 git 워크트리에 만들고 거기서 일하는 터미널 스페이스를 열어요. 그 스페이스에서 에이전트를 시작하세요. 셸에 `AIDE_BOARD_CARD`가 있어서, `leverctl board add`는 카드를 새로 더하는 대신 에이전트의 계획을 이 카드에 넣고, 카드 없이 실행한 `leverctl board link`는 페인을 이 카드에 연결해요. Lever가 에이전트 대신 카드를 연결하지는 않아요. **워크트리도 제거**를 골라 스페이스를 끝내면, 카드를 검토할 수 있는 **입력 대기**로 옮길지 그대로 둘지 물어봐요. 에이전트도 `leverctl board start <card> --worktree`로 시작할 수 있어요. [워크트리](/ko/docs/guides/terminal/#워크트리)를 보세요.
+Mac과 Linux에서 보드에 있는 카드의 메뉴(또는 카드 세부 정보)에서 <strong>워크트리에서 시작…</strong>을 고르면, 카드만의 브랜치 `<project>/<card>-<title>`를 저장소 옆 git 워크트리에 만들고 거기서 일하는 터미널 스페이스를 열어요. 그 스페이스에서 에이전트를 시작하세요. 셸에 `AIDE_BOARD_CARD`가 있어서, `leverctl board add`는 카드를 새로 더하는 대신 에이전트의 계획을 이 카드에 넣고, 카드 없이 실행한 `leverctl board link`는 페인을 이 카드에 연결해요. Lever가 에이전트 대신 카드를 연결하지는 않아요. **워크트리도 제거**를 골라 스페이스를 끝내면, 카드를 검토할 수 있는 **입력 대기**로 옮길지 그대로 둘지 물어봐요. 에이전트도 `leverctl board start <card> --worktree`로 시작할 수 있어요. [워크트리](/ko/docs/guides/terminal/#워크트리)를 보세요.
 
 ## 끄기
 
