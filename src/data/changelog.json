@@ -2,6 +2,24 @@
     "note": "AIDE's feature catalogue, as scripts/sync-from-aide.mjs last read it.",
     "releases": [
         {
+            "version": "1.0.58",
+            "items": [
+                {
+                    "id": "browser",
+                    "title": {
+                        "en": "Browser",
+                        "ko": "브라우저"
+                    },
+                    "manual": "guides/browser",
+                    "kind": "changed",
+                    "text": {
+                        "en": "The browser is Lever's own Chromium in a window of its own, with its tab strip, menus, shortcuts, downloads and extensions; the Browser section is its remote. Design mode, Preview, Let AI use this tab and the sites agents may use work as before, and it plays H.264 video and AAC audio. Mac with Apple silicon and Linux.",
+                        "ko": "브라우저는 Lever의 Chromium이 자기 창에 열려요. 탭 줄, 메뉴, 단축키, 다운로드, 확장 프로그램이 있고, 브라우저 섹션은 그 리모컨이에요. 디자인 모드, 미리보기, AI가 이 탭 사용 허용, 에이전트가 쓸 수 있는 사이트는 전처럼 동작하고, H.264 동영상과 AAC 오디오도 재생해요. Apple silicon Mac과 Linux."
+                    }
+                }
+            ]
+        },
+        {
             "version": "1.0.57",
             "items": [
                 {

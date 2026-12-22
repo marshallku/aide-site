@@ -115,7 +115,7 @@ curl -s --unix-socket "$s" -X POST http://aide/actions/today
 
 ## 브라우저
 
-Mac과 Linux에서는 **설정 › 코어 플러그인**에서 켜 둔 [브라우저](/ko/docs/guides/browser/)도 앱의 소켓으로 다룰 수 있어요. 앱마다 브라우저는 하나라서, 앱의 어느 볼트 소켓으로든 같은 탭에 닿아요. 데스크톱 호스트의 소켓과 Mac App Store 빌드에는 이 경로가 없고(`404`), Intel Mac에는 브라우저가 없어요. [`leverctl browser`](/ko/docs/developers/aidectl/#browser)와 [`leverctl secret`](/ko/docs/developers/aidectl/#secret)이 이 경로를 써요. <Badge text="다음 릴리스" />
+Mac과 Linux에서는 **설정 › 코어 플러그인**에서 켜 둔 [브라우저](/ko/docs/guides/browser/)도 앱의 소켓으로 다룰 수 있어요. 앱마다 브라우저는 하나라서, 앱의 어느 볼트 소켓으로든 같은 탭에 닿아요. 데스크톱 호스트의 소켓과 Mac App Store 빌드에는 이 경로가 없고(`404`), Intel Mac에는 브라우저가 없어요. [`leverctl browser`](/ko/docs/developers/aidectl/#browser)와 [`leverctl secret`](/ko/docs/developers/aidectl/#secret)이 이 경로를 써요.
 
 | 경로 | 하는 일 |
 | --- | --- |
@@ -126,8 +126,8 @@ Mac과 Linux에서는 **설정 › 코어 플러그인**에서 켜 둔 [브라�
 
 - 탭: `tab/new`(`url`, `background: false`가 아니면 뒤에서 열려요), `tab/select`, `tab/close`, `tab/move`(`index`), `tab/protect`(`on`, `false`가 아니면 켜요. 사이트의 service worker와 캐시를 지우고 탭을 다시 불러온 뒤에 답해요).
 - 이동: `navigate`(`url`), `back`, `forward`, `reload`, `state`.
-- 페이지: `execute_js`(`code`), `get_content`(`format`: `text`나 `html`), `query`, `query_all`(`selector`, `limit`), `get_styles`(`selector`, `properties`), `click`, `fill`(`selector`, `value`), `scroll`(`selector`, 또는 `x`와 `y`), `page_info`, `screenshot`(`{"image_b64", "width", "height"}`, 탭의 보이는 영역이고 뒤에 있는 탭도 돼요). <Badge text="다음 릴리스" />
-- 기록: `net`과 `console`(`since`, `filter`, `limit`, 콘솔은 `level`도)은 `{"records", "coverage"}`로 답해요. `coverage`는 `network+console`이에요. 페이지가 Chromium의 네트워크 스택으로 보내는 모든 요청을 하위 리소스와 beacon까지 담지만, WebSocket 프레임과 service worker가 직접 보내는 요청은 빠져요. 요청 본문은 남지 않고, 자격 증명처럼 보이는 텍스트는 가려져요. `clear_log`는 기록을 지워요. <Badge text="다음 릴리스" />
+- 페이지: `execute_js`(`code`), `get_content`(`format`: `text`나 `html`), `query`, `query_all`(`selector`, `limit`), `get_styles`(`selector`, `properties`), `click`, `fill`(`selector`, `value`), `scroll`(`selector`, 또는 `x`와 `y`), `page_info`, `screenshot`(`{"image_b64", "width", "height"}`, 탭의 보이는 영역이고 뒤에 있는 탭도 돼요).
+- 기록: `net`과 `console`(`since`, `filter`, `limit`, 콘솔은 `level`도)은 `{"records", "coverage"}`로 답해요. `coverage`는 `network+console`이에요. 페이지가 Chromium의 네트워크 스택으로 보내는 모든 요청을 하위 리소스와 beacon까지 담지만, WebSocket 프레임과 service worker가 직접 보내는 요청은 빠져요. 요청 본문은 남지 않고, 자격 증명처럼 보이는 텍스트는 가려져요. `clear_log`는 기록을 지워요.
 - `profile/list`, `profile/clear`(`kinds`: `cookies`, `storage`, `cache`).
 - `grab`: 요소를 클릭할 때까지 최대 2분 기다렸다가 그 설명을 `{"prompt"}`로 답해요.
 - 비밀번호: `secret/list`(`origin`), `secret/fill`(`credential_id`), `secret/save`(`username`), `secret/delete`(`credential_id`). 비밀번호는 요청에도 응답에도 담기지 않아요.
@@ -145,10 +145,10 @@ Mac과 Linux에서는 **설정 › 코어 플러그인**에서 켜 둔 [브라�
 | `409` | `no_tab` | 열린 탭이 없어요 |
 | `409` | `tab_protected`, `requires_protected`, `origin_mismatch` | 보호된 탭이 있어서 거부했거나, 보호되지 않은 탭이나 다른 사이트에 비밀번호 op를 요청했어요 |
 | `409` | `another_protected` | 다른 탭이 보호된 동안 `tab/protect`를 요청했어요. 한 번에 하나의 탭만 보호되고, 처음 탭은 계속 보호돼요 |
-| `409` | `document_changed` | `secret/fill`이 쓰는 사이에 페이지가 바뀌어서 아무것도 쓰지 않았어요. 다시 채우면 돼요 <Badge text="다음 릴리스" /> |
+| `409` | `document_changed` | `secret/fill`이 쓰는 사이에 페이지가 바뀌어서 아무것도 쓰지 않았어요. 다시 채우면 돼요 |
 | `409` | `purge_incomplete` | 사이트의 service worker나 캐시를 지우지 못해서 보호나 채우기를 거부했어요 |
 | `409` | `superseded`, `timeout`, `cancelled` | 다른 선택으로 바뀌었거나, 시간이 지났거나, 끝난 디자인 모드 선택이에요 |
-| `500` | `js_error`, `snapshot_failed`, `fill_failed`, `secret_backend_unavailable` | 페이지 스크립트가 실패했거나, 스크린샷을 못 찍었거나, 페이지가 값을 받지 않았거나, 키체인·키링이 없어요 <Badge text="다음 릴리스" /> |
+| `500` | `js_error`, `snapshot_failed`, `fill_failed`, `secret_backend_unavailable` | 페이지 스크립트가 실패했거나, 스크린샷을 못 찍었거나, 페이지가 값을 받지 않았거나, 키체인·키링이 없어요 |
 
 ```sh
 curl -s --unix-socket "$s" http://aide/browser/tabs

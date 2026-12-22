@@ -23,9 +23,9 @@ the iPhone and iPad.
 <TabItem label="Mac">
 
 You need macOS 14 Sonoma or later, on Apple silicon or Intel. The [Browser](/docs/guides/browser/)
-needs Apple silicon; on an Intel Mac everything else works. <Badge text="Next release" />
+needs Apple silicon; on an Intel Mac everything else works.
 
-The download is about 340 MB, about 160 MB of it the Browser's Chromium. <Badge text="Next release" />
+The download is about 340 MB, about 160 MB of it the Browser's Chromium.
 
 **With Homebrew:**
 
@@ -79,7 +79,7 @@ the app, it adds a `leverctl` link to it when nothing there is called `leverctl`
 
 Releases are built for x86_64 with glibc 2.39 or later (the baseline of Ubuntu 24.04). On other
 architectures, the install script stops. The download is about 250 MB, of which about 165 MB is the
-[Browser](/docs/guides/browser/)'s Chromium. <Badge text="Next release" />
+[Browser](/docs/guides/browser/)'s Chromium.
 
 **1. Install the libraries.** Lever uses your distribution's GTK stack: GTK 4.14 or later,
 libadwaita 1.5 or later, WebKitGTK 6.0, libheif, VTE for GTK 4 and the GStreamer good and bad
@@ -117,13 +117,13 @@ The script downloads `aide-X.Y.Z-x86_64-linux.tar.gz`, checks it against the rel
 | Icon | `~/.local/share/icons/hicolor/scalable/apps/com.marshallku.aide.svg` |
 | `aide://` and `lever://` link handler | set with `xdg-mime` in `~/.config/mimeapps.list` |
 | The desktop host's runtime (server, plugin runner, Postgres) | `~/.local/lib/aide/host-X.Y.Z` |
-| The Browser's Chromium | `~/.local/libexec/aide/browser-X.Y.Z` <Badge text="Next release" /> |
+| The Browser's Chromium | `~/.local/libexec/aide/browser-X.Y.Z` |
 
 On a system that lets only programs with an AppArmor profile use user namespaces (Ubuntu 24.04 and
 later by default), the Browser's sandbox needs one. The script installs it at
 `/etc/apparmor.d/aide-browser`, and `sudo` asks for your password once. Without `sudo`, it prints the
 command to run, and the Browser doesn't start until you've run it. The profile covers later versions
-too. <Badge text="Next release" />
+too.
 
 If a library is missing, the script names it and prints the commands above. Start Lever from your
 desktop's app launcher; the desktop entry works whether or not `~/.local/bin` is on your `PATH`.
@@ -392,7 +392,7 @@ curl -fsSL https://github.com/marshallku/aide-releases/releases/latest/download/
 Pass the same `--prefix` you installed with. The script removes the app, `aidectl`, its `leverctl` link, the desktop
 entry, the D-Bus service, the icon, every host runtime under `~/.local/lib/aide`, the Browser under
 `~/.local/libexec/aide`, and the `aide://` and `lever://` handlers if they still name Lever. The Browser's AppArmor
-profile stays; the script says so, and `sudo rm /etc/apparmor.d/aide-browser` removes it. <Badge text="Next release" />
+profile stays; the script says so, and `sudo rm /etc/apparmor.d/aide-browser` removes it.
 
 Your notes and settings stay: vaults Lever keeps for you and hosted vaults' server data are under
 `~/.local/share/aide`, and the app's settings are in `~/.config/aide/config.toml` (or

@@ -910,7 +910,7 @@ Drives the Lever app's [Browser](/docs/guides/browser/): its tabs and pages. Tur
 | `query <selector>`, `query-all <selector> [--limit N]`, `get-styles <selector> <prop,prop…>` | Reads elements and their computed styles |
 | `click <selector>`, `fill <selector> <value>`, `scroll [--selector S] [--x X --y Y]` | Acts on the page. Not for passwords: use [`leverctl secret fill`](#secret) |
 | `page-info` | Prints the page's address, title, size, scroll position, and how many forms, links, images, inputs and buttons it has |
-| `net [--since T] [--filter S] [--limit N]` | The page's requests: every request it makes through Chromium's network stack, subresources and beacons included, but not WebSocket frames or a service worker's own requests (`coverage` on stderr says so: `network+console`) <Badge text="Next release" /> |
+| `net [--since T] [--filter S] [--limit N]` | The page's requests: every request it makes through Chromium's network stack, subresources and beacons included, but not WebSocket frames or a service worker's own requests (`coverage` on stderr says so: `network+console`) |
 | `console [--since T] [--level L] [--filter S] [--limit N]` | The page's console messages |
 | `clear-log` | Drops the captured requests and console messages |
 | `grab` | Waits up to two minutes for you to click an element in the browser, then prints its description (also copied to your clipboard) |
@@ -923,7 +923,7 @@ Without `--tab`, a command acts on the tab the browser shows; with it, an agent 
 
 While a tab is protected, reading commands (`state`, `exec-js`, `get-content`, `screenshot`, `query`, `get-styles`, `page-info`, `net`, `console`, `scroll`, `grab`) fail with `tab_protected`, and `click`, `fill` and `navigate` only say they ran. Every other tab loads nothing until protection ends.
 
-Like [`action`](#action), this talks only to the Lever app that has the vault open, never to a desktop host or a server. Any vault the app has open reaches the same browser. The Mac App Store build has no browser, and neither has an Intel Mac. It exits 1 with `code: message` when the app refuses, 5 for a tab or credential that doesn't exist, and 2 for wrong arguments. <Badge text="Next release" />
+Like [`action`](#action), this talks only to the Lever app that has the vault open, never to a desktop host or a server. Any vault the app has open reaches the same browser. The Mac App Store build has no browser, and neither has an Intel Mac. It exits 1 with `code: message` when the app refuses, 5 for a tab or credential that doesn't exist, and 2 for wrong arguments.
 
 ```sh
 tab=$(leverctl browser tab new http://localhost:3000)
@@ -947,7 +947,7 @@ Website passwords for the [Browser](/docs/guides/browser/#passwords-and-protecte
 | `save <username>` | Saves the password you typed into the protected tab |
 | `delete <credential>` | Forgets it |
 
-`fill` and `save` need a protected tab (`requires_protected`), on the credential's own site for `fill` (`origin_mismatch`). If the page changes during a `fill`, nothing is written and it fails with `document_changed`; fill again. <Badge text="Next release" />
+`fill` and `save` need a protected tab (`requires_protected`), on the credential's own site for `fill` (`origin_mismatch`). If the page changes during a `fill`, nothing is written and it fails with `document_changed`; fill again.
 
 ```sh
 leverctl browser open https://example.com/login
