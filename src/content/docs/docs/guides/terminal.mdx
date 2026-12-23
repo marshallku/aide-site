@@ -72,7 +72,7 @@ You don't need the keys to split. On the Mac and Linux:
 - A split from these buttons or the menu first asks what to start in the new pane: **New Claude**,
   **New Codex**, **Shell** or **Resume…** to reopen a past conversation. **New Grok** and **New
   Gemini** appear once you've used them on that computer. Press <kbd>Return</kbd> for a shell, or
-  <kbd>Esc</kbd> to change your mind. An agent you start here opens as its chat.
+  <kbd>Esc</kbd> to change your mind.
 - The choices sit on a card in the middle of the new half, and the pane you split keeps working
   beside it: click that pane and type as usual. **Resume…** resumes the conversation you pick in the
   new half, not in a new tab; in a tab from another computer it still
@@ -1598,9 +1598,11 @@ It needs a terminal server from the same release.
 Antigravity and other agents stay terminal panes, as the chat can't read their conversations.
 
 - The **Terminal** | **Chat** switch at the pane's top right changes one pane. Lever remembers the
-  choice for that pane on this computer. **Open agents as chat** in **Settings › Terminal** (on
-  Linux, `agents_as_chat` under `[terminal]` in `config.toml`) decides how the other agent panes
-  open. It's on by default.
+  choice for that pane on this device.
+- <Badge text="Next release" /> New agents open in the view you last switched to, on each device by itself. Panes already open
+  keep theirs. The switch sets **Open agents as chat** in **Settings › Terminal** (on Linux,
+  `agents_as_chat` under `[terminal]` in `config.toml`), which you can also change there. It's on by
+  default.
 - Type in the box under the chat (**Message Claude…**, named after the agent; see **The message
   box** below). <kbd>Return</kbd> sends, and <kbd>⇧</kbd><kbd>Return</kbd> starts a new line.
   **Stop** sends <kbd>Esc</kbd> to the agent while it works, and the microphone says a prompt to it.

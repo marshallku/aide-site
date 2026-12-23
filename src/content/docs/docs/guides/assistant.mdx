@@ -244,7 +244,11 @@ The assistant can take simple todos off your hands and tell you afterwards. Choo
 | **Prepare them, then tell me** | Search and read the web, and draft: what it found or wrote goes under the todo. It never marks a todo done. Your todos go to Claude to work on. |
 | **Do them, then tell me** | Also use whatever your Claude Code may use without asking — your allow rules, plus the rules under **Also allowed** (such as `mcp__slack__send_message`) — to do what a todo asks, like posting the message it names. A todo it finished is marked done. Lever tells it to do only what each todo asks and never to pay, sign or delete anything, but that is an instruction to the model, not a limit: it can reach what your rules allow. |
 
-Once an hour in your workday (not in quiet hours, and no more once it has told you three times that day), it looks at today's and overdue open todos it hasn't tried, picks at most two it can finish or prepare on its own, and works on them. Anything that needs your judgement, money, signing, deleting or someone else is left alone. Then:
+Once an hour in your workday (not in quiet hours, and no more once it has told you three times that day), it looks at today's and overdue open todos it hasn't tried, picks at most two it can finish or prepare on its own, and works on them. Anything that needs your judgement, money, signing, deleting or someone else is left alone.
+
+<Badge text="Next release" /> With **Do them, then tell me**, only todos you wrote yourself are done with your tools. A todo that came from a message, a meeting or AI is only prepared, by searching and reading the web and nothing else, even after you tapped to add it, and the report says so. That covers what Gmail and Radar found, a meeting's action items, and anything the assistant or an agent added for you, even when you asked for it. Your own todos go first.
+
+Then:
 
 - The todo gets a memo, **Lever · 14:05 · what it did**, with what it found or drafted under it.
 - The conversation keeps the report, with what it did outside Lever, and each todo shows as taken with **Undo**. Undo takes the memo (and the done mark) back; what it did outside Lever stays done.
