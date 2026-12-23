@@ -2,6 +2,120 @@
     "note": "AIDE's feature catalogue, as scripts/sync-from-aide.mjs last read it.",
     "releases": [
         {
+            "version": "next",
+            "items": [
+                {
+                    "id": "simple-todos",
+                    "title": {
+                        "en": "Simple todos, done for you",
+                        "ko": "간단한 할 일 대신 처리"
+                    },
+                    "manual": "guides/assistant",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Do them, then tell me does only the todos you wrote yourself. A todo from a message, a meeting or AI is prepared with web search and nothing else.",
+                        "ko": "처리하고 알려 주기는 내가 직접 쓴 할 일만 처리해요. 메시지나 회의, AI에서 온 할 일은 웹 검색만으로 준비만 해요."
+                    }
+                },
+                {
+                    "id": "terminal",
+                    "title": {
+                        "en": "Terminal",
+                        "ko": "터미널"
+                    },
+                    "manual": "guides/terminal",
+                    "kind": "changed",
+                    "text": {
+                        "en": "In the terminal, new agents open in the view you last switched to: switch a pane to Terminal, and the next agent opens as its terminal, until you switch one back to Chat. Panes already open keep their view, and each device remembers its own. Mac, Linux, iPad and iPhone.",
+                        "ko": "터미널에서 새 에이전트가 마지막으로 전환한 보기로 열려요. 페인을 터미널로 전환하면 다음 에이전트도 터미널로 열리고, 채팅으로 되돌리면 다시 채팅으로 열려요. 이미 열린 페인의 보기는 그대로 있고, 기기마다 따로 기억해요. Mac, Linux, iPad, iPhone."
+                    }
+                },
+                {
+                    "id": "voice-prompt",
+                    "title": {
+                        "en": "Voice prompt",
+                        "ko": "음성 프롬프트"
+                    },
+                    "manual": "guides/voice-prompts",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Hold to talk is on Linux: Settings › Voice prompt and Settings › Assistant each ask your desktop for a key that works in any app. Hold it to talk, or tap it to start and stop. On the Mac and Linux the page suggests a free key, and says when yours is one Claude Code or Codex uses in the terminal.",
+                        "ko": "Linux에서도 길게 눌러 말할 수 있어요. 설정 › 음성 프롬프트와 설정 › 어시스턴트에서 각각 어느 앱에서든 동작하는 키를 데스크톱에 요청해요. 키를 누른 채 말하거나, 짧게 눌러 시작하고 멈추세요. Mac과 Linux에서는 비어 있는 키를 추천하고, 정한 키를 Claude Code나 Codex가 터미널에서 쓰고 있으면 알려 줘요."
+                    }
+                }
+            ]
+        },
+        {
+            "version": "1.0.60",
+            "items": [
+                {
+                    "id": "home",
+                    "title": {
+                        "en": "Home",
+                        "ko": "홈"
+                    },
+                    "manual": "guides/home",
+                    "kind": "new",
+                    "text": {
+                        "en": "What's next, today's Focus and what else is for today on one screen, with a field to jot something down.",
+                        "ko": "다음 일정, 오늘의 집중, 오늘 남은 일을 한 화면에서 보고 바로 적어 둘 수 있어요."
+                    }
+                },
+                {
+                    "id": "quick-capture",
+                    "title": {
+                        "en": "Quick Capture",
+                        "ko": "빠른 메모"
+                    },
+                    "manual": "guides/scratch",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Quick capture is on Linux: bind a key to aide-desktop --capture, and a small window opens over any app to save what you type to Scratch, whether Lever is open or not. Settings › Quick capture asks your desktop for a shortcut, or shows how to bind a key on GNOME, KDE and Hyprland.",
+                        "ko": "Linux에서도 빠른 메모를 쓸 수 있어요. aide-desktop --capture를 키에 연결하면 Lever가 열려 있든 아니든 어느 앱 위에서든 작은 창이 열리고, 입력한 내용은 스크래치에 저장돼요. 설정 › 빠른 메모에서 데스크톱에 단축키를 요청하거나, GNOME, KDE, Hyprland에서 키를 연결하는 방법을 볼 수 있어요."
+                    }
+                },
+                {
+                    "id": "wiki",
+                    "title": {
+                        "en": "Wiki",
+                        "ko": "위키"
+                    },
+                    "manual": "guides/editor",
+                    "kind": "changed",
+                    "text": {
+                        "en": "On Linux, paste a screenshot or a copied image file into a note, or drop image files on it, and they're added to the note.",
+                        "ko": "Linux에서 스크린샷이나 복사한 이미지 파일을 노트에 붙여 넣거나 이미지 파일을 끌어다 놓으면 노트에 추가돼요."
+                    }
+                },
+                {
+                    "id": "character",
+                    "title": {
+                        "en": "Character on the desktop",
+                        "ko": "데스크톱 캐릭터"
+                    },
+                    "manual": "guides/assistant",
+                    "kind": "changed",
+                    "text": {
+                        "en": "On Linux desktops where the character is an ordinary window, such as GNOME, drag it to move it.",
+                        "ko": "GNOME처럼 캐릭터가 일반 창으로 보이는 Linux 데스크톱에서는 캐릭터를 끌어서 옮길 수 있어요."
+                    }
+                },
+                {
+                    "id": "terminal",
+                    "title": {
+                        "en": "Terminal",
+                        "ko": "터미널"
+                    },
+                    "manual": "guides/terminal",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Chat lists everything a Claude Code session runs, on the Mac, Linux, the iPad and the iPhone: a line above the status strip counts its subagents, teammates and background commands and opens a list with what each one is doing, and choosing one shows its steps. Teammates' messages, proposed plans, retries and compaction read as they do in Claude Code.",
+                        "ko": "Mac, Linux, iPad, iPhone의 채팅에서 Claude Code 세션이 실행하는 것을 모두 볼 수 있어요. 상태 띠 위의 줄에 서브에이전트, 팀원, 백그라운드 명령의 개수가 보이고, 누르면 각각 무엇을 하는지 목록으로 보여요. 하나를 고르면 그 단계를 읽을 수 있어요. 팀원의 메시지, 제안한 계획, 다시 시도, 압축도 Claude Code에서처럼 보여요."
+                    }
+                }
+            ]
+        },
+        {
             "version": "1.0.59",
             "items": [
                 {
