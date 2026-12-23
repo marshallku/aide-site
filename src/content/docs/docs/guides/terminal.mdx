@@ -1706,6 +1706,9 @@ and one button per option, on the Mac, Linux, the iPad and the iPhone. The optio
 highlighted is marked. Choosing a button answers the menu with that option, as typing its number
 would. Any other dialog shows as before.
 
+A menu or dialog a command such as `/model` opens is answered in the chat too: see
+[Slash commands](#slash-commands). <Badge text="Next release" />
+
 A permission Claude Code asks for shows in the chat with **Allow once** and **Deny**. A command shows
 with its time limit, and with a warning when it runs outside the sandbox. An edit shows its change,
 removed lines in red and added lines in green. A plan to approve shows whole above its options. A change
@@ -1837,6 +1840,31 @@ The box under the chat is larger, on the Mac, Linux, the iPad and the iPhone:
   that message out. Claude Code only gives its queue back all at once, so Lever takes every waiting
   message back and sends the others again in their order. **✕** does nothing while the agent
   asks for a permission: the keys would go to its question instead.
+
+##### Slash commands
+
+<Badge text="Next release" />
+
+Type `/` at the start of the message box to see the agent's commands, on the Mac, Linux, the iPad and
+the iPhone. The list has the agent's own commands and, for Claude Code, the commands and skills of
+the project and of your account, each with the description its file gives. For Codex it has your skills
+at the end, whose names start with `$`; type `$` to see only those. The list comes from the machine the
+agent runs on, so a remote host's agent lists that host's commands.
+
+- Keep typing to narrow the list. <kbd>↑</kbd> and <kbd>↓</kbd> move through it, <kbd>Return</kbd>
+  or <kbd>Tab</kbd> puts the command in the box, and <kbd>Esc</kbd> hides the list. You can also click
+  or tap a command. Add what the command takes, then send it.
+- What Claude Code answers to a command shows in the chat as a short notice; a longer answer folds,
+  and opens when you choose it. Codex doesn't record its commands' answers, so for those choose
+  **Show terminal**.
+- When a command opens a menu or a dialog, such as `/model` or `/permissions`, it shows above the box
+  with buttons for its options and keys. On the Mac, Linux and an iPad with a keyboard, the arrow keys,
+  <kbd>Return</kbd> and <kbd>Esc</kbd> work in it too. The box is off until it closes. **Show terminal** opens the agent's own
+  screen.
+
+A choice in the menu does what it does in the terminal: a model picked in Claude Code's `/model`
+becomes your default model. With a terminal server from an earlier release, menus open in the terminal
+as before.
 
 ##### Saying a prompt in the box
 
