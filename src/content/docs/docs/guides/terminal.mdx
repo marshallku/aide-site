@@ -1777,6 +1777,35 @@ A subagent Codex launches is a card too: running while it works, then done with 
 and its answer as the result. Its card shows no steps, tool count or tokens, and while subagents
 run the chat stays on Codex's own conversation.
 
+##### The session's agents
+
+<Badge text="Next release" />
+
+While a Claude Code session has subagents, teammates or background commands, a line above the status strip
+counts them, on the Mac, Linux, the iPad and the iPhone: **2 agents running · 1 command**, and the newest
+step beside it. It stays in place while you scroll the chat, and a session without any shows no line.
+
+Choose the line to open **Agents**:
+
+- Each row has the agent's name or type, its task, its last step, how long it has run or when it last did
+  something, and its tokens. Background commands are rows too.
+- Agents that run come first, then teammates that finished a turn and wait for the next message, then the ones
+  that ended. Those that ended over an hour ago fold under **Earlier**. Past 60 rows the
+  ones that ended first leave the list; what still runs always stays.
+- Choose an agent to read its own steps: its commands, tools, edits and replies. New steps appear as it
+  works. A background command takes you to its row in the chat.
+- <kbd>Esc</kbd> or the back button returns to the list, then to the chat.
+
+The chat also shows what the Claude Code screen does about a turn:
+
+- What a teammate or another agent wrote to the session is a row under its name, folded, instead of a message
+  of yours. A teammate that finished its turn is one line, **Finished its turn**.
+- A plan Claude Code proposes shows laid out, with its headings and lists.
+- The line under the last message adds the tokens the turn has received and whether it's thinking. It says
+  **Compacting the conversation…** while Claude Code compacts, and why when a request failed and is tried again.
+
+With a terminal server from an earlier release, none of this shows.
+
 ##### Commands while they run
 
 The chat shows more of what the agent does, on the Mac, Linux, the iPad and the iPhone:
