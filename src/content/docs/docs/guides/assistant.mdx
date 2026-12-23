@@ -215,7 +215,8 @@ The assistant can start the conversation on its own, under **Settings › Assist
   Notifications › Also push "need to know"** is on, and nothing is sent during quiet hours. By default they go
   through the official push relay, which passes each title and body to Apple and keeps neither (see
   [Privacy](/privacy/)); a host started with another `AIDE_PUSH_RELAY_URL` sends them through that relay instead. To keep them off your iPhone and iPad, turn that setting off.
-  Linux keeps telling on its own desktop.
+  A Linux computer that hosts your vault sends them too <Badge text="Next release" />, while Lever
+  [runs there](/docs/getting-started/install/#lever-keeps-running-on-linux), with or without a window.
 - Its proposals always wait for you on Todos.
 - When the system has Lever's notifications turned off, the settings say **System notifications are
   off** with **Open notification settings**.
@@ -296,7 +297,7 @@ pointer. **Corner**, the default, puts it back in a bottom corner. The iPhone an
 desktop character, so they don't have this setting.
 
 On Linux the character floats over other windows on Hyprland, KDE and other wlroots desktops when
-gtk4-layer-shell is installed; elsewhere (GNOME) it's a small ordinary window, which you move by dragging the character. Closing Lever's last window quits Lever, and the character goes with it; your shells keep running while **Keep shells running after Lever quits** is on (the default).
+gtk4-layer-shell is installed; elsewhere (GNOME) it's a small ordinary window, which you move by dragging the character. The character stays when you close Lever's last window <Badge text="Next release" />: [Lever keeps running](/docs/getting-started/install/#lever-keeps-running-on-linux) until you choose **Quit Lever**.
 
 ### When the character shows
 

@@ -246,6 +246,30 @@ config.toml** stay on the list under their own heading. **Settings › Appearanc
 (panel side, show panel, open notes in a new tab, status items and window opacity) in the Mac's
 order, and the wallpaper's **Interval** and **Tint** take the Mac's names, **Every** and **Dim**.
 
+### Lever keeps running on Linux
+
+<Badge text="Next release" /> On Linux, closing Lever's last window leaves Lever running, so
+[reminders](/docs/guides/todos/#reminders), the [quick capture](/docs/guides/scratch/#quick-capture-on-linux)
+shortcut and the [assistant](/docs/guides/assistant/) go on. The first time, a notification says **Lever is
+still running**. Open Lever again and its window is there at once.
+
+- **To quit**, choose **Quit Lever** in the menu at the right of the window's header or in the command
+  palette, or run `leverctl action run quit`. Nothing rings after that until you open Lever again.
+- **To quit by closing the window**, turn off **Settings › Running in the background › Keep Lever running
+  when its window closes** (`keep_running = false` under `[general]` in `config.toml`).
+- **To start with your computer**, turn on **Open Lever at login** there. It's off by default, and Lever
+  starts without a window.
+
+Hyprland and other bare compositors don't open apps at login by themselves. Start Lever from their config
+instead:
+
+```ini
+exec-once = aide-desktop --background
+```
+
+On GNOME, KDE Plasma and other floating desktops, Lever also opens at the size you left it, maximized if it
+was. A tiling compositor sizes the window itself.
+
 ## Updates
 
 Lever updates itself when it was installed by the install script. It checks GitHub for a newer

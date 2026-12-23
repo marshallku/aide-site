@@ -1000,7 +1000,8 @@ after Lever quits**. Then:
 
 - Quitting Lever asks first when a program other than the shell is running in a pane: **End the
   running programs?** lists them, with **Quit** and **Cancel**. On the Mac, closing the last window
-  of a vault asks the same, with **Close**; on Linux, closing the window asks.
+  of a vault asks the same, with **Close**; on Linux, closing the last window asks only when
+  [closing it quits Lever](/docs/getting-started/install/#lever-keeps-running-on-linux) <Badge text="Next release" />.
 - After you quit, the server ends the shells of the vaults this Lever showed, unless another Lever
   (on another computer, say) still has them open. The layout is kept, and the next start opens it
   with new shells.
@@ -1334,8 +1335,8 @@ with only a terminal, and it first asks **Open a terminal on**:
 
 The pick is the window's: its title and the first chip of its status bar say which machine it's on.
 Open another terminal window for another computer, or switch to one from the switcher's **Machines**.
-Closing a terminal window ends no shell, except on Linux when it is Lever's last window: closing it
-quits Lever, as below. When you quit Lever with **Keep shells running after Lever
+Closing a terminal window ends no shell, except on Linux when it is Lever's last window and
+[closing it quits Lever](/docs/getting-started/install/#lever-keeps-running-on-linux) <Badge text="Next release" />, as below. When you quit Lever with **Keep shells running after Lever
 quits** off, a **This computer** window ends only the spaces it shows; a host's terminal ends
 nothing there.
 
