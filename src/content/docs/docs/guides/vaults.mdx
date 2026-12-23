@@ -5,7 +5,7 @@ sidebar:
     order: 3
 ---
 
-import { Aside, Steps } from "@astrojs/starlight/components";
+import { Aside, Badge, Steps } from "@astrojs/starlight/components";
 
 A vault is a folder of Markdown files. Lever reads and writes the files themselves, so the same folder opens in Obsidian, a text editor, git or a sync tool, and nothing about your notes is locked inside Lever.
 
@@ -32,6 +32,8 @@ A folder you chose yourself stays wherever it is.
 Only one Lever process writes to a vault on a computer: the app takes a lock on `.aide/lock`, and a second Lever, or a server pointed at the same folder, finds it taken. Programs on the same computer, such as [leverctl](/docs/developers/aidectl/), go through the open app; when no app has the vault open, leverctl opens it itself.
 
 Other apps may edit the files while Lever has them open. Lever picks up their changes and never overwrites one it didn't see: if another app writes a note at the moment Lever saves it, the other app's text is kept as `conflicts/<note>-external-<id>.md`.
+
+On the Mac, an open Scratch, Wiki or Todos list shows a change made by another app, an agent or git by itself, in a folder you chose. On Linux <Badge text="Next release" /> it does so in every vault on this computer: a folder you chose, the vault Lever made, and the one this computer hosts. Notes on another computer, and a folder on a network drive, may not say when they change: there, choose **Refresh** in Todos, or come back to the section.
 
 <Aside type="caution" title="Syncing between computers">
 Nothing coordinates two computers. A folder you sync with Syncthing, iCloud Drive or git must not be open in Lever on two of them at the same time: Lever's records in `.aide/` are one file every writer rewrites. Open it on one computer at a time, or use a [desktop host](/docs/self-hosting/desktop-host/) and connect the other devices to it.

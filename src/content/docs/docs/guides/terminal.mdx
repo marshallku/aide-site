@@ -434,7 +434,8 @@ on (unless `right` above leaves `notices` out): the same rows, **Clear all** and
 <kbd>Delete</kbd> as there. Going to a pane from it leaves the panel as it is. A terminal server from an older Lever says to restart it for the notification center.
 
 Find goes on past the last match to the first, and says **No matches**
-when there are none, on the Mac and Linux.
+when there are none, on the Mac and Linux. **Match case** in the find bar (on Linux
+<Badge text="Next release" />) tells `Error` from `error`.
 
 For the tab, pane, find and text-size keys, see [Keyboard shortcuts](/docs/guides/shortcuts/#terminal).
 
@@ -748,7 +749,7 @@ folder of the pane you split.
 
 A layout file describes a whole space in one TOML file: its folder, its
 tabs, each tab's layout and what each pane runs. Choose **New space from layout…** in the space menu
-(also on a space's right-click menu and in the command palette), pick the file, and Lever makes the
+(on Linux <Badge text="Next release" />; also on a space's right-click menu and in the command palette), pick the file, and Lever makes the
 space and shows it. It reads the same files as comux's `apply-layout`.
 
 ```toml
@@ -914,7 +915,7 @@ that project's todos:
 A worktree is a second checkout of your repository on a branch of its own, so an agent can work on
 one branch while you stay on another (comux's worktrees). Lever makes one with its own space:
 
-1. In the repository's space, choose **New worktree…** from the space menu, a space's menu in
+1. In the repository's space, choose **New worktree…** from the space menu (on Linux <Badge text="Next release" />), a space's menu in
    the **Tabs** list or **Spaces**, or the command palette.
 2. **Repository** is the git checkout of the pane you're in. Type the new **Branch** and, if it
    shouldn't start where your checkout is now, **Start from** (a branch, tag or commit).
@@ -2047,7 +2048,7 @@ command palette. While a terminal has the keyboard, <kbd>⌥</kbd><kbd>⌘</kbd>
   newest first; the ones you haven't read are in bold.
 - <kbd>↑</kbd> and <kbd>↓</kbd> pick a row, <kbd>Return</kbd> (or a click) goes to its pane, switching
   the window to its space when needed, and marks it read. <kbd>Delete</kbd> (or **Dismiss** in the
-  row's menu) takes one out, **Clear all** takes out every one, and <kbd>Esc</kbd> closes it.
+  row's right-click menu, on Linux <Badge text="Next release" />) takes one out, **Clear all** takes out every one, and <kbd>Esc</kbd> closes it.
 - Going to a pane any other way reads its notifications too. Reading the notification of an agent's
   latest turn counts as looking at the agent, so it stops showing as **Done**; an older one doesn't.
 - A pane closed since says **That pane is gone**. With none it says **No notifications**, without

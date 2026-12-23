@@ -5,7 +5,7 @@ sidebar:
     order: 3
 ---
 
-import { Aside, Steps } from "@astrojs/starlight/components";
+import { Aside, Badge, Steps } from "@astrojs/starlight/components";
 
 보관소는 Markdown 파일이 든 폴더예요. Lever는 파일 자체를 읽고 쓰기 때문에 같은 폴더를 Obsidian, 텍스트 편집기, git, 동기화 도구에서도 열 수 있고, 노트가 Lever 안에 갇히는 일은 없어요.
 
@@ -32,6 +32,8 @@ Lever에서 만든 노트는 입력한 이름이 안전한 파일 이름이면 �
 컴퓨터 한 대에서 보관소에 쓰는 Lever 프로세스는 하나뿐이에요. 앱이 `.aide/lock`을 잠그기 때문에, 두 번째 Lever나 같은 폴더를 가리키는 서버는 이미 잠긴 걸 보게 돼요. [leverctl](/ko/docs/developers/aidectl/) 같은 같은 컴퓨터의 프로그램은 열린 앱을 거쳐요. 보관소를 연 앱이 없으면 leverctl이 직접 열어요.
 
 Lever가 파일을 열고 있는 동안에도 다른 앱이 편집할 수 있어요. Lever는 그 변경을 받아들이고, 보지 못한 변경은 절대 덮어쓰지 않아요. Lever가 저장하는 순간 다른 앱이 노트를 쓰면, 다른 앱의 텍스트는 `conflicts/<note>-external-<id>.md`로 보관돼요.
+
+Mac에서는 직접 고른 폴더라면 다른 앱이나 에이전트, git이 바꾼 내용이 열려 있는 스크래치, 위키, 할 일 목록에 저절로 나타나요. Linux에서는 <Badge text="다음 릴리스" /> 직접 고른 폴더, Lever가 만든 보관소, 이 컴퓨터가 호스팅하는 보관소에서 모두 그래요. 다른 컴퓨터에 있는 노트나 네트워크 드라이브의 폴더는 바뀌었다고 알려 주지 않을 수 있어요. 그럴 때는 할 일에서 **새로고침**을 고르거나 그 섹션을 다시 여세요.
 
 <Aside type="caution" title="컴퓨터끼리 동기화할 때">
 두 컴퓨터 사이를 조율하는 건 없어요. Syncthing, iCloud Drive, git으로 동기화하는 폴더를 두 컴퓨터의 Lever에서 동시에 열면 안 돼요. `.aide/`의 Lever 기록은 쓰는 쪽마다 다시 쓰는 하나의 파일이기 때문이에요. 한 번에 한 컴퓨터에서만 열거나, [데스크톱 호스트](/ko/docs/self-hosting/desktop-host/)를 쓰고 다른 기기를 거기에 연결하세요.
