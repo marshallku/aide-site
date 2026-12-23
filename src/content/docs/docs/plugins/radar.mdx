@@ -5,7 +5,7 @@ sidebar:
     order: 21
 ---
 
-import { Aside, Steps } from "@astrojs/starlight/components";
+import { Aside, Badge, Steps } from "@astrojs/starlight/components";
 import PluginFacts from "#components/PluginFacts.astro";
 import PluginSettings from "#components/PluginSettings.astro";
 
@@ -104,6 +104,43 @@ opens the card.
 
 The proposals are kept in the note `radar/proposals`.
 
+### Following a thread until it's done
+
+<Badge text="Next release" /> When you ask something on Slack, hand something over or promise
+something, Radar keeps an eye on that thread until it's done. It does the same for a thread it
+proposed a todo or a reply from.
+
+- **When the answer comes**, Radar tells you what it was, once.
+- **When nobody answers**, it reminds you after one working day (Monday to Friday) and, if it stays
+  quiet, once more two working days later. A promise that became a todo is brought up only once its
+  day has come.
+- **Both** keep to **From**–**Until** and count toward **Tell at most (a day)**.
+
+**Attention › Waiting on** lists these threads, with what you're waiting for, from whom and since
+when. A todo that came from one has a small assistant mark on its row in **Todos**. While the todo for
+something you promised is open, only that row shows it, not **Waiting on**.
+
+- **Done** ends it. So does checking off its todo, or sending the reply Radar proposed.
+- **Stop watching** ends it without an answer.
+- **Open in Slack** opens the thread.
+
+**Your own reply in Slack closes it too.** Write "sent it" there, in the thread or in the channel you
+promised it in, and Radar ends it and checks off its todo at its next look, within about 10 minutes
+(**Look every (minutes)**). If someone else's message settles it, the todo stays open and its row says
+**Looks done**, for you to check off. **Reopen**, or editing or deleting the message that closed it,
+brings back both; the todo follows within about a minute, unless you've changed it since. A repeating
+todo stays checked off, because its next one is already open. Radar leaves the todo alone when two open
+ones have the same text.
+
+Radar also ends it by itself when a new message settles it, and after 14 days without a message. If its
+todo has a later due day, the 14 days count from that day, so a promise due next month isn't dropped. A
+thread that ended today is under **Done today** with the reason, and **Reopen** follows it again.
+
+Radar follows up to 50 threads; past that, the one that's been quiet longest goes. It asks your
+model about a thread only when there's a new message in it, and never twice about the same message.
+The list is kept in the note `radar/watches`. To turn it off, turn off **Follow threads until
+they're done**.
+
 ### What it learns
 
 Radar learns from what you take and drop. For each source (Slack, your
@@ -189,6 +226,7 @@ the other takes over if the first stops for 15 minutes.
         from: "08:00",
         until: "20:00",
         sessions: "On",
+        follow: "On",
         notePrefixes: "topics",
         neverRead: "",
         people: "people",
@@ -200,13 +238,17 @@ the other takes over if the first stops for 15 minutes.
 
 - **Model**: `auto` uses Claude Code if it's installed, else Codex, else the server's AI. `claude` and
   `codex` run those CLIs on this computer with no tools at all: they can only answer. `server` uses
-  the AI set up on the server. Each run is stopped after 3 minutes.
+  the AI set up on the server, which takes less at a time: on a busy day, some messages wait for the
+  next look <Badge text="Next release" />. Each run is stopped after 3 minutes.
   `grok` and `agy` run Grok and Antigravity, and `auto` tries them after Codex. Each CLI runs with as
   few tools as it allows; one that can't turn them all off (Antigravity always) is used all the
   same, and `radar/status` says so in a **Model** line.
 - **Model name**: passed to the CLI. Empty uses the CLI's own default (`sonnet` for Claude Code).
 - **Look every (minutes)**: never less than 5.
-- **Tell at most (a day)**: reminders you get are counted apart from this.
+- **Tell at most (a day)**: reminders Radar sets for a time are counted apart from this. What it says about a
+  thread it follows counts.
+- **Follow threads until they're done** <Badge text="Next release" />: see
+  [Following a thread until it's done](#following-a-thread-until-its-done).
 - **People folder**: where people notes live. Radar fills in a new note's frontmatter (`name`, `slack`,
   `aliases`, `role`, `team`, `relation`); after that the frontmatter is yours. Add aliases so Radar
   recognises someone by a nickname. Radar writes only the **facts** section, keeps at most 30 facts
@@ -249,7 +291,8 @@ doesn't match what Radar expects is ignored whole, and Radar looks again next ti
   to `server`, the server and its AI provider.
 - What it writes are notes and therefore go to the server and your other devices: facts in people
   notes, the day's lines with their links, `radar/now`, todo proposals, lines added to notes, and `radar/proposals`, with
-  the messages it proposes replies to, quoted.
+  the messages it proposes replies to, quoted. <Badge text="Next release" /> `radar/watches` has what you're waiting for, from whom
+  and Radar's short line about the answer, not the messages.
 - A reply goes to Slack only when you choose **Send**.
 - Only you approve: **Send**, **Save draft**, **Comment** and **Start** count
   only when you tap them in a Lever app (or use `leverctl` with your own sign-in). A plugin or an agent

@@ -1195,6 +1195,7 @@
                     "radar.day",
                     "radar.status",
                     "radar.facts",
+                    "radar.watches",
                     "radar.proposals"
                 ],
                 "settings": [
@@ -1241,6 +1242,12 @@
                         "title": "Read my sessions",
                         "type": "bool",
                         "help": "What you're doing in this computer's Claude Code and Codex sessions."
+                    },
+                    {
+                        "key": "follow",
+                        "title": "Follow threads until they're done",
+                        "type": "bool",
+                        "help": "When you ask, hand over or promise something on Slack, Radar watches that thread, tells you the answer and reminds you when nobody answers."
                     },
                     {
                         "key": "notePrefixes",
@@ -1297,6 +1304,8 @@
                         "settings.agent.title": "모델",
                         "settings.every.help": "새 내용이 있을 때 확인해요. 최소 5분, 기본 10분이에요.",
                         "settings.every.title": "확인 간격(분)",
+                        "settings.follow.help": "Slack에서 묻거나 맡기거나 약속하면 레이더가 그 스레드를 지켜보고, 답이 오면 알려 주고 답이 없으면 다시 알려 줘요.",
+                        "settings.follow.title": "끝날 때까지 스레드 따라가기",
                         "settings.from.help": "레이더가 살펴보고 알려 주기 시작하는 시간이에요.",
                         "settings.from.title": "시작",
                         "settings.instructions.help": "중요하게 여기는 것과 건드리지 않을 것을 알려 주세요.",
