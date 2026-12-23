@@ -93,6 +93,18 @@ Ubuntu:
 sudo apt install libgtk-4-1 libadwaita-1-0 libwebkitgtk-6.0-4 libheif1 libvte-2.91-gtk4-0 gstreamer1.0-plugins-good gstreamer1.0-plugins-bad
 ```
 
+Ubuntu에서 iPhone의 HEIC 사진을 넣으려면 `libheif-plugin-libde265`도 설치하세요.
+
+Fedora:
+
+```bash
+sudo dnf install gtk4 libadwaita webkitgtk6.0 libheif vte291-gtk4 gstreamer1-plugins-good gstreamer1-plugins-bad-free
+```
+
+KDE Plasma, Hyprland, sway에서 [어시스턴트 캐릭터](/ko/docs/guides/assistant/)와 음성 입력 표시가 다른 창 위에
+뜨게 하려면 `gtk4-layer-shell`(Ubuntu에서는 `libgtk4-layer-shell0`)도 설치하세요. GNOME은 이 기능을 지원하지
+않아요.
+
 **2. 설치 스크립트를 실행해요.** `sudo`는 필요 없어요. 모든 것이 홈 폴더에 들어가요.
 
 ```bash

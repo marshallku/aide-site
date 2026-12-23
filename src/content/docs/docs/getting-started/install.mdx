@@ -97,6 +97,18 @@ On Ubuntu:
 sudo apt install libgtk-4-1 libadwaita-1-0 libwebkitgtk-6.0-4 libheif1 libvte-2.91-gtk4-0 gstreamer1.0-plugins-good gstreamer1.0-plugins-bad
 ```
 
+To add an iPhone's HEIC photos on Ubuntu, install `libheif-plugin-libde265` too.
+
+On Fedora:
+
+```bash
+sudo dnf install gtk4 libadwaita webkitgtk6.0 libheif vte291-gtk4 gstreamer1-plugins-good gstreamer1-plugins-bad-free
+```
+
+On KDE Plasma, Hyprland and sway, also install `gtk4-layer-shell` (`libgtk4-layer-shell0` on Ubuntu) if you
+want the [assistant's character](/docs/guides/assistant/) and the voice pill to float over other
+windows. GNOME has no support for it.
+
 **2. Run the install script.** It needs no `sudo`; everything goes into your home folder.
 
 ```bash
