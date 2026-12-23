@@ -13,13 +13,61 @@ import { Aside, Badge, Steps } from "@astrojs/starlight/components";
 
 - **빈 탭**(Mac, Linux): 새 탭은 이미 편집기이고 입력이 들어가는 첫 줄에 "입력하면 스크래치 노트가 돼요."라는 안내가 보여요. 처음 입력한 텍스트로 스크래치 노트가 만들어지고 바로 스크래치에 나타나며, 같은 자리에서 계속 입력하면 돼요.
 - **새 스크래치 노트**: Mac에서는 <kbd>⌘</kbd><kbd>N</kbd>, Linux에서는 <kbd>Ctrl</kbd><kbd>N</kbd>, 또는 스크래치 패널의 **+**. iPhone에서는 스크래치 탭의 **+**.
-- **빠른 메모**(Mac): 어느 앱에서든 <kbd>⌥</kbd><kbd>Space</kbd>를 누르세요. "간단히 적어 보세요…"가 적힌 작은 창이 열려요. <kbd>Return</kbd>은 스크래치에 저장하고("스크래치에 저장됨") 창을 닫고, <kbd>⇧</kbd><kbd>Return</kbd>은 줄을 바꾸고, <kbd>Esc</kbd>는 창을 닫아요.
+- **빠른 메모**(Mac): 어느 앱에서든 <kbd>⌥</kbd><kbd>Space</kbd>를 누르세요. "간단히 적어 보세요…"가 적힌 작은 창이 열려요. <kbd>Return</kbd>은 스크래치에 저장하고("스크래치에 저장됨") 창을 닫고, <kbd>⇧</kbd><kbd>Return</kbd>은 줄을 바꾸고, <kbd>Esc</kbd>는 창을 닫아요. Linux에서는 <Badge text="다음 릴리스" /> 직접 연결한 키로 같은 창을 열어요. [Linux에서 빠른 메모 쓰기](#linux에서-빠른-메모-쓰기)를 보세요.
 - **메뉴 막대 아이콘**(Mac): **빠른 메모…**, **새 노트**, **오늘 노트 열기**, **Lever 열기**, **Lever 종료**. 아이콘이나 단축키가 켜져 있으면 마지막 창을 닫아도 Lever가 계속 실행돼요.
-- **터미널이나 런처에서**: `leverctl capture "call the bank"`는 앱과 같은 방식으로 스크래치 노트를 추가해요. `-`를 주거나 텍스트가 없으면 표준 입력을 읽어요. Linux에서는 데스크톱의 키보드 설정에서 키에 연결하면 메모 단축키가 돼요. [leverctl](/ko/docs/developers/aidectl/)을 보세요.
+- **터미널이나 런처에서**: `leverctl capture "call the bank"`는 앱과 같은 방식으로 스크래치 노트를 추가해요. `-`를 주거나 텍스트가 없으면 표준 입력을 읽어요. [leverctl](/ko/docs/developers/aidectl/)을 보세요.
 - **Siri나 단축어로**(iPhone, iPad, Mac): **적어 두기** 동작(Siri에게는 "Jot down in Lever")은 "무엇을 적어 둘까요?"라고 묻고 답을 새 스크래치 노트로 남겨요("스크래치에 적어 뒀어요."). iPhone과 iPad에서는 Lever를 열지 않고 백그라운드에서 실행되고, Mac에서는 Lever를 열어서 써요. Siri나 단축어가 5분 안에 같은 내용으로 다시 실행하면 노트는 하나만 남고("이미 스크래치에 있어요."), 그 뒤에 같은 내용을 적으면 새 노트가 돼요.
 - **적어 두기 제어 항목**(iPhone, iPad): 제어 센터나 잠금 화면에 **적어 두기**를 추가하세요. 누르면 Lever가 스크래치를 열고 입력란에 바로 입력할 수 있게 해요.
 
 Mac의 **설정 › 빠른 메모**에서 **메뉴 막대에 Lever 표시**와 **빠른 메모 단축키**를 켜거나 끄고(둘 다 기본으로 켜져 있어요), 다른 단축키를 기록해요. 입력란을 클릭하고 키를 누르면 되고, <kbd>Esc</kbd>는 이전 단축키를 유지하며, **초기화**는 <kbd>⌥</kbd><kbd>Space</kbd>로 되돌려요.
+
+### Linux에서 빠른 메모 쓰기
+
+<Badge text="다음 릴리스" /> `aide-desktop --capture`는 어느 앱 위에서든 빠른 메모 창을 열고, 열려 있으면 닫아요. Lever가 열려
+있든, 다른 창 뒤에 있든, 닫혀 있든 동작해요. Lever는 데스크톱 설정 파일을 바꾸지 않으니 명령을 키에 직접
+연결하세요. 명령과 아래 줄은 **설정 › 빠른 메모**에도 있고, 줄마다 **복사** 버튼이 있어요.
+
+GNOME과 KDE Plasma에서는 <kbd>Alt</kbd><kbd>Space</kbd>가 이미 창 메뉴나 KRunner를 열어요. 둘 다 비어 있는
+<kbd>Super</kbd><kbd>Alt</kbd><kbd>Space</kbd>를 쓰세요. 명령은 **설정 › 빠른 메모**에서 복사하세요. 전체 경로가
+들어 있어요(스크립트로 설치했다면 `/home/you/.local/bin/aide-desktop --capture`). GNOME은 `~`로 시작하는 경로를
+열지 못해요.
+
+GNOME에서는:
+
+1. **설정 › 키보드 › 바로 가기 보기 및 사용자 설정 › 바로 가기 사용자 설정**을 여세요.
+2. **바로 가기 추가**를 누르고, 이름을 정하고 명령을 붙여넣으세요.
+3. 바로 가기 설정 버튼을 누르고 <kbd>Super</kbd><kbd>Alt</kbd><kbd>Space</kbd>를 누른 다음 추가하세요.
+
+KDE Plasma에서는:
+
+1. **시스템 설정 › 키보드 › 단축키**를 여세요.
+2. 위쪽의 추가 버튼에서 <strong>명령이나 스크립트…</strong>를 고르고, 명령을 붙여넣고 이름을 정하세요.
+3. 목록에서 고르고 단축키로 <kbd>Meta</kbd><kbd>Alt</kbd><kbd>Space</kbd>를 추가한 다음 적용하세요. Meta는 Super 키예요.
+
+Hyprland에서는 쓰는 설정 파일에 맞는 줄을 추가하세요.
+
+```ini
+# ~/.config/hypr/hyprland.conf
+bind = ALT, SPACE, exec, aide-desktop --capture
+```
+
+```lua
+-- ~/.config/hypr/hyprland.lua
+hl.bind("ALT + SPACE", hl.dsp.exec_cmd("aide-desktop --capture"))
+```
+
+다른 데스크톱에서는 키보드 설정에서 이 명령으로 사용자 단축키를 추가하세요.
+
+**설정 › 빠른 메모**의 **빠른 메모 단축키**(기본으로 꺼져 있어요)를 켜면 대신 데스크톱에
+<kbd>Super</kbd><kbd>Alt</kbd><kbd>Space</kbd>를 요청해요. GNOME과 KDE Plasma는 키를 바꿀 수 있는 창을 먼저
+보여 주고, 설정에는 어떤 키를 받았는지 나와요. 앱이 전역 단축키를 요청할 수 있는
+데스크톱이어야 하고, Lever가 실행 중일 때만 동작해요. Hyprland는 단축키를 등록만 하고 키는 설정 파일에서 정해요.
+
+```ini
+bind = ALT, SPACE, global, com.marshallku.aide:quick-capture
+```
+
+GNOME에는 레이어 셸 창이 없어서, 빠른 메모가 데스크톱이 위치를 정하는 평범한 작은 창으로 열려요.
 
 ### 노트 대신 할 일로
 

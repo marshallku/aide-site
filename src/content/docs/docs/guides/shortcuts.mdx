@@ -130,8 +130,11 @@ On the Mac, a global shortcut opens a small window over any app to jot something
 The menu bar icon (**Show Lever in the menu bar**) has **Quick capture…** too. It also
 records a meeting: see [Meetings](/docs/guides/meetings/).
 
-On Linux, bind a shortcut in your desktop or compositor to `leverctl capture`, which adds its text
-(its arguments, or standard input with `-`) as a scratch note. See [leverctl](/docs/developers/aidectl/).
+On Linux <Badge text="Next release" />, bind a key to `aide-desktop --capture` in your desktop or
+compositor for the same window, with <kbd>Shift</kbd><kbd>Return</kbd> for a new line:
+[Quick capture on Linux](/docs/guides/scratch/#quick-capture-on-linux) has the steps for GNOME, KDE Plasma and Hyprland. In
+a script, `leverctl capture` adds its text as a scratch note without a window: see
+[leverctl](/docs/developers/aidectl/#capture).
 
 ## Terminal
 
@@ -476,6 +479,7 @@ window has now, with their titles (see [leverctl](/docs/developers/aidectl/#acti
 | `import-recording` | Import recording… |
 | `new-window` | New window |
 | `new-terminal-window` | New terminal window |
+| `quick-capture` | Quick capture… (Linux) <Badge text="Next release" /> |
 | `voice` | Say a message to the assistant (Linux) |
 | `voice-prompt` | Say a prompt (on Linux, stops the one under way) |
 | `voice-prompt/start`, `voice-prompt/stop` | Start a voice prompt, Stop the voice prompt (Linux) |

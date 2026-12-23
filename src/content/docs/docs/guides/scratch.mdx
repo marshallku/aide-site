@@ -13,13 +13,64 @@ Scratch is where you write without deciding where something belongs. Each scratc
 
 - **An empty tab** (Mac, Linux): a new tab is already an editor, with the hint "Start typing: it becomes a scratch note." on its first line, where your typing goes. The first text you type makes a scratch note, which shows in Scratch at once, and you keep typing in the same place.
 - **New Scratch Note**: <kbd>⌘</kbd><kbd>N</kbd> on the Mac, <kbd>Ctrl</kbd><kbd>N</kbd> on Linux, or **+** in the Scratch panel. On the iPhone, **+** in the Scratch tab.
-- **Quick capture** (Mac): press <kbd>⌥</kbd><kbd>Space</kbd> from any app. A small window opens with "Jot something down…"; <kbd>Return</kbd> saves it to Scratch ("Saved to Scratch") and closes the window, <kbd>⇧</kbd><kbd>Return</kbd> starts a new line, and <kbd>Esc</kbd> closes it.
+- **Quick capture** (Mac): press <kbd>⌥</kbd><kbd>Space</kbd> from any app. A small window opens with "Jot something down…"; <kbd>Return</kbd> saves it to Scratch ("Saved to Scratch") and closes the window, <kbd>⇧</kbd><kbd>Return</kbd> starts a new line, and <kbd>Esc</kbd> closes it. On Linux <Badge text="Next release" /> the same window opens from a key you bind: see [Quick capture on Linux](#quick-capture-on-linux).
 - **The menu bar icon** (Mac): **Quick capture…**, **New note**, **Open today's note**, **Open Lever** and **Quit Lever**. While the icon or the shortcut is on, Lever keeps running after you close its last window.
-- **From a terminal or a launcher**: `leverctl capture "call the bank"` adds a scratch note, the same way the apps do; with `-` or no text it reads standard input. On Linux, bind it to a key in your desktop's keyboard settings for a capture shortcut. See [leverctl](/docs/developers/aidectl/).
+- **From a terminal or a launcher**: `leverctl capture "call the bank"` adds a scratch note, the same way the apps do; with `-` or no text it reads standard input. See [leverctl](/docs/developers/aidectl/).
 - **With Siri or Shortcuts** (iPhone, iPad, Mac): the **Jot down** action (say "Jot down in Lever" to Siri) asks "What should I jot down?" and keeps the answer as a new scratch note ("Jotted down in Scratch."). On the iPhone and iPad it runs in the background without opening Lever; on the Mac it opens Lever to write. If Siri or Shortcuts runs it again with the same words within five minutes, the note is kept once ("Already in Scratch."); the same words later make a new note.
 - **The Jot down control** (iPhone, iPad): add **Jot down** to Control Center or the Lock Screen. It opens Lever on Scratch with the capture field ready to type.
 
 **Settings › Quick capture** on the Mac turns **Show Lever in the menu bar** and **Quick capture shortcut** on or off (both on by default) and records another shortcut: click the field and press the keys, <kbd>Esc</kbd> keeps the old one, and **Reset** goes back to <kbd>⌥</kbd><kbd>Space</kbd>.
+
+### Quick capture on Linux
+
+<Badge text="Next release" /> `aide-desktop --capture` opens the quick capture window over any app, and
+closes it when it's open. It works whether Lever is open, behind other windows or closed. Lever
+doesn't change your desktop's config, so bind the command to a key yourself; **Settings › Quick
+capture** has the command and these lines with a **Copy** button each.
+
+On GNOME and KDE Plasma, <kbd>Alt</kbd><kbd>Space</kbd> already opens the window menu or KRunner, so
+pick another key: <kbd>Super</kbd><kbd>Alt</kbd><kbd>Space</kbd> is free on both. Copy the command
+from **Settings › Quick capture**, which has its full path (`/home/you/.local/bin/aide-desktop
+--capture` for one installed with the script). GNOME doesn't open a path that starts with `~`.
+
+On GNOME:
+
+1. Open **Settings › Keyboard › View and Customize Shortcuts › Custom Shortcuts**.
+2. Click **Add Shortcut**, give it a name and paste the command.
+3. Click **Set Shortcut…**, press <kbd>Super</kbd><kbd>Alt</kbd><kbd>Space</kbd>, then **Add**.
+
+On KDE Plasma:
+
+1. Open **System Settings › Keyboard › Shortcuts**.
+2. Click **Add New › Command or Script…**, paste the command and give it a name.
+3. Select it in the list, add <kbd>Meta</kbd><kbd>Alt</kbd><kbd>Space</kbd> as its shortcut, then **Apply**.
+   Meta is the Super key.
+
+On Hyprland, add the line for your config:
+
+```ini
+# ~/.config/hypr/hyprland.conf
+bind = ALT, SPACE, exec, aide-desktop --capture
+```
+
+```lua
+-- ~/.config/hypr/hyprland.lua
+hl.bind("ALT + SPACE", hl.dsp.exec_cmd("aide-desktop --capture"))
+```
+
+On another desktop, add a custom shortcut with the command in its keyboard settings.
+
+**Quick capture shortcut** in **Settings › Quick capture** (off by default) asks the desktop for
+<kbd>Super</kbd><kbd>Alt</kbd><kbd>Space</kbd> instead. GNOME and KDE Plasma show a dialog where you
+can change the key first, and the setting says which key you got. It needs a desktop that lets apps
+ask for global shortcuts, and it works only while Lever is running. Hyprland lists the shortcut but
+leaves the key to your config:
+
+```ini
+bind = ALT, SPACE, global, com.marshallku.aide:quick-capture
+```
+
+On GNOME, which has no layer-shell windows, quick capture is an ordinary small window that the desktop places.
 
 ### A todo instead of a note
 
