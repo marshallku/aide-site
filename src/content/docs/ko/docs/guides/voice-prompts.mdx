@@ -74,6 +74,8 @@ import { Aside, Badge, Tabs, TabItem } from "@astrojs/starlight/components";
 - **설정 › 음성 프롬프트 › 길게 눌러 말하기**에서 어느 앱에서든 동작하는 단축키를 정할 수 있어요(기본값 없음).
   누른 채 말하고 손을 떼면 멈춰요. 한 번 눌러 시작하고 다시 눌러 멈춰도 돼요. 어시스턴트의 **길게 눌러 말하기**
   단축키와 같을 수는 없어요("어시스턴트의 길게 눌러 말하기가 이미 쓰고 있어요.").
+  <Badge text="다음 릴리스" /> 정한 키가 없으면 <kbd>⌥</kbd><kbd>⇧</kbd><kbd>Space</kbd>를 추천해요.
+  다른 키를 고르기 전에 [에이전트도 쓰는 키](#에이전트도-쓰는-키)를 보세요.
 - **프롬프트 말하기**와 **마지막 음성 프롬프트 보기**는 명령 팔레트와 메뉴 막대에 있어요. **프롬프트 말하기**는
   <kbd>⇧</kbd><kbd>⌘</kbd><kbd>M</kbd>이고, [설정 › 키보드](/ko/docs/guides/shortcuts/#단축키-바꾸기)에서 바꿀 수 있어요.
 - 터미널에서: [상태 표시줄](/ko/docs/guides/terminal/#상태-표시줄)의 마이크(말할
@@ -84,6 +86,8 @@ import { Aside, Badge, Tabs, TabItem } from "@astrojs/starlight/components";
 </TabItem>
 <TabItem label="Linux">
 
+- <Badge text="다음 릴리스" /> **설정 › 음성 프롬프트 › 길게 눌러 말하기**를 켜면 Lever가 실행 중인 동안 어느
+  앱에서든 동작하는 키가 생겨요. [Linux에서 길게 눌러 말하기](#linux에서-길게-눌러-말하기)를 보세요.
 - Lever 안에서 <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>M</kbd>을 누르면 음성 프롬프트를 시작하고, 진행 중이면
   멈춰요. 터미널 페인에 키보드가 있어도 돼요.
 - 터미널에서: 상태 표시줄의 마이크, 에이전트 페인을 오른쪽 클릭했을 때의 **이
@@ -117,6 +121,43 @@ GNOME과 KDE Plasma에서는 `/home/you/.local/bin/leverctl action run voice-pro
 
 </TabItem>
 </Tabs>
+
+### Linux에서 길게 눌러 말하기
+
+<Badge text="다음 릴리스" /> **설정 › 음성 프롬프트 › 길게 눌러 말하기**는 직접 켜기 전까지 꺼져 있어요. 키를 누른
+채 말하고 손을 떼면 멈춰요. 짧게 눌러 시작하고 다시 눌러 멈춰도 돼요. **설정 › 어시스턴트 › 길게 눌러 말하기**는
+[어시스턴트](/ko/docs/guides/assistant/)에게 똑같이 동작해요. 두 기능이 같은 키를 쓸 수는 없고, 겹치면 어시스턴트가 그
+키를 가져요.
+
+- **KDE Plasma와 GNOME**: 켜면 데스크톱에서 어떤 키를 쓸지 물어봐요. Lever는
+  <kbd>Super</kbd><kbd>Alt</kbd><kbd>V</kbd>를 추천해요. 키를 정하면 설정 페이지에 그 키가 보여요.
+- **Hyprland**: 키는 직접 쓰는 설정 파일에서 정해요. 기능을 켜고, 페이지에 나온 줄을 복사해서 추가하세요.
+
+```ini
+# ~/.config/hypr/hyprland.conf
+bind = SUPER ALT, V, global, com.marshallku.aide:voice-prompt
+```
+
+```lua
+-- ~/.config/hypr/hyprland.lua
+hl.bind("SUPER + ALT + V", hl.dsp.global("com.marshallku.aide:voice-prompt"))
+```
+
+  위의 줄은 음성 프롬프트용이에요. 어시스턴트는 **설정 › 어시스턴트**에 나온 줄을 복사하세요. 이름이 다르고, 추천하는
+  키는 <kbd>Super</kbd><kbd>Alt</kbd><kbd>A</kbd>예요.
+
+- **앱이 단축키를 요청할 수 없는 데스크톱**: 페이지에 나온 명령을 직접 키에 연결하세요. 누를 때마다 듣기를 시작하거나
+  멈춰요.
+
+Hyprland와 KDE Plasma에서는 gtk4-layer-shell이 설치되어 있으면 필이 다른 앱 위에 보여요. GNOME에서는 Lever 창 아래쪽에
+보여요.
+
+### 에이전트도 쓰는 키
+
+<Badge text="다음 릴리스" /> Mac과 Linux에서 **길게 눌러 말하기** 키는 모든 앱에서 동작해서, 터미널은 그 키를 받지
+못해요. <kbd>Ctrl</kbd><kbd>Return</kbd>처럼 Claude Code나 Codex가 쓰는 키를 고르면 페이지에서 알려 줘요. "Claude
+Code도 터미널에서 ⌃Return 키를 쓰는데, 이제 그 키를 받지 못해요." 말하기에는 그대로 쓸 수 있어요. 에이전트가 다시 그
+키를 받게 하려면 다른 키를 고르세요.
 
 ## Lever가 말한 내용으로 하는 일
 
@@ -219,7 +260,7 @@ Lever는 마지막으로 보낸 프롬프트, 말한 내용, 받을 곳을 30분
 
 | 설정 | 기본값 | 하는 일 |
 |---|---|---|
-| **길게 눌러 말하기** (Mac) | 없음 | 어느 앱에서든 동작하는 단축키예요. 누른 채 말하거나, 눌러서 시작하고 멈춰요. |
+| **길게 눌러 말하기** (Mac, Linux는 <Badge text="다음 릴리스" />) | 없음 | 어느 앱에서든 동작하는 단축키예요. 누른 채 말하거나, 눌러서 시작하고 멈춰요. |
 | **다듬기** | 자동 | 말한 내용을 다듬을 모델: **자동**, **이 기기에서만**(Mac과 iPhone), **어시스턴트 모델**, **끔**. |
 | **말을 멈추면 전송** | 켬(전에는 꺼짐) | 프롬프트를 넣은 뒤 Enter를 눌러요. 모델이 다듬었고 표시가 없을 때만이에요. |
 | **멈추면 끝내기** | 2초 | **말을 멈추면 전송**이 켜져 있으면, 탭으로 시작한 프롬프트는 이만큼 말이 없을 때 끝나요(1~10초). 꺼져 있으면 멈춰도 끝나지 않아요. |

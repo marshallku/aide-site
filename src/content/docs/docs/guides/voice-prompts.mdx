@@ -80,6 +80,8 @@ iPhone.
 - **Settings › Voice prompt › Hold to talk** sets a shortcut that works in any app (none by default).
   Hold it and talk, and let go to stop; or press it once to start and again to stop. It can't be the
   assistant's **Hold to talk** shortcut ("Hold to talk for the assistant uses it.").
+  <Badge text="Next release" /> With none set, the page suggests <kbd>⌥</kbd><kbd>⇧</kbd><kbd>Space</kbd>.
+  See [A key the agent uses too](#a-key-the-agent-uses-too) before you pick your own.
 - **Say a prompt** and **Show the last voice prompt** are in the command palette and the menu bar.
   **Say a prompt** is <kbd>⇧</kbd><kbd>⌘</kbd><kbd>M</kbd>; change it in
   [Settings › Keyboard](/docs/guides/shortcuts/#change-your-shortcuts).
@@ -91,6 +93,8 @@ iPhone.
 </TabItem>
 <TabItem label="Linux">
 
+- <Badge text="Next release" /> **Settings › Voice prompt › Hold to talk** gives you a key that works in
+  any app while Lever runs: see [Hold to talk on Linux](#hold-to-talk-on-linux).
 - <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>M</kbd> in Lever starts a voice prompt, or stops the one
   under way, also while a terminal pane has the keyboard.
 - In the terminal: the mic on the status bar, **Say a prompt to this
@@ -129,6 +133,44 @@ open.
 
 </TabItem>
 </Tabs>
+
+### Hold to talk on Linux
+
+<Badge text="Next release" /> **Settings › Voice prompt › Hold to talk** is off until you turn it on. Hold
+the key and talk, and let go to stop; or tap it to start and again to stop. **Settings › Assistant › Hold
+to talk** does the same for the [assistant](/docs/guides/assistant/). The two can't share a key: the
+assistant keeps it.
+
+- **KDE Plasma and GNOME**: your desktop asks which key to use when you turn it on. Lever suggests
+  <kbd>Super</kbd><kbd>Alt</kbd><kbd>V</kbd>. The page then names the key you have.
+- **Hyprland**: the key comes from your own config. Turn it on, copy the line the page shows and
+  add it:
+
+```ini
+# ~/.config/hypr/hyprland.conf
+bind = SUPER ALT, V, global, com.marshallku.aide:voice-prompt
+```
+
+```lua
+-- ~/.config/hypr/hyprland.lua
+hl.bind("SUPER + ALT + V", hl.dsp.global("com.marshallku.aide:voice-prompt"))
+```
+
+  These lines are for voice prompts. For the assistant, copy the ones **Settings › Assistant** shows: they
+  have their own name and suggest <kbd>Super</kbd><kbd>Alt</kbd><kbd>A</kbd>.
+
+- **A desktop that has no shortcuts for apps to ask for**: the page shows a command to bind to a key
+  yourself. Each press then starts or stops listening.
+
+On Hyprland and KDE Plasma the pill shows over your other apps when gtk4-layer-shell is installed. On
+GNOME it stays at the bottom of the Lever window.
+
+### A key the agent uses too
+
+<Badge text="Next release" /> On the Mac and Linux a **Hold to talk** key works in every app, so the
+terminal never sees it. If you pick one that Claude Code or Codex uses, such as
+<kbd>Ctrl</kbd><kbd>Return</kbd>, the page says so: "Claude Code uses ⌃Return in the terminal, and won't
+get it any more." The key still works for talking. Pick another if you want the agent to have it back.
 
 ## What Lever does with what you said
 
@@ -243,7 +285,7 @@ it.
 
 | Setting | Default | What it does |
 |---|---|---|
-| **Hold to talk** (Mac) | None | A shortcut that works in any app: hold to talk, or press to start and stop. |
+| **Hold to talk** (Mac, and Linux <Badge text="Next release" />) | None | A shortcut that works in any app: hold to talk, or press to start and stop. |
 | **Tidy up with** | Automatic | Which model tidies what you said: **Automatic**, **On this device only** (Mac and iPhone), **The assistant's model** or **Off**. |
 | **Send when I stop** | On (Off before) | Presses Enter after typing a prompt, only when a model tidied it and nothing is flagged. |
 | **End after a pause** | 2 s | With **Send when I stop** on, a prompt you started with a tap ends after this long without speech (1 to 10 seconds). With it off, a pause never ends one. |
