@@ -1,0 +1,48 @@
+---
+title: Home
+description: See what's next, today's Focus and the rest of today's todos on one screen, and jot something down.
+sidebar:
+    order: 3.5
+---
+
+import { Badge } from "@astrojs/starlight/components";
+
+<Badge text="Next release" /> Home puts the day on one screen: what's next, what you picked to get done, what else is
+for today, and a field to write something down. It's on the Mac, iPad, iPhone and Linux.
+
+## Open it
+
+- **Mac, iPad and Linux:** choose **Home** in the sidebar, or **Go to Home** in the command palette. It starts at the
+  end of the sidebar, so your other shortcuts stay as they are.
+- **iPhone:** choose **Home** in the tab bar, or under **More** when the bar is full.
+
+To have Lever open on Home, move it to the top in [Sidebar order](/docs/guides/appearance/#sidebar-order) (on the
+iPhone, **Settings › Tab bar**). You can hide it there too.
+
+## Today
+
+- What's on now or next: an event, or a todo with a time.
+- The first three picks of [today's Focus](/docs/guides/todos/#todays-focus), in your order. Choose one to open its note.
+- How many picks you have, and how many todos are overdue.
+- **Plan today** opens [the same pass](/docs/guides/todos/#plan-today) as on the Todos screen. When you're done, you're
+  back on Home with your new picks.
+
+The title opens **Todos › Today**, where the overdue todos are listed.
+
+## Work list
+
+The rest of today's todos: any Focus picks after the third, then the ones with a time, earliest first, then the others.
+It shows six, and **n more** opens **Todos › Today** for the rest.
+
+- Choose the circle to finish a todo, as on the Todos screen.
+- Choose its title to open its note at that line.
+
+Each row shows the todo's project, or the note it's in, and its time, due date or estimate.
+
+## Jot
+
+Write something and press <kbd>Return</kbd> or **+**. It's saved to [Scratch](/docs/guides/scratch/). Start with `/todo`
+to [add a todo](/docs/guides/scratch/#a-todo-instead-of-a-note) for today, which then shows in the Work list. Words your
+plugins add work here too.
+
+If you leave Home before saving, what you wrote is still there when you come back.
