@@ -20,6 +20,26 @@ for today, and a field to write something down. It's on the Mac, iPad, iPhone an
 To have Lever open on Home, move it to the top in [Sidebar order](/docs/guides/appearance/#sidebar-order) (on the
 iPhone, **Settings › Tab bar**). You can hide it there too.
 
+## While you were away
+
+<Badge text="Next release" /> When you run coding agents in Lever's [terminal](/docs/guides/terminal/), Home starts with
+what they did since you last looked:
+
+- **Waiting for you:** agents that need an answer now.
+- **Stopped early or failed:** agents that were closed before they were done or left their work unfinished, and
+  [automations](/docs/guides/automations/) whose last run failed.
+- **Finished:** agents that finished their turn, the latest first.
+
+Choose a row to go to that agent's pane. If its session has ended, you see its last prompts and can choose **Resume** to
+start it again. An automation opens its runs.
+
+What you've seen moves under **Earlier** the next time you look, and stays there for a day. Leaving Home for a few
+minutes doesn't clear the list. Each of your devices keeps track of what you've seen on it, so your iPhone still tells
+you what you read on your Mac.
+
+On the iPhone and iPad this needs [your computer to host your notes](/docs/self-hosting/desktop-host/) and share its terminal. If no
+agent ran lately and no automation failed, the section isn't there.
+
 ## Today
 
 - What's on now or next: an event, or a todo with a time.
