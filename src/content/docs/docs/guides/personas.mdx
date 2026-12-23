@@ -100,7 +100,7 @@ persona:
     name: Reviewer
     description: Reviews the staged change from the other model family.
     agent: other
-    model: { claude: opus, codex: gpt-5.5 }
+    model: { claude: opus }
     tools: [Read, Grep, Glob, "Bash(git diff *)"]
     sandbox: read-only
     memory: persona-memory/reviewer
