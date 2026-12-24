@@ -70,7 +70,7 @@ agent is ready for input. To run it somewhere else:
 | `--space S` | Open the new tab in space `S`. You can give `--space` or `--split`, not both. |
 | `--card C` | Hand it the [board](/docs/guides/agent-board/) card `C`: the first prompt ends with a line telling it the card is its own. |
 | `--prompt T` | Send `T` as the first prompt instead of the persona's own. |
-| `--cwd D` | Start it in folder `D`. |
+| `--cwd D` | Start it in folder `D`, whatever its note says. |
 | `--json` | Print the whole answer. |
 
 A coding agent in a pane can run a persona too, for example to have its change reviewed by the other model family; the
@@ -120,6 +120,7 @@ You are a code reviewer. You read; you never change a file.
 | `permissions` | `bypass` runs the agent in its own bypass mode (Claude Code's `--dangerously-skip-permissions`, Codex's `--dangerously-bypass-approvals-and-sandbox`), whether you start it or a schedule does. Left out, the agent asks as usual. |
 | `sandbox` | Codex only: `read-only` or `workspace-write`. It replaces your own Codex sandbox setting for the run. Left out, your setting applies. |
 | `memory` | A note it may read and add to (`leverctl get`, `leverctl append --create`), made by its first addition. The default is `persona-memory/<id>`. A persona whose `tools` leave out Bash has no memory, since those commands need Bash. |
+| `folder` <Badge text="Next release" /> | The folder it works in: a full path, or one from your home folder such as `~/homelab`. `--cwd` and a schedule's **Folder** win over it. When the folder is gone, the persona doesn't start and Lever says so. Left out, a new tab starts in the folder of the pane you start it from. |
 | `start` | The first prompt a run sends when you don't give `--prompt`. |
 
 Lines in the body that start with `> !` are notes to whoever edits the persona; the agent doesn't get them. The role is
@@ -145,7 +146,7 @@ note](/docs/guides/periodic-notes/) is made. It's on the Mac and Linux (not the 
 The form asks:
 
 - **Persona**, and **When**. The `schedule` and `on` keys of its note, if it has them, are the first choice.
-- **Space**: the space the window shows, or one you name. **Folder**: where it runs; empty, the space's own folder.
+- **Space**: the space the window shows, or one you name. **Folder**: where it runs; empty, the folder its note names, else the space's.
 - **Prompt (optional)**: what the run is given. Empty, it's the persona's `start`.
 
 **Save** adds a trigger to `triggers.toml` and turns Triggers on. Each run starts the persona in a new tab, so it shows
