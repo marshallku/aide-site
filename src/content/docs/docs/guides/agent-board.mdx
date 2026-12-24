@@ -27,7 +27,7 @@ Cards are todos in the `board` folder, one note per project: an agent working in
 ```
 
 - The card's status is the agent's: `[ ]` to do, `[/]` doing, `[x]` done, `[-]` cancelled. A card waiting for you is open and tagged with your waiting tag (`#waiting`), with the agent's question on its status line. In a Lever terminal pane, moving a card to waiting also marks that pane's agent as needing you, so you get the terminal's notification without looking at the board.
-- Its steps are the todos right under it. A step the agent drops from its plan before starting it is cancelled, never deleted. A step that was started or finished, by you or the agent, stays as it is.
+- Its steps are the todos right under it. A step the agent drops from its plan before starting it is removed <Badge text="Next release" />, unless something is written on it (a memo, a todo or a ref under it, a date): then it stays, cancelled. A step that was started, finished or cancelled, by you or the agent, stays as it is.
 - The agent can mark the card done only once no step under it is open: it finishes them, or cancels what's left on purpose. If you tick the card done yourself while steps are still open, they stay open.
 - When the work lands, the agent adds what landed under the card: a commit or a URL such as a pull request, each on a `- ref:: …` line. A finished card says which pull request or commit closed it, and Details on the Board lists them as links.
 - The fields and the rules for cards (only the `board` folder counts, a card's id is unique, a card always gets its completion date and never repeats) are in [Agent cards](/docs/guides/todos/#agent-cards).
@@ -70,7 +70,7 @@ enough.
 
 ## A worktree for a card
 
-On the Mac and Linux, **Start in a worktree…** in a card's menu on the Board (or in its details) gives the card its own branch, `<project>/<card>-<title>`, in a git worktree beside the repository, and a terminal space working there. Start an agent in that space: its shells have `AIDE_BOARD_CARD`, so `leverctl board add` puts the agent's plan on this card instead of adding another, and `leverctl board link` with no card links its pane to it. Lever doesn't link the card for the agent. When you end the space with **Also remove the worktree**, Lever asks whether to move the card to **Waiting**, where you review it, or leave it. An agent can start one too, with `leverctl board start <card> --worktree`. See [Worktrees](/docs/guides/terminal/#worktrees).
+On the Mac and Linux, **Start in a worktree…** in a card's menu on the Board (or in its details) gives the card its own branch, `<project>/<card>-<title>`, in a git worktree beside the repository, and a terminal space working there. Start an agent in that space: its shells have `AIDE_BOARD_CARD`, so `leverctl board add` puts the agent's plan on this card, after any steps you wrote there <Badge text="Next release" />, instead of adding another, and `leverctl board link` with no card links its pane to it. Lever doesn't link the card for the agent. When you end the space with **Also remove the worktree**, Lever asks whether to move the card to **Waiting**, where you review it, or leave it. An agent can start one too, with `leverctl board start <card> --worktree`. See [Worktrees](/docs/guides/terminal/#worktrees).
 
 ## Turning it off
 
