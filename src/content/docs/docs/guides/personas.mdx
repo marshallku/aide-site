@@ -203,9 +203,10 @@ and told why:
   names. Anything else is refused.
 - With Codex, a command its sandbox stops fails instead of asking.
 - A persona that a [signal](/docs/guides/triggers/#signals) starts can only search the web, whatever its note
-  allows.
+  allows, unless its trigger gives it [full access](/docs/guides/triggers/#signals) <Badge text="Next release" />.
 - Otherwise, a persona with `permissions: bypass` runs everything, as it does when you start it, except what its `deny` names
   (Claude Code). Give it a `deny` list for the commands you never want run while you're away.
+- [Pause all](/docs/guides/triggers/#pause-all) ends the personas triggers started, except in a tab you typed in <Badge text="Next release" />.
 - A plugin can't change a persona note unless it asked for `notes:write:personas` by name; access to every note
   isn't enough.
 

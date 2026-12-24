@@ -57,13 +57,14 @@ params = { command = 'echo "$AIDE_EVENT_KIND" >> "$HOME/aide-today.log"' }
 | `action` | An action id, as in [Keyboard shortcuts](/docs/guides/shortcuts/#action-ids), `spawn` to run a command, or `persona` to start a [persona](/docs/guides/personas/#run-on-a-schedule). |
 | `when` | The event: `event_kind` (an exact kind, `*`, or a kind followed by `.*` for everything under it), plus any payload field that must equal a value. |
 | `cron` | A schedule instead of `when`: six fields, `sec min hour day month weekday`, in local time. |
-| `condition` | An expression that must be true, such as `event.path != "inbox/skip" && context.app_focused`. `contains(event.text, "deploy")` is true when the text contains it, also inside a longer word, in any case. |
+| `condition` | An expression that must be true, such as `event.path != "inbox/skip" && context.app_focused`. `contains(event.text, "deploy")` is true when the text contains it, also inside a longer word; upper and lower case count as the same. |
 | `vault` | Only this vault's events, and run in its window. A path, or the name of one vault. |
 | `enabled` | `false` to keep it in the file but off. The switch on the page does the same. |
-| `allow_privileged` | Required for `spawn`. A `persona` doesn't need it: what it may run is up to its note. Started by a [signal](#signals), it can only search the web. |
+| `allow_privileged` | Required for `spawn`. A `persona` doesn't need it: what it may run is up to its note. Started by a [signal](#signals), it can only search the web, unless `outside_access` is `"full"` <Badge text="Next release" />. |
 | `params` | For `spawn`: `{ command = "…" }`, run with `/bin/sh`. For `persona`: `{ persona = "<id>" }`, and optionally `prompt`, `space` and `folder`. |
 | `timeout` | How long a command may run, such as `"30s"` or `"5m"`. 10 minutes unless you say; an hour for `persona`. |
 | `accept_external` | Lets what comes from outside fire it: `leverctl event emit`, the local API and [signals](#signals). |
+| `outside_access` <Badge text="Next release" /> | For a `persona`: what it may do when a signal starts it. `"prepare"`, the default, only searches the web. `"full"` is everything its note allows. |
 
 A trigger with a mistake is shown with its error on the page; the others keep working. A file that
 doesn't parse keeps the last good set.
@@ -157,11 +158,35 @@ search the web, but can't read or change anything on this computer, even with `p
 This needs a Claude Code persona; others don't start. A prompt that starts with `/` or `!` isn't given a signal, so that persona
 doesn't start.
 
+`outside_access = "full"` lifts the limit <Badge text="Next release" />: the persona runs with everything its note allows, and
+Codex personas start too. Anyone who can post where the signal comes from can then steer an agent with
+that access on this computer, so use it only where you trust everyone. The Triggers page marks these
+triggers and tells you when there is a new one. To have such a persona use a skill, name it in words:
+"Use the pr-review skill on the pull request in the event."
+
 ## The Triggers page
 
 The page lists each trigger with what it listens for or its schedule, its action, its last runs
 and a switch. **Run now** runs a trigger once. Each run shows how it ended and, for a command,
 the last of its output.
+
+## Pause all
+
+**Pause all** on the Triggers page stops every trigger until you press **Resume** <Badge text="Next release" />. It also ends the
+commands and agents that triggers started. The agents' tabs stay, so you can read what was done. An
+action that is already running finishes.
+
+While it's on nothing starts, **Run now** included. Signals wait and go on after you resume; other events
+and schedules are skipped. It stays on when you quit Lever.
+
+An agent whose tab you typed in is yours, so it goes on. The page lists it with **Open pane**. If Lever
+can't end the agents on a computer, because it isn't connected to it or its terminal server is too old,
+the page says so and lists them.
+
+Agents that Lever started before it had Pause all go on too, and the page doesn't list them.
+
+You can also use **Pause all triggers** in the command palette, or `leverctl trigger pause`. A trigger
+can't pause or resume the others.
 
 ## Safety
 
@@ -174,6 +199,8 @@ the last of its output.
 - A trigger that fires more than 30 times in a minute is paused until you turn it on again. More
   than 120 runs a minute across all triggers pauses them all, with **Resume** on the page. Signals over either limit wait instead.
 - A trigger that sets off another trigger can go only 8 steps deep.
+- [Pause all](#pause-all) ends an agent and what it started, except a program that detaches itself on
+  purpose <Badge text="Next release" />.
 
 <Aside>
     Events from outside Lever fire only triggers with `accept_external = true`.

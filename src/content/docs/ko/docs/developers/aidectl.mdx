@@ -436,12 +436,17 @@ leverctl action list | grep plugin/
 ```sh
 leverctl trigger list [--json]
 leverctl trigger run <name>
+leverctl trigger pause
+leverctl trigger resume
 ```
 
 Lever 앱의 [트리거](/ko/docs/guides/triggers/)를 보여 주고, 하나를 지금 실행해요. `list`는 트리거마다 무엇을
 기다리는지 또는 일정, 켜져 있는지나 멈췄는지, 마지막 실행을 보여 줘요. `run`은 `when`과 `condition`을 건너뛰고 한
-번 실행해요. 트리거가 꺼져 있거나, 멈췄거나, 이미 실행 중이거나, `allow_privileged` 없는 명령이면 거절해요. 둘 다
+번 실행해요. 트리거가 꺼져 있거나, 멈췄거나, 이미 실행 중이거나, `allow_privileged` 없는 명령이면 거절해요. 모두
 트리거 코어 플러그인이 켜져 있어야 해요.
+
+`pause`는 [모두 일시 정지](/ko/docs/guides/triggers/#모두-일시-정지)예요 <Badge text="다음 릴리스" />. 모든 트리거를 멈추고 트리거가 시작한
+것도 끝내요. `resume`은 다시 실행되게 해요. 트리거가 시작한 명령이나 에이전트에서는 둘 다 거절해요.
 
 ### automations
 
