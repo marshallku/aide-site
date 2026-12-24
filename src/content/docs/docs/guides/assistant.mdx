@@ -212,7 +212,7 @@ The assistant can start the conversation on its own, under **Settings › Assist
   still serves the vault but doesn't speak first). It also sends the morning plan, the evening recap,
   meeting checks, Plan your day and the Diary question to your iPhone and iPad as notifications: tapping
   one opens the conversation, Plan today for Plan your day, or the Diary page for the Diary question. They arrive only while **Settings ›
-  Notifications › Also push "need to know"** is on, and nothing is sent during quiet hours. By default they go
+  Notifications › Also push "need to know"** (**Also notify "need to know"** on Linux) is on, and nothing is sent during quiet hours. By default they go
   through the official push relay, which passes each title and body to Apple and keeps neither (see
   [Privacy](/privacy/)); a host started with another `AIDE_PUSH_RELAY_URL` sends them through that relay instead. To keep them off your iPhone and iPad, turn that setting off.
   A Linux computer that hosts your vault sends them too, while Lever
@@ -453,7 +453,8 @@ You can say a message instead of typing it:
   Dictation are disabled** on a Mac with Siri and Dictation turned off (turn Dictation on in **System
   Settings › Keyboard**).
 - On the Mac and Linux you can also hold the desktop character; let go, and its conversation opens. On the Mac, **Settings › Assistant › Voice › Hold to talk** sets
-  a shortcut that works in any app (none by default). On Linux,
+  a shortcut that works in any app (none by default). In Lever on the Mac and iPad, <kbd>⇧</kbd><kbd>⌘</kbd><kbd>Space</kbd> or
+  **Say a message to the assistant** in the command palette starts listening, and again sends what you said <Badge text="Next release" />. On Linux,
   <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>Space</kbd> works in Lever; for a shortcut anywhere, bind
   `aide-desktop --voice` in your desktop's keyboard settings. Linux has
   **Settings › Assistant › Hold to talk** too, for a key that works in any app: see

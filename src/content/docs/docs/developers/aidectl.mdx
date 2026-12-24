@@ -420,6 +420,8 @@ Lists and runs the Lever app's named actions: what its command palette runs, by 
 
 Actions run in a window, so this command talks only to the Lever app on this computer, never to a desktop host or a server, and never opens the folder itself. The target must be a vault (`--vault`, `AIDE_VAULT` or `vault=`), open in the app: a server is a usage error. The action runs in the window of that vault you used last, even when another vault's window is in front.
 
+On Linux, while Lever [keeps running with its window closed](/docs/getting-started/install/#lever-keeps-running-on-linux), an action that shows something opens the window first, and the ones that need none run without it: `quit`, `quick-capture`, `voice`, `voice-prompt` and its `start` and `stop`, `assistant-overlay`, `git-sync`, `triggers/reload`, `new-window` and `new-terminal-window`.
+
 | What happened | Exit code |
 | --- | --- |
 | The action ran (or the list printed) | 0 |

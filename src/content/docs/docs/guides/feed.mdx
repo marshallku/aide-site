@@ -5,7 +5,7 @@ sidebar:
     order: 7
 ---
 
-import { Aside } from "@astrojs/starlight/components";
+import { Aside, Badge } from "@astrojs/starlight/components";
 
 The Feed is one list of everything your plugins and connected services want to tell you, sorted by
 how much it needs you. It is a server feature: it works when your notes are on a desktop host or your
@@ -67,6 +67,8 @@ Lever sorts each event once and keeps the verdict, so every device shows the sam
 - **Read an event.** A short event is complete in its row; tap its title to open its link. A
   longer one, like a briefing or a recap, opens in full: its body rendered as Markdown, with the
   group, topic, time and reason under the title, and **Open link** in the toolbar when it has one.
+- **Refresh.** On the Mac, iPad <Badge text="Next release" /> and Linux, the refresh button in the header reads the Feed again; on the
+  iPhone, pull the list down.
 - **Mark all seen.** The check button in the header marks everything the Feed is showing as seen,
   in every topic at once. You never mark a single event, so nothing unseen gets skipped by
   accident. The Feed shows up to 50 new events per topic at a time; after you mark them seen, the
@@ -74,7 +76,6 @@ Lever sorts each event once and keeps the verdict, so every device shows the sam
 - **Topics.** The Topics button lists every topic with how many events you haven't seen
   (**3 unseen**). Turn a topic off to stop seeing it in the Feed; turn it back on and you pick up
   where you left off. A new topic is turned on the first time it shows up.
-- **Refresh.** Pull down on the iPhone, or use the refresh button on Linux.
 
 When nothing is new, the Feed says **You're caught up**.
 

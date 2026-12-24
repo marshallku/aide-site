@@ -415,6 +415,8 @@ Lever 앱의 이름 있는 동작, 즉 명령 팔레트가 실행하는 것을 i
 
 동작은 창에서 실행되기 때문에, 이 명령은 이 컴퓨터의 Lever 앱하고만 통신해요. 데스크톱 호스트나 서버와는 통신하지 않고, 폴더를 직접 열지도 않아요. 대상은 앱에서 열려 있는 볼트(`--vault`, `AIDE_VAULT`, `vault=`)여야 하고, 서버를 대상으로 하면 사용법 오류예요. 동작은 그 볼트의 창 중 마지막으로 쓴 창에서 실행돼요. 다른 볼트의 창이 앞에 있어도 마찬가지예요.
 
+Linux에서 Lever가 [창을 닫은 채 실행 중](/ko/docs/getting-started/install/#linux에서-lever-계속-실행하기)이면, 무언가를 보여 주는 동작은 창을 먼저 열고, 창이 필요 없는 동작은 창 없이 실행돼요. `quit`, `quick-capture`, `voice`, `voice-prompt`와 그 `start`, `stop`, `assistant-overlay`, `git-sync`, `triggers/reload`, `new-window`, `new-terminal-window`가 그래요.
+
 | 결과 | 종료 코드 |
 | --- | --- |
 | 동작을 실행함(또는 목록을 출력함) | 0 |
