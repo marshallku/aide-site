@@ -33,7 +33,7 @@ Only one Lever process writes to a vault on a computer: the app takes a lock on 
 
 Other apps may edit the files while Lever has them open. Lever picks up their changes and never overwrites one it didn't see: if another app writes a note at the moment Lever saves it, the other app's text is kept as `conflicts/<note>-external-<id>.md`.
 
-On the Mac, an open Scratch, Wiki or Todos list shows a change made by another app, an agent or git by itself, in a folder you chose. On Linux <Badge text="Next release" /> it does so in every vault on this computer: a folder you chose, the vault Lever made, and the one this computer hosts. Notes on another computer, and a folder on a network drive, may not say when they change: there, choose **Refresh** in Todos, or come back to the section.
+On the Mac, an open Scratch, Wiki or Todos list shows a change made by another app, an agent or git by itself, in a folder you chose. On Linux it does so in every vault on this computer: a folder you chose, the vault Lever made, and the one this computer hosts. Notes on another computer, and a folder on a network drive, may not say when they change: there, choose **Refresh** in Todos, or come back to the section.
 
 <Aside type="caution" title="Syncing between computers">
 Nothing coordinates two computers. A folder you sync with Syncthing, iCloud Drive or git must not be open in Lever on two of them at the same time: Lever's records in `.aide/` are one file every writer rewrites. Open it on one computer at a time, or use a [desktop host](/docs/self-hosting/desktop-host/) and connect the other devices to it.

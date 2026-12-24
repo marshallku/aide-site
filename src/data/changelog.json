@@ -2,8 +2,34 @@
     "note": "AIDE's feature catalogue, as scripts/sync-from-aide.mjs last read it.",
     "releases": [
         {
-            "version": "next",
+            "version": "1.0.61",
             "items": [
+                {
+                    "id": "scratch",
+                    "title": {
+                        "en": "Scratch",
+                        "ko": "스크래치"
+                    },
+                    "manual": "guides/scratch",
+                    "kind": "changed",
+                    "text": {
+                        "en": "On Linux, an open Scratch, Wiki or Todos list shows what an agent, Obsidian or git changed in your folder by itself, and right-clicking a row (or the Menu key) opens its commands.",
+                        "ko": "Linux에서 에이전트나 Obsidian, git이 폴더에서 바꾼 내용이 열려 있는 스크래치, 위키, 할 일 목록에 저절로 나타나고, 줄을 오른쪽 클릭하거나 메뉴 키를 누르면 그 줄의 명령이 열려요."
+                    }
+                },
+                {
+                    "id": "speak-first",
+                    "title": {
+                        "en": "Morning plan and evening recap",
+                        "ko": "아침 계획과 저녁 정리"
+                    },
+                    "manual": "guides/assistant",
+                    "kind": "changed",
+                    "text": {
+                        "en": "A Linux computer hosting your vault sends what the assistant says first to your iPhone and iPad, as a Mac does.",
+                        "ko": "보관함을 호스팅하는 Linux 컴퓨터도 Mac처럼 어시스턴트가 먼저 하는 말을 iPhone과 iPad로 보내요."
+                    }
+                },
                 {
                     "id": "simple-todos",
                     "title": {
@@ -15,6 +41,32 @@
                     "text": {
                         "en": "Do them, then tell me does only the todos you wrote yourself. A todo from a message, a meeting or AI is prepared with web search and nothing else.",
                         "ko": "처리하고 알려 주기는 내가 직접 쓴 할 일만 처리해요. 메시지나 회의, AI에서 온 할 일은 웹 검색만으로 준비만 해요."
+                    }
+                },
+                {
+                    "id": "home",
+                    "title": {
+                        "en": "Home",
+                        "ko": "홈"
+                    },
+                    "manual": "guides/home",
+                    "kind": "changed",
+                    "text": {
+                        "en": "While you were away: Home starts with the agents that wait for you, stopped early or finished since you last looked, and automations that failed. Choose one to open its pane, resume it or see its runs.",
+                        "ko": "자리를 비운 사이: 마지막으로 본 뒤에 답을 기다리거나, 중간에 멈췄거나, 일을 끝낸 에이전트와 실패한 자동화가 홈 맨 위에 보여요. 선택하면 창이 열리거나, 세션을 계속하거나, 실행 기록을 볼 수 있어요."
+                    }
+                },
+                {
+                    "id": "todo-reminders",
+                    "title": {
+                        "en": "Todo reminders",
+                        "ko": "할 일 알림"
+                    },
+                    "manual": "guides/todos",
+                    "kind": "changed",
+                    "text": {
+                        "en": "On Linux, Lever keeps running when its last window closes, so reminders, quick capture and the assistant go on. Settings › Running in the background turns that off or opens Lever at login, and Quit Lever in the window's menu ends it.",
+                        "ko": "Linux에서 마지막 창을 닫아도 Lever가 계속 실행돼서 알림, 빠른 메모, 어시스턴트가 이어서 동작해요. 설정 › 백그라운드 실행에서 끄거나 로그인할 때 Lever가 열리게 할 수 있고, 창 메뉴의 Lever 종료로 끝낼 수 있어요."
                     }
                 },
                 {
@@ -31,6 +83,19 @@
                     }
                 },
                 {
+                    "id": "terminal",
+                    "title": {
+                        "en": "Terminal",
+                        "ko": "터미널"
+                    },
+                    "manual": "guides/terminal",
+                    "kind": "changed",
+                    "text": {
+                        "en": "On Linux, the find bar can match case, a space chip's right-click menu has New space from layout… and New worktree…, and right-clicking a notification dismisses it.",
+                        "ko": "Linux에서 찾기 막대가 대소문자를 구분할 수 있고, 스페이스를 오른쪽 클릭한 메뉴에 레이아웃 파일로 새 스페이스…와 새 워크트리…가 있고, 알림을 오른쪽 클릭해서 무시할 수 있어요."
+                    }
+                },
+                {
                     "id": "voice-prompt",
                     "title": {
                         "en": "Voice prompt",
@@ -41,6 +106,32 @@
                     "text": {
                         "en": "Hold to talk is on Linux: Settings › Voice prompt and Settings › Assistant each ask your desktop for a key that works in any app. Hold it to talk, or tap it to start and stop. On the Mac and Linux the page suggests a free key, and says when yours is one Claude Code or Codex uses in the terminal.",
                         "ko": "Linux에서도 길게 눌러 말할 수 있어요. 설정 › 음성 프롬프트와 설정 › 어시스턴트에서 각각 어느 앱에서든 동작하는 키를 데스크톱에 요청해요. 키를 누른 채 말하거나, 짧게 눌러 시작하고 멈추세요. Mac과 Linux에서는 비어 있는 키를 추천하고, 정한 키를 Claude Code나 Codex가 터미널에서 쓰고 있으면 알려 줘요."
+                    }
+                },
+                {
+                    "id": "calendar",
+                    "title": {
+                        "en": "Calendar",
+                        "ko": "캘린더"
+                    },
+                    "manual": "guides/calendar",
+                    "kind": "changed",
+                    "text": {
+                        "en": "On Linux, Settings › Calendars adds a calendar from an .ics file on your computer: Import .ics file….",
+                        "ko": "Linux의 설정 › 캘린더에서 컴퓨터에 있는 .ics 파일을 골라 캘린더를 추가할 수 있어요: .ics 파일 가져오기…."
+                    }
+                },
+                {
+                    "id": "radar",
+                    "title": {
+                        "en": "Radar",
+                        "ko": "레이더"
+                    },
+                    "manual": "plugins/radar",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Radar follows a Slack thread you asked or promised something in until it's done: it tells you the answer, reminds you when none comes, and lists them in Attention's Waiting on.",
+                        "ko": "Slack에서 묻거나 약속한 스레드를 끝날 때까지 레이더가 지켜봐요. 답이 오면 알려 주고, 답이 없어도 알려 주며, 살펴볼 것의 ‘답을 기다리는 것’에 모아 보여 줘요."
                     }
                 }
             ]

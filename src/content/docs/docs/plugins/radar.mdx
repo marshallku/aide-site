@@ -106,7 +106,7 @@ The proposals are kept in the note `radar/proposals`.
 
 ### Following a thread until it's done
 
-<Badge text="Next release" /> When you ask something on Slack, hand something over or promise
+When you ask something on Slack, hand something over or promise
 something, Radar keeps an eye on that thread until it's done. It does the same for a thread it
 proposed a todo or a reply from.
 
@@ -239,7 +239,7 @@ the other takes over if the first stops for 15 minutes.
 - **Model**: `auto` uses Claude Code if it's installed, else Codex, else the server's AI. `claude` and
   `codex` run those CLIs on this computer with no tools at all: they can only answer. `server` uses
   the AI set up on the server, which takes less at a time: on a busy day, some messages wait for the
-  next look <Badge text="Next release" />. Each run is stopped after 3 minutes.
+  next look. Each run is stopped after 3 minutes.
   `grok` and `agy` run Grok and Antigravity, and `auto` tries them after Codex. Each CLI runs with as
   few tools as it allows; one that can't turn them all off (Antigravity always) is used all the
   same, and `radar/status` says so in a **Model** line.
@@ -247,7 +247,7 @@ the other takes over if the first stops for 15 minutes.
 - **Look every (minutes)**: never less than 5.
 - **Tell at most (a day)**: reminders Radar sets for a time are counted apart from this. What it says about a
   thread it follows counts.
-- **Follow threads until they're done** <Badge text="Next release" />: see
+- **Follow threads until they're done**: see
   [Following a thread until it's done](#following-a-thread-until-its-done).
 - **People folder**: where people notes live. Radar fills in a new note's frontmatter (`name`, `slack`,
   `aliases`, `role`, `team`, `relation`); after that the frontmatter is yours. Add aliases so Radar
@@ -291,7 +291,7 @@ doesn't match what Radar expects is ignored whole, and Radar looks again next ti
   to `server`, the server and its AI provider.
 - What it writes are notes and therefore go to the server and your other devices: facts in people
   notes, the day's lines with their links, `radar/now`, todo proposals, lines added to notes, and `radar/proposals`, with
-  the messages it proposes replies to, quoted. <Badge text="Next release" /> `radar/watches` has what you're waiting for, from whom
+  the messages it proposes replies to, quoted. `radar/watches` has what you're waiting for, from whom
   and Radar's short line about the answer, not the messages.
 - A reply goes to Slack only when you choose **Send**.
 - Only you approve: **Send**, **Save draft**, **Comment** and **Start** count
