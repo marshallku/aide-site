@@ -13,11 +13,10 @@ starts it in a [terminal](/docs/guides/terminal/) pane, handed a card or a first
 
 ## My agents
 
-<Badge text="Next release" /> In the app, personas are called **agents**, and **My agents** is their one page: every
+In the app, personas are called **agents**, and **My agents** is their one page: every
 agent you have, the built-ins included, with what it does, its agent and model, how much it may do and, on the Mac and
-Linux, its next run. The menu entries below change with it: **Start agent…**, **New agent…**, **Hand to agent…** and
-**Schedule agent…**, and the launcher's group is **My agents**. Their notes stay under `personas/`, the commands stay
-`leverctl persona`, and the notes you have work as before.
+Linux, its next run. Their notes stay under `personas/` and the commands are
+`leverctl persona`.
 
 Open it from the command palette, the **Agents** list, the terminal's **+** menu, [Automations](/docs/guides/automations/)
 or **Make your own agent** in First steps. On the iPhone it's in the terminal's **Session** menu, the command palette and
@@ -41,7 +40,7 @@ Automations.
 | **Look things up on the web** | Lets a Claude agent that only looks search and read web pages too. |
 
 **Try it now** starts the agent in a new tab while you watch, before anything is saved. A bar over the terminal then has
-**Save**, **Save and schedule…** (Mac and Linux), **Edit** to go back to the form, and **Discard**, which drops the agent
+**Save**, **Save and schedule…** (Mac and Linux, not the Mac App Store version), **Edit** to go back to the form, and **Discard**, which drops the agent
 and leaves its tab open. You can also **Save** without trying.
 
 **Edit** shows the same form with the agent's **Instructions**, and **Open note** opens the note itself. Rules you wrote by
@@ -55,32 +54,29 @@ run from [Triggers](/docs/guides/triggers/) on a Mac or Linux computer.
 
 The terminal offers your personas without a command, the vault's notes and the built-ins together:
 
-- **In a split.** Split a pane and the launcher that asks what starts in the new half lists **Personas** under the
+- **In a split.** Split a pane and the launcher that asks what starts in the new half lists **My agents** under the
   agents. Choose one to start it there.
-- **Start persona…** opens a list of your personas with what each one does; the one you choose starts in a new tab of
+- **Start agent…** opens a list of your personas with what each one does; the one you choose starts in a new tab of
   the space you're in. It's in the command palette and in the menu of the status bar's **+** (on the Mac, click the arrow
-  beside **+**; on Linux, right-click or press and hold **+**). Type to find one by its name; on the Mac, iPad and iPhone
-  too <Badge text="Next release" />.
+  beside **+**; on Linux, right-click or press and hold **+**). Type to find one by its name.
 
   On Linux the arrow is beside **+** too. On the Mac and iPad the menu is the person button beside **+**, and **+**
   itself opens a new tab.
 
-- **New persona…**, next to it, asks for a name, makes `personas/<id>.md` from a template and opens it, so you can write
-  the role. <Badge text="Next release" /> It's **New agent…** and opens the [form](#make-an-agent) instead.
+- **New agent…**, next to it, opens the [form](#make-an-agent). On the iPhone and iPad it's in the **Session** menu.
 
 The pane's header and the **Agents** list show the persona's name next to the agent. A persona whose note has a mistake
 shows what's wrong in the list; choosing it tells you why instead of starting it.
 
-On the iPad, the pane header's launcher has the same **Personas**, and the **Session** menu and the command palette list
+On the iPad, the pane header's launcher has the same **My agents**, and the **Session** menu and the command palette list
 them too. On the iPhone, which has no launcher, the **Session** menu lists them and starts the one you choose in a new
-tab on the computer the terminal runs on. **New persona…** is on the Mac and Linux only; on a phone or a tablet, write the
-note under `personas/` in the editor. <Badge text="Next release" /> **New agent…** is on the iPhone and iPad too.
+tab on the computer the terminal runs on.
 
 These need a terminal server from the same release; with an older one, none of them shows.
 
 ### From a board card
 
-**Hand to persona…** in a card's menu on the [Board](/docs/guides/agent-board/), or in its details, opens the same list.
+**Hand to agent…** in a card's menu on the [Board](/docs/guides/agent-board/), or in its details, opens the same list.
 The persona you choose starts in a new terminal tab with the card as its work: its first prompt ends with a line telling
 it the card is its own, and its pane is linked to the card, as when an agent takes a card itself. The tab opens in the
 space already working on that card, else in the space you're looking at, and Lever shows it. It works on the Mac, Linux,
@@ -161,7 +157,7 @@ You are a code reviewer. You read; you never change a file.
 | `permissions` | `bypass` runs the agent in its own bypass mode (Claude Code's `--dangerously-skip-permissions`, Codex's `--dangerously-bypass-approvals-and-sandbox`), whether you start it or a schedule does. Left out, the agent asks as usual. |
 | `sandbox` | Codex only: `read-only` or `workspace-write`. It replaces your own Codex sandbox setting for the run. Left out, your setting applies. |
 | `memory` | A note it may read and add to (`leverctl get`, `leverctl append --create`), made by its first addition. The default is `persona-memory/<id>`. A persona whose `tools` leave out Bash has no memory, since those commands need Bash. |
-| `folder` <Badge text="Next release" /> | The folder it works in: a full path, or one from your home folder such as `~/homelab`. `--cwd` and a schedule's **Folder** win over it. When the folder is gone, the persona doesn't start and Lever says so. Left out, a new tab starts in the folder of the pane you start it from. |
+| `folder` | The folder it works in: a full path, or one from your home folder such as `~/homelab`. `--cwd` and a schedule's **Folder** win over it. When the folder is gone, the persona doesn't start and Lever says so. Left out, a new tab starts in the folder of the pane you start it from. |
 | `start` | The first prompt a run sends when you don't give `--prompt`. |
 
 Lines in the body that start with `> !` are notes to whoever edits the persona; the agent doesn't get them. The role is
@@ -185,14 +181,14 @@ whole commands it needs, such as `"Bash(git diff --staged)"`.
 
 ## Run on a schedule
 
-**Schedule persona…**, next to **Start persona…** in the **+** menu and in the command palette, runs a persona on its
+**Schedule agent…**, next to **Start agent…** in the **+** menu and in the command palette, runs a persona on its
 own: on weekdays, every day or once a week at a time you pick, or when today's [daily
 note](/docs/guides/periodic-notes/) is made. It's on the Mac and Linux (not the Mac App Store version), since it runs from
 [Triggers](/docs/guides/triggers/) on the computer the terminal runs on.
 
 The form asks:
 
-- **Persona**, and **When**. The `schedule` and `on` keys of its note, if it has them, are the first choice.
+- **Agent**, and **When**. The `schedule` and `on` keys of its note, if it has them, are the first choice.
 - **Space**: the space the window shows, or one you name. **Folder**: where it runs; empty, the folder its note names, else the space's.
 - **Prompt (optional)**: what the run is given. Empty, it's the persona's `start`.
 
@@ -207,7 +203,7 @@ and told why:
   names. Anything else is refused.
 - With Codex, a command its sandbox stops fails instead of asking.
 - A persona that a [signal](/docs/guides/triggers/#signals) starts can only search the web, whatever its note
-  allows <Badge text="Next release" />.
+  allows.
 - Otherwise, a persona with `permissions: bypass` runs everything, as it does when you start it, except what its `deny` names
   (Claude Code). Give it a `deny` list for the commands you never want run while you're away.
 - A plugin can't change a persona note unless it asked for `notes:write:personas` by name; access to every note
