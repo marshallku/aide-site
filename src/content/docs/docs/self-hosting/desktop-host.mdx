@@ -102,6 +102,24 @@ The host restarts once when you change this setting. The app then attaches to th
 open it. With it on, scheduled plugins (the morning briefing, the evening recap, the nightly catch-up)
 still run when Lever is closed, as long as you're logged in and the computer is awake.
 
+<Badge text="Next release" /> Paired devices can also use the computer's terminal while Lever is closed, if
+**Settings › Terminal › Paired devices can use the terminal** is on. Turning off either setting ends that at
+once. Open the vault in Lever once after updating, so the host knows which terminal to share.
+
+### After a restart
+
+The host starts when you **log in**, not when the computer starts. Until you log in, no device can reach
+the notes or the terminal. A computer that restarts by itself, after a power cut or an update, needs automatic
+login:
+
+- **macOS**: **System Settings › Users & Groups › Automatically log in as**. It isn't available while FileVault
+  is on, so a Mac with FileVault waits for your password after every restart.
+- **Linux**: your display manager's automatic login. A disk encrypted with a passphrase still waits for it
+  first, and a keyring locked with your password stays locked after an automatic login, so devices
+  can't connect until you unlock it and open Lever.
+
+Anyone who can touch a computer that logs in automatically can use it, so weigh that before you turn it on.
+
 ## Let other devices in
 
 Your phone and your other computers can use a hosted vault over the network. Network access is off until
@@ -153,7 +171,8 @@ run AI and Organize, and get its own notifications. It can't pair devices, chang
 turn plugins on or off, or reach MCP. Those stay with you on the host.
 
 A paired iPhone can also open the host's terminal spaces while Lever is open on it and
-**Settings › Terminal › Paired devices can use the terminal** is on.
+**Settings › Terminal › Paired devices can use the terminal** is on, or while Lever is closed with
+[Keep running while I'm logged in](#keep-running-while-im-logged-in) on <Badge text="Next release" />.
 See [Lever on your paired computer](/docs/guides/terminal/#lever-on-your-paired-computer).
 A paired iPad at full width shows them as **Terminal** on its ribbon (in Split
 View's narrow half or Slide Over, under **SSH**, as on the iPhone); see
