@@ -57,10 +57,10 @@ params = { command = 'echo "$AIDE_EVENT_KIND" >> "$HOME/aide-today.log"' }
 | `action` | An action id, as in [Keyboard shortcuts](/docs/guides/shortcuts/#action-ids), `spawn` to run a command, or `persona` to start a [persona](/docs/guides/personas/#run-on-a-schedule). |
 | `when` | The event: `event_kind` (an exact kind, `*`, or a kind followed by `.*` for everything under it), plus any payload field that must equal a value. |
 | `cron` | A schedule instead of `when`: six fields, `sec min hour day month weekday`, in local time. |
-| `condition` | An expression that must be true, such as `event.path != "inbox/skip" && context.app_focused`. |
+| `condition` | An expression that must be true, such as `event.path != "inbox/skip" && context.app_focused`. `contains(event.text, "deploy")` is true when the text contains it, also inside a longer word, in any case ([next release](#signals)). |
 | `vault` | Only this vault's events, and run in its window. A path, or the name of one vault. |
 | `enabled` | `false` to keep it in the file but off. The switch on the page does the same. |
-| `allow_privileged` | Required for `spawn`. A `persona` doesn't need it: what it may run is up to its note. |
+| `allow_privileged` | Required for `spawn`. A `persona` doesn't need it: what it may run is up to its note. Started by a [signal](#signals), it can only search the web (next release). |
 | `params` | For `spawn`: `{ command = "…" }`, run with `/bin/sh`. For `persona`: `{ persona = "<id>" }`, and optionally `prompt`, `space` and `folder`. |
 | `timeout` | How long a command may run, such as `"30s"` or `"5m"`. 10 minutes unless you say; an hour for `persona`. |
 | `accept_external` | Lets what comes from outside fire it: `leverctl event emit`, the local API and [signals](#signals). |
@@ -153,6 +153,11 @@ opens again.
 A signal that comes while its trigger is running, or before the vault's window is open, waits its turn, up to 100 for each trigger (one more is skipped); the Triggers page shows how many wait. Signals never pause a trigger
 for running too often: the ones over the limit wait too. Turning the trigger off lets go of those that
 wait.
+
+A persona that a signal starts gets the signal after its prompt and only prepares an answer. It can
+search the web, but can't read or change anything on this computer, even with `permissions: bypass`.
+This needs a Claude Code persona; others don't start. A prompt that starts with `/` or `!` isn't given a signal, so that persona
+doesn't start.
 
 ## The Triggers page
 

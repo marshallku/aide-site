@@ -150,7 +150,9 @@ You are a code reviewer. You read; you never change a file.
 - Claude Code에서는 페르소나의 `tools`가 허용한 것(과 메모리 명령)을 실행하고, `deny`에 적힌 것은 절대 실행하지 않아요.
   그 밖의 것은 거절돼요.
 - Codex에서는 샌드박스가 막는 명령이 묻지 않고 실패해요.
-- `permissions: bypass`인 페르소나는 직접 시작할 때처럼 모든 것을 실행하지만, `deny`에 적힌 것(Claude Code)은 실행하지
+- [신호](/ko/docs/guides/triggers/#신호)로 시작한 페르소나는 노트에서 무엇을 허용하든 웹 검색만 할 수 있어요
+  <Badge text="다음 릴리스" />.
+- 신호로 시작하지 않았다면, `permissions: bypass`인 페르소나는 직접 시작할 때처럼 모든 것을 실행하지만, `deny`에 적힌 것(Claude Code)은 실행하지
   않아요. 자리를 비운 사이 절대 실행되면 안 되는 명령은 `deny`에 적어 두세요.
 - 플러그인은 `notes:write:personas`를 이름으로 요청했을 때만 페르소나 노트를 바꿀 수 있어요. 모든 노트 접근만으로는
   안 돼요.

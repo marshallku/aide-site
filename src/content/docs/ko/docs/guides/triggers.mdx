@@ -56,10 +56,10 @@ params = { command = 'echo "$AIDE_EVENT_KIND" >> "$HOME/aide-today.log"' }
 | `action` | [키보드 단축키](/ko/docs/guides/shortcuts/#동작-id)에 나오는 액션 id, 명령을 실행하는 `spawn`, 또는 [페르소나](/ko/docs/guides/personas/#예약-실행)를 시작하는 `persona`예요. |
 | `when` | 이벤트예요. `event_kind`(정확한 종류, `*`, 또는 그 아래 모두를 뜻하는 `종류.*`)와 값이 같아야 하는 페이로드 필드를 적어요. |
 | `cron` | `when` 대신 쓰는 일정이에요. `초 분 시 일 월 요일` 여섯 칸이고, 이 컴퓨터의 시간 기준이에요. |
-| `condition` | 참이어야 하는 식이에요. 예: `event.path != "inbox/skip" && context.app_focused` |
+| `condition` | 참이어야 하는 식이에요. 예: `event.path != "inbox/skip" && context.app_focused` `contains(event.text, "배포")`는 글에 그 말이 들어 있으면 참이에요. 더 긴 낱말의 일부여도 돼요. 대소문자는 가리지 않아요([다음 릴리스](#신호)). |
 | `vault` | 이 보관소의 이벤트만 받고, 그 창에서 실행해요. 경로나 보관소 이름을 적어요. |
 | `enabled` | `false`면 파일에 남겨 두고 꺼요. 페이지의 스위치도 같은 일을 해요. |
-| `allow_privileged` | `spawn`에 필요해요. `persona`에는 필요 없어요. 무엇을 실행할 수 있는지는 페르소나 노트가 정해요. |
+| `allow_privileged` | `spawn`에 필요해요. `persona`에는 필요 없어요. 무엇을 실행할 수 있는지는 페르소나 노트가 정해요. [신호](#신호)로 시작하면 웹 검색만 할 수 있어요(다음 릴리스). |
 | `params` | `spawn`용 `{ command = "…" }`이고, `/bin/sh`로 실행해요. `persona`용은 `{ persona = "<id>" }`이고, `prompt`, `space`, `folder`를 더할 수 있어요. |
 | `timeout` | 명령이 실행될 수 있는 시간이에요. 예: `"30s"`, `"5m"`. 적지 않으면 10분, `persona`는 한 시간이에요. |
 | `accept_external` | 밖에서 온 것이 이 트리거를 실행할 수 있게 해요. `leverctl event emit`, 로컬 API, [신호](#신호)가 해당돼요. |
@@ -147,6 +147,11 @@ params = { command = 'echo "$AIDE_EVENT_JSON" >> "$HOME/reviews.jsonl"' }
 
 트리거가 실행 중이거나 보관소 창이 아직 열리지 않았을 때 온 신호는 차례를 기다려요. 트리거마다 100개까지 기다리고 그다음 것은 건너뛰어요. 몇 개가 기다리는지는 트리거 페이지에 보여요. 신호가 많이 와도 트리거가 멈추지 않고, 한도를 넘은
 신호도 기다려요. 트리거를 끄면 기다리던 신호는 사라져요.
+
+신호로 시작한 페르소나는 프롬프트 뒤에 신호 내용을 받아 답을 준비만 해요. 웹 검색은 할 수 있지만,
+`permissions: bypass`여도 이 컴퓨터에 있는 것은 읽거나 바꿀 수 없어요. Claude Code 페르소나만 되고, 다른
+에이전트는 시작하지 않아요.
+`/`나 `!`로 시작하는 프롬프트에는 신호를 넘기지 않아서 페르소나가 시작하지 않아요.
 
 ## 트리거 페이지
 

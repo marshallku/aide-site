@@ -160,7 +160,9 @@ and told why:
 - With Claude Code, it runs what the persona's `tools` allow (and its memory commands) and never what its `deny`
   names. Anything else is refused.
 - With Codex, a command its sandbox stops fails instead of asking.
-- A persona with `permissions: bypass` runs everything, as it does when you start it, except what its `deny` names
+- A persona that a [signal](/docs/guides/triggers/#signals) starts can only search the web, whatever its note
+  allows <Badge text="Next release" />.
+- Otherwise, a persona with `permissions: bypass` runs everything, as it does when you start it, except what its `deny` names
   (Claude Code). Give it a `deny` list for the commands you never want run while you're away.
 - A plugin can't change a persona note unless it asked for `notes:write:personas` by name; access to every note
   isn't enough.
