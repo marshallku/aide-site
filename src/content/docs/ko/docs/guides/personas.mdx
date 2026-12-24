@@ -12,6 +12,45 @@ import { Aside, Badge } from "@astrojs/starlight/components";
 `leverctl persona run`이 [터미널](/ko/docs/guides/terminal/) 페인에서 그 에이전트를 시작해요. 카드나 첫 프롬프트를
 넘길 수도 있어요.
 
+## 내 에이전트
+
+<Badge text="다음 릴리스" /> 앱에서는 페르소나를 **에이전트**라고 부르고, **내 에이전트** 한곳에 모아 보여 줘요. 기본으로 들어 있는 것까지
+에이전트마다 하는 일, 어떤 에이전트와 모델인지, 어디까지 할 수 있는지가 나오고, Mac과 Linux에서는 다음 실행 시각도 나와요.
+아래 메뉴 이름도 <strong>에이전트 시작…</strong>, <strong>새 에이전트…</strong>, <strong>에이전트에게 맡기기…</strong>,
+<strong>에이전트 예약 실행…</strong>으로 바뀌고, 런처의 묶음 이름은 **내 에이전트**예요. 노트는 그대로 `personas/` 아래에 있고
+명령도 `leverctl persona` 그대로예요. 이미 쓴 노트도 전과 똑같이 동작해요.
+
+명령 팔레트, **에이전트** 목록, 터미널의 **+** 메뉴, [자동 실행](/ko/docs/guides/automations/), 첫 단계의
+**내 에이전트 만들기**에서 열 수 있어요. iPhone에서는 터미널의 **세션** 메뉴, 명령 팔레트, 자동 실행에 있어요.
+
+- **시작**은 새 탭에서 에이전트를 실행해요. iPhone과 iPad에서는 페어링한 컴퓨터에서 시작해요.
+- **편집**은 아래 양식으로 열어요. 기본 에이전트를 편집하면 내 노트가 만들어져 그것을 대신해요.
+- <strong>에이전트 예약 실행…</strong>(시계 버튼, Mac App Store 버전을 뺀 Mac과 Linux)은 그 에이전트로 [예약 양식](#예약-실행)을 열어요.
+
+### 에이전트 만들기
+
+**새 에이전트**는 무엇을 하면 좋을지 한 문장만 물어요. 나머지는 채워져 있고, 원하면 바꿀 수 있어요.
+
+| 항목 | 뜻 |
+| --- | --- |
+| **예시로 시작** | 코드 리뷰, 알려진 취약점이 있는 버전을 찾는 홈랩 점검, 디스크 정리 중 하나로 양식을 채워요. 셋 다 살펴보고 보고만 해요. |
+| **이름** | 비워 두면 문장에서 따와요. |
+| **에이전트**, **모델** | Claude, Codex, 또는 둘 중 시작한 곳과 다른 쪽이에요. 모델은 설치된 Claude Code와 Codex가 제공하는 것이 나와요. |
+| **폴더** | 일할 곳이에요. 비워 두면 시작한 페인의 폴더에서, 예약 실행은 스페이스의 폴더에서 시작해요. |
+| **할 수 있는 범위** | 처음에는 **보고 알려 주기만**이에요. 읽고 보고할 뿐 아무것도 바꾸지 않아요. **바꾸기 전에 묻기**는 일을 하되 에이전트가 평소처럼 물어봐요. **묻지 않고 모두 하기**는 묻지 않아요. |
+| **웹에서 찾아보기** | 살펴보기만 하는 Claude 에이전트가 웹도 검색하고 읽을 수 있어요. |
+
+**지금 해 보기**를 누르면 아무것도 저장하지 않은 채 새 탭에서 에이전트가 시작하고, 일하는 모습을 볼 수 있어요. 그러면 터미널 위에
+막대가 나와서 **저장**하거나, <strong>저장하고 예약…</strong>(Mac과 Linux)하거나, **편집**으로 양식에 돌아가거나, **버리기**로
+그만둘 수 있어요. 버려도 탭은 열린 채로 남아요. 해 보지 않고 바로 **저장**해도 돼요.
+
+**편집**은 같은 양식에 에이전트의 **지침**을 함께 보여 주고, **노트 열기**로 노트를 열 수 있어요. 노트에 직접 쓴 규칙은 그대로 두고
+**노트에 적힌 자체 규칙**이라고 보여 줘요. 그런 노트의 에이전트를 바꾸면, 그 규칙은 다른 에이전트를 위해 쓴 것이라서 어디까지 할 수
+있는지 고르라고 해요.
+
+iPhone과 iPad에서는 에이전트를 보고, 만들고, 편집하고, 시작할 수 있어요. 예약은 Mac이나 Linux 컴퓨터의
+[트리거](/ko/docs/guides/triggers/)로 실행되기 때문에 예약하거나 다음 실행을 보여 주지는 않아요.
+
 ## 페르소나 시작하기
 
 터미널은 명령 없이도 페르소나를 보여 줘요. 볼트의 노트와 기본 페르소나가 함께 나와요.
@@ -24,6 +63,7 @@ import { Aside, Badge } from "@astrojs/starlight/components";
   Linux에서도 **+** 옆에 화살표가 있어요. Mac과 iPad에서는 **+** 옆의 사람 버튼이 메뉴이고, <strong>+</strong>는 바로 새 탭을 열어요.
 
 - 그 옆의 <strong>새 페르소나…</strong>는 이름을 묻고 템플릿으로 `personas/<id>.md`를 만들어 열어 줘요. 거기에 역할을 적으면 돼요.
+  <Badge text="다음 릴리스" /> 이름이 <strong>새 에이전트…</strong>로 바뀌고, 노트 대신 [양식](#에이전트-만들기)을 열어요.
 
 페인 헤더와 **에이전트** 목록에는 에이전트 옆에 페르소나 이름이 보여요. 노트에 잘못된 곳이 있는 페르소나는 목록에
 무엇이 잘못됐는지 나오고, 고르면 시작하는 대신 그 이유를 알려 줘요.
@@ -31,6 +71,7 @@ import { Aside, Badge } from "@astrojs/starlight/components";
 iPad에서는 페인 헤더의 런처에 같은 **페르소나**가 있고, **세션** 메뉴와 명령 팔레트에도 나와요. 런처가 없는 iPhone에서는
 **세션** 메뉴에 나오고, 고른 페르소나를 터미널이 실행 중인 컴퓨터의 새 탭에서 시작해요. <strong>새 페르소나…</strong>는 Mac과 Linux에만
 있어요. 휴대폰이나 태블릿에서는 편집기에서 `personas/` 아래에 노트를 쓰면 돼요.
+<Badge text="다음 릴리스" /> <strong>새 에이전트…</strong>는 iPhone과 iPad에도 있어요.
 
 이 기능들은 같은 릴리스의 터미널 서버가 필요해요. 그보다 오래된 서버에서는 보이지 않아요.
 
@@ -96,7 +137,7 @@ persona:
     description: Reviews the staged change from the other model family.
     agent: other
     model: { claude: opus }
-    tools: [Read, Grep, Glob, "Bash(git diff *)"]
+    tools: [Read, Grep, Glob, "Bash(git diff --staged)"]
     sandbox: read-only
     memory: persona-memory/reviewer
     start: Review what is staged.
@@ -110,7 +151,7 @@ You are a code reviewer. You read; you never change a file.
 | `name`, `description` | `list`에 보이는 것. |
 | `agent` | `claude`, `codex`, 또는 `other`(시작한 페인과 반대 에이전트, 그 밖에는 Codex). |
 | `model` | 모델 하나, 또는 에이전트마다 하나(`{ claude: …, codex: … }`). 문자열 하나는 `agent`를 정해야 써요. 없으면 에이전트의 기본 모델을 써요. |
-| `tools` | Claude Code 전용: 쓸 수 있는 도구. 빠진 도구는 아예 없어요. 없으면 Claude Code의 도구를 그대로 써요. `"Bash(git diff *)"`처럼 적어 둔 도구와 명령은 묻지 않고 실행해요. |
+| `tools` | Claude Code 전용: 쓸 수 있는 도구. 빠진 도구는 아예 없어요. 없으면 Claude Code의 도구를 그대로 써요. `"Bash(git diff --staged)"`처럼 적어 둔 도구와 명령은 묻지 않고 실행해요. |
 | `deny` | Claude Code 전용: 절대 실행하지 않을 것. `tools`와 같은 형식이에요(예: `"Bash(rm *)"`). `permissions: bypass`여도 지켜져요. |
 | `permissions` | `bypass`면 에이전트를 자기 우회 모드로 실행해요(Claude Code의 `--dangerously-skip-permissions`, Codex의 `--dangerously-bypass-approvals-and-sandbox`). 직접 시작하든 예약으로 실행하든 같아요. 없으면 평소처럼 물어봐요. |
 | `sandbox` | Codex 전용: `read-only` 또는 `workspace-write`. 그 실행에서는 내 Codex 샌드박스 설정 대신 쓰여요. 없으면 내 설정을 따라요. |
@@ -124,8 +165,14 @@ You are a code reviewer. You read; you never change a file.
 페르소나에도 Claude Code의 권한 확인과 규칙이 그대로 적용돼요. 그 실행에는 `tools`와 `deny`가 더해지고,
 `permissions: bypass`면 확인을 묻지 않아요. Codex는 실행 하나에 허용·거부 명령 목록을 받지 않아서, Codex 페르소나는
 `tools`와 `deny`로 제한되지 않고 `sandbox`로만 제한돼요. `deny`가 있는 페르소나가 Codex로 실행될 상황이면 시작하지 않고 이유를 알려 줘요. 목록이 모르는 사이에 빠지는 일은 없어요. Codex의 `sandbox`는 이런 점도 있어요. 내 Codex 샌드박스 설정 대신 쓰이기 때문에, 내 설정이 읽기 전용이어도
-`workspace-write`면 Codex가 폴더에 쓸 수 있어요. 직접 쓰지 않은 페르소나 노트라면 이 키를 확인하세요. `"Bash(git diff *)"` 같은 도구는 Bash를 쓸 수 있게 하지만, 명령마다 Claude Code의 권한 확인이 그대로
+`workspace-write`면 Codex가 폴더에 쓸 수 있어요. 직접 쓰지 않은 페르소나 노트라면 이 키를 확인하세요. `"Bash(git diff --staged)"` 같은 도구는 Bash를 쓸 수 있게 하지만, 명령마다 Claude Code의 권한 확인이 그대로
 결정해서 패턴에 없는 명령은 실행 전에 물어볼 수 있어요.
+</Aside>
+
+<Aside type="caution">
+`*`로 끝나는 패턴은 그 명령의 모든 옵션을 허용해요. `"Bash(git diff *)"`면 에이전트가 `git diff --output=…`으로 파일을 쓸 수
+있고, `git log`와 `git show`에도 같은 옵션이 있어요. 읽기만 해야 하는 페르소나라면 `"Bash(git diff --staged)"`처럼 필요한 명령을
+통째로 적어 주세요.
 </Aside>
 
 ## 예약 실행
