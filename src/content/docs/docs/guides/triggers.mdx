@@ -5,7 +5,7 @@ sidebar:
     order: 17
 ---
 
-import { Aside, Steps } from "@astrojs/starlight/components";
+import { Aside, Badge, Steps } from "@astrojs/starlight/components";
 
 Triggers run something for you when something happens: when a note appears in a folder, a
 terminal rings its bell, a focus ends, a calendar event is about to start, or on a schedule. Each
@@ -146,6 +146,7 @@ The Slack, GitHub, Linear and Jira plugins tell triggers what is new. This works
 | `github` | `assigned`, `review_requested`, `mention`, `comment` |
 | `linear` | `assigned`, `mention`, `comment`, `due_soon`, `overdue` |
 | `jira` | `assigned`, `filter`, `due_soon`, `overdue` |
+| `radar` <Badge text="Next release" /> | `tell`, `remind` |
 
 A trigger needs `accept_external = true` to take them, because the words in them are other people's:
 
@@ -164,6 +165,13 @@ Every signal has the same fields, empty or `false` when there is nothing to say:
 `link`, `thread`, `author`, `author_name`, `bot`, `dm`, `own` (you said it) and `mentions_owner` (it names you).
 This condition keeps to messages in one channel that you didn't write:
 `event.place == "#reviews" && !event.own`.
+
+**From Radar.** <Badge text="Next release" /> What [Radar](/docs/plugins/radar/) tells you and reminds you of are signals too. `title` is what
+it said and `text` why. They also have `work`, Radar's guess at what is asked of you: `review`, `bug`,
+`question`, `request`, or empty. It is a guess, so don't let it decide what is safe to do.
+
+- A trigger that listens to `signal.*` or `*` gets Radar's signals too, so one Slack message can reach it twice: from Slack and from Radar.
+- What Radar tells you about a coding session is a signal only when you started that session in Lever's terminal. This keeps a trigger from starting agents about its own agents.
 
 A signal is told once. One from the last 24 hours that came while Lever was closed is told when it
 opens again.
