@@ -5,7 +5,7 @@ sidebar:
     order: 14
 ---
 
-import { Aside } from "@astrojs/starlight/components";
+import { Aside, Badge } from "@astrojs/starlight/components";
 
 On the Mac and Linux, Lever has a terminal of its own, so you can keep a shell next to your notes. On
 the iPhone, which has no local shell, the SSH section opens terminals to your servers instead.
@@ -297,7 +297,7 @@ the field. Empty leaves them all out, and the Work graph out of the command pale
   `3 files · 2 reads · 1 edit · 1 run`.
 - **Go to its pane** (or a click on the agent) brings its pane forward, in its space if another one is
   on screen. Double-click a file to open it: a note of your vault opens in Lever, any other file in an
-  editor split beside that agent's pane, as a path printed there does.
+  editor split beside that agent's pane.
 - Only what succeeded counts. A shell command counts only for what its exit status proves (`cat
   notes.md` read `notes.md`); anything else shows as a run.
 - Lever reads the agents' own conversation files on the computer the terminal server runs on, and
@@ -1217,9 +1217,38 @@ To fork the agent in a pane you're looking at, right-click its row in the Agents
   editor itself, the path only ever its argument, never typed into a shell. A path that isn't a
   file does nothing, and so does one in a remote session, whose files are the other computer's, or
   with a terminal server older than this Lever.
+- <Badge text="Next release" /> A file's path opens in the right panel's [Code](#code) instead, at the
+  line if one is given. See [Files in a pane or a chat](#files-in-a-pane-or-a-chat).
 
 Links a program writes with OSC 8 work the same way. On the iPhone, tapping a Lever link in a
 session's pane opens it.
+
+#### Files in a pane or a chat
+
+<Badge text="Next release" /> <kbd>⌘</kbd>-click (<kbd>Ctrl</kbd>-click on Linux) a file's path in a
+pane, or click one in an [agent's chat](#agents-as-chat), and the file shows in the right panel's
+[Code](#code):
+
+- The path can stand alone (`src/main.rs`) or name a line: `src/main.rs:10`, `src/main.rs:10:5` or
+  `src/main.rs#L10-L20`. The page scrolls to the line and marks it. In a chat, the paths in replies
+  and on the rows of files an agent read or edited are links, and an edit opens at its first changed line.
+- When the line is part of a change, you see the diff: what isn't staged yet, else what's staged, else
+  what changed since the default branch. Otherwise you see the file. **File** and **Diff** switch
+  between them.
+- A relative path is looked for in the agent's folder, then at the top of the checkout, then in the
+  pane's folder. Only a path that is a file opens; the underline shows when there is one. A file
+  outside any checkout shows too, without a diff.
+- A note of the notes folder you have open opens as the note.
+- **Back** returns to what the panel showed before, and closes the panel if it was closed. The pane
+  keeps the keyboard. The file stays while you move between panes. <kbd>Esc</kbd> closes it after you
+  click in it.
+- To open the file in your editor instead, add <kbd>⌥</kbd> (<kbd>Alt</kbd> on Linux) to the click.
+  The editor is `$VISUAL`, else `$EDITOR`, in a new pane to the right. A terminal window on the Mac has
+  no right panel, so a file opens in your editor there.
+- On an iPad paired with a computer, tap a path in a chat. Paths in its terminal panes, and on the
+  iPhone, aren't links.
+- It needs a terminal server from the same release. A pane of another computer beside your own leaves
+  its files alone.
 
 ### Prompts and command output
 
