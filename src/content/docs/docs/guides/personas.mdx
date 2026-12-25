@@ -26,6 +26,15 @@ Automations.
 - **Edit** opens it in the form below. Editing a built-in writes your own note, which replaces it.
 - **Schedule agent…** (the clock, Mac and Linux, not the Mac App Store version) opens the [schedule form](#run-on-a-schedule) for it.
 
+#### An agent's last runs
+
+<Badge text="Next release" />
+
+On the Mac (not the Mac App Store version) and Linux, an agent that something started by itself also shows how its last run
+went. Choose the agent to see its **Last runs**, the newest first, from every schedule and trigger that starts it: when it
+ran, what started it, and [what it came to](#what-a-run-came-to) in the agent's own line. **Stop** ends one that is still running,
+and **Open pane** goes to its pane while that is open.
+
 ### Make an agent
 
 **New agent** asks for one sentence: what it should do. The rest is filled in, and you can change it:
@@ -47,7 +56,7 @@ and leaves its tab open. You can also **Save** without trying.
 hand in the note stay as they are and show as **Its own rules, as the note has them**. If you change which agent runs
 such a note, the form asks you to choose how much it may do, since the rules were written for the other one.
 
-The iPhone and iPad list, make, edit and start agents. They don't schedule them or show the next run, since schedules
+The iPhone and iPad list, make, edit and start agents. They don't schedule them or show the next run or the last ones, since schedules
 run from [Triggers](/docs/guides/triggers/) on a Mac or Linux computer.
 
 ## Starting a persona
@@ -234,6 +243,7 @@ The agent ends its run by saying what it came to, with one line of its own:
 | **Couldn't finish** | It failed, and the line says why. |
 
 You see it in Automations, in the notification and beside the agent in the **Agents** list, on the iPhone and iPad too.
+[Home](/docs/guides/home/#while-you-were-away) sorts the runs by it, and [My agents](#an-agents-last-runs) lists an agent's last ones.
 An agent that doesn't say it is listed as **Finished without saying what it found**.
 
 A run with nothing to do keeps its tab and tells you anyway when you started it with **Run now**, when you typed in
