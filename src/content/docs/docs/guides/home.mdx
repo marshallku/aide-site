@@ -5,6 +5,7 @@ sidebar:
     order: 3.5
 ---
 
+import { Badge } from "@astrojs/starlight/components";
 
 Home puts the day on one screen: what's next, what you picked to get done, what else is
 for today, and a field to write something down. It's on the Mac, iPad, iPhone and Linux.
@@ -56,6 +57,7 @@ what they did since you last looked:
 - **Waiting for you:** agents that need an answer now.
 - **Running:** agents you [started from a Radar notice](#start-an-agent-on-a-notice), while they
   work. On the Mac and Linux, **Stop** ends one.
+  <Badge text="Next release" /> The iPhone and iPad have **Stop** too.
 - **Stopped early or failed:** agents that were closed before they were done or left their work unfinished, and
   [automations](/docs/guides/automations/) whose last run failed.
 - **Finished:** agents that finished their turn, the latest first.
