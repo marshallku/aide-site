@@ -2,6 +2,107 @@
     "note": "AIDE's feature catalogue, as scripts/sync-from-aide.mjs last read it.",
     "releases": [
         {
+            "version": "next",
+            "items": [
+                {
+                    "id": "terminal",
+                    "title": {
+                        "en": "Terminal",
+                        "ko": "터미널"
+                    },
+                    "manual": "guides/terminal",
+                    "kind": "changed",
+                    "text": {
+                        "en": "On iPhone, tap a file's path in a chat or a terminal pane and the file opens as a page of its own, at that line. On iPad, a tap in a terminal pane opens it in the right panel. Everywhere, a picture shows as a picture, and a Markdown file has a Preview beside File and Diff.",
+                        "ko": "iPhone에서 채팅이나 터미널 페인의 파일 경로를 탭하면 파일이 그 줄에서 화면 하나로 열려요. iPad에서는 터미널 페인에서 탭하면 오른쪽 패널에 열려요. 어디서나 그림은 그림으로 보이고, Markdown 파일에는 파일과 차이 옆에 미리보기가 있어요."
+                    }
+                },
+                {
+                    "id": "triggers",
+                    "title": {
+                        "en": "Triggers",
+                        "ko": "트리거"
+                    },
+                    "manual": "guides/triggers",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Copy a trigger to another computer: Copy as text in its More menu on Settings › Triggers, then Add from text… there. The copy leaves out what belongs to one computer, such as who may start it, and the form says what to choose again before you save. Each trigger's line now says what starts it in plain words, with its agent's name. On Mac and Linux.",
+                        "ko": "트리거를 다른 컴퓨터로 옮길 수 있어요. 설정 › 트리거의 더 보기 메뉴에서 텍스트로 복사를 누르고, 다른 컴퓨터에서 텍스트로 추가…를 누르세요. 누가 시작할 수 있는지처럼 이 컴퓨터에만 맞는 것은 빼고 복사하고, 저장하기 전에 다시 고를 것을 양식에서 알려 줘요. 각 트리거의 줄에는 무엇이 시작하는지가 쉬운 말로, 에이전트 이름과 함께 나와요. Mac과 Linux에서 쓸 수 있어요."
+                    }
+                }
+            ]
+        },
+        {
+            "version": "1.0.64",
+            "items": [
+                {
+                    "id": "terminal",
+                    "title": {
+                        "en": "Terminal",
+                        "ko": "터미널"
+                    },
+                    "manual": "guides/terminal",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Click a file's path in a terminal pane (⌘-click, Ctrl+click on Linux) or in a chat, and the file shows in the right panel's Code at that line, as a diff when the line changed. Back returns to what the panel showed. On an iPad, tap the path in a chat.",
+                        "ko": "터미널 페인에서 파일 경로를 ⌘-클릭(Linux에서는 Ctrl+클릭)하거나 채팅에서 클릭하면 오른쪽 패널의 코드에 그 줄이 열려요. 바뀐 줄이면 차이로 보여요. 뒤로를 누르면 패널에 있던 것으로 돌아가요. iPad에서는 채팅의 경로를 탭하세요."
+                    }
+                },
+                {
+                    "id": "triggers",
+                    "title": {
+                        "en": "Triggers",
+                        "ko": "트리거"
+                    },
+                    "manual": "guides/triggers",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Triggers can start from what Radar tells you and reminds you of, with its guess at what is asked: a review, a bug, a question or a request. A trigger that listens to every signal gets these too, so one Slack message can reach it twice.",
+                        "ko": "레이더가 알려 주거나 리마인드한 내용으로 트리거를 시작할 수 있어요. 무엇을 요청받았는지 레이더가 짐작한 값(리뷰, 버그, 질문, 요청)도 함께 와요. 모든 신호를 받는 트리거에는 이 내용도 가서, Slack 메시지 하나가 두 번 전달될 수 있어요."
+                    }
+                },
+                {
+                    "id": "triggers",
+                    "title": {
+                        "en": "Triggers",
+                        "ko": "트리거"
+                    },
+                    "manual": "guides/triggers",
+                    "kind": "changed",
+                    "text": {
+                        "en": "A trigger can ask you first: choose Prepare, then ask, and an agent that outside news started only prepares, then its result waits with a Start button. Start does the work with everything the agent's note allows, and Not now puts it away. Find it on the Triggers page, in Automations and on the notification, on Mac and Linux.",
+                        "ko": "트리거가 먼저 물어보게 할 수 있어요. 준비한 뒤 물어보기를 고르면 외부 소식이 시작한 에이전트는 준비만 하고, 결과가 시작 버튼과 함께 기다려요. 시작을 누르면 에이전트 노트가 허용하는 모든 권한으로 작업하고, 나중에를 누르면 치워요. Mac과 Linux의 트리거 페이지, 자동 실행, 알림에서 볼 수 있어요."
+                    }
+                },
+                {
+                    "id": "triggers",
+                    "title": {
+                        "en": "Triggers",
+                        "ko": "트리거"
+                    },
+                    "manual": "guides/triggers",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Settings › Triggers has a form now: Add trigger… starts an agent when a review is asked of you, an issue is assigned to you, a Slack message arrives or Radar tells you something. Say where, who and which words, choose what the agent may do, and see which signals of the last 14 days would have started it. Edit… and Remove… change it later and leave the rest of your triggers file as it is. On Mac and Linux.",
+                        "ko": "설정 › 트리거에 만들기 화면이 생겼어요. 트리거 추가…로 리뷰를 요청받거나, 이슈가 나에게 할당되거나, Slack 메시지가 오거나, 레이더가 무언가 알려 줄 때 에이전트를 시작할 수 있어요. 어디서 누가 어떤 말을 했을 때인지 정하고, 에이전트가 할 수 있는 일을 고르고, 지난 14일의 신호 중 무엇이 시작했을지 미리 볼 수 있어요. 나중에 편집…과 제거…로 바꿔도 트리거 파일의 나머지는 그대로예요. Mac과 Linux에서 쓸 수 있어요."
+                    }
+                },
+                {
+                    "id": "radar",
+                    "title": {
+                        "en": "Radar",
+                        "ko": "레이더"
+                    },
+                    "manual": "plugins/radar",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Start an agent on what Radar tells you: when a message asks you for work, Home, the bubble and Feed have Start an agent…, where you choose the agent and the space. It can remember that choice, so the next review from the same place is one click. Stop it from Home or My agents. On Mac and Linux.",
+                        "ko": "레이더가 알려 준 일로 에이전트를 시작할 수 있어요. 메시지가 일을 요청하면 홈, 말풍선, 피드에 에이전트 시작…이 나오고, 거기서 에이전트와 스페이스를 골라요. 그 선택을 기억해 두면 같은 곳에서 온 다음 리뷰는 클릭 한 번으로 시작해요. 홈이나 내 에이전트에서 중지할 수 있어요. Mac과 Linux에서 쓸 수 있어요."
+                    }
+                }
+            ]
+        },
+        {
             "version": "1.0.63",
             "items": [
                 {

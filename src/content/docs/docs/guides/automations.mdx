@@ -5,7 +5,6 @@ sidebar:
     order: 18
 ---
 
-import { Badge } from "@astrojs/starlight/components";
 
 **Automations** lists everything Lever runs by itself on a schedule
 or when something happens: the server's plugins, the plugins on this device, your
@@ -41,7 +40,7 @@ minutes) and **On events**. Each row shows:
 - **Runs** opens the earlier runs, with how long each took and which notes it wrote. A [scheduled
   persona](/docs/guides/personas/#run-on-a-schedule)'s run has **Open pane**, which shows its terminal pane.
   One that a signal started says **Prepare only**, or **Full access** if its trigger gives it that.
-- What an agent prepared for you to [start](/docs/guides/triggers/#prepare-then-ask) is under its trigger, with **Start** and **Not now** <Badge text="Next release" />.
+- What an agent prepared for you to [start](/docs/guides/triggers/#prepare-then-ask) is under its trigger, with **Start** and **Not now**.
 - A scheduled persona's run says [what it came to](/docs/guides/personas/#what-a-run-came-to), such as **Nothing to do** or **Needs you**, and
   **Stop** ends one that is running.
 - A trigger that waits because [enough agents are running](/docs/guides/triggers/#how-many-agents-at-once) says so. **Run now** starts what it waits for at once.

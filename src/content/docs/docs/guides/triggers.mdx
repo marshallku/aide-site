@@ -19,7 +19,7 @@ iPhone or in the Mac App Store build.
 
 1. Open **Settings › Core plugins** and turn on **Triggers**. It's off until you do.
 2. Open its page. To start an agent on a message, a review or an issue, press
-   [**Add trigger…**](#start-an-agent-on-a-signal) <Badge text="Next release" />.
+   [**Add trigger…**](#start-an-agent-on-a-signal).
 3. For everything else, press **Edit triggers file**. Lever creates `triggers.toml` with an example
    and opens it in your editor. Write your triggers and save: Lever reads the file again as soon as you save.
 
@@ -30,7 +30,7 @@ The file is `~/.config/aide/triggers.toml` on Linux and
 
 ## Start an agent on a signal
 
-<Badge text="Next release" /> **Add trigger…** on the Triggers page makes a trigger that starts one of your
+**Add trigger…** on the Triggers page makes a trigger that starts one of your
 [agents](/docs/guides/personas/) when a plugin tells Lever something: a Slack message, a review asked of you, an
 issue assigned to you, or what Radar tells you.
 
@@ -122,7 +122,7 @@ params = { command = 'echo "$AIDE_EVENT_KIND" >> "$HOME/aide-today.log"' }
 | `params` | For `spawn`: `{ command = "…" }`, run with `/bin/sh`. For `persona`: `{ persona = "<id>" }`, and optionally `prompt`, `space` and `folder`. |
 | `timeout` | How long a command may run, such as `"30s"` or `"5m"`. 10 minutes unless you say; an hour for `persona`. |
 | `accept_external` | Lets what comes from outside fire it: `leverctl event emit`, the local API and [signals](#signals). |
-| `outside_access` | For a `persona`: what it may do when a signal starts it. `"prepare"` only searches the web. `"ask"` does the same, then waits for you to press [**Start**](#prepare-then-ask) <Badge text="Next release" />. `"full"` is everything its note allows. Without it, what [`[defaults]`](#defaults-for-the-whole-file) says, else `"prepare"`. |
+| `outside_access` | For a `persona`: what it may do when a signal starts it. `"prepare"` only searches the web. `"ask"` does the same, then waits for you to press [**Start**](#prepare-then-ask). `"full"` is everything its note allows. Without it, what [`[defaults]`](#defaults-for-the-whole-file) says, else `"prepare"`. |
 
 A trigger with a mistake is shown with its error on the page; the others keep working. A file that
 doesn't parse keeps the last good set.
@@ -142,7 +142,7 @@ outside_access = "prepare"
 |---|---|
 | `parallel` | How many agents triggers run at once: 4 unless you say, `0` for no limit. See [How many agents at once](#how-many-agents-at-once). |
 | `waiting_results` | How many results may wait for you before nothing from outside starts another agent: 5 unless you say, `0` for no limit. See [Results that wait for you](#results-that-wait-for-you). |
-| `outside_access` | What a `persona` may do when a signal starts it, for the triggers that don't say it themselves: `"prepare"`, `"ask"` <Badge text="Next release" /> or `"full"`. |
+| `outside_access` | What a `persona` may do when a signal starts it, for the triggers that don't say it themselves: `"prepare"`, `"ask"` or `"full"`. |
 
 You can set all three under **Agents** on the Triggers page, too. It writes them into the file and keeps the rest as it is.
 
@@ -204,7 +204,7 @@ The Slack, GitHub, Linear and Jira plugins tell triggers what is new. This works
 | `github` | `assigned`, `review_requested`, `mention`, `comment` |
 | `linear` | `assigned`, `mention`, `comment`, `due_soon`, `overdue` |
 | `jira` | `assigned`, `filter`, `due_soon`, `overdue` |
-| `radar` <Badge text="Next release" /> | `tell`, `remind` |
+| `radar` | `tell`, `remind` |
 
 A trigger needs `accept_external = true` to take them, because the words in them are other people's:
 
@@ -220,11 +220,11 @@ params = { command = 'echo "$AIDE_EVENT_JSON" >> "$HOME/reviews.jsonl"' }
 
 Every signal has the same fields, empty or `false` when there is nothing to say: `id`, `source`,
 `kind`, `at`, `place` (`#reviews`, `owner/repo`), `key` (`owner/repo#12`, `DEMO-15`), `title`, `text`,
-`link`, `thread`, `author`, `author_name`, `bot`, `dm`, `own` (you said it), `mentions_owner` (it names you) and `work` <Badge text="Next release" /> (only from Radar, below).
+`link`, `thread`, `author`, `author_name`, `bot`, `dm`, `own` (you said it), `mentions_owner` (it names you) and `work` (only from Radar, below).
 This condition keeps to messages in one channel that you didn't write:
 `event.place == "#reviews" && !event.own`.
 
-**From Radar.** <Badge text="Next release" /> What [Radar](/docs/plugins/radar/) tells you and reminds you of are signals too. `title` is what
+**From Radar.** What [Radar](/docs/plugins/radar/) tells you and reminds you of are signals too. `title` is what
 it said and `text` why. They also have `work`, Radar's guess at what is asked of you: `review`, `bug`,
 `question`, `request`, or empty. It is a guess, so don't let it decide what is safe to do.
 
@@ -249,11 +249,11 @@ that access on this computer, so use it only where you trust everyone. The Trigg
 triggers and tells you when there is a new one. To have such a persona use a skill, name it in words:
 "Use the pr-review skill on the pull request in the event."
 
-To decide each time instead, use `outside_access = "ask"` <Badge text="Next release" />.
+To decide each time instead, use `outside_access = "ask"`.
 
 ### Prepare, then ask
 
-<Badge text="Next release" /> With `outside_access = "ask"`, on the trigger or in `[defaults]`, a persona that a signal starts still only prepares. When it finishes, its result
+With `outside_access = "ask"`, on the trigger or in `[defaults]`, a persona that a signal starts still only prepares. When it finishes, its result
 waits for you with **Start**. A run that failed or that you stopped leaves nothing to start. You can also choose **Prepare, then ask** under **Started by an outside event** on the Triggers page, for every trigger that doesn't say.
 
 - **Start** runs the same persona again, in the same space and folder, with everything its note allows. It gets the signal and what the first run wrote last. If that couldn't be read, it gets only the signal, and the row says so.
@@ -274,7 +274,7 @@ What the agent prepared is based on words other people wrote, so read it before 
 ## The Triggers page
 
 The page lists each trigger with what it listens for or its schedule, its action, its last runs
-and a switch. **Add trigger…** and each trigger's **More** menu <Badge text="Next release" /> open [the form](#start-an-agent-on-a-signal). **Run now** runs a trigger once; one that waits for [room](#how-many-agents-at-once) or for you to [look at results](#results-that-wait-for-you) starts what it waits for. Each run shows how it ended and, for a command,
+and a switch. **Add trigger…** and each trigger's **More** menu open [the form](#start-an-agent-on-a-signal). **Run now** runs a trigger once; one that waits for [room](#how-many-agents-at-once) or for you to [look at results](#results-that-wait-for-you) starts what it waits for. Each run shows how it ended and, for a command,
 the last of its output.
 
 ## How many agents at once
@@ -296,7 +296,7 @@ Once 5 results wait, nothing from outside starts another agent until you've look
 **Results that may wait for you** on the Triggers page, where **No limit** turns it off.
 
 A result counts when its tab is still there and you haven't looked at it, also when the agent found nothing to do. You have looked at it once
-its tab was on your screen after the agent finished, on any of your devices, or once you typed in it, answered it, closed it, or pressed **Start** or **Not now** on it <Badge text="Next release" />. The results of a trigger you turned off still count; those of one you removed from the file don't.
+its tab was on your screen after the agent finished, on any of your devices, or once you typed in it, answered it, closed it, or pressed **Start** or **Not now** on it. The results of a trigger you turned off still count; those of one you removed from the file don't.
 
 - The Triggers page says how many results wait. **Open the oldest** shows the one that has waited longest, and **Mark all as looked at** clears them all. While they hold something back, [Automations](/docs/guides/automations/) says so too.
 - What comes in meanwhile waits as it does for [room](#how-many-agents-at-once), and **Run now** starts it anyway. Agents that are already running finish.
@@ -329,7 +329,7 @@ can't pause or resume the others.
   it, its timeout, and quitting Lever end everything still in that group, including what it left
   running in the background. A program that detaches itself on purpose (with `setsid`, say) keeps
   running.
-- Only one run of a trigger at a time, besides one you began with [**Start**](#prepare-then-ask) <Badge text="Next release" />. An event that comes in meanwhile is
+- Only one run of a trigger at a time, besides one you began with [**Start**](#prepare-then-ask). An event that comes in meanwhile is
   skipped, unless it is a [signal](#signals), which waits.
 - At most 4 agents run at once unless you [change it](#how-many-agents-at-once).
 - Nothing from outside starts another agent while 5 results wait for you, unless you [change it](#results-that-wait-for-you).

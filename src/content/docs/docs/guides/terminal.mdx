@@ -1214,23 +1214,18 @@ To fork the agent in a pane you're looking at, right-click its row in the Agents
   own computer and the iPhone opens as its SSH tab). A program can print anything, so other Lever
   links do nothing from a terminal, and these only show a place: they never change anything.
 - A file and line, such as `src/main.rs:10:5` or `/Users/you/app/File.swift:120:15`, as compilers and
-  test runners print them. A relative path is read from the pane's folder. A note of the notes
-  folder you have open opens in the editor at that line. Any other file opens in a new pane to the
-  right running your editor at that line: `$VISUAL`, else `$EDITOR`, as your shell's login files
-  set them (a variable set only in `.zshrc` or `.bashrc` doesn't count), given `+<line>` and the
-  path. With neither set, Lever says to set one and opens nothing. The terminal server starts the
-  editor itself, the path only ever its argument, never typed into a shell. A path that isn't a
-  file does nothing, and so does one in a remote session, whose files are the other computer's, or
-  with a terminal server older than this Lever.
-- <Badge text="Next release" /> A file's path opens in the right panel's [Code](#code) instead, at the
-  line if one is given. See [Files in a pane or a chat](#files-in-a-pane-or-a-chat).
+  test runners print them, or a file's path alone. It opens in the right panel's [Code](#code), at the
+  line if one is given, and a note of the notes folder you have open opens as the note. See
+  [Files in a pane or a chat](#files-in-a-pane-or-a-chat). A path that isn't a file does nothing, and
+  so does one in a remote session, whose files are the other computer's, or with a terminal server
+  older than this Lever.
 
 Links a program writes with OSC 8 work the same way. On the iPhone, tapping a Lever link in a
 session's pane opens it.
 
 #### Files in a pane or a chat
 
-<Badge text="Next release" /> <kbd>⌘</kbd>-click (<kbd>Ctrl</kbd>-click on Linux) a file's path in a
+<kbd>⌘</kbd>-click (<kbd>Ctrl</kbd>-click on Linux) a file's path in a
 pane, or click one in an [agent's chat](#agents-as-chat), and the file shows in the right panel's
 [Code](#code):
 
@@ -1248,7 +1243,10 @@ pane, or click one in an [agent's chat](#agents-as-chat), and the file shows in 
   keeps the keyboard. The file stays while you move between panes. <kbd>Esc</kbd> closes it after you
   click in it.
 - To open the file in your editor instead, add <kbd>⌥</kbd> (<kbd>Alt</kbd> on Linux) to the click.
-  The editor is `$VISUAL`, else `$EDITOR`, in a new pane to the right. A terminal window on the Mac has
+  The editor is `$VISUAL`, else `$EDITOR`, in a new pane to the right, given `+<line>` and the path.
+  Set it in your shell's login files: a variable set only in `.zshrc` or `.bashrc` doesn't count, and
+  with neither set, Lever says to set one and opens nothing. The terminal server starts the editor
+  itself, the path only ever its argument, never typed into a shell. A terminal window on the Mac has
   no right panel, so a file opens in your editor there.
 - On an iPad paired with a computer, tap a path in a chat.
 - <Badge text="Next release" /> On an iPhone or iPad, tap a path in a terminal pane too. On the iPad the
