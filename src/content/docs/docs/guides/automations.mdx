@@ -5,7 +5,6 @@ sidebar:
     order: 18
 ---
 
-import { Badge } from "@astrojs/starlight/components";
 
 
 **Automations** lists everything Lever runs by itself on a schedule
@@ -41,11 +40,11 @@ minutes) and **On events**. Each row shows:
   it waits for the next time".
 - **Runs** opens the earlier runs, with how long each took and which notes it wrote. A [scheduled
   persona](/docs/guides/personas/#run-on-a-schedule)'s run has **Open pane**, which shows its terminal pane.
-  One that a signal started says **Prepare only**, or **Full access** if its trigger gives it that <Badge text="Next release" />.
+  One that a signal started says **Prepare only**, or **Full access** if its trigger gives it that.
 - A scheduled persona's run says [what it came to](/docs/guides/personas/#what-a-run-came-to), such as **Nothing to do** or **Needs you**, and
-  **Stop** ends one that is running <Badge text="Next release" />.
-- A trigger that waits because [enough agents are running](/docs/guides/triggers/#how-many-agents-at-once) says so. **Run now** starts what it waits for at once <Badge text="Next release" />.
-- When [results wait for you](/docs/guides/triggers/#results-that-wait-for-you) and hold agents back, a line at the top says how many, with **Open the oldest** <Badge text="Next release" />.
+  **Stop** ends one that is running.
+- A trigger that waits because [enough agents are running](/docs/guides/triggers/#how-many-agents-at-once) says so. **Run now** starts what it waits for at once.
+- When [results wait for you](/docs/guides/triggers/#results-that-wait-for-you) and hold agents back, a line at the top says how many, with **Open the oldest**.
 
 A vault kept only on this device has no server, so the list says so and shows what runs on this
 device.

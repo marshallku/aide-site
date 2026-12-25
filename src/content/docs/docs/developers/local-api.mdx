@@ -5,7 +5,7 @@ sidebar:
     order: 3
 ---
 
-import { Aside, Badge } from "@astrojs/starlight/components";
+import { Aside } from "@astrojs/starlight/components";
 
 While the Lever app on the Mac or Linux has a vault open, it serves that vault's notes on a Unix socket. Any program you run on the same computer can read and write notes there with plain HTTP, with no server and no token, and gets the same answers a server would give. [`leverctl`](/docs/developers/aidectl/) is built on it; this page is for when you want to call it yourself.
 
@@ -161,10 +161,10 @@ On the Mac and Linux, a vault's socket also reaches its [Triggers](/docs/guides/
 
 | Route | What it does |
 | --- | --- |
-| `GET /triggers` | `{"file", "file_error", "paused_all", "triggers", "errors"}`: each trigger with its source, `enabled`, `paused`, `busy`, `next_fire` and its last 10 runs. Also `pause` (why everything is paused), `left_running`, `not_stopped`, on a trigger that gives full access `outside_access`: `full`, on a persona's run `report` (`outcome` and `line`), the file's `defaults`, `working` (how many agents count toward `defaults.parallel`), `results` (how many results count toward `defaults.waiting_results`), on each trigger `held` (a limit keeps it waiting) and `held_by` (`parallel` or `waiting_results`), and on a run from outside `looked_at` <Badge text="Next release" /> |
-| `POST /triggers/{name}/run` | Runs it once now (`202`). On a trigger that waits, starts what has waited first <Badge text="Next release" />. `409` `paused` or `busy`, `403` `not_privileged`, `404` `unknown_trigger`, `500` `not_saved` when the start couldn't be saved |
-| `POST /triggers/pause`, `POST /triggers/resume` <Badge text="Next release" /> | Pause all and Resume (`200`). Refused for what a trigger started |
-| `POST /triggers/results/looked-at` <Badge text="Next release" /> | Mark all as looked at: `200` `{"marked"}`. `403` `started_by_a_trigger` for what a trigger started, `500` `not_saved` when it is done but couldn't be saved |
+| `GET /triggers` | `{"file", "file_error", "paused_all", "triggers", "errors"}`: each trigger with its source, `enabled`, `paused`, `busy`, `next_fire` and its last 10 runs. Also `pause` (why everything is paused), `left_running`, `not_stopped`, on a trigger that gives full access `outside_access`: `full`, on a persona's run `report` (`outcome` and `line`), the file's `defaults`, `working` (how many agents count toward `defaults.parallel`), `results` (how many results count toward `defaults.waiting_results`), on each trigger `held` (a limit keeps it waiting) and `held_by` (`parallel` or `waiting_results`), and on a run from outside `looked_at` |
+| `POST /triggers/{name}/run` | Runs it once now (`202`). On a trigger that waits, starts what has waited first. `409` `paused` or `busy`, `403` `not_privileged`, `404` `unknown_trigger`, `500` `not_saved` when the start couldn't be saved |
+| `POST /triggers/pause`, `POST /triggers/resume` | Pause all and Resume (`200`). Refused for what a trigger started |
+| `POST /triggers/results/looked-at` | Mark all as looked at: `200` `{"marked"}`. `403` `started_by_a_trigger` for what a trigger started, `500` `not_saved` when it is done but couldn't be saved |
 | `POST /events` | `{"kind": "custom.<name>", "payload"}`: `202` `{"id"}`. Only `custom.*`; a payload over 8 KiB is `413` |
 | `GET /events?epoch=&after=&limit=` | `{"epoch", "events", "next", "dropped"}` from the last 500 events. `dropped` is true when `after` is gone, the app restarted, or `after` is ahead |
 

@@ -5,7 +5,7 @@ sidebar:
     order: 17
 ---
 
-import { Aside, Badge, Steps } from "@astrojs/starlight/components";
+import { Aside, Steps } from "@astrojs/starlight/components";
 
 Triggers run something for you when something happens: when a note appears in a folder, a
 terminal rings its bell, a focus ends, a calendar event is about to start, or on a schedule. Each
@@ -60,18 +60,18 @@ params = { command = 'echo "$AIDE_EVENT_KIND" >> "$HOME/aide-today.log"' }
 | `condition` | An expression that must be true, such as `event.path != "inbox/skip" && context.app_focused`. `contains(event.text, "deploy")` is true when the text contains it, also inside a longer word; upper and lower case count as the same. |
 | `vault` | Only this vault's events, and run in its window. A path, or the name of one vault. |
 | `enabled` | `false` to keep it in the file but off. The switch on the page does the same. |
-| `allow_privileged` | Required for `spawn`. A `persona` doesn't need it: what it may run is up to its note. Started by a [signal](#signals), it can only search the web, unless `outside_access` is `"full"` for it <Badge text="Next release" />. |
+| `allow_privileged` | Required for `spawn`. A `persona` doesn't need it: what it may run is up to its note. Started by a [signal](#signals), it can only search the web, unless `outside_access` is `"full"` for it. |
 | `params` | For `spawn`: `{ command = "…" }`, run with `/bin/sh`. For `persona`: `{ persona = "<id>" }`, and optionally `prompt`, `space` and `folder`. |
 | `timeout` | How long a command may run, such as `"30s"` or `"5m"`. 10 minutes unless you say; an hour for `persona`. |
 | `accept_external` | Lets what comes from outside fire it: `leverctl event emit`, the local API and [signals](#signals). |
-| `outside_access` <Badge text="Next release" /> | For a `persona`: what it may do when a signal starts it. `"prepare"` only searches the web. `"full"` is everything its note allows. Without it, what [`[defaults]`](#defaults-for-the-whole-file) says, else `"prepare"`. |
+| `outside_access` | For a `persona`: what it may do when a signal starts it. `"prepare"` only searches the web. `"full"` is everything its note allows. Without it, what [`[defaults]`](#defaults-for-the-whole-file) says, else `"prepare"`. |
 
 A trigger with a mistake is shown with its error on the page; the others keep working. A file that
 doesn't parse keeps the last good set.
 
 ### Defaults for the whole file
 
-<Badge text="Next release" /> A `[defaults]` table holds for every trigger in the file:
+A `[defaults]` table holds for every trigger in the file:
 
 ```toml
 [defaults]
@@ -177,7 +177,7 @@ search the web, but can't read or change anything on this computer, even with `p
 This needs a Claude Code persona; others don't start. A prompt that starts with `/` or `!` isn't given a signal, so that persona
 doesn't start.
 
-`outside_access = "full"`, on the trigger or in `[defaults]` for those that don't say, lifts the limit <Badge text="Next release" />: the persona runs with everything its note allows, and
+`outside_access = "full"`, on the trigger or in `[defaults]` for those that don't say, lifts the limit: the persona runs with everything its note allows, and
 Codex personas start too. Anyone who can post where the signal comes from can then steer an agent with
 that access on this computer, so use it only where you trust everyone. The Triggers page marks these
 triggers and tells you when there is a new one. To have such a persona use a skill, name it in words:
@@ -186,12 +186,12 @@ triggers and tells you when there is a new one. To have such a persona use a ski
 ## The Triggers page
 
 The page lists each trigger with what it listens for or its schedule, its action, its last runs
-and a switch. **Run now** runs a trigger once; one that waits for [room](#how-many-agents-at-once) or for you to [look at results](#results-that-wait-for-you) starts what it waits for <Badge text="Next release" />. Each run shows how it ended and, for a command,
+and a switch. **Run now** runs a trigger once; one that waits for [room](#how-many-agents-at-once) or for you to [look at results](#results-that-wait-for-you) starts what it waits for. Each run shows how it ended and, for a command,
 the last of its output.
 
 ## How many agents at once
 
-<Badge text="Next release" /> Triggers run at most 4 agents at once. Change it with **Agents at once** on the Triggers page, where
+Triggers run at most 4 agents at once. Change it with **Agents at once** on the Triggers page, where
 **No limit** turns it off. Agents you start yourself don't count, and commands and actions neither count nor wait.
 
 When the limit is reached, the next agent waits, and the one that has waited longest starts first when another finishes. Signals
@@ -203,7 +203,7 @@ keep their line. Of a trigger's schedule or other events, one waits for each vau
 
 ## Results that wait for you
 
-<Badge text="Next release" /> When something from outside, such as a [signal](#signals), started an agent, its result waits for you to look at it.
+When something from outside, such as a [signal](#signals), started an agent, its result waits for you to look at it.
 Once 5 results wait, nothing from outside starts another agent until you've looked at enough of them. Change the number with
 **Results that may wait for you** on the Triggers page, where **No limit** turns it off.
 
@@ -219,7 +219,7 @@ An agent on a computer whose terminal server is from an older Lever doesn't coun
 
 ## Pause all
 
-**Pause all** on the Triggers page stops every trigger until you press **Resume** <Badge text="Next release" />. It also ends the
+**Pause all** on the Triggers page stops every trigger until you press **Resume**. It also ends the
 commands and agents that triggers started. The agents' tabs stay, so you can read what was done. An
 action that is already running finishes.
 
@@ -243,13 +243,13 @@ can't pause or resume the others.
   running.
 - Only one run of a trigger at a time. An event that comes in meanwhile is
   skipped, unless it is a [signal](#signals), which waits.
-- At most 4 agents run at once unless you [change it](#how-many-agents-at-once) <Badge text="Next release" />.
-- Nothing from outside starts another agent while [5 results wait for you](#results-that-wait-for-you) <Badge text="Next release" />.
+- At most 4 agents run at once unless you [change it](#how-many-agents-at-once).
+- Nothing from outside starts another agent while [5 results wait for you](#results-that-wait-for-you).
 - A trigger that fires more than 30 times in a minute is paused until you turn it on again. More
   than 120 runs a minute across all triggers pauses them all, with **Resume** on the page. Signals over either limit wait instead.
 - A trigger that sets off another trigger can go only 8 steps deep.
 - [Pause all](#pause-all) ends an agent and what it started, except a program that detaches itself on
-  purpose <Badge text="Next release" />.
+  purpose.
 
 <Aside>
     Events from outside Lever fire only triggers with `accept_external = true`.

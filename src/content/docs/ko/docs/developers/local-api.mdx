@@ -5,7 +5,7 @@ sidebar:
     order: 3
 ---
 
-import { Aside, Badge } from "@astrojs/starlight/components";
+import { Aside } from "@astrojs/starlight/components";
 
 Mac이나 Linux의 Lever 앱은 보관소를 열어 두는 동안 그 보관소의 노트를 Unix 소켓으로 제공해요. 같은 컴퓨터에서 실행하는 프로그램이라면 서버도 토큰도 없이 평범한 HTTP로 노트를 읽고 쓸 수 있고, 서버가 주는 것과 같은 응답을 받아요. [`leverctl`](/ko/docs/developers/aidectl/)도 이 위에서 만들어졌어요. 이 페이지는 직접 호출하고 싶을 때를 위한 거예요.
 
@@ -161,10 +161,10 @@ Mac과 Linux에서 코어 플러그인이 켜져 있으면 보관소 소켓으�
 
 | 경로 | 하는 일 |
 | --- | --- |
-| `GET /triggers` | `{"file", "file_error", "paused_all", "triggers", "errors"}`: 트리거마다 소스, `enabled`, `paused`, `busy`, `next_fire`, 최근 실행 10개. `pause`(모두 멈춘 이유), `left_running`, `not_stopped`와, 전체 권한을 주는 트리거의 `outside_access`(`full`), 페르소나 실행의 `report`(`outcome`, `line`), 파일의 `defaults`, `working`(`defaults.parallel`에 들어가는 에이전트 수), `results`(`defaults.waiting_results`에 들어가는 결과 수), 트리거마다 `held`(한도 때문에 기다리는지)와 `held_by`(`parallel` 또는 `waiting_results`), 외부에서 시작한 실행의 `looked_at`도 있어요 <Badge text="다음 릴리스" /> |
-| `POST /triggers/{name}/run` | 지금 한 번 실행해요(`202`). 기다리는 트리거라면 가장 먼저 기다리던 것을 시작해요 <Badge text="다음 릴리스" />. `409` `paused` 또는 `busy`, `403` `not_privileged`, `404` `unknown_trigger`, 시작을 저장하지 못하면 `500` `not_saved` |
-| `POST /triggers/pause`, `POST /triggers/resume` <Badge text="다음 릴리스" /> | 모두 일시 정지와 계속이에요(`200`). 트리거가 시작한 것에서는 거절해요 |
-| `POST /triggers/results/looked-at` <Badge text="다음 릴리스" /> | 모두 확인한 것으로 표시해요. `200` `{"marked"}`. 트리거가 시작한 것에서는 `403` `started_by_a_trigger`, 했지만 저장하지 못했으면 `500` `not_saved` |
+| `GET /triggers` | `{"file", "file_error", "paused_all", "triggers", "errors"}`: 트리거마다 소스, `enabled`, `paused`, `busy`, `next_fire`, 최근 실행 10개. `pause`(모두 멈춘 이유), `left_running`, `not_stopped`와, 전체 권한을 주는 트리거의 `outside_access`(`full`), 페르소나 실행의 `report`(`outcome`, `line`), 파일의 `defaults`, `working`(`defaults.parallel`에 들어가는 에이전트 수), `results`(`defaults.waiting_results`에 들어가는 결과 수), 트리거마다 `held`(한도 때문에 기다리는지)와 `held_by`(`parallel` 또는 `waiting_results`), 외부에서 시작한 실행의 `looked_at`도 있어요 |
+| `POST /triggers/{name}/run` | 지금 한 번 실행해요(`202`). 기다리는 트리거라면 가장 먼저 기다리던 것을 시작해요. `409` `paused` 또는 `busy`, `403` `not_privileged`, `404` `unknown_trigger`, 시작을 저장하지 못하면 `500` `not_saved` |
+| `POST /triggers/pause`, `POST /triggers/resume` | 모두 일시 정지와 계속이에요(`200`). 트리거가 시작한 것에서는 거절해요 |
+| `POST /triggers/results/looked-at` | 모두 확인한 것으로 표시해요. `200` `{"marked"}`. 트리거가 시작한 것에서는 `403` `started_by_a_trigger`, 했지만 저장하지 못했으면 `500` `not_saved` |
 | `POST /events` | `{"kind": "custom.<name>", "payload"}`: `202` `{"id"}`. `custom.*`만 받고, 8 KiB를 넘는 페이로드는 `413`이에요 |
 | `GET /events?epoch=&after=&limit=` | 최근 이벤트 500개에서 `{"epoch", "events", "next", "dropped"}`. `after`가 사라졌거나, 앱이 다시 시작됐거나, `after`가 앞서 있으면 `dropped`가 true예요 |
 

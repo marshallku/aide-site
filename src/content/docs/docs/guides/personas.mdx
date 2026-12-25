@@ -5,7 +5,7 @@ sidebar:
     order: 15
 ---
 
-import { Aside, Badge } from "@astrojs/starlight/components";
+import { Aside } from "@astrojs/starlight/components";
 
 A persona is a coding agent with a fixed job: a reviewer, a morning triage, a release check. One note says who it is (its
 role, which agent runs it, the model, the tools it may use and where it keeps what it learns), and `leverctl persona run`
@@ -27,8 +27,6 @@ Automations.
 - **Schedule agent…** (the clock, Mac and Linux, not the Mac App Store version) opens the [schedule form](#run-on-a-schedule) for it.
 
 #### An agent's last runs
-
-<Badge text="Next release" />
 
 On the Mac (not the Mac App Store version) and Linux, an agent that something started by itself also shows how its last run
 went. Choose the agent to see its **Last runs**, the newest first, from every schedule and trigger that starts it: when it
@@ -212,10 +210,10 @@ and told why:
   names. Anything else is refused.
 - With Codex, a command its sandbox stops fails instead of asking.
 - A persona that a [signal](/docs/guides/triggers/#signals) starts can only search the web, whatever its note
-  allows, unless its trigger gives it [full access](/docs/guides/triggers/#signals) <Badge text="Next release" />.
+  allows, unless its trigger gives it [full access](/docs/guides/triggers/#signals).
 - Otherwise, a persona with `permissions: bypass` runs everything, as it does when you start it, except what its `deny` names
   (Claude Code). Give it a `deny` list for the commands you never want run while you're away.
-- [Pause all](/docs/guides/triggers/#pause-all) ends the personas triggers started, except in a tab you typed in <Badge text="Next release" />.
+- [Pause all](/docs/guides/triggers/#pause-all) ends the personas triggers started, except in a tab you typed in.
 - A plugin can't change a persona note unless it asked for `notes:write:personas` by name; access to every note
   isn't enough.
 
@@ -224,14 +222,12 @@ time it's due is skipped too. A schedule whose persona note was deleted or renam
 the persona's `name` is fine.
 
 A run that goes past its time limit, an hour unless its trigger's [`timeout`](/docs/guides/triggers/) says otherwise, is marked failed and its tab
-stays. <Badge text="Next release" /> Its agent is ended too, unless you typed in the tab: then it goes on there.
+stays. Its agent is ended too, unless you typed in the tab: then it goes on there.
 
 A run goes on when you quit Lever. When you open it again within a day, Automations shows how the run ended, or follows it if it's still
-going <Badge text="Next release" />.
+going.
 
 ### What a run came to
-
-<Badge text="Next release" />
 
 The agent ends its run by saying what it came to, with one line of its own:
 

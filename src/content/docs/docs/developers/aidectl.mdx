@@ -5,7 +5,7 @@ sidebar:
     order: 1
 ---
 
-import { Aside, Badge } from "@astrojs/starlight/components";
+import { Aside } from "@astrojs/starlight/components";
 
 `leverctl` reads and writes your Lever notes from a terminal, a script, an editor or a status bar. It goes through Lever's own note rules, so a write never overwrites an edit it didn't see. It knows nothing about any particular workflow: you compose `get`, `put`, `append` and `toggle` yourself.
 
@@ -259,7 +259,7 @@ leverctl board start <card> --worktree [--repo DIR] [--branch B] [--from REF] [-
 The [agent board](/docs/guides/agent-board/): coding agents keep their plan here as cards. You rarely run these yourself; the `aide-board` skill tells the agents when to.
 
 - `add` writes a new [card](/docs/guides/todos/#agent-cards) at the end of the project's note under the `board` folder and prints its id. The project is `--project`, else `AIDE_BOARD_PROJECT`, else the name of the git repository you're in, else `inbox`; its note is the project in lower case with anything other than letters and digits turned into `-`, so `../daily/foo` is `board/daily-foo.md`, never another folder. `--doing` starts it in progress. Inside a Lever terminal pane the card names the pane's agent, unless `--agent` does.
-- `plan` gives the whole list of steps again. A step keeps its status by its exact title; a step you leave out that wasn't started is removed <Badge text="Next release" />, or cancelled (`[-]`) when something is written on it (a memo, a todo or a ref under it, a date). Done, started and cancelled ones stay. It prints `removed: <title>` for each step it removed. A reworded title is a new step.
+- `plan` gives the whole list of steps again. A step keeps its status by its exact title; a step you leave out that wasn't started is removed, or cancelled (`[-]`) when something is written on it (a memo, a todo or a ref under it, a date). Done, started and cancelled ones stay. It prints `removed: <title>` for each step it removed. A reworded title is a new step.
 - `step` takes a step's number or its exact title. A title two steps share is refused with their numbers.
 - `move … waiting` adds your waiting tag (`#waiting`), and moving it on takes the tag out again. Inside a Lever terminal pane it also tells the terminal the pane's agent is blocked, with `--note` as its question, so the pane shows **Needs you** and you get the terminal's usual notification. A pane with no agent running gets a warning on stderr; the card moves anyway.
 - `note` sets the card's status line, the first line of its memo; `""` removes it. At most three lines.
@@ -272,7 +272,7 @@ The [agent board](/docs/guides/agent-board/): coding agents keep their plan here
 - `link` (inside a Lever terminal pane) links the pane to a card.
 - Inside a Lever terminal pane, `plan`, `step`, `move`, `note`, `done` and `show` take the card linked to the pane's agent (by `add`, `adopt` or `link`) when you leave `<card>` out: `leverctl board step 1 done`. With no card linked to the pane's current agent they exit 2 and write nothing.
 - `start <card> --worktree` gives the card its own branch, `<project>/<card>-<title>` (`--branch` names another), in a git worktree beside the repository you run it in (`--repo` for another), and a [terminal space](/docs/guides/terminal/#worktrees) working there, as **Start in a worktree…** on the Board does. It prints the space, the worktree's folder, the branch and the first pane. Nothing moves on screen unless `--show`. It links nothing: the agent you start in that space links itself.
-- In a space started for a card, every shell has `AIDE_BOARD_CARD` (`<vault>/<card>`). There `add` puts its `--step`s, `--note` and `--doing` on that card and prints its id instead of adding a card (`--new` adds one anyway), and `link` with no card links the pane to it. The steps already on the card all stay, and the new ones go after them <Badge text="Next release" />. A card of another vault is never used.
+- In a space started for a card, every shell has `AIDE_BOARD_CARD` (`<vault>/<card>`). There `add` puts its `--step`s, `--note` and `--doing` on that card and prints its id instead of adding a card (`--new` adds one anyway), and `link` with no card links the pane to it. The steps already on the card all stay, and the new ones go after them. A card of another vault is never used.
 - `adopt` makes one of your todos a card, as **Give to an agent** in the app does: the todo at that line of that note (1-based, as `show` prints it) moves, with its memo and subtasks, to its project's note under the `board` folder, and the line where it was becomes `[>]`. `--text` (the todo's text as `todos` prints it) must still be what the line reads, or nothing happens (exit 5). `--project` sets its project on the way; `--agent` names the agent, else the pane's, else `agent`. It prints the card's id and, inside a terminal pane, links the pane. A subtask of an open todo goes with its parent (exit 6), and a repeating todo or a card can't be adopted (exit 2). Cards you handed over from the app have the agent `agent` until an agent picks them up.
 
 Every change is made on the note as just read and saved only if nobody changed it meanwhile; if you ticked a step in the note at that moment, leverctl reads it again and makes its change on top of yours, never over it. A card you moved to a note outside the `board` folder is no card any more.
@@ -448,14 +448,14 @@ leverctl trigger looked-at
 
 Lists the [Triggers](/docs/guides/triggers/) of the Lever app and runs one now. `list` prints each
 trigger with what it listens for or its schedule, whether it's on, paused or
-waiting for an agent to finish or for you to look at results, and its last run. Above them it says how many agents are working, how many results wait for you, and both limits <Badge text="Next release" />.
+waiting for an agent to finish or for you to look at results, and its last run. Above them it says how many agents are working, how many results wait for you, and both limits.
 `run` runs it once, skipping `when` and `condition`; it's refused while the trigger is off,
-paused, already running, or a command without `allow_privileged`. On a trigger that waits, it starts what has waited first, with its event <Badge text="Next release" />. They all need the Triggers core
+paused, already running, or a command without `allow_privileged`. On a trigger that waits, it starts what has waited first, with its event. They all need the Triggers core
 plugin on.
 
-`pause` is [Pause all](/docs/guides/triggers/#pause-all) <Badge text="Next release" />: it stops every trigger and ends what they
+`pause` is [Pause all](/docs/guides/triggers/#pause-all): it stops every trigger and ends what they
 started. `resume` lets them run again. `looked-at` is **Mark all as looked at** for
-the [results that wait for you](/docs/guides/triggers/#results-that-wait-for-you) <Badge text="Next release" />. All three are refused in a command or an agent that a trigger started.
+the [results that wait for you](/docs/guides/triggers/#results-that-wait-for-you). All three are refused in a command or an agent that a trigger started.
 
 ### automations
 

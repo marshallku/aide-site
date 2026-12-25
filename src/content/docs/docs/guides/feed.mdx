@@ -5,7 +5,7 @@ sidebar:
     order: 7
 ---
 
-import { Aside, Badge } from "@astrojs/starlight/components";
+import { Aside } from "@astrojs/starlight/components";
 
 The Feed is one list of everything your plugins and connected services want to tell you, sorted by
 how much it needs you. It is a server feature: it works when your notes are on a desktop host or your
@@ -68,8 +68,7 @@ Lever sorts each event once and keeps the verdict, so every device shows the sam
   longer one, like a briefing or a recap, opens in full: its body rendered as Markdown, with the
   group, topic, time and reason under the title, and **Open link** in the toolbar when it has one.
   What [Radar](/docs/plugins/radar/) tells you about a coding session or a Slack message opens that
-  session or thread instead, and **Show details** beside a longer one opens its text
-  <Badge text="Next release" />.
+  session or thread instead, and **Show details** beside a longer one opens its text.
 - **Refresh.** On the Mac, iPad and Linux, the refresh button in the header reads the Feed again; on the
   iPhone, pull the list down.
 - **Mark all seen.** The check button in the header marks everything the Feed is showing as seen,
@@ -100,7 +99,7 @@ section of Settings on the Mac or iPhone, or **Also notify "need to know"** ther
 your account, so it applies to all your devices.
 
 Clicking a notification opens that event, even after you've marked the Feed seen. One
-from Radar about a session or a Slack message goes there <Badge text="Next release" />.
+from Radar about a session or a Slack message goes there.
 
 <Aside type="note" title="Where notifications arrive">
 The Mac and Linux apps fetch notifications from your server themselves while they run. The iPhone
