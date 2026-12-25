@@ -59,6 +59,30 @@ than the form can show, such as one with a schedule, a command or a condition of
 
 Give a trigger a new name in the form and it keeps its switch, its runs and what waits. You can't rename it while it runs.
 
+### Copy a trigger to another computer
+
+<Badge text="Next release" /> To use a trigger on another computer, or hand it to someone:
+
+<Steps>
+
+1. Choose **Copy as text** in the trigger's **More** menu.
+2. Send yourself the text, copy it on the other computer, and press **Add from text…** on its Triggers page.
+3. The form opens filled in and says what the copy left out. Choose who and the folder again, then press **Save**. Nothing is
+   saved before that. The new trigger is for the notes of the window you add it in, and it's switched on.
+
+</Steps>
+
+The copy leaves out what belongs to one computer or person: who has to have written the message (`author`), a folder outside your home folder,
+the notes it's for (`vault`), and whether it's switched on. The place, the words, the prompt, the agent, the space and a folder inside your home folder go along, so read the text before you give it to someone else.
+Like **Edit…**, **Copy as text** only works for triggers the form can show.
+
+A trigger that says who and gives full access is copied without either, since anyone could start it otherwise. The form never takes full access
+from a text: it opens on **Prepare only** and says so. Choose who, then choose **Full access** again if you want it. If the other computer has no agent or space
+like the trigger's, the form says so under that field.
+
+The text is a `[[triggers]]` entry, so it also works pasted into `triggers.toml`. There it does what it says at once, so check `outside_access` first. If the clipboard holds several triggers,
+the form takes the first one it can show and says so.
+
 ## Writing a trigger
 
 The form writes the same file you can write yourself.
