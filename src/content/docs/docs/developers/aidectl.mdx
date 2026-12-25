@@ -443,17 +443,19 @@ leverctl trigger list [--json]
 leverctl trigger run <name>
 leverctl trigger pause
 leverctl trigger resume
+leverctl trigger looked-at
 ```
 
 Lists the [Triggers](/docs/guides/triggers/) of the Lever app and runs one now. `list` prints each
 trigger with what it listens for or its schedule, whether it's on, paused or
-waiting for an agent to finish, and its last run. Above them it says how many agents are working and the limit <Badge text="Next release" />.
+waiting for an agent to finish or for you to look at results, and its last run. Above them it says how many agents are working, how many results wait for you, and both limits <Badge text="Next release" />.
 `run` runs it once, skipping `when` and `condition`; it's refused while the trigger is off,
-paused, already running, or a command without `allow_privileged`. They all need the Triggers core
+paused, already running, or a command without `allow_privileged`. On a trigger that waits, it starts what has waited first, with its event <Badge text="Next release" />. They all need the Triggers core
 plugin on.
 
 `pause` is [Pause all](/docs/guides/triggers/#pause-all) <Badge text="Next release" />: it stops every trigger and ends what they
-started. `resume` lets them run again. Both are refused in a command or an agent that a trigger started.
+started. `resume` lets them run again. `looked-at` is **Mark all as looked at** for
+the [results that wait for you](/docs/guides/triggers/#results-that-wait-for-you) <Badge text="Next release" />. All three are refused in a command or an agent that a trigger started.
 
 ### automations
 
