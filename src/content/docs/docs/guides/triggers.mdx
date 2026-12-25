@@ -18,16 +18,50 @@ iPhone or in the Mac App Store build.
 <Steps>
 
 1. Open **Settings › Core plugins** and turn on **Triggers**. It's off until you do.
-2. Open its page and press **Edit triggers file**. Lever creates `triggers.toml` with an example
-   and opens it in your editor.
-3. Write your triggers and save. Lever reads the file again as soon as you save.
+2. Open its page. To start an agent on a message, a review or an issue, press
+   [**Add trigger…**](#start-an-agent-on-a-signal) <Badge text="Next release" />.
+3. For everything else, press **Edit triggers file**. Lever creates `triggers.toml` with an example
+   and opens it in your editor. Write your triggers and save: Lever reads the file again as soon as you save.
 
 </Steps>
 
 The file is `~/.config/aide/triggers.toml` on Linux and
 `~/Library/Application Support/com.marshallku.aide/triggers.toml` on the Mac.
 
+## Start an agent on a signal
+
+<Badge text="Next release" /> **Add trigger…** on the Triggers page makes a trigger that starts one of your
+[agents](/docs/guides/personas/) when a plugin tells Lever something: a Slack message, a review asked of you, an
+issue assigned to you, or what Radar tells you.
+
+<Steps>
+
+1. Press **Add trigger…**. **Start from** fills in the common cases: a review is asked of me, an issue is assigned
+   to me, or a message in a channel.
+2. Under **When**, choose where it comes from and what happens. If that plugin is off, or Slack's **Follow my channels**
+   is, the form says so and links to the setting.
+3. Under **Only if**, narrow it down: where, who, words in it, and for Radar what it asks for. You choose from what came in during
+   the last 14 days, or type it with **Other…**. Bots and what you wrote yourself can be left out; for Slack messages they are at first.
+4. Look at **What it would have matched**: how many signals of the last 14 days would have started it, and the newest five.
+   It's empty for notes this computer doesn't [host](/docs/self-hosting/desktop-host/).
+5. Choose the agent, and if you like its space, folder and prompt.
+6. Choose **What it may do**: **Prepare only**, [**Prepare, then ask**](#prepare-then-ask), **Full access**, or the
+   [file's default](#defaults-for-the-whole-file). With full access, anyone who can write where the signal comes from can steer an agent with
+   full access on this computer, so say where and who.
+7. Change the name if you like, and press **Save**.
+
+</Steps>
+
+To change one later, choose **Edit…** in its **More** menu, or **Remove…** to take it out. The form writes to
+`triggers.toml` and leaves your comments, the other triggers and what it doesn't show as they are; only a comment on the line of something you take out goes with it. For a trigger that says more
+than the form can show, such as one with a schedule, a command or a condition of your own, both say why and offer
+**Edit triggers file**.
+
+Give a trigger a new name in the form and it keeps its switch, its runs and what waits. You can't rename it while it runs.
+
 ## Writing a trigger
+
+The form writes the same file you can write yourself.
 
 ```toml
 [[triggers]]
@@ -216,7 +250,7 @@ What the agent prepared is based on words other people wrote, so read it before 
 ## The Triggers page
 
 The page lists each trigger with what it listens for or its schedule, its action, its last runs
-and a switch. **Run now** runs a trigger once; one that waits for [room](#how-many-agents-at-once) or for you to [look at results](#results-that-wait-for-you) starts what it waits for. Each run shows how it ended and, for a command,
+and a switch. **Add trigger…** and each trigger's **More** menu <Badge text="Next release" /> open [the form](#start-an-agent-on-a-signal). **Run now** runs a trigger once; one that waits for [room](#how-many-agents-at-once) or for you to [look at results](#results-that-wait-for-you) starts what it waits for. Each run shows how it ended and, for a command,
 the last of its output.
 
 ## How many agents at once
