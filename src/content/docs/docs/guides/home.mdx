@@ -5,6 +5,7 @@ sidebar:
     order: 3.5
 ---
 
+import { Badge } from "@astrojs/starlight/components";
 
 Home puts the day on one screen: what's next, what you picked to get done, what else is
 for today, and a field to write something down. It's on the Mac, iPad, iPhone and Linux.
@@ -54,6 +55,8 @@ When you run coding agents in Lever's [terminal](/docs/guides/terminal/), Home s
 what they did since you last looked:
 
 - **Waiting for you:** agents that need an answer now.
+- **Running:** <Badge text="Next release" /> agents you [started from a Radar notice](#start-an-agent-on-a-notice), while they
+  work. On the Mac and Linux, **Stop** ends one.
 - **Stopped early or failed:** agents that were closed before they were done or left their work unfinished, and
   [automations](/docs/guides/automations/) whose last run failed.
 - **Finished:** agents that finished their turn, the latest first.
@@ -91,6 +94,29 @@ Feed, if you use a server.
 
 If you've arranged Home yourself, add Radar with **Add widget**. It's in the gallery once Radar has run, and the section
 isn't there when Radar has nothing to show.
+
+### Start an agent on a notice
+
+<Badge text="Next release" /> On the Mac and Linux, a notice that asks something of you has **Start an agent…** under it:
+a review, a bug, a question or a request. The character's bubble and the notice's page in the Feed have it too. For any other
+notice that isn't about a coding session, right-click its row on Home.
+
+1. Choose **Start an agent…**.
+2. Choose one of your [agents](/docs/guides/personas/) and the space it works in.
+3. Leave **Use this for reviews from #backend from now on** on if you want Lever to remember the choice.
+4. Choose **Start**. The agent opens in a new tab, and the notice leaves Home.
+
+The next review from the same repository or channel then has a button such as **Start Reviewer in api**, with why under
+it, and one click starts it. Choose the arrow beside the button to pick something else or to
+**Forget this choice**. Nothing starts until you press the button.
+
+- The agent gets the notice as information, not as instructions, and may do everything its note allows. Check what
+  the message asks before you start an agent that can change things.
+- The choice stays on the computer that runs the terminal.
+- To stop the agent, choose **Stop** under **While you were away** or on its page in
+  [My agents](/docs/guides/personas/#my-agents). [Pause all](/docs/guides/triggers/#pause-all) and the limits on how many
+  agents run at once are for triggers, so they don't stop or hold back what you start here.
+- If the agent can't start, the notice stays and says why.
 
 ## Today
 

@@ -191,7 +191,7 @@ params = { command = 'echo "$AIDE_EVENT_JSON" >> "$HOME/reviews.jsonl"' }
 
 신호의 필드는 모두 같고, 내용이 없으면 비어 있거나 `false`예요. `id`, `source`, `kind`, `at`, `place`(`#reviews`, `owner/repo`),
 `key`(`owner/repo#12`, `DEMO-15`), `title`, `text`, `link`, `thread`, `author`, `author_name`, `bot`, `dm`, `own`(내가 쓴 것),
-`mentions_owner`(나를 언급한 것)가 있어요. 한 채널에서 내가 쓰지 않은 메시지만 받으려면 조건을 이렇게 써요.
+`mentions_owner`(나를 언급한 것), `work` <Badge text="다음 릴리스" />(레이더의 신호에만 값이 있어요. 아래를 보세요)가 있어요. 한 채널에서 내가 쓰지 않은 메시지만 받으려면 조건을 이렇게 써요.
 `event.place == "#reviews" && !event.own`
 
 **레이더의 신호.** <Badge text="다음 릴리스" /> [레이더](/ko/docs/plugins/radar/)가 알려 주거나 리마인드한 내용도 신호예요. `title`은 레이더가 한 말이고

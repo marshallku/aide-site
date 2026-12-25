@@ -196,7 +196,7 @@ params = { command = 'echo "$AIDE_EVENT_JSON" >> "$HOME/reviews.jsonl"' }
 
 Every signal has the same fields, empty or `false` when there is nothing to say: `id`, `source`,
 `kind`, `at`, `place` (`#reviews`, `owner/repo`), `key` (`owner/repo#12`, `DEMO-15`), `title`, `text`,
-`link`, `thread`, `author`, `author_name`, `bot`, `dm`, `own` (you said it) and `mentions_owner` (it names you).
+`link`, `thread`, `author`, `author_name`, `bot`, `dm`, `own` (you said it), `mentions_owner` (it names you) and `work` <Badge text="Next release" /> (only from Radar, below).
 This condition keeps to messages in one channel that you didn't write:
 `event.place == "#reviews" && !event.own`.
 
