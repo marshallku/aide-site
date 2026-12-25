@@ -446,7 +446,8 @@ leverctl trigger resume
 ```
 
 Lists the [Triggers](/docs/guides/triggers/) of the Lever app and runs one now. `list` prints each
-trigger with what it listens for or its schedule, whether it's on or paused, and its last run.
+trigger with what it listens for or its schedule, whether it's on, paused or
+waiting for an agent to finish, and its last run. Above them it says how many agents are working and the limit <Badge text="Next release" />.
 `run` runs it once, skipping `when` and `condition`; it's refused while the trigger is off,
 paused, already running, or a command without `allow_privileged`. They all need the Triggers core
 plugin on.

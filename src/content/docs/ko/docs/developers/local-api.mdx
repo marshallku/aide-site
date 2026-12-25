@@ -161,7 +161,7 @@ Mac과 Linux에서 코어 플러그인이 켜져 있으면 보관소 소켓으�
 
 | 경로 | 하는 일 |
 | --- | --- |
-| `GET /triggers` | `{"file", "file_error", "paused_all", "triggers", "errors"}`: 트리거마다 소스, `enabled`, `paused`, `busy`, `next_fire`, 최근 실행 10개. `pause`(모두 멈춘 이유), `left_running`, `not_stopped`와, 전체 권한을 주는 트리거의 `outside_access`(`full`), 페르소나 실행의 `report`(`outcome`, `line`)도 있어요 <Badge text="다음 릴리스" /> |
+| `GET /triggers` | `{"file", "file_error", "paused_all", "triggers", "errors"}`: 트리거마다 소스, `enabled`, `paused`, `busy`, `next_fire`, 최근 실행 10개. `pause`(모두 멈춘 이유), `left_running`, `not_stopped`와, 전체 권한을 주는 트리거의 `outside_access`(`full`), 페르소나 실행의 `report`(`outcome`, `line`), 파일의 `defaults`, `working`(`defaults.parallel`에 들어가는 에이전트 수), 트리거마다 `held`(하나가 끝나기를 기다리는지)도 있어요 <Badge text="다음 릴리스" /> |
 | `POST /triggers/{name}/run` | 지금 한 번 실행해요(`202`). `409` `paused` 또는 `busy`, `403` `not_privileged`, `404` `unknown_trigger` |
 | `POST /triggers/pause`, `POST /triggers/resume` <Badge text="다음 릴리스" /> | 모두 일시 정지와 계속이에요(`200`). 트리거가 시작한 것에서는 거절해요 |
 | `POST /events` | `{"kind": "custom.<name>", "payload"}`: `202` `{"id"}`. `custom.*`만 받고, 8 KiB를 넘는 페이로드는 `413`이에요 |
