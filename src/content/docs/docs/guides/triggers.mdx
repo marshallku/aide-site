@@ -5,7 +5,7 @@ sidebar:
     order: 17
 ---
 
-import { Aside, Steps } from "@astrojs/starlight/components";
+import { Aside, Badge, Steps } from "@astrojs/starlight/components";
 
 Triggers run something for you when something happens: when a note appears in a folder, a
 terminal rings its bell, a focus ends, a calendar event is about to start, or on a schedule. Each
@@ -264,6 +264,7 @@ waits for you with **Start**. A run that failed or that you stopped leaves nothi
 
 - **Start** runs the same persona again, in the same space and folder, with everything its note allows. It gets the signal and what the first run wrote last. If that couldn't be read, it gets only the signal, and the row says so.
 - **Not now** puts the result away for good: you can still open the run, but no longer start it.
+- <Badge text="Next release" /> What the agent prepared is under the result as plain text. **Show all** opens a long one in full, right there.
 - **Open pane** shows what the first run did, and **Open link**, shown when the signal has a web address, opens what it is about.
 
 The result is on the Triggers page and in [Automations](/docs/guides/automations/), with what the signal is about and what the agent found. With desktop
@@ -276,6 +277,16 @@ Turning the trigger off keeps its results, and removing it puts them away.
 
 What the agent prepared is based on words other people wrote, so read it before you press **Start**. An older Lever doesn't know `"ask"`: it lists it under
 **Problems in the file**, and doesn't run a trigger that says it. In `[defaults]` it keeps to `"prepare"`.
+
+### From a paired device
+
+<Badge text="Next release" /> When the computer that runs your triggers also [hosts your notes](/docs/self-hosting/desktop-host/), the results
+that wait there are on [Home](/docs/guides/home/#while-you-were-away) of each paired iPhone, iPad and desktop too. Read what the agent prepared, then press **Start** or **Not now**.
+The agent starts on the computer that runs the trigger, never on the device you press it on.
+
+- Lever has to be open on that computer, with a window on those notes. When it isn't, or the computer can't be reached, the row stays and says so, without **Start** and **Not now**.
+- **Start** begins only what you read. If the result changed or was already answered, nothing starts and the row says why.
+- If the computer doesn't answer in time, the row says that your press may have gone through. Lever doesn't press again by itself: Home shows whether the result still waits.
 
 ## The Triggers page
 
