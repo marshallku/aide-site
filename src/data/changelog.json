@@ -2,8 +2,34 @@
     "note": "AIDE's feature catalogue, as scripts/sync-from-aide.mjs last read it.",
     "releases": [
         {
-            "version": "next",
+            "version": "1.0.65",
             "items": [
+                {
+                    "id": "diary",
+                    "title": {
+                        "en": "Diary",
+                        "ko": "일기"
+                    },
+                    "manual": "guides/periodic-notes",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Closing the Diary page keeps what you wrote: Done, Esc, Back or a swipe down saves your changes first. If they can't be saved, the page stays open and says why. A log line you haven't added yet is still there when you open the page again.",
+                        "ko": "일기 페이지를 닫아도 쓴 내용이 남아요. 완료, Esc, 뒤로 가기, 아래로 쓸어내리기로 닫으면 바꾼 내용을 먼저 저장해요. 저장하지 못하면 페이지가 열린 채로 이유를 알려 줘요. 아직 추가하지 않은 기록 한 줄은 페이지를 다시 열면 그대로 있어요."
+                    }
+                },
+                {
+                    "id": "home",
+                    "title": {
+                        "en": "Home",
+                        "ko": "홈"
+                    },
+                    "manual": "guides/home",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Answer from Home: an agent that asks to run something has its buttons under Waiting for you, and on a Mac or Linux computer what a trigger's agent prepared waits there with Start and Not now. Stop ends an agent you started from a Radar notice, now also on the iPhone and iPad.",
+                        "ko": "홈에서 답하기: 에이전트가 무언가를 실행해도 되는지 물으면 응답을 기다리는 중 아래에 버튼이 나와요. Mac이나 Linux 컴퓨터에서는 트리거의 에이전트가 준비한 결과도 시작, 나중에 버튼과 함께 거기서 기다려요. 레이더 알림에서 시작한 에이전트는 이제 iPhone과 iPad에서도 중지할 수 있어요."
+                    }
+                },
                 {
                     "id": "terminal",
                     "title": {
@@ -28,6 +54,19 @@
                     "text": {
                         "en": "Copy a trigger to another computer: Copy as text in its More menu on Settings › Triggers, then Add from text… there. The copy leaves out what belongs to one computer, such as who may start it, and the form says what to choose again before you save. Each trigger's line now says what starts it in plain words, with its agent's name. On Mac and Linux.",
                         "ko": "트리거를 다른 컴퓨터로 옮길 수 있어요. 설정 › 트리거의 더 보기 메뉴에서 텍스트로 복사를 누르고, 다른 컴퓨터에서 텍스트로 추가…를 누르세요. 누가 시작할 수 있는지처럼 이 컴퓨터에만 맞는 것은 빼고 복사하고, 저장하기 전에 다시 고를 것을 양식에서 알려 줘요. 각 트리거의 줄에는 무엇이 시작하는지가 쉬운 말로, 에이전트 이름과 함께 나와요. Mac과 Linux에서 쓸 수 있어요."
+                    }
+                },
+                {
+                    "id": "radar",
+                    "title": {
+                        "en": "Radar",
+                        "ko": "레이더"
+                    },
+                    "manual": "plugins/radar",
+                    "kind": "changed",
+                    "text": {
+                        "en": "On iPhone and iPad too, a message that asks you for work has Start an agent… on Home and in Feed. The agent runs on the computer you paired, and the button is there while that computer can be reached.",
+                        "ko": "이제 iPhone과 iPad에서도 일을 요청하는 메시지가 오면 홈과 피드에 에이전트 시작…이 나와요. 에이전트는 페어링한 컴퓨터에서 실행되고, 그 컴퓨터에 연결할 수 있을 때 버튼이 보여요."
                     }
                 }
             ]

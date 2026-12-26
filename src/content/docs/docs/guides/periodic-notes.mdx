@@ -5,7 +5,7 @@ sidebar:
     order: 2
 ---
 
-import { Aside, Badge } from "@astrojs/starlight/components";
+import { Aside } from "@astrojs/starlight/components";
 
 Periodic notes are one note per day, week, month, quarter or year, made from a template the first time you open them. They're where Lever puts the day's todos, your calendar agenda and what plugins write about a day.
 
@@ -199,7 +199,7 @@ You fill it in these ways:
 
     **Save** writes the morning note, the evening's fields, a photo you picked and the comment you changed, as `morning::` and `comment::` with the other fields. The evening card keeps working as before.
 
-    <Badge text="Next release" /> Closing the page saves too: **Done**, <kbd>Esc</kbd>, **Back** on Android or a swipe down writes what you changed first. If it can't be written, the page stays open with the reason; try again, or choose **Close without saving**. A **Log** line you typed but didn't add isn't written, and it's still in the field when you open the page again, until you quit Lever.
+    Closing the page saves too: **Done**, <kbd>Esc</kbd>, **Back** on Android or a swipe down writes what you changed first. If it can't be written, the page stays open with the reason; try again, or choose **Close without saving**. A **Log** line you typed but didn't add isn't written, and it's still in the field when you open the page again, until you quit Lever.
 
 
 **Photo of the day** on the card picks one photo (from your photo library on the Mac and iPhone, a file on Linux). Lever saves a copy in `attachments/` as soon as you pick it and shows it on the card; it's written into the Diary with the rest when you **Save**. **Skip** leaves it out of the Diary, but the copy stays in `attachments/`. The copy is a JPEG without the photo's location or other metadata (anything visible in the picture itself stays), and a GIF is saved as a still JPEG of its first frame. Picking another photo replaces the day's photo; the earlier file stays in `attachments/`.
