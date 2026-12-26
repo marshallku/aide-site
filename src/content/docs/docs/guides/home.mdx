@@ -5,6 +5,8 @@ sidebar:
     order: 3.5
 ---
 
+import { Badge } from "@astrojs/starlight/components";
+
 
 Home puts the day on one screen: what's next, what you picked to get done, what else is
 for today, and a field to write something down. It's on the Mac, iPad, iPhone and Linux.
@@ -60,7 +62,8 @@ what they did since you last looked:
   The iPhone and iPad have **Stop** too.
 - **Stopped early or failed:** agents that were closed before they were done or left their work unfinished, and
   [automations](/docs/guides/automations/) whose last run failed.
-- **Finished:** agents that finished their turn, the latest first.
+- **Finished:** agents that finished their turn, the latest first. <Badge text="Next release" /> One you ended with
+  **Stop** says **You stopped it** here. You can also [send an agent your next prompt](#reply-to-an-agent).
 
 Choose a row to go to that agent's pane. If its session has ended, you see its last prompts and can choose **Resume** to
 start it again. An automation opens its runs.
@@ -75,14 +78,32 @@ A button answers only the question you see. If the agent has moved on, the row s
 nothing is sent.
 
 On the Mac and Linux, what a [trigger's agent prepared](/docs/guides/triggers/#prepare-then-ask) waits here too, with **Start**,
-**Not now** and **Open pane**. It stays until you press **Start** or **Not now**, or remove its trigger.
+**Not now** and **Open pane**. It stays until you press **Start** or **Not now**, or remove its trigger. <Badge text="Next release" /> Changing what the
+trigger does leaves it there.
+
+### Reply to an agent
+
+<Badge text="Next release" /> When Claude Code or Codex has finished its turn and its pane is still open, the last thing
+it said is under its row. Choose **Show all** to read a long message in full. Choose **Reply**, type your
+next prompt and choose **Send** (<kbd>Enter</kbd> on a keyboard, <kbd>Shift</kbd>+<kbd>Enter</kbd> for a new line).
+<kbd>Esc</kbd> closes a field you've typed nothing in.
+
+Your prompt goes only to the message you read. When the agent has gone on since, or something is already typed in its
+own prompt, nothing is sent: the row says why, keeps what you typed and has **Open pane**. When the agent says something
+new while you're writing, the row shows it and tells you so, and **Send** then answers the new message. If the computer doesn't answer
+within 15 seconds, the row says your answer may not have arrived. You can send it again as it is: it arrives only once.
+
+An agent that asks you to allow something has no **Reply** until you've answered that. Other agents, such as Grok, show no
+message here: choose the row to go to their pane. If there is no **Reply** for Claude Code or Codex either, update Lever on the
+computer the agent runs on.
 
 ### What you've seen
 
 An agent on a schedule shows by [what its run came to](/docs/guides/personas/#what-a-run-came-to),
 in its own line: **Needs you** waits under **Waiting for you**, **Couldn't finish** is under **Stopped early or failed**, and
 **Found something** is under **Finished**. Runs with nothing to do have no row. One line counts them, such as "3 runs had nothing to do".
-The iPhone and iPad show the runs of the computer they are connected to; one you stopped says **Closed while working** there.
+The iPhone and iPad show the runs of the computer they are connected to. One you stopped says **Closed while working** there;
+from the next release, **You stopped it**.
 
 What you've seen moves under **Earlier** the next time you look, and stays there for a day. Leaving Home for a few
 minutes doesn't clear the list. Each of your devices keeps track of what you've seen on it, so your iPhone still tells
