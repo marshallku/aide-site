@@ -5,7 +5,7 @@ sidebar:
     order: 9
 ---
 
-import { Aside } from "@astrojs/starlight/components";
+import { Aside, Badge } from "@astrojs/starlight/components";
 
 The assistant plans your day with you. You tell it what you want ("Plan my day", "I lost the
 afternoon, what can move?"), and it answers with a short reply and concrete changes to your todos:
@@ -106,6 +106,36 @@ marker in the editor). That record is how Lever knows a change was applied and h
 
 Proposals made when the assistant speaks first, memory lines, and plans sent from the Claude app
 are never applied on their own, even in yolo.
+
+## Ask it to change Jira
+
+<Badge text="Next release" /> With the [Jira plugin](/docs/plugins/jira/) set up and its
+[**Lever can act here**](/docs/plugins/jira/#let-lever-change-jira) turned on, ask in your own words:
+
+- "Move WEB-12 to In Review"
+- "Comment on WEB-12 that the build is fixed"
+- "Make a Jira issue for this"
+
+Lever looks the issue up in Jira and shows a card under your message with what it would send: the issue's
+title, the status it has now and the one it would get, or the whole text. **Nothing reaches Jira until you press
+the card's button**: **Move it**, **Post comment** or **Create issue**.
+
+- The button works once you've seen all of the text. If it's cut short, choose **Show all** first.
+- **Edit** changes a comment, or a new issue's type, title and text, before you send it. **Drop** discards the card.
+- With two or more cards, **Approve all** sends them together.
+- After it's sent, **Open in Jira** opens the issue.
+- A card nobody approves for a day expires, and nothing is sent.
+
+If your message doesn't say which issue, status or project you mean, Lever asks, with what Jira
+has as choices. When there's no issue key to go by, it asks you to say it, like DEMO-15. It never takes
+an issue from a note or a todo the assistant read. If you send another message
+before it can ask, a line says so, with **Look again**.
+
+These cards always wait for you, also with **Apply right away (yolo)**. When the assistant speaks first or does
+a todo, it can't make one. If Jira is off or Lever isn't allowed to change it, a line says so and has a button to Jira's
+settings.
+
+You can do this on the Mac, Linux, iPhone and iPad. Lever for Android can't change Jira yet.
 
 ## Memory and goals
 
