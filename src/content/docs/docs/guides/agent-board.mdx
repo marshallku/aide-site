@@ -5,10 +5,7 @@ sidebar:
     order: 15
 ---
 
-
-
-
-
+import { Badge } from "@astrojs/starlight/components";
 
 When Claude Code, Codex or Grok works on a task with more than one step, it writes its plan into your notes as a card: a short title, its steps, and a line that says what it's doing now. You see the work in your notes without reading the agent's terminal, and you can tick a step yourself at any time.
 
@@ -72,6 +69,33 @@ enough.
 ## A worktree for a card
 
 On the Mac and Linux, **Start in a worktree…** in a card's menu on the Board (or in its details) gives the card its own branch, `<project>/<card>-<title>`, in a git worktree beside the repository, and a terminal space working there. Start an agent in that space: its shells have `AIDE_BOARD_CARD`, so `leverctl board add` puts the agent's plan on this card, after any steps you wrote there, instead of adding another, and `leverctl board link` with no card links its pane to it. Lever doesn't link the card for the agent. When you end the space with **Also remove the worktree**, Lever asks whether to move the card to **Waiting**, where you review it, or leave it. An agent can start one too, with `leverctl board start <card> --worktree`. See [Worktrees](/docs/guides/terminal/#worktrees).
+
+## Tidying up old cards
+
+<Badge text="Next release" /> Cards pile up when work lands and nobody finishes its card. When there is something to tidy,
+the Board says **N cards look out of date** under its filters, with **Tidy up…**. The sheet shows the cards in up to
+three groups, each card with the reason in words:
+
+| Group | What's in it | What the button does |
+| --- | --- | --- |
+| **Work is on the main branch** | The commits named on the card are on the repository's main branch, and no step is open | Closes the card as done |
+| **On the main branch, with steps still open** | The commits are on the main branch, but steps under the card are still open. The steps are listed | Closes the card and cancels the open steps |
+| **Not touched for a while** | Nothing on the card changed for 14 days, and nothing shows its work landed. A card with a due date or an agent's pane isn't offered | Sets the card aside |
+
+Only cards an agent wrote and that look finished or forgotten come ticked. A card you changed yourself, one in **Waiting** and one with open steps wait for your tick. **Nothing changes until you
+press the button**, which says how many cards it closes and sets aside. Then the Board says what it did, and **Undo**
+takes the whole batch back, until you tidy up again or close the window. A card you or an agent changed after that stays as it is now.
+
+Lever looks the commits up in the repositories on the computer that runs the terminal, without fetching anything. On the iPhone
+and iPad, the computer you're connected to does it. When Lever couldn't check every commit, the sheet says so.
+
+A card that is **set aside** isn't cancelled: it stays open in its note, only off the columns. **Set aside: N** under the
+columns lists those cards, and **Bring back** returns one to its column. A card also comes back by itself when somebody works on
+it again.
+
+In **Settings › Todos › Tidy up the board**, **Offer untouched cards** turns the last group on or off, and the days before a card
+counts as untouched are yours to set, from 3 to 365. **Main branch** is for when your work lands on a branch Lever
+doesn't find by itself. Leave it empty otherwise.
 
 ## Turning it off
 
