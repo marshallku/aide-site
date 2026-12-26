@@ -5,7 +5,7 @@ sidebar:
     order: 21
 ---
 
-import { Aside, Steps } from "@astrojs/starlight/components";
+import { Aside, Badge, Steps } from "@astrojs/starlight/components";
 import PluginFacts from "#components/PluginFacts.astro";
 import PluginSettings from "#components/PluginSettings.astro";
 
@@ -178,6 +178,8 @@ turned off mean nothing is offered for mentions. What Radar learned is kept in t
 - When it asks something of you, you can
   [start one of your agents on it](/docs/guides/home/#start-an-agent-on-a-notice) from Home, the bubble or the Feed, on the Mac and Linux.
   On the iPhone and iPad, start it from Home or the Feed.
+  <Badge text="Next release" /> On the Mac and Linux, you can also
+  [let it start by itself](/docs/guides/home/#let-it-start-by-itself) next time.
 - Everything it did today is a line in `radar/<date>`: what it told, set, missed or dropped, what it
   noted, proposed or added.
 - `radar/status` says where Radar runs, when Slack last said something on this computer, how many
