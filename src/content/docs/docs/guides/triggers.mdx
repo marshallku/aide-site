@@ -5,7 +5,7 @@ sidebar:
     order: 17
 ---
 
-import { Aside, Badge, Steps } from "@astrojs/starlight/components";
+import { Aside, Steps } from "@astrojs/starlight/components";
 
 Triggers run something for you when something happens: when a note appears in a folder, a
 terminal rings its bell, a focus ends, a calendar event is about to start, or on a schedule. Each
@@ -243,7 +243,7 @@ search the web, but can't read or change anything on this computer, even with `p
 This needs a Claude Code persona; others don't start. A prompt that starts with `/` or `!` isn't given a
 signal, so that persona doesn't start.
 
-<Badge text="Next release" /> The form doesn't save a trigger that could never start, and says why:
+The form doesn't save a trigger that could never start, and says why:
 
 - **Another agent than Claude Code:** choose a Claude Code persona or **Full access**. A Codex persona whose
   note has `deny` doesn't start with full access either: choose another persona, or remove `deny` from its note.

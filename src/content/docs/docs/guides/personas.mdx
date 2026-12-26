@@ -5,7 +5,7 @@ sidebar:
     order: 15
 ---
 
-import { Aside, Badge } from "@astrojs/starlight/components";
+import { Aside } from "@astrojs/starlight/components";
 
 A persona is a coding agent with a fixed job: a reviewer, a morning triage, a release check. One note says who it is (its
 role, which agent runs it, the model, the tools it may use and where it keeps what it learns), and `leverctl persona run`
@@ -44,7 +44,7 @@ and **Open pane** goes to its pane while that is open.
 | **Agent**, **Model** | Claude, Codex, or the other of the two than the one you start it from. The models are the ones your installed Claude Code and Codex offer. |
 | **Folder** | Where it works. Empty, it starts in the folder of the pane you start it from, and on a schedule in the space's folder. |
 | **How much it may do** | **Only look and report** is the first choice: it reads and reports, and changes nothing. **Ask before changes** lets it work and asks you as the agent always does. **Do everything without asking** turns the questions off. |
-| **Look things up on the web** | Lets a Claude agent that only looks search and read web pages too. <Badge text="Next release" /> It only searches and no longer opens pages itself, so a page can't make it open an address that carries out what it read. Agents you made before with this choice change the next time each starts; a tool list you wrote yourself stays as it is. |
+| **Look things up on the web** | Lets a Claude agent that only looks search the web too. It only searches and doesn't open pages itself, so a page can't make it open an address that carries out what it read. Agents you made before with this choice change the next time each starts; a tool list you wrote yourself stays as it is. |
 
 **Try it now** starts the agent in a new tab while you watch, before anything is saved. A bar over the terminal then has
 **Save**, **Save and schedule…** (Mac and Linux, not the Mac App Store version), **Edit** to go back to the form, and **Discard**, which drops the agent

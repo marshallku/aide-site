@@ -5,7 +5,6 @@ sidebar:
     order: 3.5
 ---
 
-import { Badge } from "@astrojs/starlight/components";
 
 
 Home puts the day on one screen: what's next, what you picked to get done, what else is
@@ -62,13 +61,13 @@ what they did since you last looked:
   The iPhone and iPad have **Stop** too.
 - **Stopped early or failed:** agents that were closed before they were done or left their work unfinished, and
   [automations](/docs/guides/automations/) whose last run failed.
-- **Finished:** agents that finished their turn, the latest first. <Badge text="Next release" /> One you ended with
+- **Finished:** agents that finished their turn, the latest first. One you ended with
   **Stop** says **You stopped it** here. You can also [send an agent your next prompt](#reply-to-an-agent).
 
 Choose a row to go to that agent's pane. If its session has ended, you see its last prompts and can choose **Resume** to
 start it again. An automation opens its runs.
 
-<Badge text="Next release" /> **Resume** brings the agent back as it was: with the same access, persona, board card and
+**Resume** brings the agent back as it was: with the same access, persona, board card and
 space. An agent that could only prepare work still can't do more. If Lever can't give it the same access, it says
 **Can't bring it back with the access it had.** and starts nothing. An agent that ended before you updated starts as a normal session,
 as before.
@@ -83,12 +82,12 @@ A button answers only the question you see. If the agent has moved on, the row s
 nothing is sent.
 
 On the Mac and Linux, what a [trigger's agent prepared](/docs/guides/triggers/#prepare-then-ask) waits here too, with **Start**,
-**Not now** and **Open pane**. It stays until you press **Start** or **Not now**, or remove its trigger. <Badge text="Next release" /> Changing what the
+**Not now** and **Open pane**. It stays until you press **Start** or **Not now**, or remove its trigger. Changing what the
 trigger does leaves it there.
 
 ### Reply to an agent
 
-<Badge text="Next release" /> When Claude Code or Codex has finished its turn and its pane is still open, the last thing
+When Claude Code or Codex has finished its turn and its pane is still open, the last thing
 it said is under its row. Choose **Show all** to read a long message in full. Choose **Reply**, type your
 next prompt and choose **Send** (<kbd>Enter</kbd> on a keyboard, <kbd>Shift</kbd>+<kbd>Enter</kbd> for a new line).
 <kbd>Esc</kbd> closes a field you've typed nothing in.
@@ -107,8 +106,8 @@ computer the agent runs on.
 An agent on a schedule shows by [what its run came to](/docs/guides/personas/#what-a-run-came-to),
 in its own line: **Needs you** waits under **Waiting for you**, **Couldn't finish** is under **Stopped early or failed**, and
 **Found something** is under **Finished**. Runs with nothing to do have no row. One line counts them, such as "3 runs had nothing to do".
-The iPhone and iPad show the runs of the computer they are connected to. One you stopped says **Closed while working** there;
-from the next release, **You stopped it**.
+The iPhone and iPad show the runs of the computer they are connected to. One you stopped says
+**You stopped it** there too.
 
 What you've seen moves under **Earlier** the next time you look, and stays there for a day. Leaving Home for a few
 minutes doesn't clear the list. Each of your devices keeps track of what you've seen on it, so your iPhone still tells
@@ -165,7 +164,7 @@ it, and one click starts it. Choose the arrow beside the button to pick somethin
 
 #### Let it start by itself
 
-<Badge text="Next release" /> On the Mac and Linux, the same window can make a [trigger](/docs/guides/triggers/) that starts the agent on every new notice of the same kind from the same place, without a click.
+On the Mac and Linux, the same window can make a [trigger](/docs/guides/triggers/) that starts the agent on every new notice of the same kind from the same place, without a click.
 
 1. Choose the notice's **Start an agent…**, or the arrow beside its button, then an agent and a space.
 2. Choose **Do this by itself from now on…**. The trigger form opens filled in. If the entry is dimmed, [turn on Triggers](/docs/guides/triggers/#turn-it-on) first.
