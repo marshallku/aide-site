@@ -5,7 +5,7 @@ sidebar:
     order: 3.5
 ---
 
-
+import { Badge } from "@astrojs/starlight/components";
 
 Home puts the day on one screen: what's next, what you picked to get done, what else is
 for today, and a field to write something down. It's on the Mac, iPad, iPhone and Linux.
@@ -100,6 +100,25 @@ within 15 seconds, the row says your answer may not have arrived. You can send i
 An agent that asks you to allow something has no **Reply** until you've answered that. Other agents, such as Grok, show no
 message here: choose the row to go to their pane. If there is no **Reply** for Claude Code or Codex either, update Lever on the
 computer the agent runs on.
+
+### Go on with an ended agent
+
+<Badge text="Next release" /> A Claude Code or Codex session that has ended has **Go on** under its row, usually with the last thing it
+said. Choose it, write what the agent should do next and choose **Send**. The session comes back in a new tab with the
+access, persona, board card and space it had, and starts on what you wrote. You stay on Home.
+
+If it can't start, the row says why and keeps what you typed:
+
+- **Can't bring it back with the access it had.** Nothing was started.
+- **Its folder is gone.** The folder it worked in was moved or deleted.
+- **It didn't start. Its tab says why.** Open the new tab in the terminal to read what the agent printed.
+- **It's running again. Your words are kept.** Nothing was sent. What you typed moves to the running agent's row, where you can send it.
+
+What you write is passed to the agent as part of its command, so other programs on that computer can see it in the list of
+running processes. Don't put a password in it.
+
+An agent that ended before you updated has no **Go on**. Choose its row and then **Resume** to start it again. If newer ones have none either, update Lever on the
+computer the agent ran on.
 
 ### What you've seen
 
