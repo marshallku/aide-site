@@ -5,7 +5,7 @@ sidebar:
     order: 17
 ---
 
-import { Aside, Steps } from "@astrojs/starlight/components";
+import { Aside, Badge, Steps } from "@astrojs/starlight/components";
 
 Triggers run something for you when something happens: when a note appears in a folder, a
 terminal rings its bell, a focus ends, a calendar event is about to start, or on a schedule. Each
@@ -240,8 +240,14 @@ wait.
 
 A persona that a signal starts gets the signal after its prompt and only prepares an answer. It can
 search the web, but can't read or change anything on this computer, even with `permissions: bypass`.
-This needs a Claude Code persona; others don't start. A prompt that starts with `/` or `!` isn't given a signal, so that persona
-doesn't start.
+This needs a Claude Code persona; others don't start. A prompt that starts with `/` or `!` isn't given a
+signal, so that persona doesn't start.
+
+<Badge text="Next release" /> The form doesn't save a trigger that could never start, and says why:
+
+- **Another agent than Claude Code:** choose a Claude Code persona or **Full access**. A Codex persona whose
+  note has `deny` doesn't start with full access either: choose another persona, or remove `deny` from its note.
+- **A prompt that starts with `/` or `!`:** write it in words.
 
 `outside_access = "full"`, on the trigger or in `[defaults]` for those that don't say, lifts the limit: the persona runs with everything its note allows, and
 Codex personas start too. Anyone who can post where the signal comes from can then steer an agent with
