@@ -5,7 +5,7 @@ sidebar:
     order: 14
 ---
 
-import { Aside } from "@astrojs/starlight/components";
+import { Aside, Badge } from "@astrojs/starlight/components";
 
 On the Mac and Linux, Lever has a terminal of its own, so you can keep a shell next to your notes. On
 the iPhone, which has no local shell, the SSH section opens terminals to your servers instead.
@@ -838,7 +838,8 @@ Get back to where you just were, to a pane you marked, or to any tab by a few le
   a token count such as `131k`, or for Claude Code a share of an estimated window marked `~`) and
   how long it has been in its state, and shows its card under its last lines when its pane works on
   one. <kbd>Return</kbd> on an ended session resumes it in a new tab of its space, as
-  [Reopen a past conversation](#reopen-a-past-conversation) does. On the iPhone, a host's switcher lists the same sessions and rows.
+  [Reopen a past conversation](#reopen-a-past-conversation) does. <Badge text="Next release" /> It comes back with the
+  access, persona and card it had, as [Resume on Home](/docs/guides/home/#while-you-were-away) does. On the iPhone, a host's switcher lists the same sessions and rows.
 - **List tabs…** opens the same list on **Tabs** with the tab you were on before selected, so it
   and then <kbd>Return</kbd> flip between two tabs.
 - **Back to the previous place**, **Forward to the next place** and **Last place** walk the places
@@ -1135,7 +1136,8 @@ Some programs come back too, as tmux-resurrect brings them back:
 
 - **Claude Code and Codex** start again in the conversation they had, with the options that still
   apply: `claude --resume <conversation> --dangerously-skip-permissions`, say, or
-  `codex resume <conversation>`. What you first typed after `claude` isn't sent again. An agent
+  `codex resume <conversation>`. <Badge text="Next release" /> Codex keeps the model, sandbox and approval options you
+  started it with too. What you first typed after `claude` isn't sent again. An agent
   whose conversation Lever doesn't know, one run with `-p` or a one-shot subcommand such as `codex exec`, and every agent while
   **Bring back agents in their conversation** is off, comes back as a shell.
 - **Editors and other full-screen programs** on **Programs to bring back** run again as they were
