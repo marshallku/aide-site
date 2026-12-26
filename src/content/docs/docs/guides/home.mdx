@@ -55,7 +55,8 @@ When you run coding agents in Lever's [terminal](/docs/guides/terminal/), Home s
 what they did since you last looked:
 
 - **Waiting for you:** agents that need an answer now. You can
-  [answer them here](#answer-from-home).
+  [answer them here](#answer-from-home). <Badge text="Next release" /> An agent that
+  [suggests something](#decide-on-what-an-agent-suggests) waits here too, with **Review**.
 - **Running:** agents you [started from a Radar notice](#start-an-agent-on-a-notice), while they
   work. On the Mac and Linux, **Stop** ends one.
   The iPhone and iPad have **Stop** too.
@@ -119,6 +120,32 @@ running processes. Don't put a password in it.
 
 An agent that ended before you updated has no **Go on**. Choose its row and then **Resume** to start it again. If newer ones have none either, update Lever on the
 computer the agent ran on.
+
+### Decide on what an agent suggests
+
+<Badge text="Next release" /> An agent on a schedule can end its run by suggesting folders to put in the Trash, as the
+[disk clean-up](/docs/guides/personas/#let-an-agent-suggest) does. The run then waits under **Waiting for you** with a count, such as
+"3 suggestions". Choose **Review** to see them all.
+
+Each suggestion has two parts. **Checked by Lever** is what Lever read itself: where the folder is, its size, when it last
+changed, and why it can be made again. **The agent says** is the agent's own words, as plain text.
+
+- **No** leaves the folder alone, and the agent's later runs don't show you that suggestion again. **Ask again**, at the end of the
+  page, brings back everything you said no to. Use it before you leave the page if nothing else is left to decide: **Review** goes
+  from Home then.
+- **Approve** moves that one folder to the Trash of the computer the agent ran on. Nothing is moved before you choose it, and there is no button for all of
+  them at once.
+
+Lever looks at the folder once more before it moves it. If the folder changed since the agent looked, Lever moves nothing, shows what is
+there now and waits for you to approve that. If a card says **May have finished. Check it.**, look in the folder and the Trash
+yourself: Lever doesn't try it a second time.
+
+To undo, put the folder back from that computer's Trash. The space is free only once you empty the Trash.
+
+Some suggestions have no buttons. Lever only moves folders that programs make again, such as `node_modules`, caches and
+Xcode's build files, and says why it can't do the others. On Linux this needs the `gio` command, which comes with GLib.
+
+You can decide on the Mac, Linux, iPhone and iPad. When you decide on one device, the others show it too.
 
 ### What you've seen
 
