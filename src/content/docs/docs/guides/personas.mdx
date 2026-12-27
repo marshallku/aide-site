@@ -5,7 +5,7 @@ sidebar:
     order: 15
 ---
 
-import { Aside, Badge } from "@astrojs/starlight/components";
+import { Aside } from "@astrojs/starlight/components";
 
 A persona is a coding agent with a fixed job: a reviewer, a morning triage, a release check. One note says who it is (its
 role, which agent runs it, the model, the tools it may use and where it keeps what it learns), and `leverctl persona run`
@@ -39,7 +39,7 @@ and **Open pane** goes to its pane while that is open.
 
 | Field | Meaning |
 | --- | --- |
-| **Start from** | Fills the form for a code review, a check of your homelab for versions with known vulnerabilities, or a disk clean-up. All three only look and report. <Badge text="Next release" /> The disk clean-up also [suggests folders for the Trash](#let-an-agent-suggest) when it runs on a schedule. |
+| **Start from** | Fills the form for a code review, a check of your homelab for versions with known vulnerabilities, or a disk clean-up. All three only look and report. The disk clean-up also [suggests folders for the Trash](#let-an-agent-suggest) when it runs on a schedule. |
 | **Name** | Empty, it comes from the sentence. |
 | **Agent**, **Model** | Claude, Codex, or the other of the two than the one you start it from. The models are the ones your installed Claude Code and Codex offer. |
 | **Folder** | Where it works. Empty, it starts in the folder of the pane you start it from, and on a schedule in the space's folder. |
@@ -166,7 +166,7 @@ You are a code reviewer. You read; you never change a file.
 | `memory` | A note it may read and add to (`leverctl get`, `leverctl append --create`), made by its first addition. The default is `persona-memory/<id>`. A persona whose `tools` leave out Bash has no memory, since those commands need Bash. |
 | `folder` | The folder it works in: a full path, or one from your home folder such as `~/homelab`. `--cwd` and a schedule's **Folder** win over it. When the folder is gone, the persona doesn't start and Lever says so. Left out, a new tab starts in the folder of the pane you start it from. |
 | `start` | The first prompt a run sends when you don't give `--prompt`. |
-| `suggests` | <Badge text="Next release" /> `[trash]` lets a scheduled run [suggest folders for the Trash](#let-an-agent-suggest). Left out, it suggests nothing. |
+| `suggests` | `[trash]` lets a scheduled run [suggest folders for the Trash](#let-an-agent-suggest). Left out, it suggests nothing. |
 
 Lines in the body that start with `> !` are notes to whoever edits the persona; the agent doesn't get them. The role is
 at most 16 KB.
@@ -250,7 +250,7 @@ its tab, or when something from outside Lever started it: a [signal](/docs/guide
 
 ### Let an agent suggest
 
-<Badge text="Next release" /> An agent that only looks can still end a scheduled run with folders to put in the Trash. You decide on each one
+An agent that only looks can still end a scheduled run with folders to put in the Trash. You decide on each one
 [on Home](/docs/guides/home/#decide-on-what-an-agent-suggests), and Lever does the moving, never the agent. A disk clean-up made with
 **Start from** does this. For another agent, add this key under `persona:` in its note:
 

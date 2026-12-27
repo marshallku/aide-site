@@ -5,7 +5,7 @@ sidebar:
     order: 24
 ---
 
-import { Badge, Steps } from "@astrojs/starlight/components";
+import { Steps } from "@astrojs/starlight/components";
 import PluginFacts from "#components/PluginFacts.astro";
 import PluginSettings from "#components/PluginSettings.astro";
 
@@ -53,7 +53,7 @@ counted in your time zone. An issue that leaves the query and comes back later i
 first look after you connect, or after you switch to another Jira account or site, posts nothing: the
 issues already open are only listed in `work/now`. Jira mentions and comments aren't read.
 
-**Changes, when you ask.** <Badge text="Next release" /> On its own, the plugin only reads. If you turn
+**Changes, when you ask.** On its own, the plugin only reads. If you turn
 on [**Lever can act here**](#let-lever-change-jira), you can ask the
 [assistant](/docs/guides/assistant/#ask-it-to-change-jira) to move an issue, comment on one or make
 one. Each change waits on a card until you press its button.
@@ -92,7 +92,7 @@ says. Clearing it goes back to the default.
 
 ### Let Lever change Jira
 
-<Badge text="Next release" /> **Lever can act here** is off until you turn it on, on the Mac, Linux, iPhone
+**Lever can act here** is off until you turn it on, on the Mac, Linux, iPhone
 or iPad. With it on:
 
 - Lever can move an issue to another status, comment on an issue and create an issue. It can't delete,
@@ -148,7 +148,7 @@ and less often, up to every 30 minutes.
 
 ### A change wasn't sent
 
-<Badge text="Next release" /> The card says why:
+The card says why:
 
 - "Not sent. … changed after this card was made.": someone changed the issue's title or status, or
   your **Site** is another one now. Choose **Look again** for a new card.
@@ -181,7 +181,7 @@ your devices like any note; the [assistant](/docs/guides/assistant/) and the
 [morning briefing](/docs/plugins/briefing/) read `work/now` as data from your tools, never as
 instructions.
 
-<Badge text="Next release" /> When you ask for a change, the plugin also reads the names of your projects and
+When you ask for a change, the plugin also reads the names of your projects and
 the issue's title, status and possible moves. The change's card, with its text, is kept on your host or
 server. A Jira API token made without scopes can do whatever your account can. What Lever may do
 with it is limited by Lever.

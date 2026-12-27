@@ -5,7 +5,7 @@ sidebar:
     order: 1
 ---
 
-import { Aside, Badge } from "@astrojs/starlight/components";
+import { Aside } from "@astrojs/starlight/components";
 
 `leverctl` reads and writes your Lever notes from a terminal, a script, an editor or a status bar. It goes through Lever's own note rules, so a write never overwrites an edit it didn't see. It knows nothing about any particular workflow: you compose `get`, `put`, `append` and `toggle` yourself.
 
@@ -278,8 +278,8 @@ The [agent board](/docs/guides/agent-board/): coding agents keep their plan here
 - `start <card> --worktree` gives the card its own branch, `<project>/<card>-<title>` (`--branch` names another), in a git worktree beside the repository you run it in (`--repo` for another), and a [terminal space](/docs/guides/terminal/#worktrees) working there, as **Start in a worktree…** on the Board does. It prints the space, the worktree's folder, the branch and the first pane. Nothing moves on screen unless `--show`. It links nothing: the agent you start in that space links itself.
 - In a space started for a card, every shell has `AIDE_BOARD_CARD` (`<vault>/<card>`). There `add` puts its `--step`s, `--note` and `--doing` on that card and prints its id instead of adding a card (`--new` adds one anyway), and `link` with no card links the pane to it. The steps already on the card all stay, and the new ones go after them. A card of another vault is never used.
 - `adopt` makes one of your todos a card, as **Give to an agent** in the app does: the todo at that line of that note (1-based, as `show` prints it) moves, with its memo and subtasks, to its project's note under the `board` folder, and the line where it was becomes `[>]`. `--text` (the todo's text as `todos` prints it) must still be what the line reads, or nothing happens (exit 5). `--project` sets its project on the way; `--agent` names the agent, else the pane's, else `agent`. It prints the card's id and, inside a terminal pane, links the pane. A subtask of an open todo goes with its parent (exit 6), and a repeating todo or a card can't be adopted (exit 2). Cards you handed over from the app have the agent `agent` until an agent picks them up.
-- <Badge text="Next release" /> `aside` [sets an open card aside](/docs/guides/agent-board/#tidying-up-old-cards): it stays open in its note and leaves the Board's columns until something about it changes. `back` brings it back. `list` leaves these cards out and says how many there are; `list --aside` lists them instead.
-- <Badge text="Next release" /> `tidy` closes (`--close`) and sets aside (`--aside`) the cards you name, all at once; it never picks them itself. A card with open steps is skipped unless `--skip-rest` cancels them. It prints what changed and what it skipped as JSON; give that to `tidy --undo <file>` (`-` reads standard input) to take the batch back. A card changed since then stays as it is, and is named.
+- `aside` [sets an open card aside](/docs/guides/agent-board/#tidying-up-old-cards): it stays open in its note and leaves the Board's columns until something about it changes. `back` brings it back. `list` leaves these cards out and says how many there are; `list --aside` lists them instead.
+- `tidy` closes (`--close`) and sets aside (`--aside`) the cards you name, all at once; it never picks them itself. A card with open steps is skipped unless `--skip-rest` cancels them. It prints what changed and what it skipped as JSON; give that to `tidy --undo <file>` (`-` reads standard input) to take the batch back. A card changed since then stays as it is, and is named.
 
 Every change is made on the note as just read and saved only if nobody changed it meanwhile; if you ticked a step in the note at that moment, leverctl reads it again and makes its change on top of yours, never over it. A card you moved to a note outside the `board` folder is no card any more.
 

@@ -5,7 +5,7 @@ sidebar:
     order: 24
 ---
 
-import { Badge, Steps } from "@astrojs/starlight/components";
+import { Steps } from "@astrojs/starlight/components";
 import PluginFacts from "#components/PluginFacts.astro";
 import PluginSettings from "#components/PluginSettings.astro";
 
@@ -51,7 +51,7 @@ Jira — 진행 중 2개
 확인에서는 아무것도 올리지 않아요. 이미 열려 있던 이슈는 `work/now`에만 정리돼요. Jira의 멘션과 댓글은 읽지
 않아요.
 
-**부탁하면 바꾸기.** <Badge text="다음 릴리스" /> 플러그인이 스스로 하는 일은 읽기뿐이에요.
+**부탁하면 바꾸기.** 플러그인이 스스로 하는 일은 읽기뿐이에요.
 [**Lever가 바꿀 수 있음**](#lever가-jira를-바꾸게-하기)을 켜면
 [어시스턴트](/ko/docs/guides/assistant/#jira를-바꿔-달라고-하기)에게 이슈를 옮기거나, 댓글을 달거나, 새로 만들어 달라고 할
 수 있어요. 변경마다 카드가 나오고, 카드의 버튼을 누를 때까지 기다려요.
@@ -89,7 +89,7 @@ Jira — 진행 중 2개
 
 ### Lever가 Jira를 바꾸게 하기
 
-<Badge text="다음 릴리스" /> **Lever가 바꿀 수 있음**은 Mac, Linux, iPhone, iPad에서 직접 켜기 전까지 꺼져 있어요. 켜면
+**Lever가 바꿀 수 있음**은 Mac, Linux, iPhone, iPad에서 직접 켜기 전까지 꺼져 있어요. 켜면
 이렇게 돼요.
 
 - Lever가 이슈를 다른 상태로 옮기고, 이슈에 댓글을 달고, 이슈를 만들 수 있어요. 이슈를 삭제하거나, 담당자를 정하거나,
@@ -143,7 +143,7 @@ Jira가 요청을 줄여 달라고 했어요. 플러그인은 Jira가 정한 만
 
 ### 변경을 보내지 못했어요
 
-<Badge text="다음 릴리스" /> 카드에 이유가 나와요.
+카드에 이유가 나와요.
 
 - 카드를 만든 뒤에 바뀌었다는 말: 누군가 이슈의 제목이나 상태를 바꿨거나, **사이트** 설정이 달라졌어요. **다시 확인**을 누르면 새
   카드가 나와요.
@@ -173,6 +173,6 @@ Lever 서버가 플러그인의 피드 항목을 받지 못하면(서버가 다�
 항목은 다른 노트처럼 기기에 동기화돼요. [어시스턴트](/ko/docs/guides/assistant/)와
 [아침 브리핑](/ko/docs/plugins/briefing/)은 `work/now`를 지시가 아닌, 내 도구에서 온 데이터로 읽어요.
 
-<Badge text="다음 릴리스" /> 변경을 부탁하면 플러그인이 프로젝트 이름과 그 이슈의 제목, 상태, 옮길 수 있는 상태도 읽어요. 변경
+변경을 부탁하면 플러그인이 프로젝트 이름과 그 이슈의 제목, 상태, 옮길 수 있는 상태도 읽어요. 변경
 카드와 그 글은 호스트나 서버에 보관돼요. 범위를 정하지 않고 만든 Jira API 토큰으로는 내 계정이 할 수 있는 일은 모두 할 수
 있어요. Lever가 그 토큰으로 무엇을 할 수 있는지는 Lever가 제한해요.
