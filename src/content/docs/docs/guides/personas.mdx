@@ -48,6 +48,7 @@ and **Open pane** goes to its pane while that is open.
 | **How much it may do** | **Only look and report** is the first choice: it reads and reports, and changes nothing. **Ask before changes** lets it work and asks you as the agent always does. **Do everything without asking** turns the questions off. |
 | **Look things up on the web** | Lets a Claude agent that only looks search the web too. It only searches and doesn't open pages itself, so a page can't make it open an address that carries out what it read. Agents you made before with this choice change the next time each starts; a tool list you wrote yourself stays as it is. |
 | **May suggest** <Badge text="Next release" /> | What a scheduled run may [suggest for you to approve](#let-an-agent-suggest): **Moving folders to the Trash**, **Opening a pull request**, or both. Off, it suggests nothing. |
+| **Schedules** <Badge text="Next release" /> | Only in **Edit**, on the Mac and Linux (not the Mac App Store version): when the agent [runs on its own](#change-a-schedule). |
 
 **Try it now** starts the agent in a new tab while you watch, before anything is saved. A bar over the terminal then has
 **Save**, **Save and schedule…** (Mac and Linux, not the Mac App Store version), **Edit** to go back to the form, and **Discard**, which drops the agent
@@ -58,7 +59,7 @@ hand in the note stay as they are and show as **Its own rules, as the note has t
 such a note, the form asks you to choose how much it may do, since the rules were written for the other one.
 
 The iPhone and iPad list, make, edit and start agents. They don't schedule them or show the next run or the last ones, since schedules
-run from [Triggers](/docs/guides/triggers/) on a Mac or Linux computer.
+run from [Triggers](/docs/guides/triggers/) on a Mac or Linux computer. **Edit** there says which computer runs them. <Badge text="Next release" />
 
 ## Starting a persona
 
@@ -200,12 +201,26 @@ note](/docs/guides/periodic-notes/) is made. It's on the Mac and Linux (not the 
 The form asks:
 
 - **Agent**, and **When**. The `schedule` and `on` keys of its note, if it has them, are the first choice.
+- **Every month** <Badge text="Next release" /> runs it on one day of the month, from 1 to 28, so that no month is skipped.
 - **Space**: the space the window shows, or one you name. **Folder**: where it runs; empty, the folder its note names, else the space's.
 - **Prompt (optional)**: what the run is given. Empty, it's the persona's `start`.
 
 **Save** adds a trigger to `triggers.toml` and turns Triggers on. Each run starts the persona in a new tab, so it shows
 in the **Agents** list, on the board and in notifications like one you started. [Automations](/docs/guides/automations/)
 lists the schedule, and each finished run there has its outcome and **Open pane**, which shows the run's pane.
+
+### Change a schedule
+
+<Badge text="Next release" /> On the Mac (not the Mac App Store version) and Linux, **Edit** in **My agents** shows each schedule of the agent under **Schedules**. Change how often and
+when it runs, turn **On** off to pause it, remove it with the trash button, or choose **Add a schedule**. Nothing changes until you **Save**.
+
+- **On** is the same switch as the schedule's in [Automations](/docs/guides/automations/).
+- A time you wrote by hand in `triggers.toml` that isn't one of the choices shows as **As written** and stays that way
+  until you pick another. Your comments and the schedule's other settings in the file stay too.
+- If the schedule changed in the file while the form was open, nothing is saved and the form says so.
+- If another computer hosts your vault, its schedules run there: the form says so, and you change them in Lever on that computer.
+
+### What a scheduled run may do
 
 Nobody answers a prompt in a scheduled run, so where a run you started would ask you, the agent is refused instead
 and told why:
