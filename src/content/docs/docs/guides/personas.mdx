@@ -5,7 +5,7 @@ sidebar:
     order: 15
 ---
 
-import { Aside } from "@astrojs/starlight/components";
+import { Aside, Badge } from "@astrojs/starlight/components";
 
 A persona is a coding agent with a fixed job: a reviewer, a morning triage, a release check. One note says who it is (its
 role, which agent runs it, the model, the tools it may use and where it keeps what it learns), and `leverctl persona run`
@@ -200,6 +200,7 @@ The form asks:
 
 - **Agent**, and **When**. The `schedule` and `on` keys of its note, if it has them, are the first choice.
 - **Every month** runs it on one day of the month, from 1 to 28, so that no month is skipped.
+- **Run later if missed** <Badge text="Next release" />: if the computer is off or asleep at the time, the agent [runs once when Lever is back](#when-a-run-is-missed). It's on unless you turn it off.
 - **Space**: the space the window shows, or one you name. **Folder**: where it runs; empty, the folder its note names, else the space's.
 - **Prompt (optional)**: what the run is given. Empty, it's the persona's `start`.
 
@@ -210,7 +211,7 @@ lists the schedule, and each finished run there has its outcome and **Open pane*
 ### Change a schedule
 
 On the Mac (not the Mac App Store version) and Linux, **Edit** in **My agents** shows each schedule of the agent under **Schedules**. Change how often and
-when it runs, turn **On** off to pause it, remove it with the trash button, or choose **Add a schedule**. Nothing changes until you **Save**.
+when it runs, choose whether it [runs later if missed](#when-a-run-is-missed) <Badge text="Next release" />, turn **On** off to pause it, remove it with the trash button, or choose **Add a schedule**. Nothing changes until you **Save**.
 
 - **On** is the same switch as the schedule's in [Automations](/docs/guides/automations/).
 - A time you wrote by hand in `triggers.toml` that isn't one of the choices shows as **As written** and stays that way
@@ -234,8 +235,19 @@ and told why:
 - A plugin can't change a persona note unless it asked for `notes:write:personas` by name; access to every note
   isn't enough.
 
-If Lever isn't running at the time, that run is skipped; the next one runs as usual. While a run is still going, the next
-time it's due is skipped too. A schedule whose persona note was deleted or renamed fails each run, saying so (one named after a built-in persona, such as `reviewer`, goes back to the built-in); renaming
+### When a run is missed
+
+If Lever isn't running at the time, or the computer is asleep, that run is skipped and the next one runs as usual.
+
+<Badge text="Next release" /> With **Run later if missed** on, the agent runs once when Lever is back, however many times it missed. The run says so, such as
+**Due 09:00, ran at 11:20**, under **Runs** in [Automations](/docs/guides/automations/), on [Home](/docs/guides/home/) and in the desktop notification. A run that had nothing to do is only under **Runs**. An iPhone, an iPad or another computer shows the run without the time it was due.
+
+- It's on for schedules you make from now on. Turn it on in **Edit** for those you already have.
+- Times that passed while the schedule was off or paused don't count as missed, nor do those before you changed when it runs.
+- If several agents missed their time, they start as [the limit on agents](/docs/guides/triggers/#how-many-agents-at-once) allows.
+- Each computer catches up only on its own schedules. If you made the same schedule on two computers, both run it.
+
+While a run is still going, the next time it's due is skipped. A missed one with **Run later if missed** on waits for it to end. A schedule whose persona note was deleted or renamed fails each run, saying so (one named after a built-in persona, such as `reviewer`, goes back to the built-in); renaming
 the persona's `name` is fine.
 
 A run that goes past its time limit, an hour unless its trigger's [`timeout`](/docs/guides/triggers/) says otherwise, is marked failed and its tab

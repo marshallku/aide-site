@@ -5,7 +5,7 @@ sidebar:
     order: 17
 ---
 
-import { Aside, Steps } from "@astrojs/starlight/components";
+import { Aside, Badge, Steps } from "@astrojs/starlight/components";
 
 Triggers run something for you when something happens: when a note appears in a folder, a
 terminal rings its bell, a focus ends, a calendar event is about to start, or on a schedule. Each
@@ -115,6 +115,7 @@ params = { command = 'echo "$AIDE_EVENT_KIND" >> "$HOME/aide-today.log"' }
 | `action` | An action id, as in [Keyboard shortcuts](/docs/guides/shortcuts/#action-ids), `spawn` to run a command, or `persona` to start a [persona](/docs/guides/personas/#run-on-a-schedule). |
 | `when` | The event: `event_kind` (an exact kind, `*`, or a kind followed by `.*` for everything under it), plus any payload field that must equal a value. |
 | `cron` | A schedule instead of `when`: six fields, `sec min hour day month weekday`, in local time. |
+| `catch_up` <Badge text="Next release" /> | `true` runs a `cron` trigger once when Lever is back if the computer was off or asleep at its time, however many times it missed. Default `false`: a missed time is skipped. |
 | `condition` | An expression that must be true, such as `event.path != "inbox/skip" && context.app_focused`. `contains(event.text, "deploy")` is true when the text contains it, also inside a longer word; upper and lower case count as the same. |
 | `vault` | Only this vault's events, and run in its window. A path, or the name of one vault. |
 | `enabled` | `false` to keep it in the file but off. The switch on the page does the same. |
@@ -304,7 +305,7 @@ keep their line. Of a trigger's schedule or other events, one waits for each vau
 
 - A waiting trigger says so on the Triggers page and in [Automations](/docs/guides/automations/). **Run now** starts what has waited first in it, with its event, without waiting for room.
 - With desktop notifications on, Lever tells you when agents start to wait, and not again until there is room or none waits.
-- What waits goes on after you quit and open Lever again, within 24 hours. It is let go of when you turn the trigger or all triggers off, remove the trigger, or change it so that it no longer listens for the event.
+- What waits goes on after you quit and open Lever again, within 24 hours. It is let go of when you turn the trigger or all triggers off, remove the trigger, or change it so that it no longer listens for the event. A missed time that waits also goes when you change `cron` or remove `catch_up`.
 
 ## Results that wait for you
 
@@ -347,7 +348,7 @@ can't pause or resume the others.
   running in the background. A program that detaches itself on purpose (with `setsid`, say) keeps
   running.
 - Only one run of a trigger at a time, besides one you began with [**Start**](#prepare-then-ask). An event that comes in meanwhile is
-  skipped, unless it is a [signal](#signals), which waits.
+  skipped, unless it is a [signal](#signals) or a missed time with `catch_up`, which wait.
 - At most 4 agents run at once unless you [change it](#how-many-agents-at-once).
 - Nothing from outside starts another agent while 5 results wait for you, unless you [change it](#results-that-wait-for-you).
 - A trigger that fires more than 30 times in a minute is paused until you turn it on again. More
