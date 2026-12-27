@@ -5,6 +5,7 @@ sidebar:
     order: 3.5
 ---
 
+import { Badge } from "@astrojs/starlight/components";
 
 Home puts the day on one screen: what's next, what you picked to get done, what else is
 for today, and a field to write something down. It's on the Mac, iPad, iPhone and Linux.
@@ -151,6 +152,22 @@ To undo, put the folder back from that computer's Trash. The space is free only 
 
 Some suggestions have no buttons. Lever only moves folders that programs make again, such as `node_modules`, caches and
 Xcode's build files, and says why it can't do the others. On Linux this needs the `gio` command, which comes with GLib.
+
+<Badge text="Next release" /> An agent can also suggest a change to the repository it runs in, as the
+[homelab check](/docs/guides/personas/#let-an-agent-suggest) does. Its card shows all of what would leave your computer: the
+repository and branch, each line that is added (`+`) or removed (`−`), and the title and text of the pull request. A long change is
+folded: choose **Show all** before you can choose **Approve**.
+
+- **Approve** pushes the change as a new branch and opens a pull request with `gh`, GitHub's command-line tool, on the computer
+  the agent ran on. The card then says "Pull request #12" with **Open the pull request**. Without `gh`, or when it isn't signed
+  in, Lever only pushes the branch, and the card names it and says why.
+- Your checkout stays as it is, and Lever never merges. If one of those files changed in the repository since, the card shows
+  the change as it is now and waits for you to approve that.
+- If the card says **May have finished. Check it.**, look for the new branch in the repository the card names: Lever doesn't
+  try it a second time.
+- To undo, close the pull request, or revert it once it's merged. If only the branch was pushed, delete that branch. Nobody has tested the change, so read it as you would anyone's.
+
+Lever says no by itself to a change it can't show or place, such as one to a file or folder whose name starts with a dot, and the card says why.
 
 You can decide on the Mac, Linux, iPhone and iPad. When you decide on one device, the others show it too.
 

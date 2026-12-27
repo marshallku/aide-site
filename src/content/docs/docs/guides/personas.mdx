@@ -5,6 +5,8 @@ sidebar:
     order: 15
 ---
 
+import { Badge } from "@astrojs/starlight/components";
+
 import { Aside } from "@astrojs/starlight/components";
 
 A persona is a coding agent with a fixed job: a reviewer, a morning triage, a release check. One note says who it is (its
@@ -39,7 +41,7 @@ and **Open pane** goes to its pane while that is open.
 
 | Field | Meaning |
 | --- | --- |
-| **Start from** | Fills the form for a code review, a check of your homelab for versions with known vulnerabilities, or a disk clean-up. All three only look and report. The disk clean-up also [suggests folders for the Trash](#let-an-agent-suggest) when it runs on a schedule. |
+| **Start from** | Fills the form for a code review, a check of your homelab for versions with known vulnerabilities, or a disk clean-up. All three only look and report. The disk clean-up also [suggests folders for the Trash](#let-an-agent-suggest) when it runs on a schedule. <Badge text="Next release" /> The homelab check suggests pull requests the same way. |
 | **Name** | Empty, it comes from the sentence. |
 | **Agent**, **Model** | Claude, Codex, or the other of the two than the one you start it from. The models are the ones your installed Claude Code and Codex offer. |
 | **Folder** | Where it works. Empty, it starts in the folder of the pane you start it from, and on a schedule in the space's folder. |
@@ -258,6 +260,10 @@ An agent that only looks can still end a scheduled run with folders to put in th
 persona:
     suggests: [trash]
 ```
+
+<Badge text="Next release" /> `suggests: [pull-request]` lets an agent suggest a change to text files of the repository its folder is in.
+A homelab check made with **Start from** has it: when a small version bump closes a hole, it suggests that bump. Lever makes the change on a new branch and opens the pull
+request once you approve it. The agent itself still can't edit, commit or push. The key can hold both: `[trash, pull-request]`.
 
 A run you start by hand doesn't suggest anything, and neither does one that something from outside Lever started.
 
