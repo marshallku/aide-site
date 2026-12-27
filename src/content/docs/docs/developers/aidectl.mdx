@@ -450,17 +450,20 @@ leverctl action list | grep plugin/
 leverctl do jira move <KEY> --to <status> [--json]
 leverctl do jira comment <KEY> (--text <text> | --file <file> | -) [--json]
 leverctl do jira create --project <P> --type <T> --title <title> [--text <text> | --file <file> | -] [--json]
+leverctl do slack post <channel> (--text <text> | --file <file> | -) [--json]
+leverctl do slack dm <person> (--text <text> | --file <file> | -) [--json]
 leverctl do list [--json]
 leverctl do show <id> [--json]
 ```
 
-Asks for a change in [Jira](/docs/plugins/jira/#let-lever-change-jira): moving an issue to another status, commenting on one or creating one. It only asks. The change waits on a card in **Attention** and on Home, for a day at most, and `leverctl` has no command that approves it.
+Asks for a change in [Jira](/docs/plugins/jira/#let-lever-change-jira): moving an issue to another status, commenting on one or creating one. Or for a message in [Slack](/docs/plugins/slack/#let-lever-send-messages), to a channel you're in or a person you have a DM with. It only asks. The change or message waits on a card in **Attention** and on Home, for a day at most, and `leverctl` has no command that approves it.
 
-- It needs a server or a desktop host with the Jira plugin on and **Lever can act here** turned on.
+- It needs a server or a desktop host with that service's plugin on and its **Lever can act here** turned on.
 - It looks the change up in Jira first. An issue it can't find, a status the issue can't move to or an unknown project or type is an error that says so, and no card is made.
+- A person in Slack is their name or their `@name`. When a name fits more than one person, it lists them and makes no card: run it again with one's `@name`.
 - The card says it was asked for from the command line. In a Lever pane it also shows the agent and the tab's name, as what the caller calls itself: Lever can't check it.
 - At most 10 cards asked for this way can wait at once.
-- `list` prints the cards waiting and the recent ones, the assistant's too: id, time, change and what came of it. `show` prints one with its whole text, and its link in Jira once it was sent.
+- `list` prints the cards waiting and the recent ones, the assistant's too: id, time, change and what came of it. `show` prints one with its whole text, and its link in Jira or Slack once it was sent.
 - To drop a card, choose **Drop** on it in Lever.
 
 ### trigger
@@ -1020,8 +1023,8 @@ The extension commands found (see below): name, description, path, tab-separated
 | 1 | Error |
 | 2 | Usage: a wrong flag or argument, or no vault or server configured |
 | 3 | Path taken (`put --create-only`, `note new`). For `terminal message` and `inbox`: not in a Lever pane. |
-| 4 | Conflict: the note moved on; nothing was written. For `terminal wait-output --since`: the lines to go on from are gone (wait again without `--since`). For `do jira`: 10 cards already wait. |
-| 5 | Not found: the note, the heading for `append`, the action for `action run`, or the card for `board` or `do show`. For `do jira`: no Jira plugin, no such project, or no server that can do it. For `terminal message --to owner`: your tab has no owner. |
+| 4 | Conflict: the note moved on; nothing was written. For `terminal wait-output --since`: the lines to go on from are gone (wait again without `--since`). For `do jira` and `do slack`: 10 cards already wait. |
+| 5 | Not found: the note, the heading for `append`, the action for `action run`, or the card for `board` or `do show`. For `do jira`: no Jira plugin, no such project, or no server that can do it. For `do slack`: no Slack plugin, no such channel or person, or no server that can do it. For `terminal message --to owner`: your tab has no owner. |
 | 6 | `board step`: two steps have that title (say which number), or the plan changed meanwhile |
 | 7 | `board done`: todos under the card are still open |
 | 124 | `terminal wait-output`, `wait-agent` or `inbox --wait`: the time ran out. |

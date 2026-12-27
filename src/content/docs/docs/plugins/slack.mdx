@@ -5,7 +5,7 @@ sidebar:
     order: 20
 ---
 
-import { Aside, Steps } from "@astrojs/starlight/components";
+import { Aside, Badge, Steps } from "@astrojs/starlight/components";
 import PluginFacts from "#components/PluginFacts.astro";
 import PluginSettings from "#components/PluginSettings.astro";
 
@@ -114,6 +114,32 @@ Attention, this plugin posts it once, exactly as you left it, in the message's t
 never posts anything you didn't send. This needs the user token's `chat:write` permission: apps
 created from **Create the Slack app** in 1.0.29 or later have it. For an older app, see [Send isn't
 offered](#send-isnt-offered).
+
+### Let Lever send messages
+
+<Badge text="Next release" />
+
+**Lever can act here** is off until you turn it on, on the Mac, Linux, iPhone
+or iPad. With it on, you can ask the [assistant](/docs/guides/assistant/#ask-it-to-send-a-slack-message),
+or a terminal with [`leverctl do slack`](/docs/developers/aidectl/#do), for a message:
+
+- Lever can post in a channel you're in and write to someone you already have a DM with. It can't
+  reply in a thread, write to a group DM, edit or delete a message, or attach a file.
+- Lever sends a message only after the button on its card is pressed. The card shows the channel or
+  person and the whole text.
+- Every message is sent with your token, so Slack shows it as yours.
+- **What Lever did here**, under the switch, lists what was sent, failed or dropped.
+
+Turning it off also stops a message you approved that Slack hasn't been sent yet. It doesn't change
+[Radar's replies](#send-radars-replies), which have their own **Send**.
+
+A program running under your own account on the computer that hosts your notes could imitate that press,
+so turn this on only where you trust what runs there.
+
+The user token needs `chat:write` here too. Without it, Lever says so and shows no card. Apps created
+from **Create the Slack app** in 1.0.29 or later have it. For an older app, open it at
+[api.slack.com/apps](https://api.slack.com/apps), add `chat:write` under **User Token Scopes**,
+reinstall it, and paste the new user token in Lever's Slack settings.
 
 ## Before you start
 
@@ -260,8 +286,8 @@ open your app's **OAuth & Permissions**, add `chat:write` under **User Token Sco
 
 - The plugin connects from your computer to Slack. Nothing connects in.
 - It reads Slack with your user token, so it can read what your account can. It doesn't post, except
-  its private replies to your own shortcut and the Radar replies you
-  choose **Send** on.
+  its private replies to your own shortcut, the Radar replies you choose **Send** on, and the messages
+  whose card you approve.
 - A saved thread becomes a note, stored and synced like any other note. If **Summarize** is on, the
   thread's text goes to the AI you set up.
 - With **Follow my channels**, your channels' messages are kept in a feed on this computer for 14

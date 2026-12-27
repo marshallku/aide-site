@@ -445,17 +445,20 @@ leverctl action list | grep plugin/
 leverctl do jira move <KEY> --to <status> [--json]
 leverctl do jira comment <KEY> (--text <text> | --file <file> | -) [--json]
 leverctl do jira create --project <P> --type <T> --title <title> [--text <text> | --file <file> | -] [--json]
+leverctl do slack post <channel> (--text <text> | --file <file> | -) [--json]
+leverctl do slack dm <person> (--text <text> | --file <file> | -) [--json]
 leverctl do list [--json]
 leverctl do show <id> [--json]
 ```
 
-[Jira](/ko/docs/plugins/jira/#lever가-jira를-바꾸게-하기)를 바꿔 달라고 부탁해요. 이슈를 다른 상태로 옮기거나, 댓글을 달거나, 새로 만들 수 있어요. 부탁만 해요. 변경은 **살펴볼 것**과 홈의 카드에서 최대 하루 동안 기다리고, `leverctl`에는 승인하는 명령이 없어요.
+[Jira](/ko/docs/plugins/jira/#lever가-jira를-바꾸게-하기)를 바꿔 달라고 부탁해요. 이슈를 다른 상태로 옮기거나, 댓글을 달거나, 새로 만들 수 있어요. [Slack](/ko/docs/plugins/slack/#lever가-메시지를-보내게-하기) 메시지도 내가 들어가 있는 채널이나 DM이 있는 사람에게 보내 달라고 할 수 있어요. 부탁만 해요. 변경과 메시지는 **살펴볼 것**과 홈의 카드에서 최대 하루 동안 기다리고, `leverctl`에는 승인하는 명령이 없어요.
 
-- Jira 플러그인과 **Lever가 바꿀 수 있음**이 켜진 서버나 데스크톱 호스트가 필요해요.
+- 그 서비스의 플러그인과 **Lever가 바꿀 수 있음**이 켜진 서버나 데스크톱 호스트가 필요해요.
 - 먼저 Jira에서 확인해요. 찾을 수 없는 이슈, 옮길 수 없는 상태, 모르는 프로젝트나 유형이면 이유를 알리는 오류로 끝나고 카드를 만들지 않아요.
+- Slack의 사람은 이름이나 `@이름`으로 적어요. 이름이 맞는 사람이 여럿이면 목록을 보여 주고 카드를 만들지 않아요. 그중 한 사람의 `@이름`으로 다시 실행하세요.
 - 카드에는 명령줄에서 부탁했다고 나와요. Lever 페인에서는 에이전트와 탭 이름도 부탁한 쪽이 밝힌 이름으로 보여 줘요. 맞는 이름인지 Lever가 확인할 수는 없어요.
 - 이렇게 부탁한 카드는 한 번에 10개까지 기다릴 수 있어요.
-- `list`는 기다리는 카드와 최근 카드를 어시스턴트의 것까지 보여 줘요. id, 시각, 변경, 결과가 나와요. `show`는 카드 하나를 전체 글과 함께 보여 주고, 보낸 뒤에는 Jira 링크도 보여 줘요.
+- `list`는 기다리는 카드와 최근 카드를 어시스턴트의 것까지 보여 줘요. id, 시각, 변경, 결과가 나와요. `show`는 카드 하나를 전체 글과 함께 보여 주고, 보낸 뒤에는 Jira나 Slack 링크도 보여 줘요.
 - 카드를 버리려면 Lever에서 그 카드의 **버리기**를 선택하세요.
 
 ### trigger
@@ -973,8 +976,8 @@ leverctl plugins list [--json]
 | 1 | 오류 |
 | 2 | 사용법: 잘못된 플래그나 인자, 또는 볼트나 서버가 설정되지 않음 |
 | 3 | 이미 있는 경로(`put --create-only`, `note new`). `terminal message`와 `inbox`: Lever 페인 안이 아님. |
-| 4 | 충돌: 노트가 그사이 바뀌어서 아무것도 쓰지 않음. `terminal wait-output --since`: 이어서 볼 줄이 이미 없음(`--since` 없이 다시 기다리세요). `do jira`: 이미 카드 10개가 기다리고 있음. |
-| 5 | 찾을 수 없음: 노트, `append`의 제목, `action run`의 동작, 또는 `board`나 `do show`의 카드. `do jira`: Jira 플러그인이나 그 프로젝트가 없거나, 할 수 있는 서버가 없음. `terminal message --to owner`: 내 탭에 주인이 없음. |
+| 4 | 충돌: 노트가 그사이 바뀌어서 아무것도 쓰지 않음. `terminal wait-output --since`: 이어서 볼 줄이 이미 없음(`--since` 없이 다시 기다리세요). `do jira`, `do slack`: 이미 카드 10개가 기다리고 있음. |
+| 5 | 찾을 수 없음: 노트, `append`의 제목, `action run`의 동작, 또는 `board`나 `do show`의 카드. `do jira`: Jira 플러그인이나 그 프로젝트가 없거나, 할 수 있는 서버가 없음. `do slack`: Slack 플러그인이나 그 채널, 사람이 없거나, 할 수 있는 서버가 없음. `terminal message --to owner`: 내 탭에 주인이 없음. |
 | 6 | `board step`: 두 단계가 같은 제목(번호로 말해 주세요), 또는 그사이 계획이 바뀜 |
 | 7 | `board done`: 카드 아래 할 일이 아직 열려 있음 |
 | 124 | `terminal wait-output`, `wait-agent`, `inbox --wait`: 시간이 다 됨. |
