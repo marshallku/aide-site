@@ -5,7 +5,7 @@ sidebar:
     order: 1
 ---
 
-import { Aside, Badge } from "@astrojs/starlight/components";
+import { Aside } from "@astrojs/starlight/components";
 
 `leverctl` reads and writes your Lever notes from a terminal, a script, an editor or a status bar. It goes through Lever's own note rules, so a write never overwrites an edit it didn't see. It knows nothing about any particular workflow: you compose `get`, `put`, `append` and `toggle` yourself.
 
@@ -190,8 +190,6 @@ leverctl schema [--json]
 How this vault is laid out, for an agent about to write into it: the folders (with how many notes sit right in each), the journal's folders and name formats, the templates and the values they ask for, the frontmatter keys and tags in use (with how many notes use each, most used first), and the board's folder, columns and waiting tag.
 
 ### move
-
-
 
 ```sh
 leverctl move <path> <new-path> [--dry-run] [--json]
@@ -443,8 +441,6 @@ leverctl action list | grep plugin/
 ```
 
 ### do
-
-<Badge text="Next release" />
 
 ```sh
 leverctl do jira move <KEY> --to <status> [--json]

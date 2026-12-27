@@ -5,7 +5,7 @@ sidebar:
     order: 1
 ---
 
-import { Aside, Badge } from "@astrojs/starlight/components";
+import { Aside } from "@astrojs/starlight/components";
 
 `leverctl`은 터미널, 스크립트, 에디터, 상태 표시줄에서 Lever 노트를 읽고 써요. Lever의 노트 규칙을 그대로 따르기 때문에, 보지 못한 편집을 덮어쓰는 일은 없어요. 특정 작업 방식은 정해 두지 않았어요. `get`, `put`, `append`, `toggle`을 직접 조합해서 쓰면 돼요.
 
@@ -186,8 +186,6 @@ leverctl schema [--json]
 볼트에 노트를 쓰려는 에이전트를 위해 이 볼트의 구성을 보여 줘요. 폴더(바로 안에 있는 노트 수와 함께), 저널의 폴더와 이름 형식, 템플릿과 묻는 값, 쓰이고 있는 frontmatter 키와 태그(각각 쓰는 노트 수, 많이 쓰는 순), 보드의 폴더, 열, 대기 태그예요.
 
 ### move
-
-
 
 ```sh
 leverctl move <path> <new-path> [--dry-run] [--json]
@@ -438,8 +436,6 @@ leverctl action list | grep plugin/
 ```
 
 ### do
-
-<Badge text="다음 릴리스" />
 
 ```sh
 leverctl do jira move <KEY> --to <status> [--json]

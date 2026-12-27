@@ -5,8 +5,6 @@ sidebar:
     order: 15
 ---
 
-import { Badge } from "@astrojs/starlight/components";
-
 When Claude Code, Codex or Grok works on a task with more than one step, it writes its plan into your notes as a card: a short title, its steps, and a line that says what it's doing now. You see the work in your notes without reading the agent's terminal, and you can tick a step yourself at any time.
 
 ## What a card looks like
@@ -72,7 +70,7 @@ On the Mac and Linux, **Start in a worktree…** in a card's menu on the Board (
 
 ## Cards that close by themselves
 
-<Badge text="Next release" /> When a Claude Code or Codex agent in Lever's terminal works on a card, Lever keeps track of the
+When a Claude Code or Codex agent in Lever's terminal works on a card, Lever keeps track of the
 commits it makes and names them on the card. Once they are all on the repository's main branch and the agent has been quiet for ten
 minutes, the card closes as done by itself. The card then says **Closed by itself:** with the commits, and the Board
 says it once above the columns, in one line however many cards closed.

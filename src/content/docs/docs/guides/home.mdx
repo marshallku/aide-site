@@ -5,8 +5,6 @@ sidebar:
     order: 3.5
 ---
 
-import { Badge } from "@astrojs/starlight/components";
-
 Home puts the day on one screen: what's next, what you picked to get done, what else is
 for today, and a field to write something down. It's on the Mac, iPad, iPhone and Linux.
 
@@ -139,9 +137,8 @@ Each suggestion has two parts. **Checked by Lever** is what Lever read itself: w
 changed, and why it can be made again. **The agent says** is the agent's own words, as plain text.
 
 - **No** leaves the folder alone, and the agent's later runs don't show you that suggestion again. **Ask again**, at the end of the
-  page, brings back everything you said no to. Use it before you leave the page if nothing else is left to decide: **Review** goes
-  from Home then.
-  <Badge text="Next release" /> **Review** stays on the finished run, so you can come back for **Ask again** later and see what came of
+  page, brings back everything you said no to.
+  **Review** stays on the finished run, so you can come back for **Ask again** later and see what came of
   each suggestion. It stays there until the agent's next run, not only for a day.
 - **Approve** moves that one folder to the Trash of the computer the agent ran on. Nothing is moved before you choose it, and there is no button for all of
   them at once.
@@ -155,7 +152,7 @@ To undo, put the folder back from that computer's Trash. The space is free only 
 Some suggestions have no buttons. Lever only moves folders that programs make again, such as `node_modules`, caches and
 Xcode's build files, and says why it can't do the others. On Linux this needs the `gio` command, which comes with GLib.
 
-<Badge text="Next release" /> An agent can also suggest a change to the repository it runs in, as the
+An agent can also suggest a change to the repository it runs in, as the
 [homelab check](/docs/guides/personas/#let-an-agent-suggest) does. Its card shows all of what would leave your computer: the
 repository and branch, each line that is added (`+`) or removed (`−`), and the title and text of the pull request. A long change is
 folded: choose **Show all** before you can choose **Approve**.
