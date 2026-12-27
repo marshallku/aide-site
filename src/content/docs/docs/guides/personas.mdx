@@ -47,6 +47,7 @@ and **Open pane** goes to its pane while that is open.
 | **Folder** | Where it works. Empty, it starts in the folder of the pane you start it from, and on a schedule in the space's folder. |
 | **How much it may do** | **Only look and report** is the first choice: it reads and reports, and changes nothing. **Ask before changes** lets it work and asks you as the agent always does. **Do everything without asking** turns the questions off. |
 | **Look things up on the web** | Lets a Claude agent that only looks search the web too. It only searches and doesn't open pages itself, so a page can't make it open an address that carries out what it read. Agents you made before with this choice change the next time each starts; a tool list you wrote yourself stays as it is. |
+| **May suggest** <Badge text="Next release" /> | What a scheduled run may [suggest for you to approve](#let-an-agent-suggest): **Moving folders to the Trash**, **Opening a pull request**, or both. Off, it suggests nothing. |
 
 **Try it now** starts the agent in a new tab while you watch, before anything is saved. A bar over the terminal then has
 **Save**, **Save and schedule…** (Mac and Linux, not the Mac App Store version), **Edit** to go back to the form, and **Discard**, which drops the agent
@@ -254,7 +255,8 @@ its tab, or when something from outside Lever started it: a [signal](/docs/guide
 
 An agent that only looks can still end a scheduled run with folders to put in the Trash. You decide on each one
 [on Home](/docs/guides/home/#decide-on-what-an-agent-suggests), and Lever does the moving, never the agent. A disk clean-up made with
-**Start from** does this. For another agent, add this key under `persona:` in its note:
+**Start from** does this. For another agent, add this key under `persona:` in its note.
+<Badge text="Next release" /> Or turn it on under **May suggest** when you make or edit the agent.
 
 ```yaml
 persona:
@@ -264,6 +266,9 @@ persona:
 <Badge text="Next release" /> `suggests: [pull-request]` lets an agent suggest a change to text files of the repository its folder is in.
 A homelab check made with **Start from** has it: when a small version bump closes a hole, it suggests that bump. Lever makes the change on a new branch and opens the pull
 request once you approve it. The agent itself still can't edit, commit or push. The key can hold both: `[trash, pull-request]`.
+
+<Badge text="Next release" /> A pull request needs a git repository with an origin, so choose the repository as the agent's **Folder**. If the folder isn't one,
+the suggestion on Home says so and has no buttons.
 
 A run you start by hand doesn't suggest anything, and neither does one that something from outside Lever started.
 
