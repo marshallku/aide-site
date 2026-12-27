@@ -5,6 +5,7 @@ sidebar:
     order: 15
 ---
 
+import { Badge } from "@astrojs/starlight/components";
 
 When Claude Code, Codex or Grok works on a task with more than one step, it writes its plan into your notes as a card: a short title, its steps, and a line that says what it's doing now. You see the work in your notes without reading the agent's terminal, and you can tick a step yourself at any time.
 
@@ -68,6 +69,35 @@ enough.
 ## A worktree for a card
 
 On the Mac and Linux, **Start in a worktree…** in a card's menu on the Board (or in its details) gives the card its own branch, `<project>/<card>-<title>`, in a git worktree beside the repository, and a terminal space working there. Start an agent in that space: its shells have `AIDE_BOARD_CARD`, so `leverctl board add` puts the agent's plan on this card, after any steps you wrote there, instead of adding another, and `leverctl board link` with no card links its pane to it. Lever doesn't link the card for the agent. When you end the space with **Also remove the worktree**, Lever asks whether to move the card to **Waiting**, where you review it, or leave it. An agent can start one too, with `leverctl board start <card> --worktree`. See [Worktrees](/docs/guides/terminal/#worktrees).
+
+## Cards that close by themselves
+
+<Badge text="Next release" /> When a Claude Code or Codex agent in Lever's terminal works on a card, Lever keeps track of the
+commits it makes and names them on the card. Once they are all on the repository's main branch and the agent has been quiet for ten
+minutes, the card closes as done by itself. The card then says **Closed by itself:** with the commits, and the Board
+says it once above the columns, in one line however many cards closed.
+
+**Undo**, there or on the card, puts the card back exactly as it was and keeps it open. It isn't closed again unless new
+work lands on it.
+
+Lever closes a card only when nothing is in doubt. When the work landed but something isn't certain, the card says what,
+and you choose **Close** or **Keep open**. For example:
+
+- a step on the card is still open
+- the agent left changes it didn't commit, or has other open cards
+- a commit may not be the agent's
+- you wrote or edited the card, or it is in **Waiting**
+
+While Lever only waits, for the main branch or for the quiet minutes, the card says that too.
+
+The computer whose terminal the agent runs in does the closing, while its Lever window is open. On the iPhone, the iPad and in a window on
+a paired computer you see the same lines and can press **Close** or **Keep open**. A phone or tablet connected
+only over SSH can press **Close** alone. **Undo** is only on that computer; elsewhere, move the
+card back to reopen it.
+
+In **Settings › Todos › Finished cards**, **Close finished cards by themselves** turns this off: the card then asks you
+instead. The quiet minutes are yours to set, from 1 to 1440. The main branch is the one under **Tidy up the board**. All of this needs
+**Keep a work graph** in [Settings › Terminal › Agents](/docs/guides/terminal/#settings--terminal--agents). With it off, nothing closes by itself, and the settings page says so.
 
 ## Tidying up old cards
 
