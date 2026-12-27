@@ -70,6 +70,31 @@ enough.
 
 On the Mac and Linux, **Start in a worktree…** in a card's menu on the Board (or in its details) gives the card its own branch, `<project>/<card>-<title>`, in a git worktree beside the repository, and a terminal space working there. Start an agent in that space: its shells have `AIDE_BOARD_CARD`, so `leverctl board add` puts the agent's plan on this card, after any steps you wrote there, instead of adding another, and `leverctl board link` with no card links its pane to it. Lever doesn't link the card for the agent. When you end the space with **Also remove the worktree**, Lever asks whether to move the card to **Waiting**, where you review it, or leave it. An agent can start one too, with `leverctl board start <card> --worktree`. See [Worktrees](/docs/guides/terminal/#worktrees).
 
+## Cards that appear by themselves
+
+<Badge text="Next release" /> When you ask Claude Code or Codex in Lever's terminal for work, it gets a card as soon as it changes a file or commits
+without one. You don't set anything up. The card is named after what you typed, it is in **Doing** in the project's board
+note, and it is linked to the agent's pane. Nothing notifies you.
+
+Until the agent takes the card over or you edit it, it says **Made by itself**. When the agent adds its plan with `leverctl board add`, that
+goes on this card, with the agent's title and steps, and not on a second one. Rename or move the card as you like: Lever doesn't change
+it back, and it doesn't make a card you deleted again.
+
+**Not a task** on the card removes it, and that conversation makes no more cards. Once you have changed the card yourself, the
+button is in the card's details, and Lever asks before it deletes what you wrote.
+
+- A short message such as "go on" belongs to the conversation's last card. If that card was finished, it goes back to **Doing**.
+- When what you typed holds a key or a token, the card is only called **Work in** and the folder's name.
+- The card goes to the vault the agent's space belongs to. When a space is open with two vaults and Lever can't tell which one the work is for, there is no card.
+- Work that is more than a day old when Lever's window opens gets no card.
+- What an agent does on its own, for a schedule or for another agent, gets no card.
+
+The computer whose terminal the agent runs in adds the card, while its Lever window is open. The iPhone and the iPad show the card, and
+can press **Not a task** when they are paired with that computer. Over SSH alone the button isn't there.
+
+To stop new cards, turn off **Add a card for an agent's work** in **Settings › Todos › Cards by themselves** on that computer. The cards
+already there stay. This needs **Keep a work graph** too, in [Settings › Terminal › Agents](/docs/guides/terminal/#settings--terminal--agents).
+
 ## Cards that close by themselves
 
 When a Claude Code or Codex agent in Lever's terminal works on a card, Lever keeps track of the
@@ -95,7 +120,7 @@ a paired computer you see the same lines and can press **Close** or **Keep open*
 only over SSH can press **Close** alone. **Undo** is only on that computer; elsewhere, move the
 card back to reopen it.
 
-In **Settings › Todos › Finished cards**, **Close finished cards by themselves** turns this off: the card then asks you
+In **Settings › Todos › Finished cards** (<Badge text="Next release" /> **Cards by themselves**), **Close finished cards by themselves** turns this off: the card then asks you
 instead. The quiet minutes are yours to set, from 1 to 1440. The main branch is the one under **Tidy up the board**. All of this needs
 **Keep a work graph** in [Settings › Terminal › Agents](/docs/guides/terminal/#settings--terminal--agents). With it off, nothing closes by itself, and the settings page says so.
 
