@@ -5,7 +5,7 @@ sidebar:
     order: 1
 ---
 
-import { Aside } from "@astrojs/starlight/components";
+import { Aside, Badge } from "@astrojs/starlight/components";
 
 `leverctl` reads and writes your Lever notes from a terminal, a script, an editor or a status bar. It goes through Lever's own note rules, so a write never overwrites an edit it didn't see. It knows nothing about any particular workflow: you compose `get`, `put`, `append` and `toggle` yourself.
 
@@ -441,6 +441,27 @@ On Linux, while Lever [keeps running with its window closed](/docs/getting-start
 leverctl action run today
 leverctl action list | grep plugin/
 ```
+
+### do
+
+<Badge text="Next release" />
+
+```sh
+leverctl do jira move <KEY> --to <status> [--json]
+leverctl do jira comment <KEY> (--text <text> | --file <file> | -) [--json]
+leverctl do jira create --project <P> --type <T> --title <title> [--text <text> | --file <file> | -] [--json]
+leverctl do list [--json]
+leverctl do show <id> [--json]
+```
+
+Asks for a change in [Jira](/docs/plugins/jira/#let-lever-change-jira): moving an issue to another status, commenting on one or creating one. It only asks. The change waits on a card in **Attention** and on Home, for a day at most, and `leverctl` has no command that approves it.
+
+- It needs a server or a desktop host with the Jira plugin on and **Lever can act here** turned on.
+- It looks the change up in Jira first. An issue it can't find, a status the issue can't move to or an unknown project or type is an error that says so, and no card is made.
+- The card says it was asked for from the command line. In a Lever pane it also shows the agent and the tab's name, as what the caller calls itself: Lever can't check it.
+- At most 10 cards asked for this way can wait at once.
+- `list` prints the cards waiting and the recent ones, the assistant's too: id, time, change and what came of it. `show` prints one with its whole text, and its link in Jira once it was sent.
+- To drop a card, choose **Drop** on it in Lever.
 
 ### trigger
 
@@ -999,8 +1020,8 @@ The extension commands found (see below): name, description, path, tab-separated
 | 1 | Error |
 | 2 | Usage: a wrong flag or argument, or no vault or server configured |
 | 3 | Path taken (`put --create-only`, `note new`). For `terminal message` and `inbox`: not in a Lever pane. |
-| 4 | Conflict: the note moved on; nothing was written. For `terminal wait-output --since`: the lines to go on from are gone (wait again without `--since`). |
-| 5 | Not found: the note, the heading for `append`, the action for `action run`, or the card for `board`. For `terminal message --to owner`: your tab has no owner. |
+| 4 | Conflict: the note moved on; nothing was written. For `terminal wait-output --since`: the lines to go on from are gone (wait again without `--since`). For `do jira`: 10 cards already wait. |
+| 5 | Not found: the note, the heading for `append`, the action for `action run`, or the card for `board` or `do show`. For `do jira`: no Jira plugin, no such project, or no server that can do it. For `terminal message --to owner`: your tab has no owner. |
 | 6 | `board step`: two steps have that title (say which number), or the plan changed meanwhile |
 | 7 | `board done`: todos under the card are still open |
 | 124 | `terminal wait-output`, `wait-agent` or `inbox --wait`: the time ran out. |

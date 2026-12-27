@@ -5,7 +5,7 @@ sidebar:
     order: 24
 ---
 
-import { Steps } from "@astrojs/starlight/components";
+import { Badge, Steps } from "@astrojs/starlight/components";
 import PluginFacts from "#components/PluginFacts.astro";
 import PluginSettings from "#components/PluginSettings.astro";
 
@@ -56,7 +56,11 @@ issues already open are only listed in `work/now`. Jira mentions and comments ar
 **Changes, when you ask.** On its own, the plugin only reads. If you turn
 on [**Lever can act here**](#let-lever-change-jira), you can ask the
 [assistant](/docs/guides/assistant/#ask-it-to-change-jira) to move an issue, comment on one or make
-one. Each change waits on a card until you press its button.
+one. Each change waits on a card until its button is pressed.
+
+<Badge text="Next release" /> A terminal, a script or an agent in one can ask too, with
+[`leverctl do jira`](/docs/developers/aidectl/#do). It only asks: the card waits in
+**Attention** and on Home, and says that it was asked for from the command line.
 
 ## Before you start
 
@@ -97,11 +101,14 @@ or iPad. With it on:
 
 - Lever can move an issue to another status, comment on an issue and create an issue. It can't delete,
   assign or edit one.
-- Nothing is sent until you press the button on the change's card.
+- Lever sends a change only after the button on its card is pressed.
 - Every change is made with your token, so Jira shows it as yours.
 - **What Lever did here**, under the switch, lists what was sent, failed or dropped.
 
 Turning it off also stops a change you approved that Jira hasn't been sent yet.
+
+A program running under your own account on the computer that hosts your notes could imitate that press,
+so turn this on only where you trust what runs there.
 
 The Jira plugin has to be on, and the computer or server that runs it has to be reachable: Lever looks an
 issue up in Jira before it shows you a card, and again before it writes.
