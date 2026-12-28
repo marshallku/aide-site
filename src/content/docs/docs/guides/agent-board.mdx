@@ -111,6 +111,12 @@ itself: merged in #123** and links the pull request. This needs GitHub's command
 computer the agent runs on. Lever only reads with it, and without it the card stays open. In a fork, name the original
 repository's remote `upstream`.
 
+<Badge text="Next release" /> The details of a done card, on any device, also say which release its work is in: **In v1.0.68** for the first
+release that has all of its commits, or **Waiting for a release** until there is one. Lever goes by the version tags of
+the repository on the computer the agent runs on, as last fetched, and leaves out pre-releases such as `v2.0.0-rc.1`. The
+line is missing when the card names no commits or commits of two repositories, when the repository has no version tags,
+or when the commits were merged with a squash or a rebase.
+
 Lever closes a card only when nothing is in doubt. When the work landed but something isn't certain, the card says what,
 and you choose **Close** or **Keep open**. For example:
 
