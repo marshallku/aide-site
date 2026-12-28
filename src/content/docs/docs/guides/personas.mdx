@@ -202,6 +202,7 @@ The form asks:
 - **Agent**, and **When**. The `schedule` and `on` keys of its note, if it has them, are the first choice.
 - **Every month** runs it on one day of the month, from 1 to 28, so that no month is skipped.
 - **Run later if missed** <Badge text="Next release" />: if the computer is off or asleep at the time, the agent [runs once when Lever is back](#when-a-run-is-missed). It's on unless you turn it off.
+- **Start only when** <Badge text="Next release" />: **Always**, or only when there is [something new](#start-only-when-there-is-something-new) for the agent. An agent that runs when the daily note is made always starts.
 - **Space**: the space the window shows, or one you name. **Folder**: where it runs; empty, the folder its note names, else the space's.
 - **Prompt (optional)**: what the run is given. Empty, it's the persona's `start`.
 
@@ -212,7 +213,7 @@ lists the schedule, and each finished run there has its outcome and **Open pane*
 ### Change a schedule
 
 On the Mac (not the Mac App Store version) and Linux, **Edit** in **My agents** shows each schedule of the agent under **Schedules**. Change how often and
-when it runs, choose whether it [runs later if missed](#when-a-run-is-missed) <Badge text="Next release" />, turn **On** off to pause it, remove it with the trash button, or choose **Add a schedule**. Nothing changes until you **Save**.
+when it runs, choose whether it [runs later if missed](#when-a-run-is-missed) and [what has to be new for it](#start-only-when-there-is-something-new) <Badge text="Next release" />, turn **On** off to pause it, remove it with the trash button, or choose **Add a schedule**. Nothing changes until you **Save**.
 
 - **On** is the same switch as the schedule's in [Automations](/docs/guides/automations/).
 - A time you wrote by hand in `triggers.toml` that isn't one of the choices shows as **As written** and stays that way
@@ -247,6 +248,24 @@ and told why:
 - [Pause all](/docs/guides/triggers/#pause-all) ends the personas triggers started, except in a tab you typed in.
 - A plugin can't change a persona note unless it asked for `notes:write:personas` by name; access to every note
   isn't enough.
+
+### Start only when there is something new
+
+<Badge text="Next release" /> An agent that runs often mostly finds nothing to do, and each run uses some of your Claude or Codex limit. With **Start only when**, Lever
+looks first, and starts the agent only if something changed since its last run:
+
+- **New commits in its folder**: a commit on the branch checked out there, or on the branch it tracks as last fetched. Lever doesn't fetch, so what others pushed counts once you or a tool fetched it.
+- **Notes changed**: a note in the vault, or in the **Folder** you name, such as `Projects/Lever`, was written, renamed or deleted.
+
+When nothing changed, no tab opens, nothing notifies you and no limit is used. [Automations](/docs/guides/automations/) says **Nothing new**, with how many times in a row.
+
+- The first time always starts the agent. So does a time when Lever can't look, such as when the folder isn't there; the run says why.
+- What the agent itself commits or writes counts too. If it writes a note on every run, choose a **Folder** it doesn't write in, or it starts every time.
+- While the vault has no window open, the time waits, and Lever looks once you open one.
+- A run that failed doesn't count as the last one: the next time starts the agent again.
+- **Run now** and **Start now** start it without looking.
+- The computer that runs the schedule looks, also when you choose this on a paired device.
+- To decide with a command of your own, write a [`check`](/docs/guides/triggers/#writing-a-trigger) in the triggers file.
 
 ### When a run is missed
 
