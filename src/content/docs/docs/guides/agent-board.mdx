@@ -105,6 +105,12 @@ says it once above the columns, in one line however many cards closed.
 **Undo**, there or on the card, puts the card back exactly as it was and keeps it open. It isn't closed again unless new
 work lands on it.
 
+<Badge text="Next release" /> A squash or a rebase merge on GitHub puts other commits on the main branch. Lever then goes by the pull
+request: once it is merged into the main branch, the commits in it count as landed. The card says **Closed by
+itself: merged in #123** and links the pull request. This needs GitHub's command-line tool, `gh`, signed in on the
+computer the agent runs on. Lever only reads with it, and without it the card stays open. In a fork, name the original
+repository's remote `upstream`.
+
 Lever closes a card only when nothing is in doubt. When the work landed but something isn't certain, the card says what,
 and you choose **Close** or **Keep open**. For example:
 
