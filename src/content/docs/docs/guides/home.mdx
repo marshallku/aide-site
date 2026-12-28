@@ -5,6 +5,8 @@ sidebar:
     order: 3.5
 ---
 
+import { Badge } from "@astrojs/starlight/components";
+
 Home puts the day on one screen: what's next, what you picked to get done, what else is
 for today, and a field to write something down. It's on the Mac, iPad, iPhone and Linux.
 
@@ -65,6 +67,7 @@ what they did since you last looked:
   [automations](/docs/guides/automations/) whose last run failed.
 - **Finished:** agents that finished their turn, the latest first. One you ended with
   **Stop** says **You stopped it** here. You can also [send an agent your next prompt](#reply-to-an-agent).
+  <Badge text="Next release" /> What the [board](/docs/guides/agent-board/) did or asks [is here too](#what-the-board-did).
 
 Choose a row to go to that agent's pane. If its session has ended, you see its last prompts and can choose **Resume** to
 start it again. An automation opens its runs.
@@ -170,6 +173,22 @@ Lever says no by itself to a change it can't show or place, such as one to a fil
 
 You can decide on the Mac, Linux, iPhone and iPad. When you decide on one device, the others show it too.
 
+### What the board did
+
+<Badge text="Next release" /> You don't have to look after the [agent board](/docs/guides/agent-board/). **Finished** says what happened there,
+in at most three rows:
+
+- **Closed by itself:** the cards that [closed by themselves](/docs/guides/agent-board/#cards-that-close-by-themselves), in one row
+  however many there are.
+- **Close or keep open:** the cards whose work landed but where something isn't certain, in one row. They can wait, so they aren't
+  under **Waiting for you**.
+- **N cards look out of date:** only when there are more than the last time you looked.
+
+Choose a row to open the Board, where you can undo, close or keep the cards open; an iPhone or iPad
+[has fewer of these buttons](/docs/guides/agent-board/#cards-that-close-by-themselves). The last one also opens
+[Tidy up](/docs/guides/agent-board/#tidying-up-old-cards). With **Close finished cards by themselves** off,
+every finished card asks, so they come under **Close or keep open**.
+
 ### What you've seen
 
 An agent on a schedule shows by [what its run came to](/docs/guides/personas/#what-a-run-came-to),
@@ -183,7 +202,7 @@ minutes doesn't clear the list. Each of your devices keeps track of what you've 
 you what you read on your Mac.
 
 On the iPhone and iPad this needs [your computer to host your notes](/docs/self-hosting/desktop-host/) and share its terminal. If no
-agent ran lately and no automation failed, the section isn't there.
+agent ran lately, no automation failed and [the board](#what-the-board-did) has nothing to say, the section isn't there.
 
 What a trigger's agent prepared shows on them without the shared terminal too, for as long as it waits for
 **Start** or **Not now**.
