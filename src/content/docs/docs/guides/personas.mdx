@@ -240,12 +240,14 @@ and told why:
 If Lever isn't running at the time, or the computer is asleep, that run is skipped and the next one runs as usual.
 
 <Badge text="Next release" /> With **Run later if missed** on, the agent runs once when Lever is back, however many times it missed. The run says so, such as
-**Due 09:00, ran at 11:20**, under **Runs** in [Automations](/docs/guides/automations/), on [Home](/docs/guides/home/) and in the desktop notification. A run that had nothing to do is only under **Runs**. An iPhone, an iPad or another computer shows the run without the time it was due.
+**Due 09:00, ran at 11:20**, under **Runs** in [Automations](/docs/guides/automations/), on [Home](/docs/guides/home/) and in the desktop notification. A run that had nothing to do is only under **Runs**. Home on an iPhone, an iPad or another computer says it too, once that computer's terminal server is updated.
 
 - It's on for schedules you make from now on. Turn it on in **Edit** for those you already have.
 - Times that passed while the schedule was off or paused don't count as missed, nor do those before you changed when it runs.
 - If several agents missed their time, they start as [the limit on agents](/docs/guides/triggers/#how-many-agents-at-once) allows.
 - Each computer catches up only on its own schedules. If you made the same schedule on two computers, both run it.
+
+<Badge text="Next release" /> A scheduled run also waits while [most of the 5-hour limit is used](/docs/guides/triggers/#when-the-5-hour-limit-is-nearly-used), and starts after the reset.
 
 While a run is still going, the next time it's due is skipped. A missed one with **Run later if missed** on waits for it to end. A schedule whose persona note was deleted or renamed fails each run, saying so (one named after a built-in persona, such as `reviewer`, goes back to the built-in); renaming
 the persona's `name` is fine.

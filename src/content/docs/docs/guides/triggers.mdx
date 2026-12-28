@@ -143,9 +143,10 @@ outside_access = "prepare"
 |---|---|
 | `parallel` | How many agents triggers run at once: 4 unless you say, `0` for no limit. See [How many agents at once](#how-many-agents-at-once). |
 | `waiting_results` | How many results may wait for you before nothing from outside starts another agent: 5 unless you say, `0` for no limit. See [Results that wait for you](#results-that-wait-for-you). |
+| `usage_limit` <Badge text="Next release" /> | How much of its 5-hour limit Claude or Codex may have used before scheduled agents wait for the reset, in percent: 70 unless you say, `0` for no limit. See [When the 5-hour limit is nearly used](#when-the-5-hour-limit-is-nearly-used). |
 | `outside_access` | What a `persona` may do when a signal starts it, for the triggers that don't say it themselves: `"prepare"`, `"ask"` or `"full"`. |
 
-You can set all three under **Agents** on the Triggers page, too. It writes them into the file and keeps the rest as it is.
+You can set them all under **Agents** on the Triggers page, too. It writes them into the file and keeps the rest as it is.
 
 ## Events
 
@@ -292,7 +293,7 @@ The agent starts on the computer that runs the trigger, never on the device you 
 ## The Triggers page
 
 The page lists each trigger with what it listens for or its schedule, its action, its last runs
-and a switch. **Add trigger…** and each trigger's **More** menu open [the form](#start-an-agent-on-a-signal). **Run now** runs a trigger once; one that waits for [room](#how-many-agents-at-once) or for you to [look at results](#results-that-wait-for-you) starts what it waits for. Each run shows how it ended and, for a command,
+and a switch. **Add trigger…** and each trigger's **More** menu open [the form](#start-an-agent-on-a-signal). **Run now** runs a trigger once; one that waits for [room](#how-many-agents-at-once) or for you to [look at results](#results-that-wait-for-you) starts what it waits for (<Badge text="Next release" /> its button says **Start now**). Each run shows how it ended and, for a command,
 the last of its output.
 
 ## How many agents at once
@@ -303,9 +304,20 @@ Triggers run at most 4 agents at once. Change it with **Agents at once** on the 
 When the limit is reached, the next agent waits, and the one that has waited longest starts first when another finishes. Signals
 keep their line. Of a trigger's schedule or other events, one waits for each vault; more are skipped.
 
-- A waiting trigger says so on the Triggers page and in [Automations](/docs/guides/automations/). **Run now** starts what has waited first in it, with its event, without waiting for room.
+- A waiting trigger says so on the Triggers page and in [Automations](/docs/guides/automations/). **Run now** (<Badge text="Next release" /> **Start now**) starts what has waited first in it, with its event, without waiting for room.
 - With desktop notifications on, Lever tells you when agents start to wait, and not again until there is room or none waits.
 - What waits goes on after you quit and open Lever again, within 24 hours. It is let go of when you turn the trigger or all triggers off, remove the trigger, or change it so that it no longer listens for the event. A missed time that waits also goes when you change `cron` or remove `catch_up`.
+
+## When the 5-hour limit is nearly used
+
+<Badge text="Next release" /> A scheduled agent waits once the account it runs on has used 70% of its 5-hour limit, so it doesn't take what you need for your own
+work. It starts after the limit resets. Change the number with **Schedules wait when the 5-hour limit is used** on the Triggers page, where **No limit** turns it off.
+
+- This holds only what starts by itself on a schedule, [missed runs](/docs/guides/personas/#when-a-run-is-missed) too. What you start yourself, and what a signal or another event starts, doesn't wait for it.
+- The Triggers page, [Automations](/docs/guides/automations/) and [Home](/docs/guides/home/#while-you-were-away) say how much is used and when it resets. **Start now** starts the agent at once.
+- One run waits for each schedule. When its next time comes, that one takes its place.
+- After the reset, agents start as [the limit on agents](#how-many-agents-at-once) allows, not all at once.
+- Claude and Codex count separately. When Lever can't read an account's usage, it goes by the last reading for up to 3 hours, and after that a waiting agent starts even if the limit hasn't reset. With no reading, or a tool that doesn't report any, the agent starts as usual.
 
 ## Results that wait for you
 
@@ -317,7 +329,7 @@ A result counts when its tab is still there and you haven't looked at it, also w
 its tab was on your screen after the agent finished, on any of your devices, or once you typed in it, answered it, closed it, or pressed **Start** or **Not now** on it. The results of a trigger you turned off still count; those of one you removed from the file don't.
 
 - The Triggers page says how many results wait. **Open the oldest** shows the one that has waited longest, and **Mark all as looked at** clears them all. While they hold something back, [Automations](/docs/guides/automations/) says so too.
-- What comes in meanwhile waits as it does for [room](#how-many-agents-at-once), and **Run now** starts it anyway. Agents that are already running finish.
+- What comes in meanwhile waits as it does for [room](#how-many-agents-at-once), and **Run now** (<Badge text="Next release" /> **Start now**) starts it anyway. Agents that are already running finish.
 - Schedules, events from Lever itself and commands go on. Their results don't count, nor do those of runs you start with **Run now**, unless it starts an outside event that waited.
 - With desktop notifications on, Lever tells you once when results start to hold something back. Click the notification to open the oldest result.
 
@@ -329,7 +341,7 @@ An agent on a computer whose terminal server is from an older Lever doesn't coun
 commands and agents that triggers started. The agents' tabs stay, so you can read what was done. An
 action that is already running finishes.
 
-While it's on nothing starts, **Run now** included. Signals, and what already waited for room or for you to look at results, wait and go on after you resume; other events
+While it's on nothing starts, **Run now** included. Signals, and what already waited for room, for you to look at results or for the 5-hour limit, wait and go on after you resume; other events
 and schedules are skipped. It stays on when you quit Lever.
 
 An agent whose tab you typed in is yours, so it goes on. The page lists it with **Open pane**. If Lever
@@ -351,6 +363,7 @@ can't pause or resume the others.
   skipped, unless it is a [signal](#signals) or a missed time with `catch_up`, which wait.
 - At most 4 agents run at once unless you [change it](#how-many-agents-at-once).
 - Nothing from outside starts another agent while 5 results wait for you, unless you [change it](#results-that-wait-for-you).
+- <Badge text="Next release" /> A scheduled agent waits for the reset once 70% of the 5-hour limit is used, unless you [change it](#when-the-5-hour-limit-is-nearly-used).
 - A trigger that fires more than 30 times in a minute is paused until you turn it on again. More
   than 120 runs a minute across all triggers pauses them all, with **Resume** on the page. Signals over either limit wait instead.
 - A trigger that sets off another trigger can go only 8 steps deep.
