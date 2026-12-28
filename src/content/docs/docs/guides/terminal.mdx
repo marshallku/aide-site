@@ -1555,6 +1555,12 @@ circle while it's **Not updating**.
   the agent's mark. Hover either for the reason in a few words. It goes away once the agent works
   again. This needs an Anthropic API key or Claude Code: see
   **Say when an agent looks done** in [Settings › Terminal › Agents](#settings--terminal--agents).
+- When Claude Code or Codex stops because its account reached a usage
+  limit, the row says **Stopped at the limit, resets 15:30** instead of **Done**, with the day when it isn't
+  today. An open Claude Code whose limit resets within 24 hours goes on by itself, so its row says **Goes on by
+  itself at 15:30**. If nothing has happened five minutes after the reset, the row says **The limit is over**. When the
+  agent doesn't say when its limit resets, the row says only **Stopped at the limit**. The agent overview,
+  Home, the iPhone and the iPad say the same.
 - With none, the list says **No agents running**.
 - Click a space's or host's heading to fold it; a folded heading still
   shows how many of its agents need you, are done and are working, each with its mark. Going to a space opens
@@ -2031,6 +2037,9 @@ one notification for each time, however many Lever windows show the pane, and no
 looking at the pane: Lever in front with that pane on screen. A notification for the same pane
 replaces the one before.
 
+Agents that stop at a usage limit send **Claude stopped at the limit · build** instead, and
+those that wait for the same reset send one notification together.
+
 Click it to go to the pane: Lever selects its tab, gives the pane the keyboard, brings the window
 forward and marks the agent as seen. A pane closed since says **That terminal has closed**.
 An agent in a space no window shows gets a notification too, and its
@@ -2117,6 +2126,7 @@ one reaches the server, and the last change wins. **Desktop notifications** is t
 | **Give agents Lever's context** | On | Claude Code and Codex started in a pane learn about your board and notes for that session (`agent_context`). See [Lever's context for agents](#levers-context-for-agents). |
 | **Give agents my rules** | On | Each agent gets the lines of your note **Rules for agents** that are for it (`agent_rules`). It needs **Give agents Lever's context**. See [Your rules for agents](#your-rules-for-agents). |
 | **Say when an agent looks done** | On | When an agent's turn ends, a small model reads its last message (or the pane's last 40 lines) and the linked card's title once, and the [Agents list](#the-agents-list) and the tab say whether it looks done, asks you or stopped early (`agent_judge`). That text goes only to Haiku through your own Anthropic API key, else through Claude Code run with its tools off, never to the Lever server. With neither set up, nothing is sent and nothing new shows. Only the computer running the terminal server asks; an iPad or iPhone shows what it said. |
+| **Go on after a limit** <Badge text="Next release" /> | Scheduled runs | A run in **My agents** that stopped at its usage limit goes on a little after the reset, also while Lever is closed, and never with paid extra usage (`go_on_after_limit`). With **Off**, Lever doesn't continue it. See [My agents](/docs/guides/personas/). An iPhone or iPad follows the computer running the terminal server. |
 | **Desktop notifications** | On | Shows notifications outside Lever too: agents' (as the switches below choose) and your own from [`leverctl notify`](/docs/developers/aidectl/#notify), from this computer and from computers opened with **Open remote Lever…**. This one is this app's own, not the server's (Linux: `desktop_notifications` under `[terminal]`). Off, each computer's terminal server still keeps its notifications, and this computer's are in the notification center. |
 | **Notify when an agent finishes** | On | A notification when an agent's turn ends (`notify_done`). Off, it still shows as **Done**. It then chooses only what goes to the desktop and your phone: the notification center keeps it. |
 | **Notify when an agent needs you** | On | A notification when an agent asks you something (`notify_blocked`). Desktop and phone only, as above. |
