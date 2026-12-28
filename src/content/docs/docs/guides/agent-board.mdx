@@ -56,7 +56,7 @@ To hand one of your todos to a coding agent, choose **Give to an agent** in its 
 **Hand to agent…** in a card's menu (or in its details) lists your [personas](/docs/guides/personas/), agents with a fixed role, and starts the one you choose in a new terminal tab with that card as its work, its pane linked to the card. It's on the Mac, Linux, the iPad and the iPhone; see [From a board card](/docs/guides/personas/#from-a-board-card). From a terminal, `leverctl persona run reviewer --card <card>` does the same. Moving a card or mentioning a persona never hands it over.
 
 A persona can also run on a schedule, such as a morning triage on weekdays: see [Run on a
-schedule](/docs/guides/personas/#run-on-a-schedule). Its runs show on the board like any other agent. <Badge text="Next release" /> It can [run later if missed](/docs/guides/personas/#when-a-run-is-missed) while the computer was off or asleep, and it waits while [most of the 5-hour limit is used](/docs/guides/triggers/#when-the-5-hour-limit-is-nearly-used).
+schedule](/docs/guides/personas/#run-on-a-schedule). Its runs show on the board like any other agent. It can [run later if missed](/docs/guides/personas/#when-a-run-is-missed) while the computer was off or asleep, and it waits while [most of the 5-hour limit is used](/docs/guides/triggers/#when-the-5-hour-limit-is-nearly-used).
 
 A persona's note can name the [folder it works in](/docs/guides/personas/#write-your-own).
 
@@ -72,7 +72,7 @@ On the Mac and Linux, **Start in a worktree…** in a card's menu on the Board (
 
 ## Cards that appear by themselves
 
-<Badge text="Next release" /> When you ask Claude Code or Codex in Lever's terminal for work, it gets a card as soon as it changes a file or commits
+When you ask Claude Code or Codex in Lever's terminal for work, it gets a card as soon as it changes a file or commits
 without one. You don't set anything up. The card is named after what you typed, it is in **Doing** in the project's board
 note, and it is linked to the agent's pane. Nothing notifies you.
 
@@ -105,13 +105,13 @@ says it once above the columns, in one line however many cards closed.
 **Undo**, there or on the card, puts the card back exactly as it was and keeps it open. It isn't closed again unless new
 work lands on it.
 
-<Badge text="Next release" /> A squash or a rebase merge on GitHub puts other commits on the main branch. Lever then goes by the pull
+A squash or a rebase merge on GitHub puts other commits on the main branch. Lever then goes by the pull
 request: once it is merged into the main branch, the commits in it count as landed. The card says **Closed by
 itself: merged in #123** and links the pull request. This needs GitHub's command-line tool, `gh`, signed in on the
 computer the agent runs on. Lever only reads with it, and without it the card stays open. In a fork, name the original
 repository's remote `upstream`.
 
-<Badge text="Next release" /> The details of a done card, on any device, also say which release its work is in: **In v1.0.68** for the first
+The details of a done card, on any device, also say which release its work is in: **In v1.0.68** for the first
 release that has all of its commits, or **Waiting for a release** until there is one. Lever goes by the version tags of
 the repository on the computer the agent runs on, as last fetched, and leaves out pre-releases such as `v2.0.0-rc.1`. The
 line is missing when the card names no commits or commits of two repositories, when the repository has no version tags,
@@ -132,7 +132,7 @@ a paired computer you see the same lines and can press **Close** or **Keep open*
 only over SSH can press **Close** alone. **Undo** is only on that computer; elsewhere, move the
 card back to reopen it.
 
-In **Settings › Todos › Finished cards** (<Badge text="Next release" /> **Cards by themselves**), **Close finished cards by themselves** turns this off: the card then asks you
+In **Settings › Todos › Cards by themselves**, **Close finished cards by themselves** turns this off: the card then asks you
 instead. The quiet minutes are yours to set, from 1 to 1440. The main branch is the one under **Tidy up the board**. All of this needs
 **Keep a work graph** in [Settings › Terminal › Agents](/docs/guides/terminal/#settings--terminal--agents). With it off, nothing closes by itself, and the settings page says so.
 

@@ -2115,7 +2115,7 @@ one reaches the server, and the last change wins. **Desktop notifications** is t
 | **Watch for coding agents** | On | Off, Lever doesn't look for agents at all: the list stays empty, and there are no marks, status item or notifications (`agents`). |
 | **Keep a work graph** | On | What each agent reads, edits and runs, for the right panel's [Work graph](#work-graph), kept 30 days on the computer the terminal server runs on (`graph`). Off, nothing is read or kept. |
 | **Give agents Lever's context** | On | Claude Code and Codex started in a pane learn about your board and notes for that session (`agent_context`). See [Lever's context for agents](#levers-context-for-agents). |
-| **Give agents my rules** <Badge text="Next release" /> | On | Each agent gets the lines of your note **Rules for agents** that are for it (`agent_rules`). It needs **Give agents Lever's context**. See [Your rules for agents](#your-rules-for-agents). |
+| **Give agents my rules** | On | Each agent gets the lines of your note **Rules for agents** that are for it (`agent_rules`). It needs **Give agents Lever's context**. See [Your rules for agents](#your-rules-for-agents). |
 | **Say when an agent looks done** | On | When an agent's turn ends, a small model reads its last message (or the pane's last 40 lines) and the linked card's title once, and the [Agents list](#the-agents-list) and the tab say whether it looks done, asks you or stopped early (`agent_judge`). That text goes only to Haiku through your own Anthropic API key, else through Claude Code run with its tools off, never to the Lever server. With neither set up, nothing is sent and nothing new shows. Only the computer running the terminal server asks; an iPad or iPhone shows what it said. |
 | **Desktop notifications** | On | Shows notifications outside Lever too: agents' (as the switches below choose) and your own from [`leverctl notify`](/docs/developers/aidectl/#notify), from this computer and from computers opened with **Open remote Lever…**. This one is this app's own, not the server's (Linux: `desktop_notifications` under `[terminal]`). Off, each computer's terminal server still keeps its notifications, and this computer's are in the notification center. |
 | **Notify when an agent finishes** | On | A notification when an agent's turn ends (`notify_done`). Off, it still shows as **Done**. It then chooses only what goes to the desktop and your phone: the notification center keeps it. |
@@ -2286,7 +2286,7 @@ what Lever decided when that session started.
 
 #### Your rules for agents
 
-<Badge text="Next release" /> Write what you keep telling your agents once, in a note, and each Claude Code or Codex you start in a
+Write what you keep telling your agents once, in a note, and each Claude Code or Codex you start in a
 pane gets the lines that are for it. On the Mac or Linux, choose **Edit rules** under **Settings › Terminal › Agents**. It opens the
 note `agent-rules.md` at the top of your vault and makes it when there is none.
 

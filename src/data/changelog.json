@@ -2,6 +2,159 @@
     "note": "AIDE's feature catalogue, as scripts/sync-from-aide.mjs last read it.",
     "releases": [
         {
+            "version": "next",
+            "items": [
+                {
+                    "id": "local-agents",
+                    "title": {
+                        "en": "Agents on this computer",
+                        "ko": "이 컴퓨터의 에이전트"
+                    },
+                    "manual": "guides/agent-board",
+                    "kind": "changed",
+                    "text": {
+                        "en": "A scheduled agent that stopped at Claude's or Codex's usage limit now goes on by itself a little after the limit resets, also while Lever is closed. It checks first that the limit really is over, never uses paid extra usage, and leaves alone what you typed in or closed. Turn it off with Go on after a limit in Settings › Terminal › Agents on the Mac and Linux.",
+                        "ko": "Claude나 Codex의 사용 한도에 걸려 멈춘 예약 에이전트가 이제 한도가 풀리고 조금 뒤 스스로 이어서 일해요. Lever를 닫아 두어도 이어서 해요. 한도가 정말 풀렸는지 먼저 확인하고, 유료 추가 사용량은 절대 쓰지 않으며, 직접 입력했거나 닫은 에이전트는 그대로 둬요. Mac과 Linux의 설정 › 터미널 › 에이전트에서 한도가 풀리면 이어서 하기로 끌 수 있어요."
+                    }
+                }
+            ]
+        },
+        {
+            "version": "1.0.69",
+            "items": [
+                {
+                    "id": "home",
+                    "title": {
+                        "en": "Home",
+                        "ko": "홈"
+                    },
+                    "manual": "guides/home",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Home tells you what the board did while you were away, under Finished: the cards that closed by themselves in one row, those that ask whether to close in another, and how many look out of date when there are more than before. Each row opens the Board, where you can undo, close or keep them open. On the Mac, Linux, iPhone and iPad.",
+                        "ko": "자리를 비운 동안 보드에서 일어난 일을 홈의 끝남에서 알려 줘요. 저절로 닫힌 카드는 한 줄로, 닫을지 묻는 카드는 다른 한 줄로 보여 주고, 정리할 때가 된 카드는 전보다 늘었을 때 몇 개인지 알려 줘요. 줄을 누르면 보드가 열리고, 거기서 실행 취소하거나 닫거나 열어 둘 수 있어요. Mac, Linux, iPhone, iPad."
+                    }
+                },
+                {
+                    "id": "board",
+                    "title": {
+                        "en": "Agent board",
+                        "ko": "에이전트 보드"
+                    },
+                    "manual": "guides/agent-board",
+                    "kind": "changed",
+                    "text": {
+                        "en": "An agent you asked for work gets a card on the board by itself, named after what you typed, as soon as it changes a file or commits without one. It says Made by itself until its agent or you take it over. Not a task removes it, and that conversation makes no more. A short go on brings its finished card back. Off in Settings › Todos on a computer.",
+                        "ko": "일을 맡긴 에이전트가 카드 없이 파일을 바꾸거나 커밋하면 보드에 카드가 저절로 생기고, 입력한 말이 제목이 돼요. 에이전트가 이어받거나 직접 고칠 때까지 저절로 만든 카드라고 나와요. 할 일 아님을 누르면 카드가 지워지고 그 대화에서는 더 생기지 않아요. 계속해줘처럼 짧게 말하면 끝난 카드가 다시 열려요. 끄려면 컴퓨터에서 설정 › 할 일로 가세요."
+                    }
+                },
+                {
+                    "id": "board",
+                    "title": {
+                        "en": "Agent board",
+                        "ko": "에이전트 보드"
+                    },
+                    "manual": "guides/agent-board",
+                    "kind": "changed",
+                    "text": {
+                        "en": "A card also closes by itself when its pull request was merged on GitHub with a squash or a rebase, and says which: merged in #123, and links it. It needs GitHub's command-line tool, gh, signed in on the computer the agent works on.",
+                        "ko": "GitHub에서 스쿼시나 리베이스로 병합한 풀 리퀘스트의 카드도 저절로 닫히고, #123에서 병합됨처럼 어느 것인지 알려 줘요. 카드에 풀 리퀘스트 링크도 남아요. 에이전트가 일하는 컴퓨터에 GitHub 명령줄 도구 gh가 로그인되어 있어야 해요."
+                    }
+                },
+                {
+                    "id": "board",
+                    "title": {
+                        "en": "Agent board",
+                        "ko": "에이전트 보드"
+                    },
+                    "manual": "guides/agent-board",
+                    "kind": "changed",
+                    "text": {
+                        "en": "A done card's details say which release its work is in, as In v1.0.68, or Waiting for a release while it is in none yet. It goes by the version tags of the repository on the computer the agent works on, and shows nothing for a repository without them or for a pull request merged with a squash or a rebase.",
+                        "ko": "완료한 카드를 열면 그 작업이 어느 릴리스에 들어갔는지 v1.0.68에 포함됨처럼 나오고, 아직 어디에도 없으면 릴리스를 기다리는 중이라고 나와요. 에이전트가 일하는 컴퓨터에 있는 저장소의 버전 태그로 알아봐요. 버전 태그가 없는 저장소나 스쿼시, 리베이스로 병합한 풀 리퀘스트의 카드에는 아무것도 나오지 않아요."
+                    }
+                },
+                {
+                    "id": "terminal",
+                    "title": {
+                        "en": "Terminal",
+                        "ko": "터미널"
+                    },
+                    "manual": "guides/terminal",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Write rules for your agents once, in the note Rules for agents. Settings › Terminal › Edit rules makes it. New lines reach no agent until you press Use over the note on the Mac or Linux; a line you take out stops at once. Each agent's details say which rules it was given. Rules are given, not enforced.",
+                        "ko": "에이전트에게 줄 규칙을 에이전트 규칙 노트에 한 번만 적어 두세요. 설정 › 터미널 › 규칙 편집을 누르면 노트가 만들어져요. 새 줄은 Mac이나 Linux에서 노트 위의 사용을 눌러야 에이전트에게 가고, 지운 줄은 바로 빠져요. 어떤 규칙을 받았는지는 에이전트 상세에서 볼 수 있어요. 규칙은 전달할 뿐 강제하지는 않아요."
+                    }
+                },
+                {
+                    "id": "local-agents",
+                    "title": {
+                        "en": "Agents on this computer",
+                        "ko": "이 컴퓨터의 에이전트"
+                    },
+                    "manual": "guides/agent-board",
+                    "kind": "changed",
+                    "text": {
+                        "en": "A scheduled agent whose time passed while the computer was off or asleep can run once when Lever is back. Run later if missed is on for new schedules; turn it on in Edit agent for those you already have. The run says when it was due.",
+                        "ko": "컴퓨터가 꺼져 있거나 잠자는 동안 시간이 지난 예약 에이전트를 Lever가 다시 켜졌을 때 한 번 실행할 수 있어요. 놓치면 나중에 실행은 새 예약에 켜져 있고, 이미 있는 예약은 에이전트 편집에서 켜세요. 실행에는 원래 예정 시간도 보여요."
+                    }
+                },
+                {
+                    "id": "local-agents",
+                    "title": {
+                        "en": "Agents on this computer",
+                        "ko": "이 컴퓨터의 에이전트"
+                    },
+                    "manual": "guides/agent-board",
+                    "kind": "changed",
+                    "text": {
+                        "en": "An agent on a schedule now waits when Claude or Codex has used 70 percent of its 5-hour limit, and starts after the reset. Home and Automations say why it waits, with Start now to start it at once. Change the number or turn it off in Settings › Triggers on the Mac and Linux; the iPhone and iPad show what waits. What you start yourself never waits.",
+                        "ko": "이제 Claude나 Codex가 5시간 한도를 70퍼센트 쓰면 예약된 에이전트가 기다렸다가 한도가 초기화된 뒤 시작해요. 왜 기다리는지 홈과 자동 실행에서 보여주고, 지금 시작으로 바로 시작할 수 있어요. Mac과 Linux의 설정 › 트리거에서 숫자를 바꾸거나 끌 수 있고, iPhone과 iPad에서는 기다리는 실행을 볼 수 있어요. 직접 시작한 실행은 기다리지 않아요."
+                    }
+                },
+                {
+                    "id": "local-agents",
+                    "title": {
+                        "en": "Agents on this computer",
+                        "ko": "이 컴퓨터의 에이전트"
+                    },
+                    "manual": "guides/agent-board",
+                    "kind": "changed",
+                    "text": {
+                        "en": "See and change an agent's schedules from another device: Edit agent on the iPhone, the iPad, the Mac and Linux shows the ones on the computer that hosts the vault, and saves them there. The device is paired with that computer, and Lever is open on it. Times are in that computer's time zone.",
+                        "ko": "다른 기기에서도 에이전트의 예약을 보고 바꿀 수 있어요. iPhone, iPad, Mac, Linux의 에이전트 편집이 vault를 호스팅하는 컴퓨터의 예약을 보여 주고 그곳에 저장해요. 기기가 그 컴퓨터와 페어링되어 있고, 그 컴퓨터에 Lever가 열려 있어야 해요. 시간은 그 컴퓨터의 시간대를 따라요."
+                    }
+                },
+                {
+                    "id": "local-agents",
+                    "title": {
+                        "en": "Agents on this computer",
+                        "ko": "이 컴퓨터의 에이전트"
+                    },
+                    "manual": "guides/agent-board",
+                    "kind": "changed",
+                    "text": {
+                        "en": "An agent that stops at Claude's or Codex's usage limit says so instead of looking finished: when the limit resets, and for an open Claude, that it goes on by itself then. Agents that stop together send one notification, and a scheduled agent waits for the reset without using up its time limit. On the Mac, Linux, iPhone and iPad.",
+                        "ko": "Claude나 Codex의 사용 한도에 걸려 멈춘 에이전트는 이제 끝난 것처럼 보이지 않고 한도에 도달했다고 알려 줘요. 한도가 언제 풀리는지, 열려 있는 Claude라면 그때 이어서 진행한다는 것도 보여 줘요. 함께 멈춘 에이전트들은 알림을 하나만 보내고, 예약된 에이전트는 시간 제한을 쓰지 않고 한도가 풀리기를 기다려요. Mac, Linux, iPhone, iPad에서 쓸 수 있어요."
+                    }
+                },
+                {
+                    "id": "local-agents",
+                    "title": {
+                        "en": "Agents on this computer",
+                        "ko": "이 컴퓨터의 에이전트"
+                    },
+                    "manual": "guides/agent-board",
+                    "kind": "changed",
+                    "text": {
+                        "en": "An agent on a schedule can start only when there is something new for it: new commits in its folder, or changed notes in the vault or a folder of it. Otherwise it opens no tab, sends no notification and uses none of your Claude or Codex limit, and Automations says Nothing new. Choose it under Start only when in Schedule agent or Edit agent.",
+                        "ko": "예약한 에이전트가 새로운 것이 있을 때만 시작하게 할 수 있어요. 에이전트의 폴더에 새 커밋이 있거나, 보관소 전체나 그 안의 한 폴더에서 노트가 바뀌었을 때예요. 새로운 것이 없으면 탭도 열지 않고 알림도 보내지 않고 Claude나 Codex 한도도 쓰지 않아요. 자동 실행에는 새로운 것 없음으로 보여요. 에이전트 예약 실행이나 에이전트 편집의 시작 조건에서 골라요."
+                    }
+                }
+            ]
+        },
+        {
             "version": "1.0.68",
             "items": [
                 {
