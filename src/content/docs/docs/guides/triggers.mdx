@@ -59,6 +59,29 @@ than the form can show, such as one with a schedule, a command or a condition of
 
 Give a trigger a new name in the form and it keeps its switch, its runs and what waits. You can't rename it while it runs.
 
+### Make a trigger by saying it
+
+<Badge text="Next release" /> On Linux, tell the [assistant](/docs/guides/assistant/) what should start an agent: "When a review is asked of me, have the
+reviewer look at it and ask me before it does anything." **Say it instead** on the Triggers page opens the assistant for that. On the Mac, use the form for now.
+
+A card shows the trigger it would make: when it starts, only if what, which agent, what the agent is asked to do and what it may do.
+Under **Last 14 days** you see which signals would have started it, and which wouldn't.
+
+- If something is unclear, such as which agent, the card asks. Choose an answer, or say it.
+- To correct it, say so: "only in #builds". The same card changes. **Edit…** changes what the agent is asked, and **Change…** opens the form, filled in.
+- If a plugin is off, or triggers are, the card says so and has the button that leads there.
+- An agent only prepares unless you say more. It gets full access only when you say that it needn't ask, and the card warns you.
+
+Nothing is on until you press **Turn on**; saying yes doesn't do it. **Undo** takes the trigger out again. **Not now**, or a new conversation, drops it.
+
+To stop one, say "stop the review one". Its switch goes off, and **Undo** turns it on again. If several fit, choose one. "Stop everything" is
+[**Pause all**](#pause-all). To change or remove a trigger you have, or to start an agent on a schedule, use the form and
+[Schedule agent](/docs/guides/personas/#run-on-a-schedule).
+
+Your message goes to the assistant like any other, with [what it always sees](/docs/guides/assistant/#what-it-sees). The trigger is then read in a request of its own,
+with only your own messages and the names of your agents, triggers and kinds of signals; the signals under **Last 14 days** aren't in it. Don't write a key or a token there: the
+assistant's model gets it with the message. Lever makes no trigger from such a message and says where keys belong.
+
 ### Copy a trigger to another computer
 
 To use a trigger on another computer, or hand it to someone:

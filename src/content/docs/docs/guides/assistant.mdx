@@ -5,7 +5,7 @@ sidebar:
     order: 9
 ---
 
-import { Aside } from "@astrojs/starlight/components";
+import { Aside, Badge } from "@astrojs/starlight/components";
 
 The assistant plans your day with you. You tell it what you want ("Plan my day", "I lost the
 afternoon, what can move?"), and it answers with a short reply and concrete changes to your todos:
@@ -155,6 +155,12 @@ changes the text, **Drop** discards it, and **Open in Slack** opens the message 
 - Slack takes 4,000 characters in one message. **Edit** counts them, and a longer text can't be saved.
 
 You can do this on the Mac, Linux, iPhone and iPad, not on Android yet.
+
+## Ask it to start an agent on a signal
+
+<Badge text="Next release" /> On Linux, say "When a review is asked of me, start the reviewer", and a card shows the
+[trigger](/docs/guides/triggers/#make-a-trigger-by-saying-it) it would make. It's on only when you press **Turn on**. On the other
+devices, the assistant tells you where triggers are made.
 
 ## Memory and goals
 
