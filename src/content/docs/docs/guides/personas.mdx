@@ -46,7 +46,7 @@ and **Open pane** goes to its pane while that is open.
 | **How much it may do** | **Only look and report** is the first choice: it reads and reports, and changes nothing. **Ask before changes** lets it work and asks you as the agent always does. **Do everything without asking** turns the questions off. |
 | **Look things up on the web** | Lets a Claude agent that only looks search the web too. It only searches and doesn't open pages itself, so a page can't make it open an address that carries out what it read. Agents you made before with this choice change the next time each starts; a tool list you wrote yourself stays as it is. |
 | **May suggest** | What a scheduled run may [suggest for you to approve](#let-an-agent-suggest): **Moving folders to the Trash**, **Opening a pull request**, or both. Off, it suggests nothing. |
-| **Schedules** | Only in **Edit**, on the Mac and Linux (not the Mac App Store version): when the agent [runs on its own](#change-a-schedule). |
+| **Schedules** | Only in **Edit**, on the Mac and Linux (not the Mac App Store version): when the agent [runs on its own](#change-a-schedule). <Badge text="Next release" /> On the iPhone and iPad too, for [a vault on another computer](#schedules-on-another-computer). |
 
 **Try it now** starts the agent in a new tab while you watch, before anything is saved. A bar over the terminal then has
 **Save**, **Save and schedule…** (Mac and Linux, not the Mac App Store version), **Edit** to go back to the form, and **Discard**, which drops the agent
@@ -57,7 +57,8 @@ hand in the note stay as they are and show as **Its own rules, as the note has t
 such a note, the form asks you to choose how much it may do, since the rules were written for the other one.
 
 The iPhone and iPad list, make, edit and start agents. They don't schedule them or show the next run or the last ones, since schedules
-run from [Triggers](/docs/guides/triggers/) on a Mac or Linux computer. **Edit** there says which computer runs them.
+run from [Triggers](/docs/guides/triggers/) on a Mac or Linux computer. **Edit** there says which computer runs them. <Badge text="Next release" /> When
+they're paired with the computer that hosts your vault, **Edit** also [shows the schedules and changes them](#schedules-on-another-computer).
 
 ## Starting a persona
 
@@ -217,7 +218,19 @@ when it runs, choose whether it [runs later if missed](#when-a-run-is-missed) <B
 - A time you wrote by hand in `triggers.toml` that isn't one of the choices shows as **As written** and stays that way
   until you pick another. Your comments and the schedule's other settings in the file stay too.
 - If the schedule changed in the file while the form was open, nothing is saved and the form says so.
-- If another computer hosts your vault, its schedules run there: the form says so, and you change them in Lever on that computer.
+- If another computer hosts your vault, its schedules run there: the form says so, and you change them in Lever on that computer. <Badge text="Next release" /> From a paired device you can [change them in the form](#schedules-on-another-computer).
+
+### Schedules on another computer
+
+<Badge text="Next release" /> When your iPhone, iPad, Mac or Linux computer is paired with the computer that hosts your vault, **Edit** shows that
+computer's schedules and changes them there. Lever has to be open on that computer, in a version that can do this, and the vault has to be on its list.
+
+- Times are in that computer's time zone. The form names the zone when it isn't your device's.
+- A schedule that shows as **As written** can only be changed on that computer.
+- If the agent's schedules changed there while the form was open, nothing is saved, and the form shows them as they are now.
+- Saving a schedule you added turns Triggers on there if it was off.
+- When Lever there doesn't answer, the form says why and shows no schedules. You can still edit the rest of the agent.
+- A vault on [a server of your own](/docs/self-hosting/own-server/) has no Lever app to ask, so its schedules can't be changed from the form.
 
 ### What a scheduled run may do
 
