@@ -5,7 +5,7 @@ sidebar:
     order: 15
 ---
 
-import { Aside } from "@astrojs/starlight/components";
+import { Aside, Badge } from "@astrojs/starlight/components";
 
 A persona is a coding agent with a fixed job: a reviewer, a morning triage, a release check. One note says who it is (its
 role, which agent runs it, the model, the tools it may use and where it keeps what it learns), and `leverctl persona run`
@@ -362,20 +362,42 @@ Then the row says what the review came to:
 | | |
 |---|---|
 | **Review: Approved** | Nothing has to change. |
-| **Review: Changes asked for** | There are findings to look at. |
+| **Review: Changes asked for** | There are findings. <Badge text="Next release" /> They go to the agent by themselves. |
 | **Review: Needs your decision** | Only you can settle something in it. |
 | **Reviewed, without a verdict** | The Reviewer didn't say. Read what it wrote. |
 | **The review didn't finish** | It failed or was cut off, and the review says why. |
 
+### It fixes what was found and is reviewed again
+
+<Badge text="Next release" /> When changes are asked for, Lever sends the review to the agent as soon as it's idle with an empty prompt. The agent checks each
+finding, fixes the valid ones and answers the rest with a reason. If it changed anything, a new Reviewer then reads the work again, along with
+those answers. One start comes to 3 reviews at most. The agent's row says where it is, such as **Fixing, review 1 of 3**, and then
+how it ended:
+
+| | |
+|---|---|
+| **Approved after 2 reviews** | The last review found nothing that has to change. |
+| **Needs you: they disagree** | The agent refused a finding and the Reviewer still holds it, or only you can settle it. |
+| **Stopped after 3 reviews, changes still asked for** | It doesn't start a fourth. |
+| **Stopped: nothing changed since the last review** | The agent finished its turn and changed nothing, for example because it refused every finding. |
+| **Stopped: you typed here** | You typed to the agent, so nothing more is sent by itself. Answering its question doesn't stop it. |
+
+You get one notification at the end, not one for each review. **Stop the review** and **Stop** on Home end it at any time; the agent
+finishes the turn it's in. While the agent works, asks you something, has words in its prompt or is at its usage limit, the review
+waits and the row says for what. If the agent was closed, or works in another folder or conversation, nothing is sent, and Lever never
+opens a closed agent for it.
+
+### Read or send a review yourself
+
 **Show the review…** opens what it wrote. **Send to Claude** or **Send to Codex** gives it to the agent whose work it is, which is asked to
 check each finding, fix the valid ones and answer the rest with a reason. An approved review has nothing to send. **Dismiss** puts the
-review away; the Reviewer's tab stays.
+review away; the Reviewer's tab stays. <Badge text="Next release" /> If you send or dismiss a review yourself, nothing more goes on by itself.
 
-A review isn't sent while the agent is working, is asking you something, has words typed in its prompt, or has moved to
+**Send** doesn't go through while the agent is working, is asking you something, has words typed in its prompt, or has moved to
 another folder or conversation. Lever says why, and the review stays, so you can send it later.
 
-A review is another agent's opinion. It doesn't approve, commit or merge anything, and it doesn't move a board card. The agent
-has to work in a Git repository.
+A review is another agent's opinion. It doesn't approve, commit or merge anything, and it doesn't move a board card. <Badge text="Next release" /> The agent
+that fixes is told not to commit, push or merge either. The agent has to work in a Git repository.
 
 ## How a run keeps its persona
 

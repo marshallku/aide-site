@@ -5,6 +5,8 @@ sidebar:
     order: 15
 ---
 
+import { Badge } from "@astrojs/starlight/components";
+
 When Claude Code, Codex or Grok works on a task with more than one step, it writes its plan into your notes as a card: a short title, its steps, and a line that says what it's doing now. You see the work in your notes without reading the agent's terminal, and you can tick a step yourself at any time.
 
 ## What a card looks like
@@ -68,7 +70,7 @@ Only a plugin that asked for `notes:write:personas` by name can change a persona
 enough.
 
 When an agent has finished, another one can [review its work](/docs/guides/personas/#have-an-agents-work-reviewed). The review
-changes no card.
+changes no card. <Badge text="Next release" /> Neither does the agent's fixing of what the review found.
 
 ## A worktree for a card
 

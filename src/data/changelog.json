@@ -18,6 +18,19 @@
                     }
                 },
                 {
+                    "id": "local-agents",
+                    "title": {
+                        "en": "Agents on this computer",
+                        "ko": "이 컴퓨터의 에이전트"
+                    },
+                    "manual": "guides/agent-board",
+                    "kind": "changed",
+                    "text": {
+                        "en": "An agent whose work was reviewed now fixes what the review found and is reviewed again, with at most three reviews in all. After Review this, a review that asks for changes goes to the agent by itself, and a new Reviewer reads the work again. It ends when the work is approved, when nothing changed, when the two disagree and you have to decide, when you type in the agent's pane, or with Stop the review. The agents are told to commit and merge nothing. On the Mac, Linux, iPhone and iPad.",
+                        "ko": "작업을 리뷰받은 에이전트가 이제 지적을 스스로 고치고 다시 리뷰받아요. 이 작업 리뷰하기를 고른 뒤 수정 요청이 나오면 작업한 에이전트에게 저절로 보내고, 고치고 나면 새 리뷰어가 다시 읽어요. 리뷰는 많아야 3번이에요. 승인되거나, 바뀐 것이 없거나, 둘의 의견이 달라 직접 정해야 하거나, 에이전트의 페인에 입력하거나, 리뷰 중단을 누르면 끝나요. 에이전트들에게 커밋하거나 머지하지 말라고 일러둬요. Mac, Linux, iPhone, iPad에서 쓸 수 있어요."
+                    }
+                },
+                {
                     "id": "triggers",
                     "title": {
                         "en": "Triggers",
