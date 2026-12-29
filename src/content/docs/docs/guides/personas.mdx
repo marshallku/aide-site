@@ -345,6 +345,38 @@ the suggestion on Home says so and has no buttons.
 
 A run you start by hand doesn't suggest anything, and neither does one that something from outside Lever started.
 
+## Have an agent's work reviewed
+
+<Badge text="Next release" /> A second agent can read what a Claude Code or Codex agent did before you do. In **Agents**, open the menu of the
+agent's row and choose **Review this**. On the Mac, Linux and iPad it's in the command palette too, for the pane you're in.
+
+The [Reviewer](#built-in-personas) starts in a tab of its own, in the same folder, and you stay where you are. Codex reviews Claude Code's
+work, and Claude Code reviews Codex's. Here it reads everything that isn't committed in that folder, or the last commit when nothing is. It's told to change, commit and push nothing. If you have your own `personas/reviewer.md`,
+that one does the review.
+
+Meanwhile the agent's row says **Being reviewed**. If another agent works in the same folder, the row says so, because the
+review covers its changes too. **Stop the review** in the same menu ends it, and so does **Stop** on [Home](/docs/guides/home/).
+
+Then the row says what the review came to:
+
+| | |
+|---|---|
+| **Review: Approved** | Nothing has to change. |
+| **Review: Changes asked for** | There are findings to look at. |
+| **Review: Needs your decision** | Only you can settle something in it. |
+| **Reviewed, without a verdict** | The Reviewer didn't say. Read what it wrote. |
+| **The review didn't finish** | It failed or was cut off, and the review says why. |
+
+**Show the review…** opens what it wrote. **Send to Claude** or **Send to Codex** gives it to the agent whose work it is, which is asked to
+check each finding, fix the valid ones and answer the rest with a reason. An approved review has nothing to send. **Dismiss** puts the
+review away; the Reviewer's tab stays.
+
+A review isn't sent while the agent is working, is asking you something, has words typed in its prompt, or has moved to
+another folder or conversation. Lever says why, and the review stays, so you can send it later.
+
+A review is another agent's opinion. It doesn't approve, commit or merge anything, and it doesn't move a board card. The agent
+has to work in a Git repository.
+
 ## How a run keeps its persona
 
 Each run takes a copy of the persona as it was. Editing the note changes the next run, never a persona that is already
