@@ -5,7 +5,7 @@ sidebar:
     order: 17
 ---
 
-import { Aside, Steps } from "@astrojs/starlight/components";
+import { Aside, Badge, Steps } from "@astrojs/starlight/components";
 
 Triggers run something for you when something happens: when a note appears in a folder, a
 terminal rings its bell, a focus ends, a calendar event is about to start, or on a schedule. Each
@@ -74,6 +74,13 @@ Under **Last 14 days** you see which signals would have started it, and which wo
 - An agent only prepares unless you say more. It gets full access only when you say that it needn't ask, and the card warns you.
 
 Nothing is on until you press **Turn on**; saying yes doesn't do it. **Undo** takes the trigger out again. **Not now**, or a new conversation, drops it.
+
+<Badge text="Next release" /> To see what the agent would do before you turn a trigger on or save a change to it, press **Try on one** and pick a signal of the last 14 days. The agent runs once on it, and **Trial** on the card shows what it prepared.
+
+- It uses your agent's plan, like any run, and counts as one of the [agents at once](#how-many-agents-at-once) while it runs.
+- It only prepares, even if the trigger will have full access. What comes after **Start** can't be tried.
+- It turns nothing on, and it isn't in Automations. **Stop**, a corrected card, **Turn on**, **Save** and **Not now** end it.
+- It needs a Claude Code persona and at least one signal in the last 14 days. Otherwise the card says why you can't try it.
 
 To stop one, say "stop the review one". Its switch goes off, and **Undo** turns it on again. If several fit, choose one. "Stop everything" is
 [**Pause all**](#pause-all). To start an agent on a schedule, use [Schedule agent](/docs/guides/personas/#run-on-a-schedule).
