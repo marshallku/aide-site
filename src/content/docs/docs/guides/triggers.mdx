@@ -76,8 +76,15 @@ Under **Last 14 days** you see which signals would have started it, and which wo
 Nothing is on until you press **Turn on**; saying yes doesn't do it. **Undo** takes the trigger out again. **Not now**, or a new conversation, drops it.
 
 To stop one, say "stop the review one". Its switch goes off, and **Undo** turns it on again. If several fit, choose one. "Stop everything" is
-[**Pause all**](#pause-all). To change or remove a trigger you have, or to start an agent on a schedule, use the form and
-[Schedule agent](/docs/guides/personas/#run-on-a-schedule).
+[**Pause all**](#pause-all). To start an agent on a schedule, use [Schedule agent](/docs/guides/personas/#run-on-a-schedule).
+
+<Badge text="Next release" /> To change or remove a trigger you have, say that too: "make the review one only #reviews", or "remove the build one".
+
+- A change shows each new value with what it was before. **Save** writes it, and **Undo** puts the trigger back as it was, unless it changed since. If the trigger changed since the card was drawn, nothing is saved and the card shows it as it is now.
+- **Remove** takes the trigger out of the file. **Undo** puts it back in its place, with its switch as it was.
+- If several fit, choose one.
+- What a trigger may do never changes by saying it. For that, and to change a trigger with full access, the card has **Change…**, which opens the form.
+- A trigger the form can't show can only be switched off by saying it. The card says why and offers **Edit triggers file**.
 
 Your message goes to the assistant like any other, with [what it always sees](/docs/guides/assistant/#what-it-sees). The trigger is then read in a request of its own,
 with only your own messages and the names of your agents, triggers and kinds of signals; the signals under **Last 14 days** aren't in it. Don't write a key or a token there: the
@@ -317,6 +324,8 @@ The agent starts on the computer that runs the trigger, never on the device you 
 - If the computer doesn't answer in time, the row says that your press may have gone through. Lever doesn't press again by itself: Home shows whether the result still waits.
 
 ## The Triggers page
+
+<Badge text="Next release" /> On the Mac and Linux, **Added outside Lever** names the triggers that start an agent and got into `triggers.toml` since you last looked at this page. Those you add in Lever, with the form, a card or **Schedule agent**, aren't named. The ones it names work already, so if you didn't add one, switch it off or remove it. Each is named once.
 
 The page lists each trigger with what it listens for or its schedule, its action, its last runs
 and a switch. **Add trigger…** and each trigger's **More** menu open [the form](#start-an-agent-on-a-signal). **Run now** runs a trigger once; one that waits for [room](#how-many-agents-at-once) or for you to [look at results](#results-that-wait-for-you) says **Start now** instead and starts what it waits for. Each run shows how it ended and, for a command,
