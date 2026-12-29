@@ -5,7 +5,7 @@ sidebar:
     order: 14
 ---
 
-import { Aside, Badge } from "@astrojs/starlight/components";
+import { Aside } from "@astrojs/starlight/components";
 
 On the Mac and Linux, Lever has a terminal of its own, so you can keep a shell next to your notes. On
 the iPhone, which has no local shell, the SSH section opens terminals to your servers instead.
@@ -1595,7 +1595,7 @@ space.
 
 #### After a usage limit
 
-<Badge text="Next release" /> An agent that stopped at a usage limit has buttons in its details, in the agent overview and on Home. On the iPhone and
+An agent that stopped at a usage limit has buttons in its details, in the agent overview and on Home. On the iPhone and
 iPad they're in the agent's details and on Home.
 
 - **Go on** shows once the limit is over. Press it, and Lever tells the agent to continue where it stopped. If the agent has quit, its
@@ -2146,7 +2146,7 @@ one reaches the server, and the last change wins. **Desktop notifications** is t
 | **Give agents Lever's context** | On | Claude Code and Codex started in a pane learn about your board and notes for that session (`agent_context`). See [Lever's context for agents](#levers-context-for-agents). |
 | **Give agents my rules** | On | Each agent gets the lines of your note **Rules for agents** that are for it (`agent_rules`). It needs **Give agents Lever's context**. See [Your rules for agents](#your-rules-for-agents). |
 | **Say when an agent looks done** | On | When an agent's turn ends, a small model reads its last message (or the pane's last 40 lines) and the linked card's title once, and the [Agents list](#the-agents-list) and the tab say whether it looks done, asks you or stopped early (`agent_judge`). That text goes only to Haiku through your own Anthropic API key, else through Claude Code run with its tools off, never to the Lever server. With neither set up, nothing is sent and nothing new shows. Only the computer running the terminal server asks; an iPad or iPhone shows what it said. |
-| **Go on after a limit** <Badge text="Next release" /> | Scheduled runs | Which agents that stopped at a usage limit go on a little after the reset, also while Lever is closed, and never with paid extra usage (`go_on_after_limit`). **Scheduled runs** are the runs in [My agents](/docs/guides/personas/). **All agents** adds the ones you started yourself while their tab is open, but an open Claude Code is left to go on by itself. With **Off**, Lever continues only what you choose with [the agent's own buttons](#after-a-usage-limit). An iPhone or iPad follows the computer running the terminal server. |
+| **Go on after a limit** | Scheduled runs | Which agents that stopped at a usage limit go on a little after the reset, also while Lever is closed, and never with paid extra usage (`go_on_after_limit`). **Scheduled runs** are the runs in [My agents](/docs/guides/personas/). **All agents** adds the ones you started yourself while their tab is open, but an open Claude Code is left to go on by itself. With **Off**, Lever continues only what you choose with [the agent's own buttons](#after-a-usage-limit). An iPhone or iPad follows the computer running the terminal server. |
 | **Desktop notifications** | On | Shows notifications outside Lever too: agents' (as the switches below choose) and your own from [`leverctl notify`](/docs/developers/aidectl/#notify), from this computer and from computers opened with **Open remote Lever…**. This one is this app's own, not the server's (Linux: `desktop_notifications` under `[terminal]`). Off, each computer's terminal server still keeps its notifications, and this computer's are in the notification center. |
 | **Notify when an agent finishes** | On | A notification when an agent's turn ends (`notify_done`). Off, it still shows as **Done**. It then chooses only what goes to the desktop and your phone: the notification center keeps it. |
 | **Notify when an agent needs you** | On | A notification when an agent asks you something (`notify_blocked`). Desktop and phone only, as above. |

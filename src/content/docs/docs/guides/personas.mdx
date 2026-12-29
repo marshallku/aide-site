@@ -5,7 +5,7 @@ sidebar:
     order: 15
 ---
 
-import { Aside, Badge } from "@astrojs/starlight/components";
+import { Aside } from "@astrojs/starlight/components";
 
 A persona is a coding agent with a fixed job: a reviewer, a morning triage, a release check. One note says who it is (its
 role, which agent runs it, the model, the tools it may use and where it keeps what it learns), and `leverctl persona run`
@@ -292,11 +292,11 @@ towards its time limit. If the agent hasn't gone on 30 minutes after the reset, 
 limit as the reason. It ends so at once when the limit is a weekly one or resets more than 24 hours later, and 5 hours
 30 minutes after the stop when the agent doesn't say when its limit resets.
 
-<Badge text="Next release" /> A run that is still waiting is continued by Lever two minutes after the reset, even with its window closed or the app quit. An
+A run that is still waiting is continued by Lever two minutes after the reset, even with its window closed or the app quit. An
 open Codex is told to continue where it stopped, and a Claude Code or Codex that has quit is resumed in a new tab with its
 conversation. An open Claude Code goes on by itself, so Lever leaves it alone. In the chat, what the agent was told shows as Lever's message.
 
-<Badge text="Next release" /> Lever continues a run only when the account you're signed in with has ordinary usage left, never with an API key or paid extra
+Lever continues a run only when the account you're signed in with has ordinary usage left, never with an API key or paid extra
 usage, and not when it can't read how much is left. It also leaves the run alone once you type in its tab, while its agent has a question open, when it has gone on three times already, and
 when it hits the limit again within 10 minutes of going on. A run that wasn't continued says why under **Stopped early**. To turn this off, choose **Off**
 for **Go on after a limit** in [Settings › Terminal › Agents](/docs/guides/terminal/#settings--terminal--agents).
@@ -347,7 +347,7 @@ A run you start by hand doesn't suggest anything, and neither does one that some
 
 ## Have an agent's work reviewed
 
-<Badge text="Next release" /> A second agent can read what a Claude Code or Codex agent did before you do. In **Agents**, open the menu of the
+A second agent can read what a Claude Code or Codex agent did before you do. In **Agents**, open the menu of the
 agent's row and choose **Review this**. On the Mac, Linux and iPad it's in the command palette too, for the pane you're in.
 
 The [Reviewer](#built-in-personas) starts in a tab of its own, in the same folder, and you stay where you are. Codex reviews Claude Code's

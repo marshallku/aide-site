@@ -5,6 +5,63 @@
             "version": "next",
             "items": [
                 {
+                    "id": "home",
+                    "title": {
+                        "en": "Home",
+                        "ko": "홈"
+                    },
+                    "manual": "guides/home",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Home shows what's in your notes. In Edit, Add widget offers the notes you edited last and this week's note, or put one together: a list of notes by folder, tag, type or field, one section of a note, or a number or date from a note. Choose a row to open its note. On the Mac, Linux, iPhone and iPad.",
+                        "ko": "노트에 쓴 내용을 홈에서 볼 수 있어요. 편집에서 위젯 추가를 선택하면 최근 수정한 노트와 이번 주 노트를 바로 더하거나, 폴더, 태그, 타입, 필드로 고른 노트 목록, 노트의 한 섹션, 노트에 있는 숫자나 날짜를 직접 골라 더할 수 있어요. 줄을 선택하면 노트가 열려요. Mac, Linux, iPhone, iPad에서 쓸 수 있어요."
+                    }
+                },
+                {
+                    "id": "triggers",
+                    "title": {
+                        "en": "Triggers",
+                        "ko": "트리거"
+                    },
+                    "manual": "guides/triggers",
+                    "kind": "changed",
+                    "text": {
+                        "en": "On Mac and Linux, correct a trigger you turned on by telling the assistant, such as \"only in #builds\": the new card says which trigger it replaces, Turn on changes it in one step, and Undo brings the first one back.",
+                        "ko": "Mac과 Linux에서 켜 둔 트리거를 \"#builds에서만\"처럼 어시스턴트에게 말로 고칠 수 있어요. 새 카드가 어떤 트리거를 바꾸는지 알려 주고, 켜기를 누르면 한 번에 바뀌고, 실행 취소를 누르면 처음 트리거로 돌아가요."
+                    }
+                }
+            ]
+        },
+        {
+            "version": "1.0.70",
+            "items": [
+                {
+                    "id": "home",
+                    "title": {
+                        "en": "Home",
+                        "ko": "홈"
+                    },
+                    "manual": "guides/home",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Home shows more of your day. The Work list has late todos first, then today's and the next 7 days', and Recent work counts the sessions, finished todos and changed notes of each project since yesterday. While you were away lines up in columns, and shows your latest finished sessions when nothing is new. If you arranged Home yourself, add Recent work with Add widget. On the Mac, Linux, iPhone and iPad.",
+                        "ko": "홈에서 하루를 더 많이 볼 수 있어요. 할 일 목록은 기한이 지난 할 일부터 오늘과 앞으로 7일의 할 일까지 보여 주고, 최근 작업은 어제부터의 세션, 끝낸 할 일, 바뀐 노트를 프로젝트별로 세어 줘요. 자리를 비운 사이는 줄을 맞춰 보여 주고, 새 소식이 없으면 최근에 끝난 세션을 보여 줘요. 홈을 직접 꾸몄다면 위젯 추가에서 최근 작업을 더하세요. Mac, Linux, iPhone, iPad."
+                    }
+                },
+                {
+                    "id": "home",
+                    "title": {
+                        "en": "Home",
+                        "ko": "홈"
+                    },
+                    "manual": "guides/home",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Home shows your token usage: what Claude Code and Codex used today, and a bar for each of the last 7 or 30 days with the total and its cost at list prices. Its title opens the Token and cost report. On the Mac, Linux, iPhone and iPad, where Lever's terminal runs agents.",
+                        "ko": "홈에서 토큰 사용량을 볼 수 있어요. Claude Code와 Codex가 오늘 쓴 토큰과 최근 7일 또는 30일의 하루치 막대, 합계와 정가 기준 비용이 보여요. 제목을 누르면 토큰과 비용 보고서가 열려요. Lever 터미널에서 에이전트를 실행하는 Mac, Linux, iPhone, iPad에서 쓸 수 있어요."
+                    }
+                },
+                {
                     "id": "local-agents",
                     "title": {
                         "en": "Agents on this computer",
@@ -15,6 +72,45 @@
                     "text": {
                         "en": "A scheduled agent that stopped at Claude's or Codex's usage limit now goes on by itself a little after the limit resets, also while Lever is closed. It checks first that the limit really is over, never uses paid extra usage, and leaves alone what you typed in or closed. Turn it off with Go on after a limit in Settings › Terminal › Agents on the Mac and Linux.",
                         "ko": "Claude나 Codex의 사용 한도에 걸려 멈춘 예약 에이전트가 이제 한도가 풀리고 조금 뒤 스스로 이어서 일해요. Lever를 닫아 두어도 이어서 해요. 한도가 정말 풀렸는지 먼저 확인하고, 유료 추가 사용량은 절대 쓰지 않으며, 직접 입력했거나 닫은 에이전트는 그대로 둬요. Mac과 Linux의 설정 › 터미널 › 에이전트에서 한도가 풀리면 이어서 하기로 끌 수 있어요."
+                    }
+                },
+                {
+                    "id": "local-agents",
+                    "title": {
+                        "en": "Agents on this computer",
+                        "ko": "이 컴퓨터의 에이전트"
+                    },
+                    "manual": "guides/agent-board",
+                    "kind": "changed",
+                    "text": {
+                        "en": "When an agent's usage limit is over, press Go on in its details, on Home or in Agent overview, and it continues where it stopped, also when its tab is closed. Don't go on keeps one waiting, and Go on when it resets makes one continue after a weekly limit. Choose All agents under Go on after a limit in Settings › Terminal › Agents to let those you started continue by themselves too. Lever never uses paid extra usage or answers a question for you. On the Mac, Linux, iPhone and iPad.",
+                        "ko": "에이전트의 사용 한도가 풀리면 세부 정보나 홈, 에이전트 개요에서 이어서 하기를 누르세요. 멈춘 곳부터 이어서 일하고, 탭을 닫았어도 이어서 해요. 이어서 하지 않기를 누르면 그대로 기다리고, 풀리면 이어서 하기를 켜면 주간 한도가 풀린 뒤에도 이어서 해요. 직접 시작한 에이전트도 스스로 이어서 하게 하려면 설정 › 터미널 › 에이전트의 한도가 풀리면 이어서 하기에서 모든 에이전트를 고르세요. Lever는 유료 추가 사용량을 쓰거나 질문에 대신 답하지 않아요. Mac, Linux, iPhone, iPad에서 쓸 수 있어요."
+                    }
+                },
+                {
+                    "id": "local-agents",
+                    "title": {
+                        "en": "Agents on this computer",
+                        "ko": "이 컴퓨터의 에이전트"
+                    },
+                    "manual": "guides/agent-board",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Review this, in the menu of a Claude Code or Codex agent and in the command palette, has another agent read its uncommitted changes, or its last commit. The Reviewer works in a tab of its own, changes nothing, and ends with a verdict: Approved, Changes asked for or Needs your decision. Show the review… opens what it wrote, and one press sends it to the agent whose work it is, once that agent is done and its prompt is empty. A review approves nothing by itself. On the Mac, Linux, iPhone and iPad.",
+                        "ko": "Claude Code나 Codex 에이전트의 메뉴와 명령 팔레트에 있는 이 작업 리뷰하기를 고르면, 다른 에이전트가 커밋하지 않은 변경이나 마지막 커밋을 읽어요. 리뷰어는 자기 탭에서 일하고 아무것도 바꾸지 않으며, 승인, 수정 요청, 결정 필요 중 하나로 결론을 내요. 리뷰 보기…를 누르면 쓴 내용이 열리고, 작업한 에이전트가 일을 마치고 입력창이 비어 있으면 한 번 눌러 보낼 수 있어요. 리뷰만으로는 아무것도 승인되지 않아요. Mac, Linux, iPhone, iPad에서 쓸 수 있어요."
+                    }
+                },
+                {
+                    "id": "triggers",
+                    "title": {
+                        "en": "Triggers",
+                        "ko": "트리거"
+                    },
+                    "manual": "guides/triggers",
+                    "kind": "changed",
+                    "text": {
+                        "en": "On Mac and Linux, tell the assistant what should start an agent, such as a review being asked of you, and a card shows the trigger it would make: when, only if, which agent, what it may do, and what of the last 14 days would have started it. Nothing is on until you press Turn on, and Undo takes it out. Say \"stop the review one\" to switch one off.",
+                        "ko": "Mac과 Linux에서는 리뷰 요청이 오면처럼 무엇이 에이전트를 시작해야 하는지 어시스턴트에게 말하면, 만들 트리거가 카드로 보여요. 언제, 어떤 때만, 어느 에이전트가, 무엇을 할 수 있는지, 지난 14일 중 무엇이 시작했을지 알 수 있어요. 켜기를 누르기 전에는 아무것도 켜지지 않고, 실행 취소로 뺄 수 있어요. \"리뷰 트리거 멈춰\"라고 말하면 하나를 꺼요."
                     }
                 }
             ]
