@@ -2,7 +2,7 @@
     "note": "AIDE's feature catalogue, as scripts/sync-from-aide.mjs last read it.",
     "releases": [
         {
-            "version": "next",
+            "version": "1.0.71",
             "items": [
                 {
                     "id": "home",
@@ -31,6 +31,19 @@
                     }
                 },
                 {
+                    "id": "local-agents",
+                    "title": {
+                        "en": "Agents on this computer",
+                        "ko": "이 컴퓨터의 에이전트"
+                    },
+                    "manual": "guides/agent-board",
+                    "kind": "changed",
+                    "text": {
+                        "en": "A review now shows on the board card of the agent it is of, and in Attention when it needs you. When that agent is closed, Resume and send in the review reopens its conversation and sends the review once its prompt is empty. Review this branch's commits, in the same menu as Review this, has all the branch changed since it began reviewed, its commits included. On the Mac, Linux, iPhone and iPad.",
+                        "ko": "리뷰가 이제 작업한 에이전트의 보드 카드에 나오고, 확인이 필요하면 살펴볼 것에도 나와요. 작업한 에이전트가 닫혔으면 리뷰의 다시 열고 보내기가 그 대화를 다시 열고, 입력창이 비면 리뷰를 보내요. 이 작업 리뷰하기와 같은 메뉴에 있는 이 브랜치의 커밋 리뷰하기를 고르면 브랜치가 갈라져 나온 뒤 바뀐 것을 커밋까지 모두 리뷰해요. Mac, Linux, iPhone, iPad에서 쓸 수 있어요."
+                    }
+                },
+                {
                     "id": "triggers",
                     "title": {
                         "en": "Triggers",
@@ -41,6 +54,19 @@
                     "text": {
                         "en": "On Mac and Linux, correct a trigger you turned on by telling the assistant, such as \"only in #builds\": the new card says which trigger it replaces, Turn on changes it in one step, and Undo brings the first one back.",
                         "ko": "Mac과 Linux에서 켜 둔 트리거를 \"#builds에서만\"처럼 어시스턴트에게 말로 고칠 수 있어요. 새 카드가 어떤 트리거를 바꾸는지 알려 주고, 켜기를 누르면 한 번에 바뀌고, 실행 취소를 누르면 처음 트리거로 돌아가요."
+                    }
+                },
+                {
+                    "id": "triggers",
+                    "title": {
+                        "en": "Triggers",
+                        "ko": "트리거"
+                    },
+                    "manual": "guides/triggers",
+                    "kind": "changed",
+                    "text": {
+                        "en": "On Mac and Linux, change a trigger you have by telling the assistant, such as \"make the review one only from Kim\": the card shows each changed line before and after, and Save writes it. Or say \"remove the review one\". Undo puts it back exactly as it was. What a trigger may do without asking is still changed only in its form. And Settings › Core plugins › Triggers now names, once, a trigger that starts an agent and was added to the file outside Lever.",
+                        "ko": "Mac과 Linux에서 어시스턴트에게 말해 이미 있는 트리거를 바꿀 수 있어요. 예를 들어 \"리뷰 트리거는 Kim이 보낸 것만\"이라고 하면 카드가 바뀌는 줄마다 이전과 이후를 보여 주고, 저장을 누르면 적용돼요. \"리뷰 트리거 제거해 줘\"라고 해도 돼요. 실행 취소를 누르면 예전 그대로 돌아와요. 묻지 않고 할 수 있는 일은 지금처럼 편집 화면에서만 바꿀 수 있어요. 그리고 Lever 밖에서 파일에 추가된, 에이전트를 시작하는 트리거는 설정 › 코어 플러그인 › 트리거에서 한 번 알려 줘요."
                     }
                 }
             ]

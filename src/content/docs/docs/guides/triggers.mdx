@@ -5,7 +5,7 @@ sidebar:
     order: 17
 ---
 
-import { Aside, Badge, Steps } from "@astrojs/starlight/components";
+import { Aside, Steps } from "@astrojs/starlight/components";
 
 Triggers run something for you when something happens: when a note appears in a folder, a
 terminal rings its bell, a focus ends, a calendar event is about to start, or on a schedule. Each
@@ -69,7 +69,7 @@ Under **Last 14 days** you see which signals would have started it, and which wo
 
 - If something is unclear, such as which agent, the card asks. Choose an answer, or say it.
 - To correct it, say so: "only in #builds". The same card changes. **Edit…** changes what the agent is asked, and **Change…** opens the form, filled in.
-- <Badge text="Next release" /> If you have already turned the card's trigger on, correcting it makes a new card. It says which trigger **Turn on** replaces, and **Undo** then brings the first one back. If you changed the first one yourself since, or saved it through the form, it stays and **Turn on** adds another.
+- If you have already turned the card's trigger on, correcting it makes a new card. It says which trigger **Turn on** replaces, and **Undo** then brings the first one back. If you changed the first one yourself since, or saved it through the form, it stays and **Turn on** adds another.
 - If a plugin is off, or triggers are, the card says so and has the button that leads there.
 - An agent only prepares unless you say more. It gets full access only when you say that it needn't ask, and the card warns you.
 
@@ -78,7 +78,7 @@ Nothing is on until you press **Turn on**; saying yes doesn't do it. **Undo** ta
 To stop one, say "stop the review one". Its switch goes off, and **Undo** turns it on again. If several fit, choose one. "Stop everything" is
 [**Pause all**](#pause-all). To start an agent on a schedule, use [Schedule agent](/docs/guides/personas/#run-on-a-schedule).
 
-<Badge text="Next release" /> To change or remove a trigger you have, say that too: "make the review one only #reviews", or "remove the build one".
+To change or remove a trigger you have, say that too: "make the review one only #reviews", or "remove the build one".
 
 - A change shows each new value with what it was before. **Save** writes it, and **Undo** puts the trigger back as it was, unless it changed since. If the trigger changed since the card was drawn, nothing is saved and the card shows it as it is now.
 - **Remove** takes the trigger out of the file. **Undo** puts it back in its place, with its switch as it was.
@@ -325,7 +325,7 @@ The agent starts on the computer that runs the trigger, never on the device you 
 
 ## The Triggers page
 
-<Badge text="Next release" /> On the Mac and Linux, **Added outside Lever** names the triggers that start an agent and got into `triggers.toml` since you last looked at this page. Those you add in Lever, with the form, a card or **Schedule agent**, aren't named. The ones it names work already, so if you didn't add one, switch it off or remove it. Each is named once.
+On the Mac and Linux, **Added outside Lever** names the triggers that start an agent and got into `triggers.toml` since you last looked at this page. Those you add in Lever, with the form, a card or **Schedule agent**, aren't named. The ones it names work already, so if you didn't add one, switch it off or remove it. Each is named once.
 
 The page lists each trigger with what it listens for or its schedule, its action, its last runs
 and a switch. **Add trigger…** and each trigger's **More** menu open [the form](#start-an-agent-on-a-signal). **Run now** runs a trigger once; one that waits for [room](#how-many-agents-at-once) or for you to [look at results](#results-that-wait-for-you) says **Start now** instead and starts what it waits for. Each run shows how it ended and, for a command,
