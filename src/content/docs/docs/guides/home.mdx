@@ -5,7 +5,7 @@ sidebar:
     order: 3.5
 ---
 
-
+import { Badge } from "@astrojs/starlight/components";
 
 Home puts the day on one screen: what's next, what you picked to get done, what else is
 for today, and a field to write something down. It's on the Mac, iPad, iPhone and Linux.
@@ -287,6 +287,18 @@ says **Reviewer started by itself.** or **Reviewer prepared this by itself.** wh
 
 - Change, pause or remove it on the Triggers page in Settings, like any other trigger.
 - The entry is only on the computer that keeps Radar's notices: the one your vault is on, or the one that hosts it. Your other devices don't show that a trigger took a notice. They still have its button, and pressing it starts a second agent on the same notice.
+
+##### When Lever offers it
+
+<Badge text="Next release" /> When you've started the same agent in the same space 3 times for the same kind of notice from the same place, on at
+least 2 days in the last 14, the next such notice has a line under its button, on Home and in the Feed: **You started Reviewer for reviews in api 3 times. Do it by itself?**
+
+- **Show me** opens the trigger form filled in, on **Prepare only**, with the days you started it at the top. Nothing is saved or started before you choose **Save**.
+- **No** keeps Lever from offering that one again. To take it back, open **Settings › Core plugins › Triggers** and choose **Ask again** under **Offers you declined**.
+- Lever offers nothing where you already have a trigger for those notices, even one that is switched off, nor while Triggers are off. It offers only agents that can prepare without doing the work, so only Claude Code agents.
+- To turn the offers off, switch off **Offer to connect what I repeat** on the same page. Lever then forgets what it counted.
+
+Lever keeps only the kind of work, where it came from, the agent, the space and when you pressed Start, not what the notice says, on the computer that runs the terminal. After 14 days it forgets them. What you start from your iPhone or iPad counts too, but the offer is only on the computer that keeps Radar's notices.
 
 ## Today
 
