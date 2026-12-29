@@ -367,6 +367,12 @@ Then the row says what the review came to:
 | **Reviewed, without a verdict** | The Reviewer didn't say. Read what it wrote. |
 | **The review didn't finish** | It failed or was cut off, and the review says why. |
 
+### Review a branch's commits
+
+<Badge text="Next release" /> If the agent has committed its work, choose **Review this branch's commits** in the same menu. The Reviewer then reads everything
+the branch changed since it left the main branch: its commits, and what isn't committed yet. A branch with no commits of its own has
+nothing to review this way, and Lever says so.
+
 ### It fixes what was found and is reviewed again
 
 <Badge text="Next release" /> When changes are asked for, Lever sends the review to the agent as soon as it's idle with an empty prompt. The agent checks each
@@ -384,14 +390,21 @@ how it ended:
 
 You get one notification at the end, not one for each review. **Stop the review** and **Stop** on Home end it at any time; the agent
 finishes the turn it's in. While the agent works, asks you something, has words in its prompt or is at its usage limit, the review
-waits and the row says for what. If the agent was closed, or works in another folder or conversation, nothing is sent, and Lever never
-opens a closed agent for it.
+waits and the row says for what. If the agent was closed, or works in another folder or conversation, nothing is sent. Lever never
+opens a closed agent by itself, but you can with [**Resume and send**](#read-or-send-a-review-yourself).
+
+The agent's [board card](/docs/guides/todos/#agent-cards) says the same as its row. When a review stops at something only you can
+settle, it's in [Attention](/docs/guides/todos/#attention) too.
 
 ### Read or send a review yourself
 
 **Show the review…** opens what it wrote. **Send to Claude** or **Send to Codex** gives it to the agent whose work it is, which is asked to
 check each finding, fix the valid ones and answer the rest with a reason. An approved review has nothing to send. **Dismiss** puts the
 review away; the Reviewer's tab stays. <Badge text="Next release" /> If you send or dismiss a review yourself, nothing more goes on by itself.
+
+<Badge text="Next release" /> If you closed the agent, the button is **Resume and send**. It opens the agent's conversation again in a new tab and sends the review
+once its prompt is empty. If that takes more than 2 minutes, or you type there first, nothing is sent and the review stays, so you can
+send it yourself.
 
 **Send** doesn't go through while the agent is working, is asking you something, has words typed in its prompt, or has moved to
 another folder or conversation. Lever says why, and the review stays, so you can send it later.
