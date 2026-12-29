@@ -5,7 +5,7 @@ sidebar:
     order: 15
 ---
 
-import { Aside } from "@astrojs/starlight/components";
+import { Aside, Badge } from "@astrojs/starlight/components";
 
 A persona is a coding agent with a fixed job: a reviewer, a morning triage, a release check. One note says who it is (its
 role, which agent runs it, the model, the tools it may use and where it keeps what it learns), and `leverctl persona run`
@@ -209,6 +209,22 @@ The form asks:
 **Save** adds a trigger to `triggers.toml` and turns Triggers on. Each run starts the persona in a new tab, so it shows
 in the **Agents** list, on the board and in notifications like one you started. [Automations](/docs/guides/automations/)
 lists the schedule, and each finished run there has its outcome and **Open pane**, which shows the run's pane.
+
+### Make a schedule by saying it
+
+<Badge text="Next release" /> On the Mac (not the Mac App Store version) and Linux, tell the [assistant](/docs/guides/assistant/) when an agent should run:
+"Every Monday at 9, have the reviewer look at the open issues." A card shows the schedule it would make: when it runs, by this computer's clock, and when it runs next,
+which agent, what it's asked to do and what it may do.
+
+- It can run every day, on weekdays, on one day of the week, on a day of the month from 1 to 28, or when today's daily note is made. For anything else, such as every 2 hours, the card says so and offers what comes closest.
+- If you didn't say the time, or it can be read two ways, the card asks and has a few times to choose from. "At 9" is 09:00; "at 7" is asked.
+- Say "only if there are new commits" or "only if the notes changed" to [start it only when there is something new](#start-only-when-there-is-something-new).
+- Saying "without asking" doesn't give the agent more rights. The card lists it as left out.
+- To correct the schedule on the card, say so: "make it Tuesday". That also works after you turned it on: the new card says which schedule **Turn on** replaces. **Change…** opens the schedule form, filled in.
+
+Nothing runs until you press **Turn on**, and **Undo** takes the schedule out again. [**Run later if missed**](#when-a-run-is-missed) is on, except for the daily note.
+
+To pause or remove a schedule you have, say it with the schedule's name, which is its agent's unless you changed it: "stop the reviewer one" or "remove the reviewer one". To change it, use the form below.
 
 ### Change a schedule
 
