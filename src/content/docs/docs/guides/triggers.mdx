@@ -5,6 +5,8 @@ sidebar:
     order: 17
 ---
 
+import { Badge } from "@astrojs/starlight/components";
+
 import { Aside, Steps } from "@astrojs/starlight/components";
 
 Triggers run something for you when something happens: when a note appears in a folder, a
@@ -108,7 +110,15 @@ shows what that computer would run, with its name under **Runs on**. Answer what
 - If something changed on the computer since the card was drawn, **Turn on** writes nothing and the card shows it as it is now.
 - If the connection breaks after you press **Turn on**, press it again. It's turned on only once.
 - An agent started by a signal never gets full access from your iPhone or iPad, however you say it. One on a schedule may do what its own settings allow, and the card lists that.
-- To change, stop or remove a trigger, try one on a signal, or use the form, go to that computer. An agent's schedules you can also change [in its form](/docs/guides/personas/#schedules-on-another-computer).
+- To try a trigger on a signal, or use the form, go to that computer. An agent's schedules you can also change [in its form](/docs/guides/personas/#schedules-on-another-computer).
+
+<Badge text="Next release" /> You can also stop, change or remove a trigger on that computer by saying so. Update Lever on both first.
+
+- **Stop:** "Stop the review one" switches it off at once, and "stop everything" is [**Pause all**](#pause-all) there, which also ends the agents that triggers started. **Undo** turns the triggers on again. If more than one fits what you said, the card asks which. If the connection breaks before the answer comes, the card has a **Stop** button: press it, and it's stopped only once.
+- **Change:** say what should be different, such as "only from Minji". The card shows each new value with what it was before, and changes it when you press **Save**.
+- **Remove:** the card shows the trigger, and takes it out when you press **Remove**. **Undo** puts it back.
+- **Undo** is there until Lever quits on that computer.
+- A trigger with full access can be stopped and removed from your iPhone or iPad. To change it, use its form on the computer. The card says so when a change needs the form.
 
 If your vault is on your iPhone or on [your own server](/docs/self-hosting/own-server/), there's no computer to ask, and the assistant says where triggers are made.
 
