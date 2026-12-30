@@ -275,7 +275,16 @@ leverctl board start <card> --worktree [--repo DIR] [--branch B] [--from REF] [-
 - `aside`는 열린 카드를 [따로 둬요](/ko/docs/guides/agent-board/#오래된-카드-정리하기). 카드는 노트에 열린 채로 있고, 무언가 바뀔 때까지 보드의 열에서 빠져요. `back`은 되돌려 놓아요. `list`는 이 카드들을 빼고 몇 개인지 알려 주고, `list --aside`는 이 카드들만 보여 줘요.
 - `tidy`는 이름을 준 카드를 한 번에 닫고(`--close`) 따로 둬요(`--aside`). 카드를 스스로 고르지는 않아요. 열린 단계가 있는 카드는 `--skip-rest`로 그 단계를 취소하지 않으면 건너뛰어요. 바꾼 것과 건너뛴 것을 JSON으로 출력하고, 그것을 `tidy --undo <file>`(`-`면 표준 입력)에 주면 전체를 되돌려요. 그 뒤에 바뀐 카드는 그대로 두고 알려 줘요.
 
-변경은 모두 방금 읽은 노트를 바탕으로 만들고, 그사이 아무도 노트를 바꾸지 않았을 때만 저장해요. 그 순간 노트에서 단계를 체크했다면 leverctl이 다시 읽고 그 위에 변경을 더해요. 덮어쓰지 않아요. `board` 폴더 밖의 노트로 옮긴 카드는 더 이상 카드가 아니에요.
+- <Badge text="다음 릴리스" /> `status`는 다른 도구가 알려 주는 카드의 상태를 설정하거나 지워요. [다른 도구가 알려 주는 상태](/ko/docs/guides/agent-board/#다른-도구가-알려-주는-상태)를 보세요.
+
+  ```sh
+  leverctl board status [<card>] --key K --text T [--tone ok|warn|bad|busy] [--url U] [--ttl 30m]
+  leverctl board status [<card>] --clear [--key K]
+  ```
+
+  `--key`는 `a-z`, `0-9`, `-`로 1자부터 32자까지예요. `--text`는 40자까지 한 줄이고, `--url`은 `https://`로 시작해요. 키 없이 `--clear`만 주면 카드의 상태를 모두 지워요. 노트가 아니라 이 컴퓨터에 있는 Lever의 터미널 서버하고만 통신하니 스크립트, 훅, cron 어디서든 부를 수 있어요. 카드에 연결된 탭이 없으면 아무것도 설정하지 않고 한 줄로 알려 주며 종료 코드 8로 끝나요. 스크립트는 무시해도 돼요. 예전 터미널 서버면 종료 코드 1이에요.
+
+카드 변경은 모두 방금 읽은 노트를 바탕으로 만들고, 그사이 아무도 노트를 바꾸지 않았을 때만 저장해요. 그 순간 노트에서 단계를 체크했다면 leverctl이 다시 읽고 그 위에 변경을 더해요. 덮어쓰지 않아요. `board` 폴더 밖의 노트로 옮긴 카드는 더 이상 카드가 아니에요.
 
 ### persona
 
@@ -979,6 +988,7 @@ leverctl plugins list [--json]
 | 5 | 찾을 수 없음: 노트, `append`의 제목, `action run`의 동작, 또는 `board`나 `do show`의 카드. `do jira`: Jira 플러그인이나 그 프로젝트가 없거나, 할 수 있는 서버가 없음. `do slack`: Slack 플러그인이나 그 채널, 사람이 없거나, 할 수 있는 서버가 없음. `terminal message --to owner`: 내 탭에 주인이 없음. |
 | 6 | `board step`: 두 단계가 같은 제목(번호로 말해 주세요), 또는 그사이 계획이 바뀜 |
 | 7 | `board done`: 카드 아래 할 일이 아직 열려 있음 |
+| 8 | <Badge text="다음 릴리스" /> `board status`: 카드에 연결된 열린 탭이 없어서 아무것도 설정하지 않음 |
 | 124 | `terminal wait-output`, `wait-agent`, `inbox --wait`: 시간이 다 됨. |
 
 확장 명령은 자기 종료 코드로 끝나요(시그널로 끝났으면 128에 시그널 번호를 더한 값).

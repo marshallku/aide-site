@@ -279,7 +279,16 @@ The [agent board](/docs/guides/agent-board/): coding agents keep their plan here
 - `aside` [sets an open card aside](/docs/guides/agent-board/#tidying-up-old-cards): it stays open in its note and leaves the Board's columns until something about it changes. `back` brings it back. `list` leaves these cards out and says how many there are; `list --aside` lists them instead.
 - `tidy` closes (`--close`) and sets aside (`--aside`) the cards you name, all at once; it never picks them itself. A card with open steps is skipped unless `--skip-rest` cancels them. It prints what changed and what it skipped as JSON; give that to `tidy --undo <file>` (`-` reads standard input) to take the batch back. A card changed since then stays as it is, and is named.
 
-Every change is made on the note as just read and saved only if nobody changed it meanwhile; if you ticked a step in the note at that moment, leverctl reads it again and makes its change on top of yours, never over it. A card you moved to a note outside the `board` folder is no card any more.
+- <Badge text="Next release" /> `status` sets what another tool says of a card, or clears it: see [What other tools say](/docs/guides/agent-board/#what-other-tools-say).
+
+  ```sh
+  leverctl board status [<card>] --key K --text T [--tone ok|warn|bad|busy] [--url U] [--ttl 30m]
+  leverctl board status [<card>] --clear [--key K]
+  ```
+
+  `--key` is 1 to 32 of `a-z`, `0-9` and `-`. `--text` is one line of up to 40 characters, and `--url` starts with `https://`. `--clear` without a key clears all of the card's states. It talks only to Lever's terminal server on this computer, never to your notes, so a script, a hook or cron can call it from anywhere. When no tab is linked to the card it sets nothing, says so in one line and exits 8, which a script can ignore. An older terminal server exits 1.
+
+Every change to a card is made on the note as just read and saved only if nobody changed it meanwhile; if you ticked a step in the note at that moment, leverctl reads it again and makes its change on top of yours, never over it. A card you moved to a note outside the `board` folder is no card any more.
 
 ### persona
 
@@ -1026,6 +1035,7 @@ The extension commands found (see below): name, description, path, tab-separated
 | 5 | Not found: the note, the heading for `append`, the action for `action run`, or the card for `board` or `do show`. For `do jira`: no Jira plugin, no such project, or no server that can do it. For `do slack`: no Slack plugin, no such channel or person, or no server that can do it. For `terminal message --to owner`: your tab has no owner. |
 | 6 | `board step`: two steps have that title (say which number), or the plan changed meanwhile |
 | 7 | `board done`: todos under the card are still open |
+| 8 | <Badge text="Next release" /> `board status`: no open tab is linked to the card, so nothing was set |
 | 124 | `terminal wait-output`, `wait-agent` or `inbox --wait`: the time ran out. |
 
 An extension command exits with its own code (128 plus the signal number when a signal ended it).

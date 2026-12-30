@@ -5,6 +5,7 @@ sidebar:
     order: 15
 ---
 
+import { Badge } from "@astrojs/starlight/components";
 
 
 When Claude Code, Codex or Grok works on a task with more than one step, it writes its plan into your notes as a card: a short title, its steps, and a line that says what it's doing now. You see the work in your notes without reading the agent's terminal, and you can tick a step yourself at any time.
@@ -46,6 +47,26 @@ An agent tells you about its card with the card's link, which `leverctl board ad
 Cards show on **Todos › Board**, in columns with a lane per project, each with what its agent's terminal pane is doing right now and, on its last line, which space and tab that pane is in, a click away when Lever can open it here: see [The Board](/docs/guides/todos/#the-board). **Agents** on the Board, and the terminal's agent overview, list the agents themselves: what each asks, a card's question while it waits in **Waiting**, which have made no progress for a while, what each checkout changed and the card's steps. See [Agent overview](/docs/guides/terminal/#agent-overview). With **Mine**, agents' work stays off **Today** and **All**. A card's link opens its pane when one is open in this window, else the board with the card selected. When the board is off, or the card isn't on it (one finished long ago, say), the link opens the card's note instead.
 
  The Board's **All** shows only cards (your own todos are under **Mine**, an agent's task that isn't a card under **Agents**), and a card's title is a short lead with the rest on a muted line under it. With **Everyone** on **Today** and **All**, agents' work shows as [cards of their own](/docs/guides/todos/#mine-and-everyone), each with its agent's sign and state first. The **agent cards** figure under the Todos title counts them, and on the Mac, Linux and an iPad at full width clicking it shows only them (on the iPhone, **More › Show › Agent cards**); see [Figures and filters](/docs/guides/todos/#figures-and-filters).
+
+### What other tools say
+
+<Badge text="Next release" /> A script or another tool can put a short state on a card: what the tests of its change came to, or which step a deploy is at.
+
+```sh
+leverctl board status k7f2q --key ci --text "Tests failed" --tone bad --url https://ci.example.com/runs/42
+leverctl board status --key deploy --text "Deploying to staging" --tone busy --ttl 10m
+leverctl board status k7f2q --clear --key ci
+```
+
+The card shows its states on one line with how long ago the newest was set, `Tests failed · Deploying to staging · 4m`, in the warning or error color when one is `warn` or `bad`. Its details list each one with a link to the address the tool gave. You see this on the Mac, Linux, the iPhone and the iPad.
+
+- In a Lever terminal pane, leave the card out for the one linked to the pane.
+- A state shows only while a terminal tab is [linked to the card](/docs/guides/terminal/#cards-linked-to-panes). It stays when the agent in that tab quits, and goes when the tab closes.
+- It lasts 30 minutes, or what `--ttl` says (`1s` to `24h`), from the last time the tool set it. A tool that takes longer sets it again.
+- A card has at most 3 states, each under its own `--key`. Setting a key again replaces its state.
+- Nothing is written in your notes, and Lever does nothing because of a state: the card stays in its column.
+
+[`leverctl board`](/docs/developers/aidectl/#board) has the details.
 
 ## Giving work to an agent
 
