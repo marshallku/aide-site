@@ -5,7 +5,7 @@ sidebar:
     order: 3.5
 ---
 
-
+import { Badge } from "@astrojs/starlight/components";
 
 Home puts the day on one screen: what's next, what you picked to get done, what else is
 for today, and a field to write something down. It's on the Mac, iPad, iPhone and Linux.
@@ -321,7 +321,14 @@ least 2 days in the last 14, the next such notice has a line under its button, o
 - Lever offers nothing where you already have a trigger for those notices, even one that is switched off, nor while Triggers are off. It offers only agents that can prepare without doing the work, so only Claude Code agents.
 - To turn the offers off, switch off **Offer to connect what I repeat** on the same page. Lever then forgets what it counted.
 
-Lever keeps only the kind of work, where it came from, the agent, the space and when you pressed Start, not what the notice says, on the computer that runs the terminal. After 14 days it forgets them. What you start from your iPhone or iPad counts too, but the offer is only on the computer that keeps Radar's notices.
+Lever keeps only the kind of work, where it came from, the agent, the space and when you pressed Start, not what the notice says, on the computer that runs the terminal. After 14 days it forgets them. What you start from your iPhone or iPad counts too.
+
+<Badge text="Next release" /> An iPhone or iPad [paired with that computer](/docs/getting-started/connect-devices/) shows the same line, on Home and in the Feed. Update Lever on both first.
+
+- **Show me** opens the [trigger's card in the assistant](/docs/guides/triggers/#make-one-from-your-iphone-or-ipad), with the days you started it above it. Nothing is turned on until you press **Turn on**. The trigger then runs on that computer.
+- If something changed on the computer since, the card shows the trigger as it is now, or says that the offer no longer stands.
+- **No** counts on both. To take it back, choose **Ask again** in Settings on that computer.
+- The line is there only while Lever is open on that computer with your vault in one of its windows, and your device can reach it.
 
 ## Today
 
