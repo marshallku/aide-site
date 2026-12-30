@@ -2,6 +2,76 @@
     "note": "AIDE's feature catalogue, as scripts/sync-from-aide.mjs last read it.",
     "releases": [
         {
+            "version": "1.0.72",
+            "items": [
+                {
+                    "id": "local-agents",
+                    "title": {
+                        "en": "Agents on this computer",
+                        "ko": "이 컴퓨터의 에이전트"
+                    },
+                    "manual": "guides/agent-board",
+                    "kind": "changed",
+                    "text": {
+                        "en": "When Claude Code stops at its usage limit, press Continue with Codex, or the other way round, and the other agent takes over in a new tab beside it: same folder, same board card, and no more allowed than the first agent was. You read what it will be told, taken from the conversation and the card, before it starts. The first agent then no longer goes on by itself. On the Mac, Linux, iPhone and iPad.",
+                        "ko": "Claude Code가 사용 한도에 도달해 멈추면 Codex로 이어서 하기를 누르세요. 반대로 Codex에서 Claude Code로도 할 수 있어요. 다른 에이전트가 바로 옆 새 탭에서 같은 폴더와 같은 보드 카드로 일을 이어받고, 할 수 있는 일은 첫 에이전트보다 많아지지 않아요. 대화와 카드에서 가져와 무엇을 전할지 시작하기 전에 보여 줘요. 그 뒤로 첫 에이전트는 알아서 이어서 하지 않아요. Mac, Linux, iPhone, iPad에서 쓸 수 있어요."
+                    }
+                },
+                {
+                    "id": "triggers",
+                    "title": {
+                        "en": "Triggers",
+                        "ko": "트리거"
+                    },
+                    "manual": "guides/triggers",
+                    "kind": "changed",
+                    "text": {
+                        "en": "On Mac and Linux, try a trigger before you turn it on: Try on one, on the assistant's card, runs its agent once on a signal of the last 14 days and shows what it prepared. It only prepares, whatever the trigger may do later, and it turns nothing on. It uses your agent's plan.",
+                        "ko": "Mac과 Linux에서는 트리거를 켜기 전에 한번 해 볼 수 있어요. 어시스턴트 카드에서 하나로 해 보기를 누르면 지난 14일의 신호 하나로 에이전트를 한 번 실행하고, 준비한 내용을 보여 줘요. 트리거가 나중에 무엇을 할 수 있든 여기서는 준비만 하고, 트리거를 켜지도 않아요. 에이전트의 요금제를 써요."
+                    }
+                },
+                {
+                    "id": "triggers",
+                    "title": {
+                        "en": "Triggers",
+                        "ko": "트리거"
+                    },
+                    "manual": "guides/triggers",
+                    "kind": "changed",
+                    "text": {
+                        "en": "On Mac and Linux, tell the assistant when an agent should run, such as \"every Monday at 9, have the reviewer look at the open issues\", and a card shows the schedule it would make: when, which agent, what it is asked and what it may do on its own. If you didn't say the time, or it could be read two ways, the card asks. Nothing is on until you press Turn on, and Undo takes it out.",
+                        "ko": "Mac과 Linux에서는 에이전트를 언제 실행할지 \"매주 월요일 9시에 리뷰어가 열린 이슈를 살펴봐 줘\"처럼 어시스턴트에게 말하면, 만들 예약 작업이 카드로 보여요. 언제 실행하는지, 어느 에이전트인지, 무엇을 부탁하는지, 알아서 할 수 있는 일이 무엇인지요. 시각을 말하지 않았거나 두 가지로 읽힐 수 있으면 카드가 물어봐요. 켜기를 누르기 전에는 아무것도 켜지지 않고, 실행 취소를 누르면 다시 빼요."
+                    }
+                },
+                {
+                    "id": "triggers",
+                    "title": {
+                        "en": "Triggers",
+                        "ko": "트리거"
+                    },
+                    "manual": "guides/triggers",
+                    "kind": "changed",
+                    "text": {
+                        "en": "On Mac and Linux, after you start the same agent for the same work 3 times from Radar's notices, Lever offers a trigger for it under the next one, on Home and in the Feed. Show me opens the trigger filled in, and nothing starts by itself until you save it. No keeps it from asking again; Settings › Triggers lists what you declined and has the switch.",
+                        "ko": "Mac과 Linux에서 레이더 알림의 같은 일에 같은 에이전트를 3번 시작하면, 홈과 피드의 다음 알림 아래에서 트리거로 만들자고 제안해요. 보기를 누르면 내용이 채워진 트리거 양식이 열리고, 저장하기 전에는 아무것도 저절로 시작되지 않아요. 아니요를 누르면 다시 묻지 않아요. 거절한 제안과 제안을 끄는 스위치는 설정 › 트리거에 있어요."
+                    }
+                },
+                {
+                    "id": "triggers",
+                    "title": {
+                        "en": "Triggers",
+                        "ko": "트리거"
+                    },
+                    "manual": "guides/triggers",
+                    "kind": "changed",
+                    "text": {
+                        "en": "On the iPhone and iPad, tell the assistant what should start an agent, or when, and the same card shows what the computer that hosts your notes would run. Turn on there writes it on that computer, and Undo takes it out. If the computer is asleep, nothing is changed and the card says so. An agent never gets full access from the phone.",
+                        "ko": "iPhone과 iPad에서도 무엇이 에이전트를 시작해야 하는지, 언제 실행할지 어시스턴트에게 말하면, 노트를 호스팅하는 컴퓨터가 무엇을 실행할지 같은 카드로 보여 줘요. 켜기를 누르면 그 컴퓨터에 쓰고, 실행 취소를 누르면 다시 빼요. 컴퓨터가 잠자고 있으면 아무것도 바꾸지 않고 카드가 알려 줘요. 휴대폰에서는 에이전트에게 전체 권한을 줄 수 없어요."
+                    }
+                }
+            ]
+        },
+        {
             "version": "1.0.71",
             "items": [
                 {

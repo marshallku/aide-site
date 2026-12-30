@@ -5,7 +5,7 @@ sidebar:
     order: 15
 ---
 
-import { Aside, Badge } from "@astrojs/starlight/components";
+import { Aside } from "@astrojs/starlight/components";
 
 A persona is a coding agent with a fixed job: a reviewer, a morning triage, a release check. One note says who it is (its
 role, which agent runs it, the model, the tools it may use and where it keeps what it learns), and `leverctl persona run`
@@ -212,7 +212,7 @@ lists the schedule, and each finished run there has its outcome and **Open pane*
 
 ### Make a schedule by saying it
 
-<Badge text="Next release" /> On the Mac (not the Mac App Store version) and Linux, tell the [assistant](/docs/guides/assistant/) when an agent should run:
+On the Mac (not the Mac App Store version) and Linux, tell the [assistant](/docs/guides/assistant/) when an agent should run:
 "Every Monday at 9, have the reviewer look at the open issues." A card shows the schedule it would make: when it runs, by this computer's clock, and when it runs next,
 which agent, what it's asked to do and what it may do.
 

@@ -5,7 +5,7 @@ sidebar:
     order: 17
 ---
 
-import { Aside, Badge, Steps } from "@astrojs/starlight/components";
+import { Aside, Steps } from "@astrojs/starlight/components";
 
 Triggers run something for you when something happens: when a note appears in a folder, a
 terminal rings its bell, a focus ends, a calendar event is about to start, or on a schedule. Each
@@ -75,7 +75,7 @@ Under **Last 14 days** you see which signals would have started it, and which wo
 
 Nothing is on until you press **Turn on**; saying yes doesn't do it. **Undo** takes the trigger out again. **Not now**, or a new conversation, drops it.
 
-<Badge text="Next release" /> To see what the agent would do before you turn a trigger on or save a change to it, press **Try on one** and pick a signal of the last 14 days. The agent runs once on it, and **Trial** on the card shows what it prepared.
+To see what the agent would do before you turn a trigger on or save a change to it, press **Try on one** and pick a signal of the last 14 days. The agent runs once on it, and **Trial** on the card shows what it prepared.
 
 - It uses your agent's plan, like any run, and counts as one of the [agents at once](#how-many-agents-at-once) while it runs.
 - It only prepares, even if the trigger will have full access. What comes after **Start** can't be tried.
@@ -84,7 +84,7 @@ Nothing is on until you press **Turn on**; saying yes doesn't do it. **Undo** ta
 
 To stop one, say "stop the review one". Its switch goes off, and **Undo** turns it on again. If several fit, choose one. "Stop everything" is
 [**Pause all**](#pause-all). To start an agent on a schedule, use [Schedule agent](/docs/guides/personas/#run-on-a-schedule).
-<Badge text="Next release" /> Or [say when it should run](/docs/guides/personas/#make-a-schedule-by-saying-it).
+Or [say when it should run](/docs/guides/personas/#make-a-schedule-by-saying-it).
 
 To change or remove a trigger you have, say that too: "make the review one only #reviews", or "remove the build one".
 
@@ -100,7 +100,7 @@ assistant's model gets it with the message. Lever makes no trigger from such a m
 
 ### Make one from your iPhone or iPad
 
-<Badge text="Next release" /> When your iPhone or iPad is [paired with the computer that hosts your vault](/docs/getting-started/connect-devices/), tell the assistant there what should start an agent, or when to run one. The same card
+When your iPhone or iPad is [paired with the computer that hosts your vault](/docs/getting-started/connect-devices/), tell the assistant there what should start an agent, or when to run one. The same card
 shows what that computer would run, with its name under **Runs on**. Answer what it asks, or correct it by saying, then press **Turn on**. The trigger is written on that computer, and **Undo** takes it out again.
 
 - Lever has to be open on that computer, with the vault in its list and in one of its windows, and **Run triggers** has to be on there, in **Settings › Core plugins › Triggers**.
@@ -353,7 +353,7 @@ The page lists each trigger with what it listens for or its schedule, its action
 and a switch. **Add trigger…** and each trigger's **More** menu open [the form](#start-an-agent-on-a-signal). **Run now** runs a trigger once; one that waits for [room](#how-many-agents-at-once) or for you to [look at results](#results-that-wait-for-you) says **Start now** instead and starts what it waits for. Each run shows how it ended and, for a command,
 the last of its output.
 
-<Badge text="Next release" /> **Offer to connect what I repeat** lets Lever [offer a trigger](/docs/guides/home/#when-lever-offers-it) for what you start again and again from Radar's notices. **Offers you declined** lists those you said no to, each with **Ask again**.
+**Offer to connect what I repeat** lets Lever [offer a trigger](/docs/guides/home/#when-lever-offers-it) for what you start again and again from Radar's notices. **Offers you declined** lists those you said no to, each with **Ask again**.
 
 ## How many agents at once
 
