@@ -75,7 +75,8 @@ what they did since you last looked:
   reset](/docs/guides/triggers/#when-the-5-hour-limit-is-nearly-used) or for [room](/docs/guides/triggers/#how-many-agents-at-once), with the
   reason. On the computer whose schedule it is, **Start now** starts one at once. The iPhone, the iPad and other paired computers only show them.
 - **Stopped early or failed:** agents that were closed before they were done or left their work unfinished, and
-  [automations](/docs/guides/automations/) whose last run failed.
+  [automations](/docs/guides/automations/) whose last run failed. <Badge text="Next release" /> One that stopped partway can
+  [go on with one press](#have-an-agent-that-stopped-partway-go-on).
 - **Finished:** agents that finished their turn, the latest first. One you ended with
   **Stop** says **You stopped it** here. You can also [send an agent your next prompt](#reply-to-an-agent).
   What the [board](/docs/guides/agent-board/) did or asks [is here too](#what-the-board-did).
@@ -121,6 +122,23 @@ within 15 seconds, the row says your answer may not have arrived. You can send i
 An agent that asks you to allow something has no **Reply** until you've answered that. Other agents, such as Grok, show no
 message here: choose the row to go to their pane. If there is no **Reply** for Claude Code or Codex either, update Lever on the
 computer the agent runs on.
+
+### Have an agent that stopped partway go on
+
+<Badge text="Next release" /> Sometimes Claude Code or Codex ends its turn with work left, such as "Next I'll fix the tests". When
+its pane is still open, its row under **Stopped early or failed** has the last thing it said, with **Go on** and **Reply**.
+
+Choose **Go on** and the agent is told once: "Continue with what you said is next; check what is already done
+first." Lever never sends this by itself. To tell it something else, choose **Reply**.
+
+As with a reply, nothing is sent when the agent has gone on since, asks you something or has something typed in its own prompt.
+The row says why and has **Open pane**. Pressing **Go on** again, or on another device, doesn't tell the agent twice; if it
+doesn't start, choose **Reply**.
+
+An agent that [stopped at its usage limit](/docs/guides/terminal/#after-a-usage-limit) keeps the buttons it has for that.
+**Go on** needs **Say when an agent looks done** on, in
+[Settings › Terminal › Agents](/docs/guides/terminal/#settings--terminal--agents), on the computer the agent runs on: that is how Lever
+knows an agent stopped with work left. The setting needs an Anthropic API key or Claude Code there. Update Lever there too.
 
 ### Go on with an ended agent
 
