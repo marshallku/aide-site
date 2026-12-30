@@ -5,7 +5,7 @@ sidebar:
     order: 1
 ---
 
-import { Aside, Badge } from "@astrojs/starlight/components";
+import { Aside } from "@astrojs/starlight/components";
 
 `leverctl` reads and writes your Lever notes from a terminal, a script, an editor or a status bar. It goes through Lever's own note rules, so a write never overwrites an edit it didn't see. It knows nothing about any particular workflow: you compose `get`, `put`, `append` and `toggle` yourself.
 
@@ -235,7 +235,7 @@ leverctl todo add "Reply to Kim" --source https://acme.slack.com/archives/C1/p1 
 
 The title is one line of up to 200 characters with no field in it (no date, priority, rule, time block or `[key:: value]`; `#tags` and `@names` are fine). The memo is at most 12 lines and 1000 characters. Anything else exits 2 with nothing written.
 
-It prints where the todo landed as `<note>:<line>` (`daily/2026-12-07:14`), which `board adopt` takes. Run by a coding agent in a Lever terminal pane with the [board](/docs/guides/agent-board/) on, it adds the agent's own card instead, the way `board add` does: `--memo` is the card's note and `--source` its ref, the card is linked to the pane, and the card id is printed. `--due`, `--today` and `--inbox` exit 2 there. With `--for-owner` the todo is yours to do: it's added as above, to your daily note or with `--inbox` to your inbox. From the next release it also gets the pane's card as `[card:: …]`, so [Home](/docs/guides/home/#do-what-only-you-can-do) can say which agent waits for it. A todo with that field can't be given to an agent with `board adopt`.
+It prints where the todo landed as `<note>:<line>` (`daily/2026-12-07:14`), which `board adopt` takes. Run by a coding agent in a Lever terminal pane with the [board](/docs/guides/agent-board/) on, it adds the agent's own card instead, the way `board add` does: `--memo` is the card's note and `--source` its ref, the card is linked to the pane, and the card id is printed. `--due`, `--today` and `--inbox` exit 2 there. With `--for-owner` the todo is yours to do: it's added as above, to your daily note or with `--inbox` to your inbox. It also gets the pane's card as `[card:: …]`, so [Home](/docs/guides/home/#do-what-only-you-can-do) can say which agent waits for it. A todo with that field can't be given to an agent with `board adopt`.
 
 ### board
 
@@ -279,7 +279,7 @@ The [agent board](/docs/guides/agent-board/): coding agents keep their plan here
 - `aside` [sets an open card aside](/docs/guides/agent-board/#tidying-up-old-cards): it stays open in its note and leaves the Board's columns until something about it changes. `back` brings it back. `list` leaves these cards out and says how many there are; `list --aside` lists them instead.
 - `tidy` closes (`--close`) and sets aside (`--aside`) the cards you name, all at once; it never picks them itself. A card with open steps is skipped unless `--skip-rest` cancels them. It prints what changed and what it skipped as JSON; give that to `tidy --undo <file>` (`-` reads standard input) to take the batch back. A card changed since then stays as it is, and is named.
 
-- <Badge text="Next release" /> `status` sets what another tool says of a card, or clears it: see [What other tools say](/docs/guides/agent-board/#what-other-tools-say).
+- `status` sets what another tool says of a card, or clears it: see [What other tools say](/docs/guides/agent-board/#what-other-tools-say).
 
   ```sh
   leverctl board status [<card>] --key K --text T [--tone ok|warn|bad|busy] [--url U] [--ttl 30m]
@@ -516,7 +516,7 @@ with it (`aide plugin-token claude --scope "notes:read:*" --scope automations:ru
 when the run failed, 4 when the plugin is off, the job only reacts to events or it's already
 running, and 5 when there's no such job or the vault isn't served by a server or host.
 
-<Badge text="Next release" /> With `--json`, a run has `read`, how many items it looked at, when its plugin says so, and a job whose
+With `--json`, a run has `read`, how many items it looked at, when its plugin says so, and a job whose
 scheduled runs fail in a row has `failing`: `since`, `runs`, `seconds` spent failing and the last `message`.
 
 ### event
@@ -1035,7 +1035,7 @@ The extension commands found (see below): name, description, path, tab-separated
 | 5 | Not found: the note, the heading for `append`, the action for `action run`, or the card for `board` or `do show`. For `do jira`: no Jira plugin, no such project, or no server that can do it. For `do slack`: no Slack plugin, no such channel or person, or no server that can do it. For `terminal message --to owner`: your tab has no owner. |
 | 6 | `board step`: two steps have that title (say which number), or the plan changed meanwhile |
 | 7 | `board done`: todos under the card are still open |
-| 8 | <Badge text="Next release" /> `board status`: no open tab is linked to the card, so nothing was set |
+| 8 | `board status`: no open tab is linked to the card, so nothing was set |
 | 124 | `terminal wait-output`, `wait-agent` or `inbox --wait`: the time ran out. |
 
 An extension command exits with its own code (128 plus the signal number when a signal ended it).

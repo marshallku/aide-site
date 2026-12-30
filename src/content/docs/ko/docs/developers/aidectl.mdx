@@ -5,7 +5,7 @@ sidebar:
     order: 1
 ---
 
-import { Aside, Badge } from "@astrojs/starlight/components";
+import { Aside } from "@astrojs/starlight/components";
 
 `leverctl`은 터미널, 스크립트, 에디터, 상태 표시줄에서 Lever 노트를 읽고 써요. Lever의 노트 규칙을 그대로 따르기 때문에, 보지 못한 편집을 덮어쓰는 일은 없어요. 특정 작업 방식은 정해 두지 않았어요. `get`, `put`, `append`, `toggle`을 직접 조합해서 쓰면 돼요.
 
@@ -231,7 +231,7 @@ leverctl todo add "Reply to Kim" --source https://acme.slack.com/archives/C1/p1 
 
 제목은 필드가 없는 한 줄로 200자까지예요(날짜, 우선순위, 반복 규칙, 시간 블록, `[key:: value]`는 안 되고 `#태그`와 `@이름`은 괜찮아요). 메모는 12줄, 1000자까지예요. 그 밖에는 아무것도 쓰지 않고 2로 끝나요.
 
-할 일이 들어간 곳을 `<note>:<line>`(`daily/2026-12-07:14`)으로 출력해요. `board adopt`에 그대로 넘길 수 있어요. [보드](/ko/docs/guides/agent-board/)가 켜진 Lever 터미널 페인에서 코딩 에이전트가 실행하면, 할 일 대신 `board add`처럼 에이전트 자신의 카드를 더해요. `--memo`는 카드 노트, `--source`는 참조가 되고, 카드는 페인에 연결되며 카드 ID를 출력해요. 이때 `--due`, `--today`, `--inbox`는 2로 끝나요. 내가 할 일이라면 `--for-owner`를 붙여요. 그러면 위처럼 일일 노트에, `--inbox`면 인박스에 들어가요. 다음 릴리스부터는 페인의 카드도 `[card:: …]`로 붙어서, 어떤 에이전트가 기다리는지 [홈](/ko/docs/guides/home/#직접-할-일-끝내기)에서 볼 수 있어요. 이 필드가 있는 할 일은 `board adopt`로 에이전트에게 맡길 수 없어요.
+할 일이 들어간 곳을 `<note>:<line>`(`daily/2026-12-07:14`)으로 출력해요. `board adopt`에 그대로 넘길 수 있어요. [보드](/ko/docs/guides/agent-board/)가 켜진 Lever 터미널 페인에서 코딩 에이전트가 실행하면, 할 일 대신 `board add`처럼 에이전트 자신의 카드를 더해요. `--memo`는 카드 노트, `--source`는 참조가 되고, 카드는 페인에 연결되며 카드 ID를 출력해요. 이때 `--due`, `--today`, `--inbox`는 2로 끝나요. 내가 할 일이라면 `--for-owner`를 붙여요. 그러면 위처럼 일일 노트에, `--inbox`면 인박스에 들어가요. 페인의 카드도 `[card:: …]`로 붙어서, 어떤 에이전트가 기다리는지 [홈](/ko/docs/guides/home/#직접-할-일-끝내기)에서 볼 수 있어요. 이 필드가 있는 할 일은 `board adopt`로 에이전트에게 맡길 수 없어요.
 
 ### board
 
@@ -275,7 +275,7 @@ leverctl board start <card> --worktree [--repo DIR] [--branch B] [--from REF] [-
 - `aside`는 열린 카드를 [따로 둬요](/ko/docs/guides/agent-board/#오래된-카드-정리하기). 카드는 노트에 열린 채로 있고, 무언가 바뀔 때까지 보드의 열에서 빠져요. `back`은 되돌려 놓아요. `list`는 이 카드들을 빼고 몇 개인지 알려 주고, `list --aside`는 이 카드들만 보여 줘요.
 - `tidy`는 이름을 준 카드를 한 번에 닫고(`--close`) 따로 둬요(`--aside`). 카드를 스스로 고르지는 않아요. 열린 단계가 있는 카드는 `--skip-rest`로 그 단계를 취소하지 않으면 건너뛰어요. 바꾼 것과 건너뛴 것을 JSON으로 출력하고, 그것을 `tidy --undo <file>`(`-`면 표준 입력)에 주면 전체를 되돌려요. 그 뒤에 바뀐 카드는 그대로 두고 알려 줘요.
 
-- <Badge text="다음 릴리스" /> `status`는 다른 도구가 알려 주는 카드의 상태를 설정하거나 지워요. [다른 도구가 알려 주는 상태](/ko/docs/guides/agent-board/#다른-도구가-알려-주는-상태)를 보세요.
+- `status`는 다른 도구가 알려 주는 카드의 상태를 설정하거나 지워요. [다른 도구가 알려 주는 상태](/ko/docs/guides/agent-board/#다른-도구가-알려-주는-상태)를 보세요.
 
   ```sh
   leverctl board status [<card>] --key K --text T [--tone ok|warn|bad|busy] [--url U] [--ttl 30m]
@@ -506,7 +506,7 @@ leverctl automations run <plugin>/<job> [--json] [--no-wait] [--timeout 30m]
 실행할 수 없어요. 실행이 실패하면 1, 플러그인이 꺼져 있거나 이벤트에만
 반응하는 작업이거나 이미 실행 중이면 4, 그런 작업이 없거나 서버나 호스트가 제공하지 않는 볼트면 5로 끝나요.
 
-<Badge text="다음 릴리스" /> `--json`에서는 플러그인이 알려 주면 실행마다 살펴본 항목 수가 `read`에 나와요. 예약된 실행이 연속으로 실패하는
+`--json`에서는 플러그인이 알려 주면 실행마다 살펴본 항목 수가 `read`에 나와요. 예약된 실행이 연속으로 실패하는
 작업에는 `failing`이 있고, 그 안에 시작 시각 `since`, 횟수 `runs`, 실패한 시간(초) `seconds`, 마지막 오류 `message`가 있어요.
 
 ### event
@@ -988,7 +988,7 @@ leverctl plugins list [--json]
 | 5 | 찾을 수 없음: 노트, `append`의 제목, `action run`의 동작, 또는 `board`나 `do show`의 카드. `do jira`: Jira 플러그인이나 그 프로젝트가 없거나, 할 수 있는 서버가 없음. `do slack`: Slack 플러그인이나 그 채널, 사람이 없거나, 할 수 있는 서버가 없음. `terminal message --to owner`: 내 탭에 주인이 없음. |
 | 6 | `board step`: 두 단계가 같은 제목(번호로 말해 주세요), 또는 그사이 계획이 바뀜 |
 | 7 | `board done`: 카드 아래 할 일이 아직 열려 있음 |
-| 8 | <Badge text="다음 릴리스" /> `board status`: 카드에 연결된 열린 탭이 없어서 아무것도 설정하지 않음 |
+| 8 | `board status`: 카드에 연결된 열린 탭이 없어서 아무것도 설정하지 않음 |
 | 124 | `terminal wait-output`, `wait-agent`, `inbox --wait`: 시간이 다 됨. |
 
 확장 명령은 자기 종료 코드로 끝나요(시그널로 끝났으면 128에 시그널 번호를 더한 값).
