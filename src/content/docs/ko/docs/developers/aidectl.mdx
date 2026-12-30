@@ -231,7 +231,7 @@ leverctl todo add "Reply to Kim" --source https://acme.slack.com/archives/C1/p1 
 
 제목은 필드가 없는 한 줄로 200자까지예요(날짜, 우선순위, 반복 규칙, 시간 블록, `[key:: value]`는 안 되고 `#태그`와 `@이름`은 괜찮아요). 메모는 12줄, 1000자까지예요. 그 밖에는 아무것도 쓰지 않고 2로 끝나요.
 
-할 일이 들어간 곳을 `<note>:<line>`(`daily/2026-12-07:14`)으로 출력해요. `board adopt`에 그대로 넘길 수 있어요. [보드](/ko/docs/guides/agent-board/)가 켜진 Lever 터미널 페인에서 코딩 에이전트가 실행하면, 할 일 대신 `board add`처럼 에이전트 자신의 카드를 더해요. `--memo`는 카드 노트, `--source`는 참조가 되고, 카드는 페인에 연결되며 카드 ID를 출력해요. 이때 `--due`, `--today`, `--inbox`는 2로 끝나요. 내가 할 일이라면 `--for-owner`를 붙여요. 그러면 위처럼 일일 노트에, `--inbox`면 인박스에 들어가요.
+할 일이 들어간 곳을 `<note>:<line>`(`daily/2026-12-07:14`)으로 출력해요. `board adopt`에 그대로 넘길 수 있어요. [보드](/ko/docs/guides/agent-board/)가 켜진 Lever 터미널 페인에서 코딩 에이전트가 실행하면, 할 일 대신 `board add`처럼 에이전트 자신의 카드를 더해요. `--memo`는 카드 노트, `--source`는 참조가 되고, 카드는 페인에 연결되며 카드 ID를 출력해요. 이때 `--due`, `--today`, `--inbox`는 2로 끝나요. 내가 할 일이라면 `--for-owner`를 붙여요. 그러면 위처럼 일일 노트에, `--inbox`면 인박스에 들어가요. 다음 릴리스부터는 페인의 카드도 `[card:: …]`로 붙어서, 어떤 에이전트가 기다리는지 [홈](/ko/docs/guides/home/#직접-할-일-끝내기)에서 볼 수 있어요. 이 필드가 있는 할 일은 `board adopt`로 에이전트에게 맡길 수 없어요.
 
 ### board
 

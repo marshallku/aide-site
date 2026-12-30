@@ -5,7 +5,7 @@ sidebar:
     order: 3.5
 ---
 
-
+import { Badge } from "@astrojs/starlight/components";
 
 Home puts the day on one screen: what's next, what you picked to get done, what else is
 for today, and a field to write something down. It's on the Mac, iPad, iPhone and Linux.
@@ -192,6 +192,26 @@ Lever says no by itself to a change it can't show or place, such as one to a fil
 
 You can decide on the Mac, Linux, iPhone and iPad. When you decide on one device, the others show it too.
 
+### Do what only you can do
+
+<Badge text="Next release" /> Some steps an agent can't take for you: signing in, paying, pressing a button on a phone, saying yes. Agents add
+each one as a todo for you, and Home shows them in one row under **Waiting for you**, such as "4 things only you can do", with how many
+agents wait for them. A card in **Waiting** whose agent has left its pane is there too. Choose the row to open the page.
+
+The page groups them by where you do them: a todo with `@bank` is under **@bank**, and one without a place is under **Anywhere**.
+Each says who asked, which card it belongs to and whether that agent waits for it. An address is shown whole, so you can read where it goes before you open it.
+
+- **Done** ticks the todo. If the agent that asked is still in its pane at an empty prompt, Lever tells it "The owner did this", with the
+  todo's title, and it goes on. If it's working, asking something or has text in its box, or if it's gone, Lever writes a line on its card
+  instead. The page says which happened.
+- **Not now** puts it off for a day, on this device.
+- **Open** goes to the todo in your notes, or to the card. A waiting card has no **Done**, because its agent may have more to do.
+
+Lever can tell Claude Code and Codex. Other agents get the line on their card. If the page says the message may not have arrived,
+choose **Open pane** to look: Lever doesn't send it a second time.
+
+A question an agent is asking right now has [its own row](#answer-from-home). The page never asks for a password or key.
+
 ### What the board did
 
 You don't have to look after the [agent board](/docs/guides/agent-board/). **Finished** says what happened there,
@@ -225,7 +245,8 @@ sessions from before that day when there are fewer. If there are more, select **
 counted as new again.
 
 On the iPhone and iPad this needs [your computer to host your notes](/docs/self-hosting/desktop-host/) and share its terminal. If no
-agent ran lately, no automation failed and [the board](#what-the-board-did) has nothing to say, the section isn't there.
+agent ran lately, no automation failed, [the board](#what-the-board-did) has nothing to say and there is nothing
+[only you can do](#do-what-only-you-can-do), the section isn't there.
 
 What a trigger's agent prepared shows on them without the shared terminal too, for as long as it waits for
 **Start** or **Not now**.

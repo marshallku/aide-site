@@ -235,7 +235,7 @@ leverctl todo add "Reply to Kim" --source https://acme.slack.com/archives/C1/p1 
 
 The title is one line of up to 200 characters with no field in it (no date, priority, rule, time block or `[key:: value]`; `#tags` and `@names` are fine). The memo is at most 12 lines and 1000 characters. Anything else exits 2 with nothing written.
 
-It prints where the todo landed as `<note>:<line>` (`daily/2026-12-07:14`), which `board adopt` takes. Run by a coding agent in a Lever terminal pane with the [board](/docs/guides/agent-board/) on, it adds the agent's own card instead, the way `board add` does: `--memo` is the card's note and `--source` its ref, the card is linked to the pane, and the card id is printed. `--due`, `--today` and `--inbox` exit 2 there. With `--for-owner` the todo is yours to do: it's added as above, to your daily note or with `--inbox` to your inbox.
+It prints where the todo landed as `<note>:<line>` (`daily/2026-12-07:14`), which `board adopt` takes. Run by a coding agent in a Lever terminal pane with the [board](/docs/guides/agent-board/) on, it adds the agent's own card instead, the way `board add` does: `--memo` is the card's note and `--source` its ref, the card is linked to the pane, and the card id is printed. `--due`, `--today` and `--inbox` exit 2 there. With `--for-owner` the todo is yours to do: it's added as above, to your daily note or with `--inbox` to your inbox. From the next release it also gets the pane's card as `[card:: …]`, so [Home](/docs/guides/home/#do-what-only-you-can-do) can say which agent waits for it. A todo with that field can't be given to an agent with `board adopt`.
 
 ### board
 
