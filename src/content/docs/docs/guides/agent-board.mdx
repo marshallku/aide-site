@@ -5,7 +5,7 @@ sidebar:
     order: 15
 ---
 
-
+import { Badge } from "@astrojs/starlight/components";
 
 When Claude Code, Codex or Grok works on a task with more than one step, it writes its plan into your notes as a card: a short title, its steps, and a line that says what it's doing now. You see the work in your notes without reading the agent's terminal, and you can tick a step yourself at any time.
 
@@ -60,6 +60,9 @@ schedule](/docs/guides/personas/#run-on-a-schedule). Its runs show on the board 
 
 A run that stops at its usage limit goes on after the reset, also while Lever is closed: see
 [Settings › Terminal › Agents](/docs/guides/terminal/#settings--terminal--agents).
+
+<Badge text="Next release" /> When an agent you started yourself stops at its usage limit, you can have the other one, Codex or Claude Code, take
+over: its card moves to the new agent. See [Continue with another agent](/docs/guides/terminal/#continue-with-another-agent).
 
 A persona's note can name the [folder it works in](/docs/guides/personas/#write-your-own).
 
