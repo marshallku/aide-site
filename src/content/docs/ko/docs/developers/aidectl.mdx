@@ -5,7 +5,7 @@ sidebar:
     order: 1
 ---
 
-import { Aside } from "@astrojs/starlight/components";
+import { Aside, Badge } from "@astrojs/starlight/components";
 
 `leverctl`은 터미널, 스크립트, 에디터, 상태 표시줄에서 Lever 노트를 읽고 써요. Lever의 노트 규칙을 그대로 따르기 때문에, 보지 못한 편집을 덮어쓰는 일은 없어요. 특정 작업 방식은 정해 두지 않았어요. `get`, `put`, `append`, `toggle`을 직접 조합해서 쓰면 돼요.
 
@@ -496,6 +496,9 @@ leverctl automations run <plugin>/<job> [--json] [--no-wait] [--timeout 30m]
 만들어 주지 않는 한(`aide plugin-token claude --scope "notes:read:*" --scope automations:run`) 에이전트는 작업을
 실행할 수 없어요. 실행이 실패하면 1, 플러그인이 꺼져 있거나 이벤트에만
 반응하는 작업이거나 이미 실행 중이면 4, 그런 작업이 없거나 서버나 호스트가 제공하지 않는 볼트면 5로 끝나요.
+
+<Badge text="다음 릴리스" /> `--json`에서는 플러그인이 알려 주면 실행마다 살펴본 항목 수가 `read`에 나와요. 예약된 실행이 연속으로 실패하는
+작업에는 `failing`이 있고, 그 안에 시작 시각 `since`, 횟수 `runs`, 실패한 시간(초) `seconds`, 마지막 오류 `message`가 있어요.
 
 ### event
 

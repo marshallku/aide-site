@@ -5,7 +5,7 @@ sidebar:
     order: 1
 ---
 
-import { Aside } from "@astrojs/starlight/components";
+import { Aside, Badge } from "@astrojs/starlight/components";
 
 `leverctl` reads and writes your Lever notes from a terminal, a script, an editor or a status bar. It goes through Lever's own note rules, so a write never overwrites an edit it didn't see. It knows nothing about any particular workflow: you compose `get`, `put`, `append` and `toggle` yourself.
 
@@ -506,6 +506,9 @@ which connecting Claude in Settings never grants, so an agent can't start a job 
 with it (`aide plugin-token claude --scope "notes:read:*" --scope automations:run`). It exits 1
 when the run failed, 4 when the plugin is off, the job only reacts to events or it's already
 running, and 5 when there's no such job or the vault isn't served by a server or host.
+
+<Badge text="Next release" /> With `--json`, a run has `read`, how many items it looked at, when its plugin says so, and a job whose
+scheduled runs fail in a row has `failing`: `since`, `runs`, `seconds` spent failing and the last `message`.
 
 ### event
 
