@@ -5,8 +5,7 @@ sidebar:
     order: 17
 ---
 
-
-
+import { Badge } from '@astrojs/starlight/components';
 import { Aside, Steps } from "@astrojs/starlight/components";
 
 Triggers run something for you when something happens: when a note appears in a folder, a
@@ -110,7 +109,7 @@ shows what that computer would run, with its name under **Runs on**. Answer what
 - If something changed on the computer since the card was drawn, **Turn on** writes nothing and the card shows it as it is now.
 - If the connection breaks after you press **Turn on**, press it again. It's turned on only once.
 - An agent started by a signal never gets full access from your iPhone or iPad, however you say it. One on a schedule may do what its own settings allow, and the card lists that.
-- To try a trigger on a signal, or use the form, go to that computer. An agent's schedules you can also change [in its form](/docs/guides/personas/#schedules-on-another-computer).
+- To use the form, go to that computer. An agent's schedules you can also change [in its form](/docs/guides/personas/#schedules-on-another-computer).
 
 You can also stop, change or remove a trigger on that computer by saying so. Update Lever on both first.
 
@@ -119,6 +118,13 @@ You can also stop, change or remove a trigger on that computer by saying so. Upd
 - **Remove:** the card shows the trigger, and takes it out when you press **Remove**. **Undo** puts it back.
 - **Undo** is there until Lever quits on that computer.
 - A trigger with full access can be stopped and removed from your iPhone or iPad. To change it, use its form on the computer. The card says so when a change needs the form.
+
+<Badge text="Next release" /> **Try on one** is on the card on your iPhone and iPad too. Update Lever on both first. The agent runs once on that computer, on the signal you pick, and **Trial** shows what it prepared.
+
+- It goes on while your iPhone is locked or offline. The result waits on that computer, and the card shows it when you come back to it.
+- **Stop**, **Turn on**, **Save**, **Not now**, a new conversation or a correction ends it. If that computer can't be reached just then, the agent may work on there for up to an hour.
+- If Lever quits on that computer, the result is gone. The card says so and has **Try again**.
+- If that computer doesn't answer for several minutes, the card stops asking. Press **Check again** to ask once more.
 
 If your vault is on your iPhone or on [your own server](/docs/self-hosting/own-server/), there's no computer to ask, and the assistant says where triggers are made.
 
