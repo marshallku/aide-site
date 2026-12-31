@@ -5,7 +5,7 @@ sidebar:
     order: 5
 ---
 
-import { Aside, Steps } from "@astrojs/starlight/components";
+import { Aside, Badge, Steps } from "@astrojs/starlight/components";
 
 Scratch is where you write without deciding where something belongs. Each scratch note is an ordinary note kept under `scratch/`; later, **Organize** proposes a place in your wiki for each one, and nothing moves until you approve it.
 
@@ -20,6 +20,7 @@ On Linux, right-click a note in the list (or press the Menu key) for its command
 - **From a terminal or a launcher**: `leverctl capture "call the bank"` adds a scratch note, the same way the apps do; with `-` or no text it reads standard input. See [leverctl](/docs/developers/aidectl/).
 - **With Siri or Shortcuts** (iPhone, iPad, Mac): the **Jot down** action (say "Jot down in Lever" to Siri) asks "What should I jot down?" and keeps the answer as a new scratch note ("Jotted down in Scratch."). On the iPhone and iPad it runs in the background without opening Lever; on the Mac it opens Lever to write. If Siri or Shortcuts runs it again with the same words within five minutes, the note is kept once ("Already in Scratch."); the same words later make a new note.
 - **The Jot down control** (iPhone, iPad): add **Jot down** to Control Center or the Lock Screen. It opens Lever on Scratch with the capture field ready to type.
+- <Badge text="Next release" /> **Share › Lever** (iPhone, iPad): send text or a link from another app. See [From the share sheet](#from-the-share-sheet).
 
 **Settings › Quick capture** on the Mac turns **Show Lever in the menu bar** and **Quick capture shortcut** on or off (both on by default) and records another shortcut: click the field and press the keys, <kbd>Esc</kbd> keeps the old one, and **Reset** goes back to <kbd>⌥</kbd><kbd>Space</kbd>.
 
@@ -91,6 +92,18 @@ As soon as you type `/` in Quick capture, Scratch's field or the assistant's com
 [Device plugins](/docs/plugins/device-plugins/) can add their own words to the list in Quick capture and Scratch's field, after `/todo`: `/session what I learned`, from [Agent sessions](/docs/plugins/agent-sessions/), hands the rest of the text to the plugin instead of saving it to Scratch. Quick capture says **Ran …**, as Scratch does; if the plugin can't do it, the text stays with why.
 
 If Lever can't reach your notes when you capture (the server is offline, say), the text is kept under **Not sent** in Scratch and added once it can.
+
+### From the share sheet
+
+<Badge text="Next release" /> On the iPhone and iPad, tap **Share** in another app and choose **Lever**. If Lever isn't in the row of apps, it's behind that row's **More**.
+
+- **What it keeps**: text you selected, a link, or a page from Safari with its title and link. If you selected part of the page, that part comes too. Pictures and files aren't kept, only the text and the link.
+- **Put it in**: **Scratch** makes a new note, and **Today's todos** adds a todo to today's daily note. Lever remembers the one you used last. Write your own line in **Add words** if you like.
+- **Save** answers **Saved on this iPhone** (or **iPad**). It's kept on the device, so it works offline, and it goes in your notes the next time you open Lever. A todo goes to the day you open Lever.
+
+The sheet puts it in the vault or server you last had open in Lever. If you open another one first, it waits under **Not sent** in Scratch until you go back. If that vault or server isn't on the device any more, Lever asks when you open it: put it in the one that's open, discard it, or choose **Later** and find it under **Not sent**.
+
+The limits have their own messages, and nothing is cut without telling you: one share holds up to 64 KB of text, a todo is much shorter (up to 2,000 bytes, so put a long selection in **Scratch**), and up to 50 can wait for Lever at once. If you haven't set Lever up on this device yet, or you've signed out, the sheet asks you to open Lever first.
 
 ## Organize
 
