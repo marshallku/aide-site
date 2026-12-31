@@ -97,7 +97,7 @@ Read tools are always offered. Write tools need a token with changes allowed, or
 | --- | --- | --- | --- |
 | `search_notes` | read | Full-text search; id, path, title and a snippet per hit. <Badge text="Next release" /> Best first, with the heading the snippet is under; conflict copies only with `folder` set to `conflicts` | `query` (required), `limit` (default 20, max 50); next release: `folder`, `since` (YYYY-MM-DD, the owner's time zone) |
 | `list_notes` | read | Notes whose path starts with a prefix, metadata only | `prefix` (empty lists every note) |
-| `read_note` | read | A note's Markdown body, version and todos | `id` or `path` |
+| `read_note` | read | A note's Markdown body, version and todos. <Badge text="Next release" /> Or part of it: its headings with their sizes, or one section | `id` or `path`; next release: `outline`, or `heading` with an optional `line` |
 | `find_periodic_note` | read | The journal note containing a date, if it exists | `period` (`daily` … `yearly`), `date` (default today) |
 | `open_todos` | read | Open todos across notes, with note id, line, version, due, priority, tags | none |
 | `plan_context` | read | What to plan the day from, as Lever's assistant sees it: today and now in your time zone, open todos with their refs, how many were left out, todos done this week, your assistant memory and goals | none |

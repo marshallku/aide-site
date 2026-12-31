@@ -108,6 +108,24 @@ leverctl get <path> [--json]
 
 노트의 Markdown 본문을 출력해요. `--json`을 주면 노트 전체를 출력해요: `id`, `path`, `kind`, `title`, `body`, `version`, `todos`, `updatedAt`, 그리고 저널 노트라면 `period` / `periodStart`도요.
 
+### 긴 노트의 일부만 읽기
+
+<Badge text="다음 릴리스" />
+
+```sh
+leverctl outline <path> [--json]
+leverctl get <path> --section "<heading>" [--line N] [--json]
+```
+
+`outline`은 노트의 소제목을 탭으로 구분해 줄 번호(0부터 세요), 단계, 크기(바이트), 내용 순서로 보여 줘요. `get --section`은 그중 한 섹션을 하위 소제목까지 출력하니 노트 전체를 읽지 않아도 돼요.
+
+- 소제목은 `#` 없이, 대소문자를 맞춰 적으세요. `leverctl search --json`의 `heading`은 그대로 쓰면 돼요.
+- 같은 소제목이 여러 개면 줄 번호와 함께 목록을 보여 주고, 섹션은 출력하지 않고 종료 코드 6으로 끝나요. `--line`에 원하는 소제목의 줄 번호를 주세요.
+- 그런 소제목이 없으면 비슷한 것을 보여 주고 종료 코드 5로 끝나요.
+- `get --section --json`은 노트의 `version`, 읽은 줄(`line`부터 `endLine` 앞까지, 0부터 세요), 섹션 내용인 `text`를 알려 줘요.
+
+연결한 Claude도 똑같이 할 수 있어요. [`read_note`](/ko/docs/developers/mcp/) 도구에 `outline`이나 `heading`을 주면 돼요.
+
 ### put
 
 ```sh
@@ -1031,8 +1049,8 @@ leverctl plugins list [--json]
 | 2 | 사용법: 잘못된 플래그나 인자, 또는 볼트나 서버가 설정되지 않음 |
 | 3 | 이미 있는 경로(`put --create-only`, `note new`). `terminal message`와 `inbox`: Lever 페인 안이 아님. |
 | 4 | 충돌: 노트가 그사이 바뀌어서 아무것도 쓰지 않음. `terminal wait-output --since`: 이어서 볼 줄이 이미 없음(`--since` 없이 다시 기다리세요). `do jira`, `do slack`: 이미 카드 10개가 기다리고 있음. |
-| 5 | 찾을 수 없음: 노트, `append`의 제목, `action run`의 동작, 또는 `board`나 `do show`의 카드. `do jira`: Jira 플러그인이나 그 프로젝트가 없거나, 할 수 있는 서버가 없음. `do slack`: Slack 플러그인이나 그 채널, 사람이 없거나, 할 수 있는 서버가 없음. `terminal message --to owner`: 내 탭에 주인이 없음. |
-| 6 | `board step`: 두 단계가 같은 제목(번호로 말해 주세요), 또는 그사이 계획이 바뀜 |
+| 5 | 찾을 수 없음: 노트, `append`나 `get --section`의 제목, `action run`의 동작, 또는 `board`나 `do show`의 카드. `do jira`: Jira 플러그인이나 그 프로젝트가 없거나, 할 수 있는 서버가 없음. `do slack`: Slack 플러그인이나 그 채널, 사람이 없거나, 할 수 있는 서버가 없음. `terminal message --to owner`: 내 탭에 주인이 없음. |
+| 6 | `board step`: 두 단계가 같은 제목(번호로 말해 주세요), 또는 그사이 계획이 바뀜. `get --section`: 같은 소제목이 여러 개(`--line`으로 말해 주세요) |
 | 7 | `board done`: 카드 아래 할 일이 아직 열려 있음 |
 | 8 | `board status`: 카드에 연결된 열린 탭이 없어서 아무것도 설정하지 않음 |
 | 124 | `terminal wait-output`, `wait-agent`, `inbox --wait`: 시간이 다 됨. |

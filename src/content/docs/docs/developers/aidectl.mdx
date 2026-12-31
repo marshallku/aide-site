@@ -112,6 +112,24 @@ leverctl get <path> [--json]
 
 Prints the note's Markdown body. `--json` prints the whole note instead: `id`, `path`, `kind`, `title`, `body`, `version`, `todos`, `updatedAt`, and `period` / `periodStart` for a journal note.
 
+### Reading part of a long note
+
+<Badge text="Next release" />
+
+```sh
+leverctl outline <path> [--json]
+leverctl get <path> --section "<heading>" [--line N] [--json]
+```
+
+`outline` lists the note's headings, tab-separated: line (counted from 0), level, size in bytes and text. `get --section` prints one of those sections with its subheadings, so you don't have to read the whole note.
+
+- Give the heading's text without the `#`s, in the same case. The `heading` in `leverctl search --json` works as it is.
+- When several headings have the same text, leverctl lists them with their lines, prints no section and exits 6. Add `--line` with the line of the one you mean.
+- When no heading has that text, it lists similar ones and exits 5.
+- `get --section --json` gives the note's `version`, the lines read (`line` to `endLine`, from 0, the last one not included) and the section as `text`.
+
+A connected Claude can do the same: the [`read_note`](/docs/developers/mcp/) tool takes `outline` or `heading`.
+
 ### put
 
 ```sh
@@ -1082,8 +1100,8 @@ The extension commands found (see below): name, description, path, tab-separated
 | 2 | Usage: a wrong flag or argument, or no vault or server configured |
 | 3 | Path taken (`put --create-only`, `note new`). For `terminal message` and `inbox`: not in a Lever pane. |
 | 4 | Conflict: the note moved on; nothing was written. For `terminal wait-output --since`: the lines to go on from are gone (wait again without `--since`). For `do jira` and `do slack`: 10 cards already wait. |
-| 5 | Not found: the note, the heading for `append`, the action for `action run`, or the card for `board` or `do show`. For `do jira`: no Jira plugin, no such project, or no server that can do it. For `do slack`: no Slack plugin, no such channel or person, or no server that can do it. For `terminal message --to owner`: your tab has no owner. |
-| 6 | `board step`: two steps have that title (say which number), or the plan changed meanwhile |
+| 5 | Not found: the note, the heading for `append` or `get --section`, the action for `action run`, or the card for `board` or `do show`. For `do jira`: no Jira plugin, no such project, or no server that can do it. For `do slack`: no Slack plugin, no such channel or person, or no server that can do it. For `terminal message --to owner`: your tab has no owner. |
+| 6 | `board step`: two steps have that title (say which number), or the plan changed meanwhile. `get --section`: several headings have that text (say which with `--line`) |
 | 7 | `board done`: todos under the card are still open |
 | 8 | `board status`: no open tab is linked to the card, so nothing was set |
 | 124 | `terminal wait-output`, `wait-agent` or `inbox --wait`: the time ran out. |
