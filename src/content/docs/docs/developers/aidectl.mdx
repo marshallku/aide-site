@@ -5,7 +5,7 @@ sidebar:
     order: 1
 ---
 
-import { Aside } from "@astrojs/starlight/components";
+import { Badge, Aside } from "@astrojs/starlight/components";
 
 `leverctl` reads and writes your Lever notes from a terminal, a script, an editor or a status bar. It goes through Lever's own note rules, so a write never overwrites an edit it didn't see. It knows nothing about any particular workflow: you compose `get`, `put`, `append` and `toggle` yourself.
 
@@ -950,6 +950,39 @@ codex:0f8fad5b-d9cb-469f-a165-70867728950e ended codex 5h · Vault migration · 
 `--json` prints the server's answer as it is. Inside a Lever terminal pane it asks that pane's own
 terminal server, as `agent list` does. A terminal server from before this release can't answer and
 says so: restart it from **Settings › Terminal**.
+
+### transcript
+
+<Badge text="Next release" />
+
+```sh
+leverctl transcript list [--since DAYS] [--cwd TEXT] [--limit N] [--all] [--json]
+leverctl transcript find <text…> [--since DAYS] [--all] [--json]
+leverctl transcript prompts <id> [--json | --digest CHARS]
+leverctl transcript share <host> [--since DAYS] [--dry-run]
+```
+
+Find a past Claude Code or Codex session by what you typed in it. It reads the agents' own files on this
+computer, so it works without the app and for sessions started outside Lever. To go back to a session in
+Lever's terminal, use [`session`](#session).
+
+- `list` prints the sessions of the last 14 days, newest first, at most 30. `--cwd` keeps those whose folder
+  contains the text.
+- `find` looks through the last 14 days too, and prints each prompt that contains the text and the command
+  that resumes its session. It exits with 5 when nothing matches.
+- `prompts` prints everything you typed in one session. The start of its id is enough. `--digest` keeps the
+  first prompt and the newest ones that fit, for a hook that restores them after a compaction.
+- `share` copies the sessions of the last 2 days to your home folder on another computer, with rsync over ssh.
+  Only you can read the copies, and a newer copy there is kept. ssh must sign in with a key. `--dry-run` lists
+  the files and connects to nothing.
+
+Sessions a program started (`claude -p`, `codex exec`) are left out unless you add `--all`. These files hold
+whole conversations, so share them only with a computer of your own. To share every night, use cron,
+with the full path that `command -v leverctl` prints:
+
+```text
+50 23 * * * /opt/homebrew/bin/leverctl transcript share my-mac
+```
 
 ### browser
 

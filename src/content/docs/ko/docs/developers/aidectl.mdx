@@ -5,7 +5,7 @@ sidebar:
     order: 1
 ---
 
-import { Aside } from "@astrojs/starlight/components";
+import { Badge, Aside } from "@astrojs/starlight/components";
 
 `leverctl`은 터미널, 스크립트, 에디터, 상태 표시줄에서 Lever 노트를 읽고 써요. Lever의 노트 규칙을 그대로 따르기 때문에, 보지 못한 편집을 덮어쓰는 일은 없어요. 특정 작업 방식은 정해 두지 않았어요. `get`, `put`, `append`, `toggle`을 직접 조합해서 쓰면 돼요.
 
@@ -903,6 +903,35 @@ codex:0f8fad5b-d9cb-469f-a165-70867728950e ended codex 5h · Vault migration · 
 
 `--json`은 서버의 답을 그대로 출력해요. Lever 터미널 페인 안에서는 `agent list`처럼 그 페인의 터미널 서버에 물어요. 이번
 릴리스 이전의 터미널 서버는 답할 수 없다고 알려 줘요. **설정 › 터미널**에서 다시 시작하세요.
+
+### transcript
+
+<Badge text="다음 릴리스" />
+
+```sh
+leverctl transcript list [--since DAYS] [--cwd TEXT] [--limit N] [--all] [--json]
+leverctl transcript find <text…> [--since DAYS] [--all] [--json]
+leverctl transcript prompts <id> [--json | --digest CHARS]
+leverctl transcript share <host> [--since DAYS] [--dry-run]
+```
+
+지난 Claude Code와 Codex 세션을 직접 입력한 말로 찾아요. 이 컴퓨터에 있는 에이전트의 파일을 바로 읽어서, 앱이 실행
+중이 아니어도 되고 Lever 밖에서 시작한 세션도 찾아요. Lever 터미널의 세션으로 돌아가려면 [`session`](#session)을 쓰세요.
+
+- `list`는 최근 14일의 세션을 최신순으로 최대 30개 출력해요. `--cwd`를 주면 폴더에 그 글자가 들어 있는 세션만 보여 줘요.
+- `find`도 최근 14일에서 찾고, 찾는 말이 들어 있는 프롬프트와 그 세션을 이어 가는 명령을 출력해요. 찾지 못하면 종료 코드가 5예요.
+- `prompts`는 한 세션에 입력한 말을 모두 출력해요. id는 앞부분만 써도 돼요. `--digest`를 주면 첫 프롬프트와 글자 수에
+  맞는 최근 프롬프트만 남겨서, 컴팩션 뒤에 되살리는 훅에 쓸 수 있어요.
+- `share`는 최근 2일의 세션을 rsync와 ssh로 다른 컴퓨터의 홈 폴더에 복사해요. 복사본은 나만 읽을 수 있고, 그쪽에 더 새로운
+  파일이 있으면 그대로 둬요. ssh는 키로 로그인할 수 있어야 해요. `--dry-run`은 연결하지 않고 목록만 보여 줘요.
+
+프로그램이 시작한 세션(`claude -p`, `codex exec`)은 `--all`을 줘야 나와요. 파일에는 대화 전체가 들어 있으니 내
+컴퓨터에만 복사하세요. 매일 밤 복사하려면 cron에
+`command -v leverctl`이 출력하는 전체 경로를 적으세요.
+
+```text
+50 23 * * * /opt/homebrew/bin/leverctl transcript share my-mac
+```
 
 ### browser
 
