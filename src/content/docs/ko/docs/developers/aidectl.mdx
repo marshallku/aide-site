@@ -298,6 +298,16 @@ leverctl persona run <id> [--card C] [--prompt T] [--space S | --split right|dow
 - `list`는 페르소나마다 아이디, 이름, 에이전트, 노트(Lever에 들어 있는 것은 `built-in`)를 출력하고, 노트에 문제가 있으면 그 줄 끝에 적어요. `--json`은 응답 전체를 출력해요.
 - `run`은 페르소나를 이 페인의 스페이스(또는 `--space S`)의 새 탭에서, `--split`이면 이 페인(또는 `--pane P`) 옆에서 시작하고, 에이전트가 준비되면 첫 프롬프트를 보내요. `--prompt`, 없으면 페르소나의 `start`이고, `--card`가 있으면 그 보드 카드를 넘기는 줄이 붙어요. `<name> (<agent>) in pane <pane>`을 출력해요. 다른 볼트의 스페이스는 거절돼요.
 
+변경을 다른 에이전트에게 리뷰받으려면 기본 페르소나인 [Reviewer](/ko/docs/guides/personas/#기본-페르소나)를 시작하세요.
+
+```sh
+leverctl persona run reviewer --split right
+```
+
+- Claude Code 페인에서는 Codex를, Codex 페인에서는 Claude Code를 시작해요. 스테이지한 변경을 리뷰하고, 없으면 마지막 커밋을 리뷰해요. 리뷰할 것을 직접 정하려면 `--prompt`로 알려 주세요.
+- 리뷰는 자기 페인에 답하고, 노트의 `reviews/<card>`(카드가 없으면 `reviews/<날짜>`)에도 덧붙이라는 지시를 받아요. 마지막 줄은 `VERDICT: APPROVE`나 `VERDICT: REVISE`예요.
+- `run`은 Reviewer가 시작되면 한 줄을 출력하고 끝나요. 리뷰가 끝나기를 기다리지 않아요. 작업한 에이전트에게 결과를 알리지 않고, **에이전트** 목록의 그 줄에도 나오지 않아요. 그렇게 하려면 [앱에서](/ko/docs/guides/personas/#에이전트의-작업을-리뷰받기) **이 작업 리뷰하기**를 고르세요.
+
 ### guide
 
 ```sh

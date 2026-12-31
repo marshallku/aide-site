@@ -302,6 +302,16 @@ leverctl persona run <id> [--card C] [--prompt T] [--space S | --split right|dow
 - `list` prints each persona's id, name, agent and note (`built-in` for Lever's own), with a note's problem at the end of its line. `--json` prints the whole answer.
 - `run` starts the persona in a new tab of this pane's space (or `--space S`), or with `--split` beside this pane (or `--pane P`), and sends its first prompt once the agent is ready: `--prompt`, else the persona's `start`, and with `--card` a line handing it that board card. It prints `<name> (<agent>) in pane <pane>`. A space of another vault is refused.
 
+To have another agent review a change, start the built-in [Reviewer](/docs/guides/personas/#built-in-personas):
+
+```sh
+leverctl persona run reviewer --split right
+```
+
+- From a Claude Code pane it starts Codex, and from a Codex pane Claude Code. It reviews what is staged, or the last commit when nothing is. To say what to review yourself, give `--prompt`.
+- It answers in its own pane and is told to add its review to `reviews/<card>` in your notes, or `reviews/<date>` without a card, ending with `VERDICT: APPROVE` or `VERDICT: REVISE`.
+- `run` prints its line and exits once the Reviewer has started; it doesn't wait for the review. The agent that did the work isn't told the result, and its row in **Agents** doesn't show it. For that, choose **Review this** [in the app](/docs/guides/personas/#have-an-agents-work-reviewed).
+
 ### guide
 
 ```sh
