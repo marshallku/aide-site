@@ -207,6 +207,16 @@ leverctl schema [--json]
 
 How this vault is laid out, for an agent about to write into it: the folders (with how many notes sit right in each), the journal's folders and name formats, the templates and the values they ask for, the frontmatter keys and tags in use (with how many notes use each, most used first), and the board's folder, columns and waiting tag.
 
+### vault health
+
+<Badge text="Next release" />
+
+```sh
+leverctl vault health [--folder F]… [--size KB] [--age DAYS] [--json]
+```
+
+Lists what makes the vault harder to read: conflict copies, notes over a size (25 KB) and notes not updated for a while (90 days). Journal notes and the folders Lever writes don't count. `--folder` looks only at that folder, and 0 for `--size` or `--age` leaves that list out. The defaults are the vault's `vaultHealth` settings: `folders`, `largeKB` and `staleDays`. In a folder vault, set them in `.aide/settings.json`; on a server, with `PATCH /settings`.
+
 ### move
 
 ```sh
