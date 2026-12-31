@@ -1196,6 +1196,7 @@
                     "radar.status",
                     "radar.facts",
                     "radar.watches",
+                    "radar.handled",
                     "radar.proposals"
                 ],
                 "settings": [

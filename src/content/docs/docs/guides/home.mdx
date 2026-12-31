@@ -5,6 +5,8 @@ sidebar:
     order: 3.5
 ---
 
+import { Badge } from "@astrojs/starlight/components";
+
 Home puts the day on one screen: what's next, what you picked to get done, what else is
 for today, and a field to write something down. It's on the Mac, iPad, iPhone and Linux.
 
@@ -327,6 +329,9 @@ days, newest first. Each row says where it came from and when.
 A notice you opened or put away is gone from Home on all your devices. It doesn't matter where you opened it: on Home,
 in the Feed, from a notification or from the character's bubble. One opened on Android stays until you open it elsewhere or put it
 away. The others leave after three days.
+
+<Badge text="Next release" /> A notice about a Slack message also leaves when you
+[answer it in Slack](/docs/plugins/radar/#when-youve-already-answered), in the same thread or DM.
 
 Home shows four. Choose **n more** to see the rest, and **Show less** to fold them again. The section's title opens the
 Feed, if you use a server.

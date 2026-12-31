@@ -5,6 +5,32 @@
             "version": "next",
             "items": [
                 {
+                    "id": "graph",
+                    "title": {
+                        "en": "Search, graph and review",
+                        "ko": "검색, 그래프와 복습"
+                    },
+                    "manual": "guides/search-graph-review",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Search finds the right note more often: rare words count for more, a Korean word is found whatever particle follows it, and a whole question works. Conflict copies are left out. On the Mac, Linux, iPhone and iPad.",
+                        "ko": "검색이 찾는 노트를 더 잘 찾아요. 드문 낱말을 더 중요하게 보고, 조사가 붙은 한국어 낱말도 찾고, 질문을 문장째 입력해도 돼요. 충돌 사본은 결과에서 빠져요. Mac, Linux, iPhone, iPad에서 쓸 수 있어요."
+                    }
+                },
+                {
+                    "id": "board",
+                    "title": {
+                        "en": "Agent board",
+                        "ko": "에이전트 보드"
+                    },
+                    "manual": "guides/agent-board",
+                    "kind": "changed",
+                    "text": {
+                        "en": "A script or another tool can record on a card which checks its work passed or failed, such as a test run or a review, with leverctl board evidence. The card's details list them under Checks with the commit, how long ago it was, a link and a note, and they stay in the card's note as plain text. The same check again replaces its line. On the Mac, Linux, iPhone and iPad.",
+                        "ko": "스크립트나 다른 도구가 leverctl board evidence로 테스트나 리뷰 같은 점검의 통과 여부를 카드에 남길 수 있어요. 카드 상세의 점검 결과에 커밋, 얼마나 전 것인지, 링크, 메모와 함께 나오고, 카드가 있는 노트에도 일반 텍스트로 남아요. 같은 점검을 다시 하면 그 줄이 바뀌어요. Mac, Linux, iPhone, iPad에서 돼요."
+                    }
+                },
+                {
                     "id": "terminal",
                     "title": {
                         "en": "Terminal",
@@ -15,6 +41,19 @@
                     "text": {
                         "en": "Find past Claude Code and Codex sessions from a terminal by what you typed in them, with leverctl transcript: list shows the last ones, find gives the command that resumes each, and prompts prints everything you typed in one. share copies them to another computer of yours over ssh, for example so the Catch-up there sums them up too. It needs no app running. On the Mac and Linux.",
                         "ko": "leverctl transcript로 지난 Claude Code와 Codex 세션을 직접 입력한 말로 터미널에서 찾아요. list는 최근 세션을 보여 주고, find는 세션을 이어 가는 명령을 알려 주고, prompts는 한 세션에 입력한 말을 모두 보여 줘요. share는 ssh로 내 다른 컴퓨터에 세션을 복사해서, 예를 들면 그 컴퓨터의 캐치업이 함께 정리할 수 있어요. 앱이 실행 중이 아니어도 돼요. Mac과 Linux에서 돼요."
+                    }
+                },
+                {
+                    "id": "radar",
+                    "title": {
+                        "en": "Radar",
+                        "ko": "레이더"
+                    },
+                    "manual": "plugins/radar",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Radar no longer reminds you about what you already answered: when you reply in the same Slack thread or DM, in whatever words, the reminder is dropped and the notice leaves Home on all your devices, and the character's bubble on Mac and Linux. If you wrote in the same channel outside the thread, Radar checks whether that was the answer before it reminds you.",
+                        "ko": "이미 답한 일을 레이더가 다시 알려주지 않아요. 같은 Slack 스레드나 DM에 어떤 말로든 답하면 리마인더가 사라지고, 모든 기기의 홈과 Mac·Linux의 캐릭터 말풍선에서 알림이 없어져요. 스레드 밖 같은 채널에 썼다면, 그게 답이었는지 확인한 뒤에 알려줘요."
                     }
                 }
             ]

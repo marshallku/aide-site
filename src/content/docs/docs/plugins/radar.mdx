@@ -5,7 +5,7 @@ sidebar:
     order: 21
 ---
 
-import { Aside, Steps } from "@astrojs/starlight/components";
+import { Aside, Badge, Steps } from "@astrojs/starlight/components";
 import PluginFacts from "#components/PluginFacts.astro";
 import PluginSettings from "#components/PluginSettings.astro";
 
@@ -59,6 +59,20 @@ Every item must cite the Slack message or session it came from in that look; any
 nothing is dropped. Radar adds the Slack links itself, so a link is never made up. A message that's
 corrected later gives new items, and what was based on the old text is withdrawn: its reminders are
 dropped and its facts are taken out of the person's note.
+
+### When you've already answered
+
+<Badge text="Next release" /> Reply in Slack, in whatever words, and Radar stops reminding you:
+
+- **In the same thread or DM:** the reminder is dropped without asking your model, and the day's note says so. If Radar
+  already told you, the notice leaves Home on all your devices, and the character's bubble on the Mac and Linux.
+- **"I'll look into it":** the reminder is dropped too, and Radar can follow it as
+  [your promise](#following-a-thread-until-its-done).
+- **In the same channel, outside the thread:** this may not be the answer, so Radar looks at what you wrote before it
+  reminds you. If your model can't answer, the reminder still comes.
+
+This also works for a reminder that comes from a coding session, when Radar saw which Slack message
+it's about, or the links you pasted in the session all lead to one thread or DM.
 
 ### Replies and runs
 
@@ -305,7 +319,8 @@ doesn't match what Radar expects is ignored whole, and Radar looks again next ti
 - What it writes are notes and therefore go to the server and your other devices: facts in people
   notes, the day's lines with their links, `radar/now`, todo proposals, lines added to notes, and `radar/proposals`, with
   the messages it proposes replies to, quoted. `radar/watches` has what you're waiting for, from whom
-  and Radar's short line about the answer, not the messages.
+  and Radar's short line about the answer, not the messages. `radar/handled` has which notices left Home and when, not
+  their text.
 - A reply goes to Slack only when you choose **Send**.
 - Only you approve: **Send**, **Save draft**, **Comment** and **Start** count
   only when you tap them in a Lever app (or use `leverctl` with your own sign-in). A plugin or an agent
