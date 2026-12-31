@@ -257,6 +257,11 @@ Some steps an agent can't take for you: signing in, paying, pressing a button on
 each one as a todo for you, and Home shows them in one row under **Waiting for you**, such as "4 things only you can do", with how many
 agents wait for them. A card in **Waiting** whose agent has left its pane is there too. Choose the row to open the page.
 
+<Badge text="Next release" /> An agent that stopped for something only you can do, such as allowing a permission in System Settings
+or looking at a real screen, is on the page too, with what it needs as the title, unless it already left you a todo for it. This comes from the small model that
+[reads the end of a turn](/docs/guides/terminal/#the-agents-list). The agent also has its own row under **Waiting for you**, marked **By hand**, which stays after you open its pane,
+or in [Next](#next), which says since when it has stood still. Choose **Reply** on that row and write "done" when you've done it. When the page would hold only agents with a row of their own, Home doesn't show the row for the page: theirs are enough.
+
 The page groups them by where you do them: a todo with `@bank` is under **@bank**, and one without a place is under **Anywhere**.
 Each says who asked, which card it belongs to and whether that agent waits for it. An address is shown whole, so you can read where it goes before you open it.
 
@@ -265,6 +270,8 @@ Each says who asked, which card it belongs to and whether that agent waits for i
   instead. The page says which happened.
 - **Not now** puts it off for a day, on this device.
 - **Open** goes to the todo in your notes, or to the card. A waiting card has no **Done**, because its agent may have more to do.
+- <Badge text="Next release" /> For an agent that stopped for you, **Open** goes to its pane, and there's no **Done**: tell the agent there or
+  with **Reply**. **Not now** puts it off for an hour. It leaves the page when the agent works again or its pane closes.
 
 Lever can tell Claude Code and Codex. Other agents get the line on their card. If the page says the message may not have arrived,
 choose **Open pane** to look: Lever doesn't send it a second time.
