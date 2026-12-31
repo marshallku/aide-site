@@ -5,6 +5,8 @@ sidebar:
     order: 3.5
 ---
 
+import { Badge } from "@astrojs/starlight/components";
+
 Home puts the day on one screen: what's next, what you picked to get done, what else is
 for today, and a field to write something down. It's on the Mac, iPad, iPhone and Linux.
 
@@ -67,6 +69,20 @@ kind waits:
 3. **Stands still since 09:10:** an agent that needs your answer.
 4. **Nothing is running there:** an agent that [stopped partway](#have-an-agent-that-stopped-partway-go-on).
 5. **Ready since 09:10:** a result or [suggestions](#decide-on-what-an-agent-suggests) to look at.
+
+<Badge text="Next release" /> Next also has work that didn't come from an agent, so it's there without agents too:
+
+- **Asked at 09:10:** a [Radar](#radar) notice that asks for a review, a bug fix, an answer or something else. [Start an agent on
+  it](#start-an-agent-on-a-notice) or put it away. It comes after agents that stand still.
+- **Overdue since Dec 29** or **Due today:** a todo. Choose its circle to finish it. Todos come last. A todo you only planned
+  for today, with no due date, stays under [Today](#today) or in the [Work list](#work-list).
+
+While they're in Next, they aren't listed further down, though the counts under Today still include them. In an hour puts one
+back where it came from. During an event, a Radar notice shows only when Lever remembers which agent to start, and todos wait
+until the event is over.
+
+<Badge text="Next release" /> A [paired device](/docs/getting-started/connect-devices/#pair-with-a-desktop-host) also says what
+holds up others, once Lever is up to date on both.
 
 A row keeps its place until you have dealt with it, so nothing moves as you reach for a button. **In an hour** puts a row back
 under While you were away until then, on this device. An agent you put off is hidden from [Attention](/docs/guides/todos/#attention) for that hour too.
@@ -312,6 +328,7 @@ Feed, if you use a server.
 
 If you've arranged Home yourself, add Radar with **Add widget**. It's in the gallery once Radar has run, and the section
 isn't there when Radar has nothing to show.
+<Badge text="Next release" /> It isn't there either while all its notices are in [Next](#next).
 
 ### Start an agent on a notice
 
