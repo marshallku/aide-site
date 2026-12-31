@@ -5,8 +5,6 @@ sidebar:
     order: 3.5
 ---
 
-import { Badge } from "@astrojs/starlight/components";
-
 Home puts the day on one screen: what's next, what you picked to get done, what else is
 for today, and a field to write something down. It's on the Mac, iPad, iPhone and Linux.
 
@@ -70,7 +68,7 @@ kind waits:
 4. **Nothing is running there:** an agent that [stopped partway](#have-an-agent-that-stopped-partway-go-on).
 5. **Ready since 09:10:** a result or [suggestions](#decide-on-what-an-agent-suggests) to look at.
 
-<Badge text="Next release" /> Next also has work that didn't come from an agent, so it's there without agents too:
+Next also has work that didn't come from an agent, so it's there without agents too:
 
 - **Asked at 09:10:** a [Radar](#radar) notice that asks for a review, a bug fix, an answer or something else. [Start an agent on
   it](#start-an-agent-on-a-notice) or put it away. It comes after agents that stand still.
@@ -81,7 +79,7 @@ While they're in Next, they aren't listed further down, though the counts under 
 back where it came from. During an event, a Radar notice shows only when Lever remembers which agent to start, and todos wait
 until the event is over.
 
-<Badge text="Next release" /> A [paired device](/docs/getting-started/connect-devices/#pair-with-a-desktop-host) also says what
+A [paired device](/docs/getting-started/connect-devices/#pair-with-a-desktop-host) also says what
 holds up others, once Lever is up to date on both.
 
 A row keeps its place until you have dealt with it, so nothing moves as you reach for a button. **In an hour** puts a row back
@@ -257,7 +255,7 @@ Some steps an agent can't take for you: signing in, paying, pressing a button on
 each one as a todo for you, and Home shows them in one row under **Waiting for you**, such as "4 things only you can do", with how many
 agents wait for them. A card in **Waiting** whose agent has left its pane is there too. Choose the row to open the page.
 
-<Badge text="Next release" /> An agent that stopped for something only you can do, such as allowing a permission in System Settings
+An agent that stopped for something only you can do, such as allowing a permission in System Settings
 or looking at a real screen, is on the page too, with what it needs as the title, unless it already left you a todo for it. This comes from the small model that
 [reads the end of a turn](/docs/guides/terminal/#the-agents-list). The agent also has its own row under **Waiting for you**, marked **By hand**, which stays after you open its pane,
 or in [Next](#next), which says since when it has stood still. Choose **Reply** on that row and write "done" when you've done it. When the page would hold only agents with a row of their own, Home doesn't show the row for the page: theirs are enough.
@@ -270,7 +268,7 @@ Each says who asked, which card it belongs to and whether that agent waits for i
   instead. The page says which happened.
 - **Not now** puts it off for a day, on this device.
 - **Open** goes to the todo in your notes, or to the card. A waiting card has no **Done**, because its agent may have more to do.
-- <Badge text="Next release" /> For an agent that stopped for you, **Open** goes to its pane, and there's no **Done**: tell the agent there or
+- For an agent that stopped for you, **Open** goes to its pane, and there's no **Done**: tell the agent there or
   with **Reply**. **Not now** puts it off for an hour. It leaves the page when the agent works again or its pane closes.
 
 Lever can tell Claude Code and Codex. Other agents get the line on their card. If the page says the message may not have arrived,
@@ -335,7 +333,7 @@ Feed, if you use a server.
 
 If you've arranged Home yourself, add Radar with **Add widget**. It's in the gallery once Radar has run, and the section
 isn't there when Radar has nothing to show.
-<Badge text="Next release" /> It isn't there either while all its notices are in [Next](#next).
+It isn't there either while all its notices are in [Next](#next).
 
 ### Start an agent on a notice
 
@@ -376,7 +374,7 @@ The agent may only prepare the work unless you change that in the form: other pe
 says **Reviewer started by itself.** or **Reviewer prepared this by itself.** where the button was.
 
 - Change, pause or remove it on the Triggers page in Settings, like any other trigger.
-- The entry is only on the computer that keeps Radar's notices: the one your vault is on, or the one that hosts it. <Badge text="Next release" /> An iPhone or iPad paired with that computer also shows that a trigger took a notice, when Lever is up to date on both. Your other devices still have the notice's button, and pressing it starts a second agent on the same notice.
+- The entry is only on the computer that keeps Radar's notices: the one your vault is on, or the one that hosts it. An iPhone or iPad paired with that computer also shows that a trigger took a notice, when Lever is up to date on both. Your other devices still have the notice's button, and pressing it starts a second agent on the same notice.
 
 ##### When Lever offers it
 

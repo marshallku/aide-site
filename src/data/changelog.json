@@ -2,6 +2,55 @@
     "note": "AIDE's feature catalogue, as scripts/sync-from-aide.mjs last read it.",
     "releases": [
         {
+            "version": "next",
+            "items": [
+                {
+                    "id": "terminal",
+                    "title": {
+                        "en": "Terminal",
+                        "ko": "터미널"
+                    },
+                    "manual": "guides/terminal",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Find past Claude Code and Codex sessions from a terminal by what you typed in them, with leverctl transcript: list shows the last ones, find gives the command that resumes each, and prompts prints everything you typed in one. share copies them to another computer of yours over ssh, for example so the Catch-up there sums them up too. It needs no app running. On the Mac and Linux.",
+                        "ko": "leverctl transcript로 지난 Claude Code와 Codex 세션을 직접 입력한 말로 터미널에서 찾아요. list는 최근 세션을 보여 주고, find는 세션을 이어 가는 명령을 알려 주고, prompts는 한 세션에 입력한 말을 모두 보여 줘요. share는 ssh로 내 다른 컴퓨터에 세션을 복사해서, 예를 들면 그 컴퓨터의 캐치업이 함께 정리할 수 있어요. 앱이 실행 중이 아니어도 돼요. Mac과 Linux에서 돼요."
+                    }
+                }
+            ]
+        },
+        {
+            "version": "1.0.75",
+            "items": [
+                {
+                    "id": "home",
+                    "title": {
+                        "en": "Home",
+                        "ko": "홈"
+                    },
+                    "manual": "guides/home",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Next on Home now also has the Radar notices that ask for work and the todos overdue or due today, each with why it is there and In an hour. It works without agents too. On an iPhone, iPad or another paired computer, it now also says which result holds up others and puts it first. On the Mac, Linux, iPhone and iPad.",
+                        "ko": "홈의 다음에 할 일에 일을 부탁하는 레이더 알림과 기한이 지났거나 오늘까지인 할 일도 나와요. 왜 나왔는지와 1시간 뒤에 버튼이 함께 보여요. 에이전트가 없어도 쓸 수 있어요. iPhone, iPad나 페어링한 다른 컴퓨터에서도 어떤 결과가 다른 작업을 막고 있는지 알려 주고 맨 앞에 보여 줘요. Mac, Linux, iPhone, iPad에서 쓸 수 있어요."
+                    }
+                },
+                {
+                    "id": "home",
+                    "title": {
+                        "en": "Home",
+                        "ko": "홈"
+                    },
+                    "manual": "guides/home",
+                    "kind": "changed",
+                    "text": {
+                        "en": "When an agent stops for something only you can do, such as signing in, allowing a permission or pressing a button on a phone, it says By hand instead of Asks you, and it's on the page of things only you can do, with Open to go to its pane. On the Mac, Linux, iPhone and iPad.",
+                        "ko": "에이전트가 로그인, 권한 허용, 휴대폰 버튼 누르기처럼 직접 해야 하는 일 때문에 멈추면 이제 '물어봐요' 대신 '직접'이라고 나와요. 직접 할 일 목록에도 있고, 열기를 누르면 페인으로 가요. Mac, Linux, iPhone, iPad에서 돼요."
+                    }
+                }
+            ]
+        },
+        {
             "version": "1.0.74",
             "items": [
                 {
