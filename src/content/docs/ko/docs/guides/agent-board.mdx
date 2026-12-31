@@ -5,8 +5,7 @@ sidebar:
     order: 15
 ---
 
-
-
+import { Badge } from "@astrojs/starlight/components";
 
 Claude Code, Codex, Grok이 여러 단계가 있는 일을 하면 자기 계획을 노트에 카드로 적어요. 짧은 제목, 단계들, 그리고 지금 하는 일을 말하는 한 줄이에요. 에이전트의 터미널을 읽지 않아도 노트에서 진행 상황을 볼 수 있고, 언제든 직접 단계를 체크할 수 있어요.
 
@@ -67,6 +66,25 @@ leverctl board status k7f2q --clear --key ci
 - 노트에는 아무것도 쓰지 않아요. 상태 때문에 Lever가 하는 일도 없어서 카드는 있던 열에 그대로 있어요.
 
 자세한 내용은 [`leverctl board`](/ko/docs/developers/aidectl/#board)에 있어요.
+
+### 카드에 남는 점검 결과
+
+<Badge text="다음 릴리스" />
+
+스크립트나 다른 도구가 카드의 작업이 어떤 점검을 통과했고 어떤 점검에 실패했는지 카드에 남길 수 있어요. 테스트 실행이나 리뷰 같은 것이에요.
+
+```sh
+leverctl board evidence k7f2q --name "go test ./..." --result pass --at 3f2c9ab --url https://ci.example.com/runs/42
+leverctl board evidence --name "Review" --result fail --note "Two findings left"
+```
+
+카드 상세의 **점검 결과**에 하나씩 나와요. 커밋, 얼마나 전에 남겼는지, 링크, 메모가 함께 보여요. Mac, Linux, iPhone, iPad에서 볼 수 있어요.
+
+- Lever 터미널 페인 안에서 카드를 빼면 그 페인에 연결된 카드예요.
+- 점검 결과는 카드가 있는 노트에 한 줄로 적혀요. 터미널을 닫아도 남고 노트와 함께 동기화돼요.
+- 같은 이름으로 다시 남기면 그 줄을 바꿔요. 카드 하나에 20개까지 남길 수 있고, 그보다 많으면 거절해요.
+- 이름은 백틱 없이 100자, 메모는 200자까지예요. `--at`에는 브랜치나 태그 이름이 아니라 7~40자의 커밋이나 트리 해시를 써요.
+- Lever가 점검을 실행하지는 않아요. 도구가 알려 준 결과를 적어 둘 뿐이고, 카드는 있던 열에 그대로 있어요.
 
 ## 에이전트에게 일 맡기기
 

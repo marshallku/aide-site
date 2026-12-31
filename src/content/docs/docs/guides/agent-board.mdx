@@ -5,8 +5,7 @@ sidebar:
     order: 15
 ---
 
-
-
+import { Badge } from "@astrojs/starlight/components";
 
 When Claude Code, Codex or Grok works on a task with more than one step, it writes its plan into your notes as a card: a short title, its steps, and a line that says what it's doing now. You see the work in your notes without reading the agent's terminal, and you can tick a step yourself at any time.
 
@@ -67,6 +66,25 @@ The card shows its states on one line with how long ago the newest was set, `Tes
 - Nothing is written in your notes, and Lever does nothing because of a state: the card stays in its column.
 
 [`leverctl board`](/docs/developers/aidectl/#board) has the details.
+
+### Checks a card's work passed
+
+<Badge text="Next release" />
+
+A script or another tool can record on a card which checks its work passed or failed, such as a test run or a review.
+
+```sh
+leverctl board evidence k7f2q --name "go test ./..." --result pass --at 3f2c9ab --url https://ci.example.com/runs/42
+leverctl board evidence --name "Review" --result fail --note "Two findings left"
+```
+
+The card's details list them under **Checks**, each with the commit, how long ago it was recorded, a link and the note. You see this on the Mac, Linux, the iPhone and the iPad.
+
+- In a Lever terminal pane, leave the card out for the one linked to the pane.
+- Each check is a line in the card's note, so it stays after the terminal closes and syncs with your notes.
+- Recording a check with the same name again replaces its line. A card has at most 20 checks; one more is refused.
+- A name has up to 100 characters and no backtick, and a note up to 200. `--at` takes a commit or tree hash of 7 to 40 characters, not a branch or tag name.
+- Lever doesn't run the check. It keeps what the tool says, and the card stays in its column.
 
 ## Giving work to an agent
 

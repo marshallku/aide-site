@@ -247,6 +247,7 @@ leverctl board move <card> todo|doing|waiting|done|cancelled [--note N] [--skip-
 leverctl board note <card> <text>
 leverctl board done <card> [--note N] [--skip-rest] [--ref R]… [--repo DIR]
 leverctl board ref <card> <commit|url>… [--repo DIR]
+leverctl board evidence [<card>] --name N --result pass|fail [--at C] [--url U] [--note T]
 leverctl board show <card> [--json]
 leverctl board list [--project P] [--mine] [--done | --aside] [--json]
 leverctl board aside <card>
@@ -287,6 +288,7 @@ The [agent board](/docs/guides/agent-board/): coding agents keep their plan here
   ```
 
   `--key` is 1 to 32 of `a-z`, `0-9` and `-`. `--text` is one line of up to 40 characters, and `--url` starts with `https://`. `--clear` without a key clears all of the card's states. It talks only to Lever's terminal server on this computer, never to your notes, so a script, a hook or cron can call it from anywhere. When no tab is linked to the card it sets nothing, says so in one line and exits 8, which a script can ignore. An older terminal server exits 1.
+- `evidence` records how one check of the card's work ended, in the card's note: see [Checks a card's work passed](/docs/guides/agent-board/#checks-a-cards-work-passed). `show`, also with `--json`, gives the records back. <Badge text="Next release" />
 
 Every change to a card is made on the note as just read and saved only if nobody changed it meanwhile; if you ticked a step in the note at that moment, leverctl reads it again and makes its change on top of yours, never over it. A card you moved to a note outside the `board` folder is no card any more.
 
@@ -921,6 +923,9 @@ leverctl session find <text…> [--limit N] [--json]
 leverctl session show <id> [--json]
 leverctl session go <id>
 ```
+
+`session` asks Lever's terminal server about what ran in its terminal. To search what you typed in any
+Claude Code or Codex session, also without Lever running, use [`transcript`](#transcript) (next release).
 
 Find an agent session by what it works on, then go back to it. The terminal server keeps a short
 record of each [coding agent](/docs/guides/terminal/#coding-agents) session: its title (the one the

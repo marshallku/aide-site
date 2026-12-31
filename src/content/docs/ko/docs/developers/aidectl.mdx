@@ -243,6 +243,7 @@ leverctl board move <card> todo|doing|waiting|done|cancelled [--note N] [--skip-
 leverctl board note <card> <text>
 leverctl board done <card> [--note N] [--skip-rest] [--ref R]… [--repo DIR]
 leverctl board ref <card> <commit|url>… [--repo DIR]
+leverctl board evidence [<card>] --name N --result pass|fail [--at C] [--url U] [--note T]
 leverctl board show <card> [--json]
 leverctl board list [--project P] [--mine] [--done | --aside] [--json]
 leverctl board aside <card>
@@ -283,6 +284,7 @@ leverctl board start <card> --worktree [--repo DIR] [--branch B] [--from REF] [-
   ```
 
   `--key`는 `a-z`, `0-9`, `-`로 1자부터 32자까지예요. `--text`는 40자까지 한 줄이고, `--url`은 `https://`로 시작해요. 키 없이 `--clear`만 주면 카드의 상태를 모두 지워요. 노트가 아니라 이 컴퓨터에 있는 Lever의 터미널 서버하고만 통신하니 스크립트, 훅, cron 어디서든 부를 수 있어요. 카드에 연결된 탭이 없으면 아무것도 설정하지 않고 한 줄로 알려 주며 종료 코드 8로 끝나요. 스크립트는 무시해도 돼요. 예전 터미널 서버면 종료 코드 1이에요.
+- `evidence`는 카드 작업의 점검 하나가 어떻게 끝났는지 카드가 있는 노트에 적어요. [카드에 남는 점검 결과](/ko/docs/guides/agent-board/#카드에-남는-점검-결과)를 보세요. `show`로 다시 볼 수 있고, `--json`을 붙여도 나와요. <Badge text="다음 릴리스" />
 
 카드 변경은 모두 방금 읽은 노트를 바탕으로 만들고, 그사이 아무도 노트를 바꾸지 않았을 때만 저장해요. 그 순간 노트에서 단계를 체크했다면 leverctl이 다시 읽고 그 위에 변경을 더해요. 덮어쓰지 않아요. `board` 폴더 밖의 노트로 옮긴 카드는 더 이상 카드가 아니에요.
 
@@ -879,6 +881,9 @@ leverctl session find <text…> [--limit N] [--json]
 leverctl session show <id> [--json]
 leverctl session go <id>
 ```
+
+`session`은 Lever 터미널에서 실행한 세션을 터미널 서버에 물어봐요. Lever가 실행 중이 아니어도 Claude Code와 Codex의
+모든 세션에서 입력한 말을 찾으려면 [`transcript`](#transcript)(다음 릴리스)를 쓰세요.
 
 에이전트 세션을 무엇을 하는지로 찾아 다시 돌아가요. 터미널 서버는 [코딩 에이전트](/ko/docs/guides/terminal/#코딩-에이전트)
 세션마다 짧은 기록을 남겨요. 제목(에이전트가 붙인 것, 없으면 Claude Code가 붙인 것, 없으면 첫 프롬프트), 연결된 보드 카드,
