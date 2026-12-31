@@ -339,10 +339,12 @@ done
 ### search
 
 ```sh
-leverctl search <query…> [--limit N] [--json]
+leverctl search <query…> [--in FOLDER] [--since YYYY-MM-DD] [--limit N] [--json]
 ```
 
 전문 검색이에요. 일치하는 노트마다 경로와 제목을 탭으로 구분해 출력해요. `--limit`의 기본값은 20이고, 서버는 최대 50개까지 돌려줘요.
+
+<Badge text="다음 릴리스" /> 찾은 노트의 경로와 제목을 잘 맞는 순서로 출력해요. `--in topics`는 그 폴더 안의 노트만, `--since 2027-01-01`은 노트의 시간대로 그날부터 수정된 노트만 찾아요. `--json`에는 맞은 줄인 `snippet`과 그 줄이 속한 소제목인 `heading`이 더 들어 있어요. 충돌 사본은 `--in conflicts`로만 찾을 수 있어요. `--in`과 `--since`를 모르는 이전 버전 Lever에서는 업데이트하라는 오류가 나요.
 
 ### capture
 

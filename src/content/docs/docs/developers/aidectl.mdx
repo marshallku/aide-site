@@ -344,10 +344,12 @@ done
 ### search
 
 ```sh
-leverctl search <query…> [--limit N] [--json]
+leverctl search <query…> [--in FOLDER] [--since YYYY-MM-DD] [--limit N] [--json]
 ```
 
 Full-text search. Prints path and title, tab-separated, for each match. `--limit` defaults to 20; the most the server returns is 50.
+
+<Badge text="Next release" /> Prints the path and title of each note found, best first. `--in topics` keeps the notes in that folder, `--since 2027-01-01` those updated on or after that day in your notes' time zone. `--json` adds `snippet`, the matching line, and `heading`, the heading it is under. Conflict copies are found only with `--in conflicts`. On a Lever too old for `--in` and `--since`, the command fails and asks you to update.
 
 ### capture
 

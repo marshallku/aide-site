@@ -5,7 +5,7 @@ sidebar:
     order: 3
 ---
 
-import { Aside } from "@astrojs/starlight/components";
+import { Aside, Badge } from "@astrojs/starlight/components";
 
 Mac이나 Linux의 Lever 앱은 보관소를 열어 두는 동안 그 보관소의 노트를 Unix 소켓으로 제공해요. 같은 컴퓨터에서 실행하는 프로그램이라면 서버도 토큰도 없이 평범한 HTTP로 노트를 읽고 쓸 수 있고, 서버가 주는 것과 같은 응답을 받아요. [`leverctl`](/ko/docs/developers/aidectl/)도 이 위에서 만들어졌어요. 이 페이지는 직접 호출하고 싶을 때를 위한 거예요.
 
@@ -66,7 +66,7 @@ Lever 서버의 노트 경로와 입력, JSON 형태, 상태 코드, 오류가 �
 | `GET /daily/{date}` | `YYYY-MM-DD`의 일일 노트. 없으면 템플릿으로 만들어요 |
 | `GET /periodic/{period}/{key}` | `key`(`YYYY-MM-DD`, `today`, `2026-W43`, `2026-10`)를 포함하는 `daily`, `weekly`, `monthly`, `quarterly`, `yearly` 노트. 없으면 만들어요. `?create=false`면 대신 `404`로 답해요 |
 | `GET /periodic/{period}/{key}/prev` | `key`의 기간보다 앞서는, 그 주기의 가장 최근 노트 |
-| `GET /search?q=&limit=` | `{"notes": [{id, path, kind, title, summary?, snippet?}]}`, `limit`는 최대 50 |
+| `GET /search?q=&limit=&folder=&since=` | `{"notes": [{id, path, kind, title, summary?, heading?, snippet?}], folder?, since?}`, `limit`는 최대 50. <Badge text="다음 릴리스" /> 잘 맞는 순서예요. `folder`는 그 폴더 안의 노트만, `since`(YYYY-MM-DD)는 소유자의 시간대로 그날부터 수정된 노트만 남겨요. 충돌 사본은 `folder=conflicts`일 때만 나와요. 적용한 값은 응답에도 들어 있고, 이전 버전 Lever는 두 값을 무시하고 응답에도 넣지 않아요 |
 | `GET /notes/{id}/sections/{name}` | 플러그인이 관리하는 이름 있는 섹션. 없으면 `404`, `409 section_ambiguous` |
 | `PUT /notes/{id}/sections/{name}` | `{content, version?}` → Note |
 | `GET /settings` | 실제로 적용되는 설정과 `serverTimezone` |

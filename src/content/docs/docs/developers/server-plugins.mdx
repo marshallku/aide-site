@@ -5,7 +5,7 @@ sidebar:
     order: 5
 ---
 
-import { Aside, Steps } from "@astrojs/starlight/components";
+import { Aside, Badge, Steps } from "@astrojs/starlight/components";
 
 A server plugin is any program, in any language, that holds a plugin token and talks to the Lever server over its
 HTTP API. It can register settings the owner fills in from the app, react to note changes, write blocks into notes,
@@ -189,7 +189,7 @@ Plus the note routes, within the token's scopes:
 | GET    | `/notes/<id>/sections/<name>`           | `{name, content, todos, version}`                                                                               |
 | PUT    | `/notes/<id>/sections/<name>`           | `{content, version?}` → the note                                                                                |
 | GET    | `/periodic/<period>/<date>`             | The daily, weekly, monthly, quarterly or yearly note, created from its template if missing; `?create=false` only finds it (`404` when there is none). `<date>` may be `today` |
-| GET    | `/search?q=&limit=`                     | `{notes: [{id, path, kind, title, summary?, snippet?}]}`                                                        |
+| GET    | `/search?q=&limit=`                     | `{notes: [{id, path, kind, title, summary?, snippet?}]}` <Badge text="Next release" /> also `&folder=&since=` and `heading?` per note, as in the [local API](/docs/developers/local-api/). The answer repeats both filters; an older server ignores them and leaves them out                                                        |
 
 Creating a periodic note needs write access to its path. A note body is at most 1 MiB.
 
