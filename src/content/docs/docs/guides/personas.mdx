@@ -45,6 +45,7 @@ and **Open pane** goes to its pane while that is open.
 | **Folder** | Where it works. Empty, it starts in the folder of the pane you start it from, and on a schedule in the space's folder. |
 | **How much it may do** | **Only look and report** is the first choice: it reads and reports, and changes nothing. **Ask before changes** lets it work and asks you as the agent always does. **Do everything without asking** turns the questions off. |
 | **Look things up on the web** | Lets a Claude agent that only looks search the web too. It only searches and doesn't open pages itself, so a page can't make it open an address that carries out what it read. Agents you made before with this choice change the next time each starts; a tool list you wrote yourself stays as it is. |
+| **Use the browser** | <Badge text="Next release" /> Lets the agent open [web pages of its own](/docs/guides/browser/#agents-that-run-on-their-own) that nobody sees, without your sign-ins. Off at first. It needs the Browser plugin on the computer it runs on. Codex can use it only with **Do everything without asking**. What the agent read can leave your computer in an address it opens. |
 | **May suggest** | What a scheduled run may [suggest for you to approve](#let-an-agent-suggest): **Moving folders to the Trash**, **Opening a pull request**, or both. Off, it suggests nothing. |
 | **Schedules** | Only in **Edit**, on the Mac and Linux (not the Mac App Store version): when the agent [runs on its own](#change-a-schedule). Also on the iPhone and iPad, for [a vault on another computer](#schedules-on-another-computer). |
 
@@ -174,6 +175,7 @@ You are a code reviewer. You read; you never change a file.
 | `memory` | A note it may read and add to (`leverctl get`, `leverctl append --create`), made by its first addition. The default is `persona-memory/<id>`. A persona whose `tools` leave out Bash has no memory, since those commands need Bash. |
 | `folder` | The folder it works in: a full path, or one from your home folder such as `~/homelab`. `--cwd` and a schedule's **Folder** win over it. When the folder is gone, the persona doesn't start and Lever says so. Left out, a new tab starts in the folder of the pane you start it from. |
 | `start` | The first prompt a run sends when you don't give `--prompt`. |
+| `browser` | <Badge text="Next release" /> `pages` lets it open [web pages of its own](/docs/guides/browser/#agents-that-run-on-their-own). Claude Code may then run `leverctl browser` without asking. Codex needs `permissions: bypass` too. Left out, it isn't given the browser. |
 | `suggests` | What a scheduled run may [suggest](#let-an-agent-suggest): `[trash]` for folders to put in the Trash, `[pull-request]` for a change to its repository, or `[trash, pull-request]`. Left out, it suggests nothing. |
 
 Lines in the body that start with `> !` are notes to whoever edits the persona; the agent doesn't get them. The role is
@@ -269,6 +271,8 @@ and told why:
   <Badge text="Next release" /> A trigger can also hold it to [reading its folder](/docs/guides/triggers/#look-at-its-folder).
 - Otherwise, a persona with `permissions: bypass` runs everything, as it does when you start it, except what its `deny` names
   (Claude Code). Give it a `deny` list for the commands you never want run while you're away.
+- <Badge text="Next release" /> With **Use the browser**, it opens web pages of its own, without your tabs, sign-ins or saved passwords. A persona a signal
+  starts has no browser unless its trigger gives it full access.
 - [Pause all](/docs/guides/triggers/#pause-all) ends the personas triggers started, except in a tab you typed in.
 - A plugin can't change a persona note unless it asked for `notes:write:personas` by name; access to every note
   isn't enough.

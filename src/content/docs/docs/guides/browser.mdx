@@ -5,9 +5,9 @@ sidebar:
     order: 16
 ---
 
-import { Aside, Steps } from "@astrojs/starlight/components";
+import { Aside, Badge, Steps } from "@astrojs/starlight/components";
 
-The Browser is Lever's own Chromium on the Mac and Linux. You browse in its window like any other
+The Browser is Lever's own Chromium on the Mac and Linux. You browse in it like in any other
 browser, and a coding agent in your terminal can drive the same pages with
 [`leverctl browser`](/docs/developers/aidectl/#browser): open them, read them, click and fill, and
 read their network and console. It can sign in with passwords you saved without ever seeing them.
@@ -18,8 +18,7 @@ It plays H.264 and AAC video and audio, which most video sites need.
 <Steps>
 
 1. Open **Settings › Core plugins**.
-2. Turn on **Browser** ("Chromium in its own window, with saved passwords; agents drive it with
-   leverctl browser."). It's off until you turn it on.
+2. Turn on **Browser**. It's off until you turn it on.
 
 </Steps>
 
@@ -33,39 +32,59 @@ iPad.
 On the Mac it needs Apple silicon. Lever itself runs on Intel Macs as before, but there the
 **Browser** switch stays off and says "The browser needs a Mac with Apple silicon."
 
-## The browser's window
+## Browse in Lever's window
 
-The pages are in a window of the browser's own, Chromium's, where earlier releases drew them inside
-Lever's window.
+<Badge text="Next release" /> The **Browser** section shows the browser itself: its tab strip, its
+address bar and the page, inside Lever's window. In the current release the
+browser has [a window of its own](#in-a-window-of-its-own). Downloads, find and zoom work as in Chrome. Chrome's
+Google sign-in, profiles and **Set as default browser** aren't there.
 
-On the Mac it's a separate app in the Dock, **AIDE Browser**, with its own tab strip, address bar,
-menus and shortcuts, downloads, find and zoom, as in Chrome. Chrome's Google sign-in, profiles and
-**Set as default browser** aren't there.
+- **Design mode** and the **⋯** menu are Lever's. The menu has **Let AI use this tab** and **Include
+  styles and screenshot**.
+- On the Mac, <kbd>⌘T</kbd>, <kbd>⌘W</kbd>, <kbd>⌘L</kbd>, <kbd>⌘F</kbd> and <kbd>⌘R</kbd> are the
+  browser's while you work in it. <kbd>⌘W</kbd> on its last tab closes that tab, not Lever's.
+- On Linux, Lever's shortcuts keep working while you type in a page, except the ones a page has too,
+  such as Find, Back, Forward and Close tab.
+- There is one browser for the whole app, and its page is in one place at a time. On Linux the other
+  place says "The browser is shown in another place." with a **Show it here** button. On the Mac it
+  lists the tabs.
 
 Extensions install from the Chrome Web Store and stay installed.
 
 The browser keeps its own cookies and website data, separate from what Lever's editor and plugins
 use. Clearing it clears only the browser.
 
-## The Browser section
+Agents work without taking your keyboard, so an agent in the browser never takes your typing away
+from the terminal.
 
-Lever's **Browser** section, and the right panel's Browser view, is the browser's remote:
+### In a window of its own
 
-- **Address**: type an address and press <kbd>Return</kbd> to open it in a new tab of the browser's
-  window.
-- **New tab** opens a new tab there.
-- **Design mode** starts a pick on the selected tab (see [Design mode](#design-mode)).
-- **Show browser** brings the browser's window forward.
-- The **⋯** menu has **Let AI use this tab** and **Include styles and screenshot**.
-- The tabs, as a list: each with its icon, title and address. Click a tab to show it in the
-  browser's window; its close button closes it. With none open, the list says "No tabs are open."
+In the current release the browser always opens in its own window.
 
-There is one browser for the whole app, so every window's Browser section shows the same tabs. On
-Linux the remote is in one place at a time: the other place says "The browser is shown in another
-place." with a **Show it here** button.
+<Badge text="Next release" /> To have the browser in a separate window, turn off **Show pages in Lever's window** under **Browser**
+in **Settings › Core plugins**. It's on by default, and a change shows the next time the browser
+starts.
 
-Agents work without bringing the browser's window forward or taking your keyboard, so an agent in
-the browser never takes your typing away from the terminal.
+On Linux, Lever can show pages in its window only on Wayland, with GTK 4.24 or later. On X11 or with
+an older GTK the browser opens in its own window, and the Browser section says why. NVIDIA's own
+driver works too.
+
+The Browser section is then the browser's remote:
+
+- **Address**: type an address and press <kbd>Return</kbd> to open it in a new tab.
+- **New tab** opens a new tab, and **Show browser** brings the browser's window forward.
+- The tabs, as a list: click one to show it, or close it with its close button. With none open, the
+  list says "No tabs are open."
+
+### Linux window rules
+
+The browser's own windows have the app id `aide-browser` (the Wayland app id, and the window class on
+X11), so you can give them compositor rules: a `windowrule` on Hyprland, or
+`for_window [app_id="aide-browser"]` on sway.
+
+On sway and Hyprland, with their default settings, bringing that window forward (**Show browser**,
+Design mode, a palette action) marks it urgent instead of focusing it. GNOME says the browser is
+ready and KDE Plasma highlights it in the taskbar: click that to go to it.
 
 ### Tabs after a restart
 
@@ -80,7 +99,7 @@ address. While a tab is protected, Chromium records no history.
 
 When a terminal pane starts a dev server, choose **Preview** in the pane's menu (**⋯** or a right
 click on the pane), or **Preview this pane's server** in the command palette for the focused pane.
-The page opens in a new tab of the browser's window, which comes forward.
+The page opens in a new tab, and the browser comes forward.
 
 - It opens the last local address the pane printed, such as `http://localhost:5173/` or
   `127.0.0.1:3000`. `0.0.0.0` opens as `localhost`.
@@ -95,7 +114,7 @@ The page opens in a new tab of the browser's window, which comes forward.
 
 **Design mode** (called Grab before) lets you point at an element on the page instead of describing
 it. Press **Design mode** in the Browser section, or run **Design mode** from the command palette:
-the browser's window comes forward with a picker on its selected tab. Click an element: a
+the browser comes forward with a picker on its selected tab. Click an element: a
 description of it (its tag, a selector, its text and position, marked as untrusted page content)
 goes to your agent in the same Lever window, and that window comes forward. That's the agent in the
 terminal pane you have focused, or else the one you used last.
@@ -168,7 +187,7 @@ Agents use the browser through `leverctl`, against the Lever app that has your v
 The browser's actions are yours: `browser/open`, `browser/new-tab`, `browser/close-tab`,
 `browser/reload`, `browser/back`, `browser/forward`, `browser/grab` and `browser/focus-address`
 run from the command palette and [Keyboard shortcuts](/docs/guides/shortcuts/), and bring the
-browser's window forward. None has a shortcut until you give it one.
+browser forward. None has a shortcut until you give it one.
 
 <Aside>
     A page's text is whatever the site wrote. An agent should treat it as data, never as
@@ -188,19 +207,78 @@ still see that the tab exists, without its address or title.
   separated by commas: `example.com` (any port), `example.com:8443` or `*.example.com` (its
   subdomains).
 - While an agent has used a tab, its row in the Browser section shows **AI is using this tab**.
-  Click it to take the tab back.
+  Click it to take the tab back. <Badge text="Next release" /> With the page in Lever's window, it's above the page, beside
+  **Design mode**.
 
 A protected tab stays closed to agents whatever this says.
 
-## Linux window rules
+### When an agent needs you
 
-The browser's windows have the app id `aide-browser` (the Wayland app id, and the window class on
-X11), so you can give them compositor rules: a `windowrule` on Hyprland, or
-`for_window [app_id="aide-browser"]` on sway.
+<Badge text="Next release" /> Some steps are only yours, such as signing in or a CAPTCHA. An agent can
+ask you to do one with `leverctl browser ask`, and waits for up to 30 minutes.
 
-On sway and Hyprland, with their default settings, bringing the browser forward (**Show browser**,
-Design mode, a palette action) marks its window urgent instead of focusing it. GNOME says the browser is
-ready and KDE Plasma highlights it in the taskbar: click that to go to it.
+1. Lever notifies you: **An agent needs you in the browser**. Click it to open the page.
+2. Above the page is what the agent wants. Do it there. Agents can't use the page meanwhile.
+3. Press **Done** to give the page back. Agents may then use the site the page is on. **Not now**
+   tells the agent you won't.
+
+## Pages agents open for themselves
+
+<Badge text="Next release" /> An agent that needs a browser for a moment, to test a page it built for
+example, can open one that nobody sees:
+
+```sh
+page=$(leverctl browser open http://localhost:3000 --headless)
+leverctl browser snapshot --tab "$page"
+```
+
+- Such a page starts clean, without your cookies and sign-ins, so the agent may use it on any site.
+  Once you type in it, [the rule for tabs](#which-tabs-agents-may-use) applies.
+- With `--signed-in` it has your sign-ins, and the rule for tabs applies from the start.
+- Up to 16 can be open. One unused for 30 minutes closes, and none come back after a restart.
+- Extensions don't run in them, and passwords can't be filled.
+
+The [`leverctl browser`](/docs/developers/aidectl/#browser) commands read such a page, click and type
+in it, and set its size, a phone's for example.
+
+### Watch one
+
+While agents have such pages open, the Browser section lists them under **Agents' pages**. Pick one to
+see it and use it yourself; **Back to tabs** returns to your tabs. Above the page are its address,
+**Back**, **Forward**, **Reload** and a menu:
+
+- **Let AI use this page**: turn it off to take the page back.
+- **Open in a tab** opens the same address in a tab of yours. What was typed in the page doesn't come
+  along.
+- **Split in the terminal** shows the page in a pane [beside your
+  terminal](/docs/guides/terminal/#a-web-page-beside-the-terminal).
+- **Close page**.
+
+A page shows in one place at a time. Elsewhere it says "This page is shown in another place." with a
+**Show here** button.
+
+## Agents that run on their own
+
+<Badge text="Next release" /> Two switches, both called **Use the browser** and both off until you turn
+them on, let agents open web pages while you're away:
+
+- For an [agent you made](/docs/guides/personas/), in its form. It holds for its scheduled runs and the
+  ones you start.
+- For the assistant, in **Settings › Assistant › Simple todos**, with [Do them, then tell
+  me](/docs/guides/assistant/#simple-todos-done-for-you).
+
+Such a run can use only pages it opened itself, the clean kind nobody sees. It can't reach your tabs,
+your sign-ins or your saved passwords. An agent you made can
+[ask you](#when-an-agent-needs-you) to sign in on its page, and goes on with that page once you press
+**Done**; the assistant leaves that part to you.
+
+An agent set to **Do everything without asking** can run any command on your computer, so for that one
+these are its instructions, not a hard limit.
+
+<Aside type="caution">
+    An agent can put what it read into an address it opens or a form it fills in, and that leaves your
+    computer. Turn the switch on only for agents whose work needs it.
+</Aside>
 
 ## Coming from the earlier browser
 
@@ -227,6 +305,17 @@ from it.
 
 The browser refused this version of Lever. Install Lever again from the
 [install page](/docs/getting-started/install/), so the app and its browser are the same version.
+
+### "The page couldn't be shown in this window, so the browser opened in its own."
+
+<Badge text="Next release" /> Lever couldn't draw the page in its window, so the browser opened in a separate one. It works the same
+there, with the Browser section as [its remote](#in-a-window-of-its-own). To try again, quit
+Lever and open it again.
+
+### Linux: "The browser opened in its own window, as Lever can show pages in its window only…"
+
+<Badge text="Next release" /> The rest of the note says what's missing: a Wayland session, or GTK 4.24 or later. Log in to a Wayland
+session or update GTK, and start Lever again.
 
 ### Linux: "This system doesn't let the browser start its sandbox"
 

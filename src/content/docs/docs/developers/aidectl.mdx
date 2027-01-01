@@ -1082,26 +1082,37 @@ Drives the Lever app's [Browser](/docs/guides/browser/): its tabs and pages. Tur
 | Command | What it does |
 | --- | --- |
 | `open <url>` | Opens the page in a new tab and shows it. It never takes the keyboard |
+| `open <url> --headless [--signed-in] [--viewport 390x844@3]` | <Badge text="Next release" /> Opens [a page nobody sees](/docs/guides/browser/#pages-agents-open-for-themselves) and prints its id for `--tab`. It has none of your sign-ins without `--signed-in`. It starts at 1280x800 without `--viewport` (`@3` is the scale). Close it with `tab close` when done |
+| `view <page>` | <Badge text="Next release" /> Shows a headless page over the Lever terminal pane this runs in, until Ctrl-C |
+| `split <page> [--down]` | <Badge text="Next release" /> Shows it in a new pane beside this one, or below with `--down` |
 | `navigate <url>`, `back`, `forward`, `reload` | Moves the tab |
 | `state` | Prints the tab's address, title and whether it can go back or forward |
+| `snapshot` | <Badge text="Next release" /> Prints the page as an outline, with a ref such as `[ref=e12]` on what can be acted on. `click` and `fill` take the ref until the page loads another document. At most 40,000 bytes |
 | `exec-js <code>` | Runs JavaScript in the page and prints its value |
 | `get-content [--format text\|html]` | Prints the page's visible text, or its HTML |
 | `screenshot [--path F]` | The visible page as PNG, written to `F` (base64 without it) |
 | `query <selector>`, `query-all <selector> [--limit N]`, `get-styles <selector> <prop,prop…>` | Reads elements and their computed styles |
-| `click <selector>`, `fill <selector> <value>`, `scroll [--selector S] [--x X --y Y]` | Acts on the page. Not for passwords: use [`leverctl secret fill`](#secret) |
+| `click <selector>`, `fill <selector> <value>`, `scroll [--selector S] [--x X --y Y]` | Acts on the page. <Badge text="Next release" /> `click` and `fill` also take a ref from `snapshot`, and `click --button right` is a right click. Not for passwords: use [`leverctl secret fill`](#secret) |
+| `press <key>`, `type <text>` | <Badge text="Next release" /> Types where the focus is: a key such as `Enter`, `Control+A` or `mod+k` (`mod` is Command on a Mac), or text. Only in a headless page or the tab shown |
+| `wait [--selector S \| --text T \| --url U] [--timeout SECONDS]` | <Badge text="Next release" /> Waits until the element, the text or the address is there (`--url` takes `*`), or without one until the page has loaded: 10 seconds, or up to 60 with `--timeout` |
+| `viewport <width>x<height>[@scale]`, `viewport --reset` | <Badge text="Next release" /> Sets a headless page's size, or puts the default back |
+| `dialogs accept\|dismiss` | <Badge text="Next release" /> How a headless page's `confirm` and `prompt` are answered: dismissed until you say `accept`. `console` has what they said |
+| `ask <message>` | <Badge text="Next release" /> [Asks you to do something](/docs/guides/browser/#when-an-agent-needs-you) in the page, such as signing in, and waits until you press **Done**, 30 minutes at most |
 | `page-info` | Prints the page's address, title, size, scroll position, and how many forms, links, images, inputs and buttons it has |
 | `net [--since T] [--filter S] [--limit N]` | The page's requests: every request it makes through Chromium's network stack, subresources and beacons included, but not WebSocket frames or a service worker's own requests (`coverage` on stderr says so: `network+console`) |
 | `console [--since T] [--level L] [--filter S] [--limit N]` | The page's console messages |
 | `clear-log` | Drops the captured requests and console messages |
 | `grab` | Waits up to two minutes for you to click an element in the browser, then prints its description (also copied to your clipboard) |
 | `protect [--off]` | Turns protected mode on or off for the tab. Turning it on removes the site's service workers and caches and reloads the tab |
-| `tabs` | Lists the tabs: id, mode, address and title, `*` marking the one shown |
+| `tabs` | Lists the tabs: id, mode, address and title, `*` marking the one shown. <Badge text="Next release" /> Headless pages come after them, as `headless` or `headless, signed in` |
 | `tab new [<url>] [--foreground]`, `tab select <tab>`, `tab close <tab>`, `tab move <tab> <i>` | Manages tabs. A new tab opens in the background unless you add `--foreground` |
 | `profile clear [--kinds cookies,storage,cache]` | Clears the browser's website data (all of it without `--kinds`) |
 
-Without `--tab`, a command acts on the tab the browser shows; with it, an agent works in a background tab without changing what you see. `--json` prints the app's answer as JSON.
+Without `--tab`, a command acts on the tab the browser shows; with it, an agent works in a background tab or a headless page without changing what you see. `--json` prints the app's answer as JSON.
 
 While a tab is protected, reading commands (`state`, `exec-js`, `get-content`, `screenshot`, `query`, `get-styles`, `page-info`, `net`, `console`, `scroll`, `grab`) fail with `tab_protected`, and `click`, `fill` and `navigate` only say they ran. Every other tab loads nothing until protection ends.
+
+<Badge text="Next release" /> An agent or assistant run with [**Use the browser**](/docs/guides/browser/#agents-that-run-on-their-own) can use only headless pages it opened itself, without `--signed-in`. Every command but `open` and `tabs` needs `--tab`, and `view`, `split`, `grab`, `protect`, `clear-log`, `profile`, `leverctl secret` and the `tab` commands except `tab close` are refused. `screenshot --path` writes only a new `.png` file, in the run's folder or the temporary folder.
 
 Like [`action`](#action), this talks only to the Lever app that has the vault open, never to a desktop host or a server. Any vault the app has open reaches the same browser. The Mac App Store build has no browser, and neither has an Intel Mac. It exits 1 with `code: message` when the app refuses, 5 for a tab or credential that doesn't exist, and 2 for wrong arguments.
 
@@ -1110,6 +1121,17 @@ tab=$(leverctl browser tab new http://localhost:3000)
 leverctl browser click --tab "$tab" 'button[type=submit]'
 leverctl browser console --tab "$tab" --level error
 leverctl browser screenshot --path page.png
+```
+
+<Badge text="Next release" /> The same in a page nobody sees, at a phone's size:
+
+```sh
+page=$(leverctl browser open http://localhost:3000 --headless --viewport 390x844@3)
+leverctl browser snapshot --tab "$page"
+leverctl browser click --tab "$page" e12
+leverctl browser wait --tab "$page" --text Saved
+leverctl browser screenshot --tab "$page" --path phone.png
+leverctl browser tab close "$page"
 ```
 
 ### secret

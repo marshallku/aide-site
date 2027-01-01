@@ -81,6 +81,20 @@ You don't need the keys to split. On the Mac and Linux:
 - A split from the keys, the command palette or `leverctl` still opens a shell straight away.
 - Asking what to start needs a terminal server from the same release; an older one gets a shell.
 
+#### A web page beside the terminal
+
+<Badge text="Next release" /> A pane can show a page that an agent opened for itself in Lever's
+[Browser](/docs/guides/browser/#pages-agents-open-for-themselves), next to the agent working on it. On
+the Mac and Linux:
+
+- Choose **Split in the terminal** in the page's menu in the Browser section, or let the agent run
+  `leverctl browser split <page>` (`--down` puts it below).
+- `leverctl browser view <page>` shows the page over the pane it runs in until you press
+  <kbd>Ctrl+C</kbd> there.
+- The pane ends when the page closes. Closing the pane leaves the page open.
+
+The page and the pane must be on the same computer.
+
 #### Pane titles
 
 In a tab of several panes, each pane keeps its title in its top right corner: the agent's mark and
