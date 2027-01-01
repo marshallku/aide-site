@@ -126,6 +126,22 @@ leverctl get <path> --section "<heading>" [--line N] [--json]
 
 연결한 Claude도 똑같이 할 수 있어요. [`read_note`](/ko/docs/developers/mcp/) 도구에 `outline`이나 `heading`을 주면 돼요.
 
+### backlinks
+
+<Badge text="다음 릴리스" />
+
+```sh
+leverctl backlinks <path> [--json]
+```
+
+노트를 링크한 줄을 탭으로 구분해 보여 줘요. 링크한 노트의 경로, 줄 번호(0부터 세요), 그 줄의 내용 순서예요. 링크 없이 이름만 적은 곳은 나오지 않아요.
+
+- 최대 200줄까지 보여 주고, 한 줄은 200자에서 잘라요.
+- `--json`은 노트마다 `id`와 `title`, 줄을 잘랐을 때 `cut`, 전체 개수 `total`, 보여 준 것보다 더 있을 때 `truncated`도 알려 줘요.
+- Lever가 오래됐다고 나오면 Lever를 업데이트하세요.
+
+연결한 Claude도 [`note_backlinks`](/ko/docs/developers/mcp/) 도구로 똑같이 할 수 있어요.
+
 ### put
 
 ```sh

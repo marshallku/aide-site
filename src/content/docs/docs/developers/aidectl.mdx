@@ -130,6 +130,22 @@ leverctl get <path> --section "<heading>" [--line N] [--json]
 
 A connected Claude can do the same: the [`read_note`](/docs/developers/mcp/) tool takes `outline` or `heading`.
 
+### backlinks
+
+<Badge text="Next release" />
+
+```sh
+leverctl backlinks <path> [--json]
+```
+
+Lists the lines that link to a note, tab-separated: the linking note's path, the line (counted from 0) and its text. Names written without a link aren't included.
+
+- It lists at most 200 lines and cuts a line's text at 200 characters.
+- `--json` also gives each note's `id` and `title`, `cut` on a line that was shortened, the `total`, and `truncated` when there are more lines than listed.
+- If leverctl says this Lever is too old, update Lever.
+
+A connected Claude can do the same with the [`note_backlinks`](/docs/developers/mcp/) tool.
+
 ### put
 
 ```sh
