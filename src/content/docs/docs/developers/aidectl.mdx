@@ -241,7 +241,7 @@ Lists the notes about the git repository you're in (or the one `--dir` is in), b
 leverctl vault health [--folder F]… [--size KB] [--age DAYS] [--json]
 ```
 
-Lists what makes the vault harder to read: conflict copies, notes over a size (25 KB) and notes not updated for a while (90 days). Journal notes and the folders Lever writes don't count. `--folder` looks only at that folder, and 0 for `--size` or `--age` leaves that list out. The defaults are the vault's `vaultHealth` settings: `folders`, `largeKB` and `staleDays`. In a folder vault, set them in `.aide/settings.json`; on a server, with `PATCH /settings`.
+Lists what makes the vault harder to read: conflict copies, notes over a size (25 KB) and notes not updated for a while (90 days). Journal notes and the folders Lever writes don't count. `--folder` looks only at that folder, and 0 for `--size` or `--age` leaves that list out. The defaults are the vault's `vaultHealth` settings: `folders`, `largeKB` and `staleDays`. Set them in [**Settings › Notes › Tidy up**](/docs/guides/vaults/#tidy-up), which shows the same large and untouched notes.
 
 ### move
 

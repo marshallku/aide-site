@@ -237,7 +237,7 @@ leverctl repo-notes [--dir D] [--limit N] [--json]
 leverctl vault health [--folder F]… [--size KB] [--age DAYS] [--json]
 ```
 
-노트를 읽기 어렵게 만드는 것을 보여 줘요. 충돌 사본, 큰 노트(25KB 초과), 오래 고치지 않은 노트(90일)예요. 저널 노트와 Lever가 쓰는 폴더는 세지 않아요. `--folder`를 쓰면 그 폴더만 보고, `--size`나 `--age`에 0을 주면 그 목록은 빠져요. 기본값은 이 보관소의 `vaultHealth` 설정(`folders`, `largeKB`, `staleDays`)을 따라요. 폴더 보관소는 `.aide/settings.json`에서, 서버는 `PATCH /settings`로 바꿔요.
+노트를 읽기 어렵게 만드는 것을 보여 줘요. 충돌 사본, 큰 노트(25KB 초과), 오래 고치지 않은 노트(90일)예요. 저널 노트와 Lever가 쓰는 폴더는 세지 않아요. `--folder`를 쓰면 그 폴더만 보고, `--size`나 `--age`에 0을 주면 그 목록은 빠져요. 기본값은 이 보관소의 `vaultHealth` 설정(`folders`, `largeKB`, `staleDays`)을 따라요. [**설정 › 노트 › 정리하기**](/ko/docs/guides/vaults/#정리하기)에서 바꿀 수 있고, 거기에도 같은 큰 노트와 오래된 노트가 나와요.
 
 ### move
 

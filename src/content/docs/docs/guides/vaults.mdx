@@ -5,7 +5,7 @@ sidebar:
     order: 3
 ---
 
-import { Aside, Steps } from "@astrojs/starlight/components";
+import { Aside, Badge, Steps } from "@astrojs/starlight/components";
 
 A vault is a folder of Markdown files. Lever reads and writes the files themselves, so the same folder opens in Obsidian, a text editor, git or a sync tool, and nothing about your notes is locked inside Lever.
 
@@ -108,6 +108,14 @@ When a vault holds files Lever couldn't take in as they are, Settings shows **N 
 Deleting a note moves it into the vault's archive (`.aide/archive/`); nothing is deleted for good. **Settings › Notes › Recently deleted** lists deleted notes, newest first, each with the path it was deleted from and when. **Restore** puts a note back at its path with its old id, so links and drafts find it again. If another note holds that path now, Lever says so and leaves both as they are.
 
 Scratch notes filed by [Organize](/docs/guides/scratch/) are archived the same way.
+
+## Tidy up
+
+<Badge text="Next release" />
+
+**Settings › Notes › Tidy up** lists the notes that have grown large (over 25 KB) and the ones left untouched for 90 days. Choose a row to see its notes, and a note to open it. Journal notes, the board and the folders Lever writes don't count.
+
+Under the lists, set the size, the age and the folders to look in, or turn either list off. These settings are kept with the vault, so they're the same on all your devices. If your device is paired with a vault [hosted on a computer](/docs/self-hosting/desktop-host/), change them on that computer. Lever only shows the lists here: it doesn't notify you about these notes or change them.
 
 ## Moving notes between a device and a server
 
