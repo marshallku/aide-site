@@ -5,7 +5,7 @@ sidebar:
     order: 4
 ---
 
-import { Aside } from "@astrojs/starlight/components";
+import { Aside, Badge } from "@astrojs/starlight/components";
 
 Lever is built so you own the whole chain: your notes are files on your own computer or server, and AI runs
 on a provider you pick or not at all. This page lists what leaves your devices, to whom, and how to keep
@@ -44,6 +44,7 @@ provider behind it:
 | Meetings | The transcript, the glossary and the notes linked to the meeting | When a recording is summed up |
 | Server plugins | What each plugin gathers: the briefing's calendar and todos, the recap's daily note, Gmail threads that may need a reply, a Slack thread you save, and so on | At the plugin's schedule, or when it reacts |
 | Whether an agent looks done | A coding agent's last message in a terminal pane, else the pane's last 40 lines (at most 3,000 characters), and the title of the card linked to the pane. Only to Haiku through your Anthropic API key or Claude Code, never the server's AI | Once each time an agent's turn ends, while **Settings › Terminal › Say when an agent looks done** is on |
+| Whether a message fits a trigger | <Badge text="Next release" /> The sentence you wrote in [**What a model checks**](/docs/guides/triggers/#before-it-starts), and the message: its place, author, title and text (at most 4,000 characters). Only to Haiku through your Anthropic API key or Claude Code, never the server's AI | For each signal that fits the rest of such a trigger while it is on, and when you press **Judge these** |
 
 Claude Code and Codex, when the assistant uses them, run with no tools in an empty temporary folder: the
 prompt goes in and the reply comes out. They can't read your files on their own.

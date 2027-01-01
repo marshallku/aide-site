@@ -43,13 +43,14 @@ issue assigned to you, or what Radar tells you.
    is, the form says so and links to the setting.
 3. Under **Only if**, narrow it down: where, who, words in it, and for Radar what it asks for. You choose from what came in during
    the last 14 days, or type it with **Other…**. Bots and what you wrote yourself can be left out; for Slack messages they are at first.
-4. Look at **What it would have matched**: how many signals of the last 14 days would have started it, and the newest five.
+4. <Badge text="Next release" /> Under **Before it starts**, say what a [model checks](#before-it-starts), and how often it may start.
+5. Look at **What it would have matched**: how many signals of the last 14 days fit it, and the newest five.
    It's empty for notes this computer doesn't [host](/docs/self-hosting/desktop-host/).
-5. Choose the agent, and if you like its space, folder and prompt.
-6. Choose **What it may do**: **Prepare only**, [**Look at its folder**](#look-at-its-folder) <Badge text="Next release" />, [**Prepare, then ask**](#prepare-then-ask), **Full access**, or the
+6. Choose the agent, and if you like its space, folder and prompt.
+7. Choose **What it may do**: **Prepare only**, [**Look at its folder**](#look-at-its-folder) <Badge text="Next release" />, [**Prepare, then ask**](#prepare-then-ask), **Full access**, or the
    [file's default](#defaults-for-the-whole-file). With full access, anyone who can write where the signal comes from can steer an agent with
    full access on this computer, so say where and who.
-7. Change the name if you like, and press **Save**.
+8. Change the name if you like, and press **Save**.
 
 </Steps>
 
@@ -60,6 +61,36 @@ than the form can show, such as one with a schedule, a command or a condition of
 
 Give a trigger a new name in the form and it keeps its switch, its runs and what waits. You can't rename it while it runs.
 
+### Before it starts
+
+<Badge text="Next release" /> A place and a person can't always say which messages you mean. Three settings in the form stand between a signal that fits and the agent:
+
+- **What a model checks (optional)** takes a sentence, such as "Someone reports that something is broken in production". A small model reads each signal that fits the rest, and the agent starts only when it says yes.
+- **One start for each thread** keeps the replies in a thread from starting the agent again for 7 days. A bot that posts the same message in the same place again within an hour, with only its numbers changed, doesn't start it again either.
+- **Starts a day at most** leaves out what comes over the number. With desktop notifications on, Lever tells you once that day.
+
+A new trigger starts once for each thread and at most 20 times a day. The triggers you already have stay as they were until you change them.
+
+With any of the three set, the agent doesn't start when you have already answered yourself, in the same thread or anywhere later in the same direct message. This works in the channels Slack's **Follow my channels** reads.
+
+**Judge these**, beside **What it would have matched**, asks the model about the newest 10 and shows its answer and reason under each. It starts nothing.
+
+When the model isn't sure, or doesn't answer after three tries, nothing starts. The message waits with the reason, on the Triggers page, in
+[Automations](/docs/guides/automations/) and on [Home](/docs/guides/home/#while-you-were-away), also on a [paired iPhone or iPad](#from-a-paired-device):
+
+- **Start** runs the agent on it, with only what the trigger allows. With **Prepare, then ask**, what it prepares waits for you again. If today's limit is
+  reached, it doesn't start, and the message stays.
+- **Not now** puts it away.
+
+It goes by itself when you answer the message, or when you turn the trigger off or change what decides it. With desktop notifications on, Lever tells you once for each, with the trigger's name and the reason. Click the notification to open it.
+
+When 10 messages of one trigger wait for you, Lever stops checking more and the trigger says so. Once one of them starts or you put one away, it goes on with the messages that came meanwhile. Up to 100 wait, and when Lever restarts, those over 24 hours old go.
+
+On the Triggers page, each trigger says how many it started and left out today, and the model's last reasons for a no.
+
+The model gets the sentence and the message, has no tools, and takes what the message says as something to judge, not as an instruction. It can still be wrong, so
+**What it may do** is what keeps you safe. Each check uses a little of your plan or key. Turning the trigger off stops the checks; **Say when an agent looks done** doesn't affect them.
+
 ### Make a trigger by saying it
 
 On the Mac and Linux, tell the [assistant](/docs/guides/assistant/) what should start an agent: "When a review is asked of me, have the
@@ -69,6 +100,7 @@ A card shows the trigger it would make: when it starts, only if what, which agen
 Under **Last 14 days** you see which signals would have started it, and which wouldn't.
 
 - If something is unclear, such as which agent, the card asks. Choose an answer, or say it.
+- <Badge text="Next release" /> Say what only reading can tell, such as "when a message in #cs looks like a payment error", and the card shows it as a condition [a model checks](#before-it-starts), in your words. A word to look for stays a word.
 - To correct it, say so: "only in #builds". The same card changes. **Edit…** changes what the agent is asked, and **Change…** opens the form, filled in.
 - If you have already turned the card's trigger on, correcting it makes a new card. It says which trigger **Turn on** replaces, and **Undo** then brings the first one back. If you changed the first one yourself since, or saved it through the form, it stays and **Turn on** adds another.
 - If a plugin is off, or triggers are, the card says so and has the button that leads there.
@@ -142,7 +174,7 @@ To use a trigger on another computer, or hand it to someone:
 </Steps>
 
 The copy leaves out what belongs to one computer or person: who has to have written the message (`author`), a folder outside your home folder,
-the notes it's for (`vault`), and whether it's switched on. The place, the words, the prompt, the agent, the space and a folder inside your home folder go along, so read the text before you give it to someone else.
+the notes it's for (`vault`), and whether it's switched on. The place, the words, what a model checks, the prompt, the agent, the space and a folder inside your home folder go along, so read the text before you give it to someone else.
 Like **Edit…**, **Copy as text** only works for triggers the form can show.
 
 A trigger that says who and gives full access is copied without either, since anyone could start it otherwise. The form never takes full access
@@ -192,6 +224,9 @@ params = { command = 'echo "$AIDE_EVENT_KIND" >> "$HOME/aide-today.log"' }
 | `enabled` | `false` to keep it in the file but off. The switch on the page does the same. |
 | `allow_privileged` | Required for `spawn` and `check`. A `persona` doesn't need it: what it may run is up to its note. Started by a [signal](#signals), it can only search the web, unless `outside_access` is `"full"` or `"look"` for it. |
 | `params` | For `spawn`: `{ command = "…" }`, run with `/bin/sh`. For `persona`: `{ persona = "<id>" }`, and optionally `prompt`, `space` and `folder`. |
+| `judge` | <Badge text="Next release" /> For a trigger that a [signal](#signals) starts: what a model checks first, in 1 to 500 characters. See [Before it starts](#before-it-starts). |
+| `once_per` | <Badge text="Next release" /> For a trigger that a [signal](#signals) starts: `"thread"` starts once for each thread in 7 days. Without it, every reply can start it. |
+| `max_per_day` | <Badge text="Next release" /> For a trigger that a [signal](#signals) starts: how many times it may start a day. Without it, there is no limit. |
 | `timeout` | How long a command may run, such as `"30s"` or `"5m"`. 10 minutes unless you say; an hour for `persona`. |
 | `accept_external` | Lets what comes from outside fire it: `leverctl event emit`, the local API and [signals](#signals). |
 | `outside_access` | For a `persona`: what it may do when a signal starts it. `"prepare"` only searches the web. `"ask"` does the same, then waits for you to press [**Start**](#prepare-then-ask). <Badge text="Next release" /> `"look"` [only reads its folder](#look-at-its-folder), however it starts. `"full"` is everything its note allows. Without it, what [`[defaults]`](#defaults-for-the-whole-file) says, else `"prepare"`. |
