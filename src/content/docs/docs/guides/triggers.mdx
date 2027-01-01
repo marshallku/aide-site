@@ -381,10 +381,27 @@ folder, finds the cause and reports it. The built-in persona [Debugger](/docs/gu
 - **It needs a folder:** the trigger's, else the persona's, else the space's. It doesn't run in your home folder or in one that holds it.
 - **It needs Claude Code 2.1.316 or later.** With an older one, or another agent, the run fails and says why.
 
-What it found waits for you where [prepared results](#prepare-then-ask) do, with **Open pane** and **Not now**. There's no **Start** on it.
+What it found waits for you where [prepared results](#prepare-then-ask) do, with **Open pane** and **Not now**. There's no **Start** on it: press [**Fix**](#fix-what-it-found) instead.
 
 It reads what is in the folder, so keep a folder with secrets in its files out of this, and check its report before you act on it: it is based on words other people wrote.
 An older Lever doesn't know `"look"`: it doesn't run a trigger that says it, and in `[defaults]` it keeps to `"prepare"`.
+
+### Fix what it found
+
+<Badge text="Next release" /> When a persona that only looked has found something, press **Fix** under its report. The same persona starts again, with what it found still in mind, and makes the change.
+
+- **Add a word of your own** in the field beside it if you like, such as "Keep the old name working".
+- **It works on a copy.** Lever makes a new branch and a Git worktree from what your folder has checked out, and the agent works only there. Your folder stays as it is. Changes you haven't committed aren't in the copy.
+- **It asks before it changes anything your allow rules don't cover**, even when its note or your Claude Code settings have asking turned off. What the allow rules in your Claude Code settings cover goes through without asking.
+- **Lever doesn't commit, push or send anything for you.** The agent can do so only when you allow it, or when your own rules already do. Look at the changes, then decide.
+- **It starts once.** Pressing **Fix** again, also on another device, starts no second agent.
+
+The agent opens in a new terminal tab. To have it work without one, press the arrow beside **Fix** and choose **Fix in the background**. The computer that runs the trigger remembers your choice for that space, and uses it for the other agents you start there from a notice too. An agent [in the background](/docs/guides/terminal/#agents-in-the-background) waits when it asks you something, and **Open fix** gives it a tab.
+
+The row says whether it works, asks you something or is finished, with the branch and the files it changed. **Open fix** shows its tab, or opens a new one in the worktree after you closed it.
+**Not now** puts the report away; the agent and its worktree stay.
+
+When the folder isn't in a Git repository there is no **Fix**, and the row says why. During [Pause all](#pause-all), **Fix** starts nothing. If the row says that the terminal server is too old, restart it to update it.
 
 ### Prepare, then ask
 
@@ -410,11 +427,11 @@ What the agent prepared is based on words other people wrote, so read it before 
 ### From a paired device
 
 When the computer that runs your triggers also [hosts your notes](/docs/self-hosting/desktop-host/), the results
-that wait there are on [Home](/docs/guides/home/#while-you-were-away) of each paired iPhone, iPad and desktop too. Read what the agent prepared, then press **Start** or **Not now**.
+that wait there are on [Home](/docs/guides/home/#while-you-were-away) of each paired iPhone, iPad and desktop too. Read what the agent prepared, then press **Start** or **Not now**. Press **Fix** <Badge text="Next release" /> on [what an agent found](#fix-what-it-found), there or in [Automations](/docs/guides/automations/).
 The agent starts on the computer that runs the trigger, never on the device you press it on.
 
-- Lever has to be open on that computer, with a window on those notes. When it isn't, or the computer can't be reached, the row stays and says so, without **Start** and **Not now**.
-- **Start** begins only what you read. If the result changed or was already answered, nothing starts and the row says why.
+- Lever has to be open on that computer, with a window on those notes. When it isn't, or the computer can't be reached, the row stays and says so, without **Start**, **Fix** and **Not now**.
+- **Start** and **Fix** begin only what you read. If the result changed or was already answered, nothing starts and the row says why.
 - If the computer doesn't answer in time, the row says that your press may have gone through. Lever doesn't press again by itself: Home shows whether the result still waits.
 
 ## The Triggers page
