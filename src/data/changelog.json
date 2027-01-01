@@ -39,8 +39,8 @@
                     "manual": "guides/todos",
                     "kind": "changed",
                     "text": {
-                        "en": "When two versions of a note were kept, Needs you says so: open both, then keep one, and the other goes to Recently deleted. leverctl vault health lists them with the notes grown too large or left untouched for months.",
-                        "ko": "노트의 두 버전이 남으면 확인 필요에 떠요. 둘 다 열어 보고 하나만 남기면 다른 하나는 최근 삭제된 항목으로 가요. leverctl vault health는 충돌 사본과 함께 너무 커졌거나 몇 달째 손대지 않은 노트를 보여 줘요."
+                        "en": "When two versions of a note were kept, Needs you says so: open both, then keep one, and the other goes to Recently deleted. Settings › Notes › Tidy up lists the notes grown too large or left untouched for months, and you say there what counts; leverctl vault health prints the same lists.",
+                        "ko": "노트의 두 버전이 남으면 확인 필요에 떠요. 둘 다 열어 보고 하나만 남기면 다른 하나는 최근 삭제된 항목으로 가요. 설정 › 노트 › 정리하기는 너무 커졌거나 몇 달째 손대지 않은 노트를 보여 주고, 기준도 거기서 정해요. leverctl vault health도 같은 목록을 보여 줘요."
                     }
                 },
                 {
@@ -83,6 +83,19 @@
                     }
                 },
                 {
+                    "id": "terminal",
+                    "title": {
+                        "en": "Terminal",
+                        "ko": "터미널"
+                    },
+                    "manual": "guides/terminal",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Agents see which notes link to a note, with the line of each link: leverctl backlinks prints them. A connected Claude or another MCP app can do the same, and gets only links from the notes it may read. On the Mac and Linux.",
+                        "ko": "에이전트가 어떤 노트가 이 노트를 링크하는지, 링크가 있는 줄까지 볼 수 있어요. leverctl backlinks가 목록을 출력해요. 연결한 Claude나 다른 MCP 앱도 똑같이 할 수 있고, 읽을 수 있는 노트의 링크만 받아요. Mac, Linux에서 돼요."
+                    }
+                },
+                {
                     "id": "local-agents",
                     "title": {
                         "en": "Agents on this computer",
@@ -91,8 +104,8 @@
                     "manual": "guides/agent-board",
                     "kind": "changed",
                     "text": {
-                        "en": "Claude Code and Codex start in a Lever terminal pane knowing which of your notes are about the repository they are in: up to six, by path, never their text. A note names its repository with repo: in its properties, and leverctl repo-notes prints the same list. repoNotes in .aide/settings.json turns it off, or picks how many and which folders. On the Mac and Linux.",
-                        "ko": "Lever 터미널 창에서 시작한 Claude Code와 Codex가 지금 저장소에 관한 노트가 무엇인지 알고 시작해요. 많아야 여섯 개의 경로만 알려 주고 본문은 보내지 않아요. 노트 속성에 repo:로 저장소 이름을 적으면 되고, leverctl repo-notes로 같은 목록을 볼 수 있어요. .aide/settings.json의 repoNotes에서 끄거나 개수와 폴더를 정해요. Mac과 Linux에서 쓸 수 있어요."
+                        "en": "Claude Code and Codex start in a Lever terminal pane knowing which of your notes are about the repository they are in: up to six, by path, never their text. A note names its repository with repo: in its properties, and leverctl repo-notes prints the same list. Settings › Terminal › Notes about a repository turns it off, or picks how many and which folders. On the Mac and Linux.",
+                        "ko": "Lever 터미널 창에서 시작한 Claude Code와 Codex가 지금 저장소에 관한 노트가 무엇인지 알고 시작해요. 많아야 여섯 개의 경로만 알려 주고 본문은 보내지 않아요. 노트 속성에 repo:로 저장소 이름을 적으면 되고, leverctl repo-notes로 같은 목록을 볼 수 있어요. 설정 › 터미널 › 저장소에 대한 노트에서 끄거나 개수와 폴더를 정해요. Mac과 Linux에서 쓸 수 있어요."
                     }
                 },
                 {
@@ -119,6 +132,19 @@
                     "text": {
                         "en": "A trigger can have its agent look into something by itself: choose Look at its folder, and the agent reads the files of its folder, finds the cause and reports it. It can change nothing, run no command and reach nothing on the web. The new built-in agent Debugger is written for this. It needs Claude Code and a folder. On Mac and Linux.",
                         "ko": "트리거가 시작한 에이전트가 알아서 살펴보게 할 수 있어요. 폴더 살펴보기를 고르면 에이전트가 자기 폴더의 파일을 읽고 원인을 찾아 알려 줘요. 아무것도 바꾸지 못하고, 명령을 실행하거나 웹에 접속하지도 못해요. 새 기본 에이전트 Debugger가 이 일에 맞춰져 있어요. Claude Code와 폴더가 필요해요. Mac과 Linux에서 돼요."
+                    }
+                },
+                {
+                    "id": "slack",
+                    "title": {
+                        "en": "Slack",
+                        "ko": "Slack"
+                    },
+                    "manual": "plugins/slack",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Alerts from monitoring bots and webhooks in Slack are read whole. They often put what happened in an attachment or blocks and leave the message itself empty, so triggers, Radar and threads you save saw nothing. Link previews are still left out.",
+                        "ko": "모니터링 봇과 웹훅이 Slack에 올리는 알림을 전부 읽어요. 이런 알림은 내용을 첨부나 블록에만 넣고 메시지 본문은 비워 두는 일이 많아서, 지금까지 트리거와 레이더, 저장한 스레드에는 아무것도 보이지 않았어요. 링크 미리보기는 그대로 빼요."
                     }
                 },
                 {

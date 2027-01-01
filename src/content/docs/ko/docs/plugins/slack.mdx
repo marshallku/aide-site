@@ -5,7 +5,7 @@ sidebar:
     order: 20
 ---
 
-import { Aside, Steps } from "@astrojs/starlight/components";
+import { Aside, Badge, Steps } from "@astrojs/starlight/components";
 import PluginFacts from "#components/PluginFacts.astro";
 import PluginSettings from "#components/PluginSettings.astro";
 
@@ -96,6 +96,8 @@ The team agreed to move the launch to Thursday so QA can finish the payment test
 - **제외할 채널**은 채널을 빼요.
 - **DM 팔로우**는 개인 메시지와 그룹 메시지를 포함해요(기본으로 켜져 있어요).
 - 참여 알림, 채널 주제 변경, 링크 미리보기는 빼요.
+- <Badge text="다음 릴리스" /> 모니터링 봇이나 웹훅이 첨부나 블록에 담아 보낸 알림도 전부
+  읽어요. 저장한 스레드에서도 마찬가지예요.
 
 플러그인 연결이 2분 넘게 끊겼다면(컴퓨터가 잠자기 상태였거나 Lever가 닫혀 있었다면) 놓친 것을 최근 24시간까지
 다시 읽어요. 팔로우하는 대화마다 새 메시지, 그 스레드의 답글, 지난 3일 동안 활발했던 스레드(최대 200개)의 답글을
