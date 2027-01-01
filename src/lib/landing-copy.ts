@@ -418,7 +418,7 @@ export const docsHref = (lang: Lang, path: string) => `${lang === "ko" ? "/ko" :
 
 /// One line per plugin for the landing page's grid (the manifests' descriptions are for Settings).
 // Plugins in Lever's main branch that no release carries yet: the grid marks them.
-export const NEXT_RELEASE = new Set<string>();
+export const NEXT_RELEASE = new Set(["agent-memory"]);
 
 export const PLUGIN_BLURBS: Record<Lang, Record<string, string>> = {
     en: {
@@ -432,6 +432,7 @@ export const PLUGIN_BLURBS: Record<Lang, Record<string, string>> = {
         recall: "Nightly flashcards from what you wrote, and a reminder to review.",
         gmail: "Read-only: mail that needs a reply, and what you're waiting on.",
         catchup: "Each night, your Claude Code and Codex sessions written into your notes.",
+        "agent-memory": "What Claude Code remembers about your projects, kept as notes.",
         slack: "Save to Lever: a whole Slack thread into a note, with a summary.",
         discord: "Followed channels, mentions and DMs in your Feed; a 🔖 saves a message as a note.",
         radar: "Watches your Slack and coding sessions and tells you what matters.",
@@ -457,6 +458,7 @@ export const PLUGIN_BLURBS: Record<Lang, Record<string, string>> = {
         recall: "밤마다 쓴 글로 복습 카드를 만들고, 아침에 알려 줘요.",
         gmail: "읽기 전용: 답장이 필요한 메일과 답을 기다리는 메일.",
         catchup: "밤마다 Claude Code와 Codex 세션을 노트에 정리해요.",
+        "agent-memory": "이 컴퓨터의 Claude Code가 기억하는 내용을 노트로 보관해요.",
         slack: "Lever에 저장: Slack 스레드 전체를 요약과 함께 노트로.",
         discord: "팔로우한 채널, 멘션, DM을 피드로. 🔖 반응으로 메시지를 노트에 저장해요.",
         radar: "Slack과 코딩 세션을 살피고 중요한 걸 알려 줘요.",

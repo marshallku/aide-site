@@ -1,0 +1,79 @@
+---
+title: Agent memory
+description: What Claude Code remembers about each of your projects on this computer becomes notes, so an agent on any of your computers can find it.
+sidebar:
+    order: 19
+---
+
+import { Aside, Badge, Steps } from "@astrojs/starlight/components";
+import PluginFacts from "#components/PluginFacts.astro";
+import PluginSettings from "#components/PluginSettings.astro";
+
+<Badge text="Next release" />
+
+Claude Code writes down what it learns about a project in files on the computer it runs on. Agent memory
+keeps those files as notes in your vault, so an agent on another computer, or another tool, can search them.
+It uses no AI, and doesn't read what Codex remembers.
+
+<PluginFacts id="agent-memory" />
+
+## What it does
+
+**Every 15 minutes** it looks at Claude Code's memory files on this computer and writes the new and changed
+ones to `agents/memory/<computer>/<project>/<name>`. The project is the repository you ran Claude Code in; a
+linked worktree counts as its repository.
+
+- The memory's text is in the plugin's own section of the note, as a code block, so nothing in it becomes a
+  todo. What you write outside that section stays.
+- The note's properties hold `project`, `type`, `summary`, `computer` and `source`.
+- When nothing changed, nothing is read or written. It writes at most 200 notes at a time and carries on at
+  the next run.
+- When a memory is gone, its note moves to **Recently deleted**, unless you edited the note.
+- A note you delete or move isn't made again or moved back.
+
+An agent that starts in a repository with memories is told how many there are and the search to run
+([Your notes about a repository](/docs/guides/terminal/#your-notes-about-a-repository)).
+
+## Before you start
+
+- **A desktop host, or a server's plugin runner, on the computer where you use Claude Code.** The plugin reads
+  only that computer's memories ([Host on your desktop](/docs/self-hosting/desktop-host/)).
+
+## Set it up
+
+<Steps>
+
+1. In Lever, open **Settings** and choose **Agent memory** under **Core plugins**, and turn on **Enabled**. It
+   starts as a preview and writes nothing.
+2. Within a minute or so, its status says how many notes it would write and shows up to three of them.
+3. Add folders it should never read to **Never read**, if you have any.
+4. Set **What to do** to **Keep them in notes**.
+
+</Steps>
+
+## Settings
+
+<PluginSettings id="agent-memory" defaults={{ mode: "Preview", neverRead: "" }} />
+
+A change takes up to a minute to start.
+
+## Remove what it wrote
+
+Set **What to do** to **Remove everything it wrote**. It removes the notes this computer wrote for good, the
+ones in **Recently deleted** too.
+
+<Aside type="caution">You can't undo this.</Aside>
+
+- A note you wrote in stays, with only your text and properties.
+- A note you moved out of `agents/memory` isn't touched, nor is one where you changed the `aide:slot` lines around
+  the memory. The status counts them; delete those yourself.
+- Git history, backups and copies on your other devices may still have the notes. Earlier versions of a note
+  stay in the vault's `.aide` folder for up to a day.
+
+## Privacy
+
+- Keys, tokens, passwords and sign-ins in links are replaced with `[masked]`, and the part of a link after `?`
+  is dropped. A memory with a private key or a block of environment variables is left out.
+- Masking goes by how a secret looks, so it can miss one. Check the preview, and use **Never read**
+  for projects that shouldn't be in your notes.
+- The notes sync like any other note of yours. Nothing is sent to an AI.

@@ -66,7 +66,7 @@ Lever 서버의 노트 경로와 입력, JSON 형태, 상태 코드, 오류가 �
 | `GET /daily/{date}` | `YYYY-MM-DD`의 일일 노트. 없으면 템플릿으로 만들어요 |
 | `GET /periodic/{period}/{key}` | `key`(`YYYY-MM-DD`, `today`, `2026-W43`, `2026-10`)를 포함하는 `daily`, `weekly`, `monthly`, `quarterly`, `yearly` 노트. 없으면 만들어요. `?create=false`면 대신 `404`로 답해요 |
 | `GET /periodic/{period}/{key}/prev` | `key`의 기간보다 앞서는, 그 주기의 가장 최근 노트 |
-| `GET /search?q=&limit=&folder=&since=` | `{"notes": [{id, path, kind, title, summary?, heading?, snippet?}], folder?, since?}`, `limit`는 최대 50. <Badge text="다음 릴리스" /> 잘 맞는 순서예요. `folder`는 그 폴더 안의 노트만, `since`(YYYY-MM-DD)는 소유자의 시간대로 그날부터 수정된 노트만 남겨요. 충돌 사본은 `folder=conflicts`일 때만 나와요. 적용한 값은 응답에도 들어 있고, 이전 버전 Lever는 두 값을 무시하고 응답에도 넣지 않아요 |
+| `GET /search?q=&limit=&folder=&except=&since=` | `{"notes": [{id, path, kind, title, summary?, heading?, snippet?}], folder?, since?}`, `limit`는 최대 50. <Badge text="다음 릴리스" /> 잘 맞는 순서예요. `folder`는 그 폴더 안의 노트만 남기고 `except`는 그 폴더 안의 노트를 빼요. `since`(YYYY-MM-DD)는 소유자의 시간대로 그날부터 수정된 노트만 남겨요. 충돌 사본은 `folder=conflicts`일 때만 나와요. 적용한 `folder`와 `since`는 응답에도 들어 있고, 이전 버전 Lever는 이 값들을 무시하고 응답에도 넣지 않아요 |
 | `GET /notes/{id}/sections/{name}` | 플러그인이 관리하는 이름 있는 섹션. 없으면 `404`, `409 section_ambiguous` |
 | `PUT /notes/{id}/sections/{name}` | `{content, version?}` → Note |
 | `GET /settings` | 실제로 적용되는 설정과 `serverTimezone` |

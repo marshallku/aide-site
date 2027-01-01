@@ -227,7 +227,7 @@ leverctl schema [--json]
 leverctl repo-notes [--dir D] [--limit N] [--json]
 ```
 
-지금 있는 git 저장소(또는 `--dir`이 있는 저장소)에 관한 노트를 가장 관련 있는 것부터 경로와 한 줄 요약으로 보여 줘요. `--limit`은 개수예요(최대 50, 없으면 보관소의 `repoNotes` 설정). `--json`은 `repo`와 `notes`를 출력해요. 노트마다 `path`, `title`, `summary`, `why`가 있고, `why`는 `repo`(속성에 저장소가 적혀 있음), `board`, `name`, `search` 중 하나예요. Lever 터미널에서 시작한 에이전트는 [이 목록을 받아요](/ko/docs/guides/terminal/#저장소에-관한-내-노트). 다른 도구에 넘겨줄 때 이 명령을 쓰세요.
+지금 있는 git 저장소(또는 `--dir`이 있는 저장소)에 관한 노트를 가장 관련 있는 것부터 경로와 한 줄 요약으로 보여 줘요. `--limit`은 개수예요(최대 50, 없으면 보관소의 `repoNotes` 설정). `--json`은 `repo`와 `notes`를 출력해요. 노트마다 `path`, `title`, `summary`, `why`가 있고, `why`는 `repo`(속성에 저장소가 적혀 있음), `board`, `name`, `search` 중 하나예요. Lever 터미널에서 시작한 에이전트는 [이 목록을 받아요](/ko/docs/guides/terminal/#저장소에-관한-내-노트). 다른 도구에 넘겨줄 때 이 명령을 쓰세요. [에이전트 메모리](/ko/docs/plugins/agent-memory/)가 보관한 그 저장소의 메모리가 있으면 마지막 줄에 개수와 검색 명령이 나와요(`--json`에서는 `memories`의 `count`와 `search`, 센 것보다 더 있을 수 있으면 `more`도).
 
 ### vault health
 

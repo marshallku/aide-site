@@ -67,7 +67,7 @@ const device = data.device as unknown as DeviceEntry[];
 export const toLocale = (lang: string | undefined): Locale => (lang?.startsWith("ko") ? "ko" : "en");
 
 function localize(locales: Locales | undefined, locale: Locale) {
-    const table = locale === "en" ? undefined : locales?.[locale];
+    const table = locales?.[locale];
     const text = (path: string, fallback: string) => {
         const value = table?.[path];
         return typeof value === "string" ? value : fallback;

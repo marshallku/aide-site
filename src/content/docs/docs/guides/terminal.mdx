@@ -2376,6 +2376,7 @@ Start Claude Code or Codex in a pane, in a repository, and Lever also tells it w
 - New sessions get it. Ones you resume or fork don't, and neither do `claude -p` and `codex exec`.
 - Lever waits one second at most. If your notes can't be reached by then, the agent starts without the list.
 - Files you [leave out of notes](/docs/guides/vaults/#leave-out-of-notes) are never in it.
+- When [Agent memory](/docs/plugins/agent-memory/) has kept memories of the repository, one more line says how many there are and the search to run.
 - Codex gets the paths on its command line, where other users of the same computer can see them in the process list.
 
 Run [`leverctl repo-notes`](/docs/developers/aidectl/#repo-notes) in a repository to see its list. To change it, open **Settings › Terminal › Notes about a repository** on a Mac or Linux: turn it off, or choose how many notes (1 to 10) and which folders to look in. The setting is kept with the vault. It needs **Give agents Lever's context** to be on.

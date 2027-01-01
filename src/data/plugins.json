@@ -953,6 +953,78 @@
             ]
         },
         {
+            "id": "agent-memory",
+            "manifest": {
+                "name": "Agent memory",
+                "description": "Keeps what Claude Code on this computer remembers about each project in notes under agents/memory, so an agent on any computer can find it. No AI reads it, and passwords and keys are masked.",
+                "version": "0.1.0",
+                "slots": [
+                    "agent-memory.memory"
+                ],
+                "settings": [
+                    {
+                        "key": "mode",
+                        "title": "What to do",
+                        "type": "enum",
+                        "options": [
+                            "preview",
+                            "keep",
+                            "remove"
+                        ],
+                        "help": "Preview writes no note and shows how many there would be, with samples. Remove everything deletes the notes written on this computer for good, those in Recently deleted too. It can't be undone.",
+                        "default": "preview"
+                    },
+                    {
+                        "key": "neverRead",
+                        "title": "Never read",
+                        "type": "list",
+                        "help": "Memories of projects in these folders are never kept, e.g. ~/work/secret. Notes already written go to Recently deleted."
+                    }
+                ],
+                "locales": {
+                    "en": {
+                        "settings.mode.options": [
+                            "Preview",
+                            "Keep them in notes",
+                            "Remove everything it wrote"
+                        ]
+                    },
+                    "ko": {
+                        "description": "이 컴퓨터의 Claude Code가 프로젝트마다 기억하는 내용을 agents/memory 아래 노트로 보관해서, 어느 컴퓨터의 에이전트든 찾을 수 있게 해요. AI를 쓰지 않고, 비밀번호와 키는 가려요.",
+                        "jobs.memory.does": "새로 생기거나 바뀐 메모리를 agents/memory 아래 노트에 써요.",
+                        "jobs.memory.title": "메모리 보관",
+                        "name": "에이전트 메모리",
+                        "settings.mode.help": "미리보기는 노트를 쓰지 않고, 몇 개를 쓸지와 예시를 보여줘요. 모두 지우기는 이 컴퓨터에서 쓴 노트를 최근 삭제된 항목에 있는 것까지 완전히 지워요. 되돌릴 수 없어요.",
+                        "settings.mode.options": [
+                            "미리보기",
+                            "보관하기",
+                            "쓴 것 모두 지우기"
+                        ],
+                        "settings.mode.title": "동작",
+                        "settings.neverRead.help": "여기 적은 폴더와 그 안의 프로젝트는 메모리를 보관하지 않아요. 예: ~/work/secret. 이미 쓴 노트는 최근 삭제된 항목으로 옮겨요.",
+                        "settings.neverRead.title": "읽지 않을 폴더"
+                    }
+                },
+                "jobs": [
+                    {
+                        "id": "memory",
+                        "title": "Keep memories",
+                        "does": "Writes new and changed memories to notes under agents/memory.",
+                        "every": "15m",
+                        "writes": [
+                            {
+                                "slot": "agent-memory.memory"
+                            }
+                        ]
+                    }
+                ]
+            },
+            "scopes": [
+                "notes:write:agents/memory",
+                "notes:purge:agents/memory"
+            ]
+        },
+        {
             "id": "slack",
             "manifest": {
                 "name": "Slack",
