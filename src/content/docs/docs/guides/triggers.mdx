@@ -46,7 +46,7 @@ issue assigned to you, or what Radar tells you.
 4. Look at **What it would have matched**: how many signals of the last 14 days would have started it, and the newest five.
    It's empty for notes this computer doesn't [host](/docs/self-hosting/desktop-host/).
 5. Choose the agent, and if you like its space, folder and prompt.
-6. Choose **What it may do**: **Prepare only**, [**Prepare, then ask**](#prepare-then-ask), **Full access**, or the
+6. Choose **What it may do**: **Prepare only**, [**Look at its folder**](#look-at-its-folder) <Badge text="Next release" />, [**Prepare, then ask**](#prepare-then-ask), **Full access**, or the
    [file's default](#defaults-for-the-whole-file). With full access, anyone who can write where the signal comes from can steer an agent with
    full access on this computer, so say where and who.
 7. Change the name if you like, and press **Save**.
@@ -79,7 +79,7 @@ Nothing is on until you press **Turn on**; saying yes doesn't do it. **Undo** ta
 To see what the agent would do before you turn a trigger on or save a change to it, press **Try on one** and pick a signal of the last 14 days. The agent runs once on it, and **Trial** on the card shows what it prepared.
 
 - It uses your agent's plan, like any run, and counts as one of the [agents at once](#how-many-agents-at-once) while it runs.
-- It only prepares, even if the trigger will have full access. What comes after **Start** can't be tried.
+- It only prepares, even if the trigger will have full access. <Badge text="Next release" /> With `"look"` it reads its folder. What comes after **Start** can't be tried.
 - It turns nothing on, and it isn't in Automations. **Stop**, a corrected card, **Turn on**, **Save** and **Not now** end it.
 - It needs a Claude Code persona and at least one signal in the last 14 days. Otherwise the card says why you can't try it.
 
@@ -190,11 +190,11 @@ params = { command = 'echo "$AIDE_EVENT_KIND" >> "$HOME/aide-today.log"' }
 | `condition` | An expression that must be true, such as `event.path != "inbox/skip" && context.app_focused`. `contains(event.text, "deploy")` is true when the text contains it, also inside a longer word; upper and lower case count as the same. |
 | `vault` | Only this vault's events, and run in its window. A path, or the name of one vault. |
 | `enabled` | `false` to keep it in the file but off. The switch on the page does the same. |
-| `allow_privileged` | Required for `spawn` and `check`. A `persona` doesn't need it: what it may run is up to its note. Started by a [signal](#signals), it can only search the web, unless `outside_access` is `"full"` for it. |
+| `allow_privileged` | Required for `spawn` and `check`. A `persona` doesn't need it: what it may run is up to its note. Started by a [signal](#signals), it can only search the web, unless `outside_access` is `"full"` or `"look"` for it. |
 | `params` | For `spawn`: `{ command = "…" }`, run with `/bin/sh`. For `persona`: `{ persona = "<id>" }`, and optionally `prompt`, `space` and `folder`. |
 | `timeout` | How long a command may run, such as `"30s"` or `"5m"`. 10 minutes unless you say; an hour for `persona`. |
 | `accept_external` | Lets what comes from outside fire it: `leverctl event emit`, the local API and [signals](#signals). |
-| `outside_access` | For a `persona`: what it may do when a signal starts it. `"prepare"` only searches the web. `"ask"` does the same, then waits for you to press [**Start**](#prepare-then-ask). `"full"` is everything its note allows. Without it, what [`[defaults]`](#defaults-for-the-whole-file) says, else `"prepare"`. |
+| `outside_access` | For a `persona`: what it may do when a signal starts it. `"prepare"` only searches the web. `"ask"` does the same, then waits for you to press [**Start**](#prepare-then-ask). <Badge text="Next release" /> `"look"` [only reads its folder](#look-at-its-folder), however it starts. `"full"` is everything its note allows. Without it, what [`[defaults]`](#defaults-for-the-whole-file) says, else `"prepare"`. |
 
 A trigger with a mistake is shown with its error on the page; the others keep working. A file that
 doesn't parse keeps the last good set.
@@ -215,7 +215,7 @@ outside_access = "prepare"
 | `parallel` | How many agents triggers run at once: 4 unless you say, `0` for no limit. See [How many agents at once](#how-many-agents-at-once). |
 | `waiting_results` | How many results may wait for you before nothing from outside starts another agent: 5 unless you say, `0` for no limit. See [Results that wait for you](#results-that-wait-for-you). |
 | `usage_limit` | How much of its 5-hour limit Claude or Codex may have used before scheduled agents wait for the reset, in percent: 70 unless you say, `0` for no limit. See [When the 5-hour limit is nearly used](#when-the-5-hour-limit-is-nearly-used). |
-| `outside_access` | What a `persona` may do when a signal starts it, for the triggers that don't say it themselves: `"prepare"`, `"ask"` or `"full"`. |
+| `outside_access` | What a `persona` may do when a signal starts it, for the triggers that don't say it themselves: `"prepare"`, `"look"` <Badge text="Next release" />, `"ask"` or `"full"`. |
 
 You can set them all under **Agents** on the Triggers page, too. It writes them into the file and keeps the rest as it is.
 
@@ -316,7 +316,8 @@ for running too often: the ones over the limit wait too. Turning the trigger off
 wait.
 
 A persona that a signal starts gets the signal after its prompt and only prepares an answer. It can
-search the web, but can't read or change anything on this computer, even with `permissions: bypass`.
+search the web, but can't read or change anything on this computer, even with `permissions: bypass`. <Badge text="Next release" /> With
+[`"look"`](#look-at-its-folder) it reads its folder instead.
 This needs a Claude Code persona; others don't start. A prompt that starts with `/` or `!` isn't given a
 signal, so that persona doesn't start.
 
@@ -333,6 +334,22 @@ triggers and tells you when there is a new one. To have such a persona use a ski
 "Use the pr-review skill on the pull request in the event."
 
 To decide each time instead, use `outside_access = "ask"`.
+
+### Look at its folder
+
+<Badge text="Next release" /> With `outside_access = "look"`, on the trigger or in `[defaults]`, a persona looks into something by itself: it reads the files of its
+folder, finds the cause and reports it. The built-in persona [Debugger](/docs/guides/personas/#built-in-personas) is written for this.
+
+- **It only reads.** It can open, list and search the files of its folder, and nothing else on this computer. It can't change a file, run a command, use the web or reach your
+  connected tools. Lever gives it the folder's Git branch and the titles of its last 20 commits.
+- **Every run is held to this**, also **Run now** and **Try on one**.
+- **It needs a folder:** the trigger's, else the persona's, else the space's. It doesn't run in your home folder or in one that holds it.
+- **It needs Claude Code 2.1.316 or later.** With an older one, or another agent, the run fails and says why.
+
+What it found waits for you where [prepared results](#prepare-then-ask) do, with **Open pane** and **Not now**. There's no **Start** on it.
+
+It reads what is in the folder, so keep a folder with secrets in its files out of this, and check its report before you act on it: it is based on words other people wrote.
+An older Lever doesn't know `"look"`: it doesn't run a trigger that says it, and in `[defaults]` it keeps to `"prepare"`.
 
 ### Prepare, then ask
 

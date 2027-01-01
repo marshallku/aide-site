@@ -5,7 +5,7 @@ sidebar:
     order: 15
 ---
 
-import { Aside } from "@astrojs/starlight/components";
+import { Aside, Badge } from "@astrojs/starlight/components";
 
 페르소나는 정해진 일을 맡은 코딩 에이전트예요. 리뷰어, 아침 정리, 릴리스 점검 같은 것이죠. 노트 하나가 그 에이전트가
 누구인지(역할, 어떤 에이전트가 실행하는지, 모델, 쓸 수 있는 도구, 배운 것을 적어 두는 곳)를 정하고,
@@ -127,6 +127,7 @@ leverctl persona run reviewer
 | `reviewer` | Reviewer | 스테이징된 변경을, 없으면 마지막 커밋을 리뷰해요. 시작한 페인과 다른 에이전트로 실행되고(Claude Code 페인에서는 Codex, Codex 페인에서는 Claude Code, 그 밖에는 Codex), 읽기만 하며, 리뷰를 `reviews/` 아래에 적어요. |
 | `morning-triage` | Morning triage | 오늘 노트, 보드, 기한이 지난 할 일을 읽고 세 가지 우선순위를 카드로 계획해요. 읽고 추가만 해요. |
 | `release-check` | Release check | 마지막 릴리스 이후 바뀐 것을 프로젝트의 릴리스 절차와 맞춰 봐요. 태그, 푸시, 릴리스는 하지 않아요. |
+| `debugger` | Debugger | <Badge text="다음 릴리스" /> 알려진 문제의 원인을 폴더의 코드에서 찾고 고치는 방법을 알려 줘요. 아무것도 바꾸지 않아요. |
 
 기본 페르소나를 바꾸려면 같은 아이디로 노트를 써요(`personas/reviewer.md` 같은). 내 노트가 기본 페르소나를 대신해요.
 
@@ -251,6 +252,7 @@ iPhone, iPad, Mac, Linux 컴퓨터가 vault를 호스팅하는 컴퓨터와 페�
 - Codex에서는 샌드박스가 막는 명령이 묻지 않고 실패해요.
 - [신호](/ko/docs/guides/triggers/#신호)로 시작한 페르소나는 노트에서 무엇을 허용하든 웹 검색만 할 수 있어요.
   트리거에서 [전체 권한](/ko/docs/guides/triggers/#신호)을 주면 노트에서 허용한 모든 것을 할 수 있어요.
+  <Badge text="다음 릴리스" /> 트리거에서 [자기 폴더만 읽게](/ko/docs/guides/triggers/#폴더-살펴보기) 할 수도 있어요.
 - 신호로 시작하지 않았거나 전체 권한을 받았다면, `permissions: bypass`인 페르소나는 직접 시작할 때처럼 모든 것을 실행하지만, `deny`에 적힌 것(Claude Code)은 실행하지
   않아요. 자리를 비운 사이 절대 실행되면 안 되는 명령은 `deny`에 적어 두세요.
 - [모두 일시 정지](/ko/docs/guides/triggers/#모두-일시-정지)를 누르면 트리거가 시작한 페르소나가 끝나요. 직접 입력한

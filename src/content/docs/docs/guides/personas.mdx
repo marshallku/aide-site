@@ -5,7 +5,7 @@ sidebar:
     order: 15
 ---
 
-import { Aside } from "@astrojs/starlight/components";
+import { Aside, Badge } from "@astrojs/starlight/components";
 
 A persona is a coding agent with a fixed job: a reviewer, a morning triage, a release check. One note says who it is (its
 role, which agent runs it, the model, the tools it may use and where it keeps what it learns), and `leverctl persona run`
@@ -133,6 +133,7 @@ isn't sent.
 | `reviewer` | Reviewer | Reviews the staged change, else the last commit. It runs on the other agent than the pane you start it from (Codex from a Claude Code pane, Claude Code from a Codex pane, else Codex), only reads, and writes its review under `reviews/`. |
 | `morning-triage` | Morning triage | Reads today's note, the board and your overdue todos, then plans three priorities as a card. It only reads and adds. |
 | `release-check` | Release check | Checks what changed since the last release against the project's release steps. It never tags, pushes or releases. |
+| `debugger` | Debugger | <Badge text="Next release" /> Finds the cause of a reported problem in a folder's code and says how to fix it. It changes nothing. |
 
 To change a built-in, write a note with its id, such as `personas/reviewer.md`; your note replaces the built-in.
 
@@ -261,6 +262,7 @@ and told why:
 - With Codex, a command its sandbox stops fails instead of asking.
 - A persona that a [signal](/docs/guides/triggers/#signals) starts can only search the web, whatever its note
   allows, unless its trigger gives it [full access](/docs/guides/triggers/#signals).
+  <Badge text="Next release" /> A trigger can also hold it to [reading its folder](/docs/guides/triggers/#look-at-its-folder).
 - Otherwise, a persona with `permissions: bypass` runs everything, as it does when you start it, except what its `deny` names
   (Claude Code). Give it a `deny` list for the commands you never want run while you're away.
 - [Pause all](/docs/guides/triggers/#pause-all) ends the personas triggers started, except in a tab you typed in.
