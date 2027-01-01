@@ -2340,6 +2340,21 @@ Claude Code or Codex that doesn't have the option Lever uses still starts withou
 Codex in a project whose `.codex/config.toml` sets `developer_instructions`. Run `leverctl where` inside the agent to see
 what Lever decided when that session started.
 
+#### Your notes about a repository
+
+<Badge text="Next release" />
+
+Start Claude Code or Codex in a pane, in a repository, and Lever also tells it which of your notes are about that repository, so it can read the ones it needs. It gets up to six paths (the default), and Claude Code a one-line summary of each. The notes' text isn't sent.
+
+- To say which repository a note is about, add `repo: my-app` to its properties. A list works too, and so does `owner/my-app`; only the last part is compared.
+- Lever also finds the repository's board note and notes that have its name in their path or title. Daily and weekly notes are at most half of the list.
+- New sessions get it. Ones you resume or fork don't, and neither do `claude -p` and `codex exec`.
+- Lever waits one second at most. If your notes can't be reached by then, the agent starts without the list.
+- Files you [leave out of notes](/docs/guides/vaults/#leave-out-of-notes) are never in it.
+- Codex gets the paths on its command line, where other users of the same computer can see them in the process list.
+
+Run [`leverctl repo-notes`](/docs/developers/aidectl/#repo-notes) in a repository to see its list. To change it, set `repoNotes` in `.aide/settings.json`: `atStart` (`false` turns it off), `limit` (1 to 10 notes) and `folders` (where to look, every folder when empty).
+
 #### Your rules for agents
 
 Write what you keep telling your agents once, in a note, and each Claude Code or Codex you start in a

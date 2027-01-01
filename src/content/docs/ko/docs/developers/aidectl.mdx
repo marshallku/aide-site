@@ -203,6 +203,16 @@ leverctl schema [--json]
 
 볼트에 노트를 쓰려는 에이전트를 위해 이 볼트의 구성을 보여 줘요. 폴더(바로 안에 있는 노트 수와 함께), 저널의 폴더와 이름 형식, 템플릿과 묻는 값, 쓰이고 있는 frontmatter 키와 태그(각각 쓰는 노트 수, 많이 쓰는 순), 보드의 폴더, 열, 대기 태그예요.
 
+### repo-notes
+
+<Badge text="다음 릴리스" />
+
+```sh
+leverctl repo-notes [--dir D] [--limit N] [--json]
+```
+
+지금 있는 git 저장소(또는 `--dir`이 있는 저장소)에 관한 노트를 가장 관련 있는 것부터 경로와 한 줄 요약으로 보여 줘요. `--limit`은 개수예요(최대 50, 없으면 보관소의 `repoNotes` 설정). `--json`은 `repo`와 `notes`를 출력해요. 노트마다 `path`, `title`, `summary`, `why`가 있고, `why`는 `repo`(속성에 저장소가 적혀 있음), `board`, `name`, `search` 중 하나예요. Lever 터미널에서 시작한 에이전트는 [이 목록을 받아요](/ko/docs/guides/terminal/#저장소에-관한-내-노트). 다른 도구에 넘겨줄 때 이 명령을 쓰세요.
+
 ### vault health
 
 <Badge text="다음 릴리스" />

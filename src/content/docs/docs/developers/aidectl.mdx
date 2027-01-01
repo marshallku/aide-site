@@ -207,6 +207,16 @@ leverctl schema [--json]
 
 How this vault is laid out, for an agent about to write into it: the folders (with how many notes sit right in each), the journal's folders and name formats, the templates and the values they ask for, the frontmatter keys and tags in use (with how many notes use each, most used first), and the board's folder, columns and waiting tag.
 
+### repo-notes
+
+<Badge text="Next release" />
+
+```sh
+leverctl repo-notes [--dir D] [--limit N] [--json]
+```
+
+Lists the notes about the git repository you're in (or the one `--dir` is in), best first, each with its path and a one-line summary. `--limit` is how many (up to 50; the vault's `repoNotes` setting otherwise). `--json` prints `repo` and `notes`, each with `path`, `title`, `summary` and `why`: `repo` (its properties name the repository), `board`, `name` or `search`. Agents started in a Lever terminal [get this list](/docs/guides/terminal/#your-notes-about-a-repository). Use the command to give it to another tool.
+
 ### vault health
 
 <Badge text="Next release" />
