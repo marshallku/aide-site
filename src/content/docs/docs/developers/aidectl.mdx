@@ -1045,6 +1045,32 @@ with the full path that `command -v leverctl` prints:
 50 23 * * * /opt/homebrew/bin/leverctl transcript share my-mac
 ```
 
+### work
+
+<Badge text="Next release" />
+
+```sh
+leverctl work projects [<name>] [--since DAYS] [--json]
+```
+
+See which of your repositories were worked on together, and why. It reads the files Claude Code and Codex
+keep on this computer, so it works without the app, and it stores and sends nothing.
+
+```text
+app + api: 9 sessions edited both, 3 sessions in app named api
+app + docs: 1 session in docs named app
+```
+
+- The most connected pairs come first. A reason is either how many sessions edited files in both, or in how
+  many sessions started in one you wrote a path in the other.
+- With a folder's name, or a path, it lists only what is connected to that repository. It exits with 5 when
+  no session worked in it or named it.
+- `--since` looks only at the sessions of the last days you give. Without it, every session counts.
+
+A git worktree counts as its repository, and what the subagents of a Claude Code session edited counts as that
+session's. Left out are repositories in temporary folders, sessions a program started (`claude -p`,
+`codex exec`), and what Codex's subagents did, which Codex keeps as sessions of their own.
+
 ### browser
 
 ```sh
