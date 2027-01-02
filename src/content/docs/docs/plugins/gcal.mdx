@@ -5,7 +5,7 @@ sidebar:
     order: 11
 ---
 
-import { Aside, Steps } from "@astrojs/starlight/components";
+import { Aside, Badge, Steps } from "@astrojs/starlight/components";
 import PluginFacts from "#components/PluginFacts.astro";
 import PluginSettings from "#components/PluginSettings.astro";
 
@@ -37,6 +37,25 @@ When your desktop host shares its calendars ([Share with my devices](/docs/guide
 
 An event without a title is called "(No title)" in the agenda, reminders, prep notes and the app's calendar, in the language plugins write in.
 
+### Let Lever add events
+
+<Badge text="Next release" /> **Lever can act here** is off until you turn it on, on the Mac, Linux, iPhone or iPad. With
+it on, you can ask the [assistant](/docs/guides/assistant/#ask-it-to-add-a-calendar-event) for an event:
+
+- Lever adds an event only after **Create event** on its card is pressed, or **Approve all** when there are
+  several. The card shows the title, the day and time, the calendar and what else you have then. The calendar is one of your own, not one shared with you.
+- It can remove an event it made, with **Undo** on the card, as long as nobody changed it since. It can't move,
+  change or remove any other event, invite people or make a repeating event.
+- **What Lever did here**, under the switch, lists what was created, failed or dropped.
+
+Google asks for permission again the first time, since reading your calendars isn't enough to add to them. Until you
+allow it, Lever goes on reading your calendars, and says so instead of adding an event. With [a token file of your
+own](#your-own-oauth-files), the plugin's status names the command that makes one that may also write. Turning the switch off also stops
+an event you approved that Google hasn't been sent yet.
+
+A program running under your own account on the computer that hosts your notes could imitate that press,
+so turn this on only where you trust what runs there.
+
 ## Before you start
 
 - A [desktop host](/docs/self-hosting/desktop-host/) or your own server. The plugin runs there and reads Google from that machine.
@@ -60,7 +79,7 @@ An event without a title is called "(No title)" in the agenda, reminders, prep n
 </Steps>
 
 <Aside type="caution" title="Google may warn that it hasn't verified Lever">
-Until Google finishes reviewing Lever's sign-in, the consent page can say **Google hasn't verified this app**. To go on, choose **Advanced**, then **Go to Lever (unsafe)**. Lever asks only to read, and the token stays on the computer that runs the plugins. While the review is pending, Google also limits how many people can sign in with Lever's client; if it turns you away, use [your own OAuth files](#your-own-oauth-files).
+Until Google finishes reviewing Lever's sign-in, the consent page can say **Google hasn't verified this app**. To go on, choose **Advanced**, then **Go to Lever (unsafe)**. Lever asks only to read, unless you turn on <Badge text="Next release" /> [**Lever can act here**](#let-lever-add-events), and the token stays on the computer that runs the plugins. While the review is pending, Google also limits how many people can sign in with Lever's client; if it turns you away, use [your own OAuth files](#your-own-oauth-files).
 </Aside>
 
 The token stays in the plugin's state folder on the computer that runs the plugins. The [morning briefing](/docs/plugins/briefing/) reads your calendar through this same sign-in.
@@ -118,7 +137,7 @@ Setups from before Sign in with Google keep working. The plugin uses, in this or
 2. The account you signed in with from the app.
 3. The files earlier versions read, when they exist: `~/.config/life-assistant/google-token.json`, with the client at `~/.config/life-assistant/credentials.json`.
 
-A token file must be granted the read-only calendar scope (`https://www.googleapis.com/auth/calendar.readonly`) for that same client. When Google refreshes it, the plugin saves the new one in its own state folder and never writes into your token file. If you replace your token file later (after signing in again), the newer file wins. While one of these files is in use, the plugin doesn't offer **Sign in with Google**, unless Google refuses the old files' token (see [Calendar asks me to sign in again](#calendar-asks-me-to-sign-in-again)).
+A token file must be granted the read-only calendar scope (`https://www.googleapis.com/auth/calendar.readonly`) for that same client. <Badge text="Next release" /> To [let Lever add events](#let-lever-add-events) it also needs `https://www.googleapis.com/auth/calendar.events.owned`; `aide-plugins google-auth gcal -act -token <file>` makes one with both. When Google refreshes it, the plugin saves the new one in its own state folder and never writes into your token file. If you replace your token file later (after signing in again), the newer file wins. While one of these files is in use, the plugin doesn't offer **Sign in with Google**, unless Google refuses the old files' token (see [Calendar asks me to sign in again](#calendar-asks-me-to-sign-in-again)).
 
 ## Troubleshooting
 
@@ -153,4 +172,4 @@ It also says so when your host's shared calendars couldn't be read, or don't rea
 
 ## Privacy
 
-The plugin talks to Google's Calendar API from the machine that runs the plugins, with read-only access; it never changes your calendars. The Google token stays in the plugin's state folder on that machine. The events of the last week and next six weeks are stored on your host or server as the plugin's state (descriptions cut to 300 characters), for the apps to show. For prep notes, the event's title, time and place, and the notes that match its title, go to the AI you set in **Settings › AI**.
+The plugin talks to Google's Calendar API from the machine that runs the plugins, with read-only access; it never changes your calendars. <Badge text="Next release" /> With [**Lever can act here**](#let-lever-add-events) on, it may also write: it sends Google the title, time and calendar of an event whose card you approve, and removes that event when you press **Undo**. The card is kept on your host or server. The Google token stays in the plugin's state folder on that machine. The events of the last week and next six weeks are stored on your host or server as the plugin's state (descriptions cut to 300 characters), for the apps to show. For prep notes, the event's title, time and place, and the notes that match its title, go to the AI you set in **Settings › AI**.

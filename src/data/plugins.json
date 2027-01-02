@@ -41,8 +41,8 @@
             "id": "gcal",
             "manifest": {
                 "name": "Calendar",
-                "description": "Google calendars in the app, today's agenda in the daily note, a push + AI prep before each event (pushed too when it finds something worth telling, if asked), and what the calendar knows in each meeting note made from an event.",
-                "version": "0.4.0",
+                "description": "Google calendars in the app, today's agenda in the daily note, a push + AI prep before each event (pushed too when it finds something worth telling, if asked), and what the calendar knows in each meeting note made from an event. Adds an event, or removes one it added, when you approve it.",
+                "version": "0.5.0",
                 "publishes": [
                     "calendar.reminder",
                     "calendar.prep"
@@ -64,7 +64,7 @@
                 ],
                 "locales": {
                     "ko": {
-                        "description": "앱에 Google 캘린더를 표시하고 데일리 노트에 오늘 일정을 써요. 일정 전 알림과 AI 준비 노트를 보내고 회의 노트에 일정 정보를 채워요.",
+                        "description": "앱에 Google 캘린더를 표시하고 데일리 노트에 오늘 일정을 써요. 일정 전 알림과 AI 준비 노트를 보내고 회의 노트에 일정 정보를 채워요. 승인하면 일정을 추가하고, 추가한 일정을 다시 지워요.",
                         "jobs.reminders.does": "일정마다 미리 알림과 AI 준비 내용을 보내요.",
                         "jobs.reminders.title": "일정 알림",
                         "jobs.sync.does": "Google 캘린더와 데일리 노트의 오늘 일정을 맞춰요.",

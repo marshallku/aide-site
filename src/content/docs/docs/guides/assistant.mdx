@@ -5,7 +5,7 @@ sidebar:
     order: 9
 ---
 
-import { Aside } from "@astrojs/starlight/components";
+import { Aside, Badge } from "@astrojs/starlight/components";
 
 The assistant plans your day with you. You tell it what you want ("Plan my day", "I lost the
 afternoon, what can move?"), and it answers with a short reply and concrete changes to your todos:
@@ -153,6 +153,32 @@ changes the text, **Drop** discards it, and **Open in Slack** opens the message 
 - If the name fits more than one person, Lever asks which one you mean, with the people as choices. If
   you don't say where the message goes, it asks you to.
 - Slack takes 4,000 characters in one message. **Edit** counts them, and a longer text can't be saved.
+
+You can do this on the Mac, Linux, iPhone and iPad, not on Android yet.
+
+## Ask it to add a calendar event
+
+<Badge text="Next release" /> With the [Google Calendar plugin](/docs/plugins/gcal/) set up and its
+[**Lever can act here**](/docs/plugins/gcal/#let-lever-add-events) turned on, ask in your own words:
+
+- "Lunch with Minji tomorrow at noon"
+- "Block an hour next Thursday at 3pm for the garden plan"
+- "Put the conference on my work calendar, January 11, all day"
+
+A card under your message shows the title, the weekday, date and time, the calendar it goes to, and what else
+you have then. **Lever changes your calendar only after you press Create event**, or **Approve all** when one
+message asked for several.
+
+- The day and time come from your words, never from a note or another event. If you didn't say them, or "at 8"
+  could be morning or evening, Lever asks; "at 3" is 3 in the afternoon. It says so when the time has already passed.
+- Without a length, the event is an hour long, and the card says so. Times are in your device's time zone.
+- Another event in your calendars at that time shows next to **Overlaps**. You can still create yours.
+- **Edit** changes the title and the calendar. For another time, say it again. **Drop** discards the card.
+- After it's created, **Open in Google Calendar** opens the event, and **Undo** removes it again. If the event
+  was changed since, Lever leaves it alone and says so.
+
+The event has no guests, and nobody is told about it. Lever can't invite people, move or cancel an event, or make a
+repeating one yet; it says so when you ask.
 
 You can do this on the Mac, Linux, iPhone and iPad, not on Android yet.
 
