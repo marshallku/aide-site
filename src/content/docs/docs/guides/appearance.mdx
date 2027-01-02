@@ -5,6 +5,7 @@ sidebar:
     order: 12
 ---
 
+import { Badge } from "@astrojs/starlight/components";
 
 **Settings › Appearance** changes how Lever looks on this device, with a live preview of the editor
 at the top of the page. **Settings › Language** picks the language of the app and of what plugins
@@ -62,6 +63,13 @@ images; with a folder, Lever shows a random one.
 - **Dim** (**Tint** on Linux) sets how much of the window colour covers the image.
 - **Image opacity** sets how strongly the image itself shows, over the
   window's own colour. It is 100 % until you lower it.
+- **Content background** <Badge text="Next release" /> sets how opaque the background under your
+  terminal, notes, graph, chats, code, work graph and the Terminal section's side list is. They all
+  share one colour.
+  It starts at 82 %; at 0 % only the image and its **Dim** are behind your text. With it low, raise
+  **Dim** if the text is hard to read. On Linux it's also `content_opacity` (0 to 1) under
+  `[wallpaper]` in `config.toml`. Over a wallpaper, an editor or terminal theme that doesn't match
+  light or dark mode, such as Night or Dracula in light mode, uses the System theme's colours.
 - **Next wallpaper** shows another one now (on Linux beside **Shown now**, the image on screen).
 
 ## Window (Mac and Linux)
