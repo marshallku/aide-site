@@ -368,6 +368,31 @@ leverctl persona run reviewer --split right
 - It answers in its own pane and is told to add its review to `reviews/<card>` in your notes, or `reviews/<date>` without a card, ending with `VERDICT: APPROVE` or `VERDICT: REVISE`.
 - `run` prints its line and exits once the Reviewer has started; it doesn't wait for the review. The agent that did the work isn't told the result, and its row in **Agents** doesn't show it. For that, choose **Review this** [in the app](/docs/guides/personas/#have-an-agents-work-reviewed).
 
+### home
+
+<Badge text="Next release" />
+
+```sh
+leverctl home list [--for wide|phone] [--json]
+leverctl home add <widget> [--at N] [--size S] [options]
+leverctl home set <widget> [--size S] [options]
+leverctl home move <widget> --to N
+leverctl home remove <widget>
+```
+
+Changes one widget of [Home](/docs/guides/home/#arrange-home), for an agent you asked to. Every one of these takes `--for`: `wide` (the default) is the page of your computers and iPad, `phone` the iPhone's. `list` prints the widgets in their order and those that can be added; `--json` has each one's sizes and settings.
+
+The widgets are `next`, `away`, `radar`, `today`, `work`, `usage` (`--days 7|30`), `recent`, `jot` and `notes`, which shows something [from your notes](/docs/guides/home/#from-your-notes). You can add as many `notes` widgets as you like, up to 24 widgets on a page; each gets an id of its own, such as `notes-2710182081`, which `add` and `list` print. Places count from 1.
+
+```sh
+leverctl home add notes --title Reading --folder books --where status=reading --rows 5
+leverctl home move notes-2710182081 --to 1
+```
+
+`leverctl home` alone prints every option. A widget, size or option that isn't allowed is refused with what is (exit code 2), and nothing is written. There is no command that resets Home. A widget added by an agent says so while you arrange Home, until you choose **Keep**.
+
+It needs `aide-mux`, which comes with the app; set `AIDE_MUX_BIN` if it's somewhere else.
+
 ### guide
 
 ```sh

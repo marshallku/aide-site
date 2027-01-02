@@ -364,6 +364,31 @@ leverctl persona run reviewer --split right
 - 리뷰는 자기 페인에 답하고, 노트의 `reviews/<card>`(카드가 없으면 `reviews/<날짜>`)에도 덧붙이라는 지시를 받아요. 마지막 줄은 `VERDICT: APPROVE`나 `VERDICT: REVISE`예요.
 - `run`은 Reviewer가 시작되면 한 줄을 출력하고 끝나요. 리뷰가 끝나기를 기다리지 않아요. 작업한 에이전트에게 결과를 알리지 않고, **에이전트** 목록의 그 줄에도 나오지 않아요. 그렇게 하려면 [앱에서](/ko/docs/guides/personas/#에이전트의-작업을-리뷰받기) **이 작업 리뷰하기**를 고르세요.
 
+### home
+
+<Badge text="다음 릴리스" />
+
+```sh
+leverctl home list [--for wide|phone] [--json]
+leverctl home add <widget> [--at N] [--size S] [options]
+leverctl home set <widget> [--size S] [options]
+leverctl home move <widget> --to N
+leverctl home remove <widget>
+```
+
+[홈](/ko/docs/guides/home/#홈-꾸미기)의 위젯을 하나씩 바꿔요. 부탁받은 에이전트가 쓰는 명령이에요. 모두 `--for`를 붙일 수 있어요. `wide`(기본값)는 컴퓨터와 iPad의 홈이고, `phone`은 iPhone의 홈이에요. `list`는 위젯을 순서대로 보여 주고 더할 수 있는 위젯도 알려 줘요. `--json`을 붙이면 위젯마다 고를 수 있는 크기와 설정도 나와요.
+
+위젯은 `next`, `away`, `radar`, `today`, `work`, `usage`(`--days 7|30`), `recent`, `jot`, 그리고 [노트의 내용](/ko/docs/guides/home/#내-노트에서)을 보여 주는 `notes`예요. `notes`는 여러 개 더할 수 있고, 한 화면에는 위젯을 24개까지 놓을 수 있어요. 더한 `notes` 위젯에는 `notes-2710182081` 같은 id가 붙고, `add`와 `list`가 이 id를 알려 줘요. 자리는 1부터 세요.
+
+```sh
+leverctl home add notes --title Reading --folder books --where status=reading --rows 5
+leverctl home move notes-2710182081 --to 1
+```
+
+`leverctl home`만 실행하면 모든 옵션이 나와요. 쓸 수 없는 위젯이나 크기, 옵션을 주면 무엇을 쓸 수 있는지 알려 주고(종료 코드 2) 아무것도 저장하지 않아요. 홈을 초기화하는 명령은 없어요. 에이전트가 더한 위젯은 홈을 편집할 때 누가 더했는지 표시되고, **남기기**를 선택하면 표시가 사라져요.
+
+앱에 들어 있는 `aide-mux`가 필요해요. 다른 곳에 있다면 `AIDE_MUX_BIN`으로 알려 주세요.
+
 ### guide
 
 ```sh
