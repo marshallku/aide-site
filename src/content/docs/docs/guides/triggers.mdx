@@ -395,7 +395,7 @@ When a persona that only looked has found something, press **Fix** under its rep
 - **Lever doesn't commit, push or send anything for you.** The agent can do so only when you allow it, or when your own rules already do. Look at the changes, then decide.
 - **It starts once.** Pressing **Fix** again, also on another device, starts no second agent.
 
-The agent opens in a new terminal tab. To have it work without one, press the arrow beside **Fix** and choose **Fix in the background**. The computer that runs the trigger remembers your choice for that space, and uses it for the other agents you start there from a notice too. An agent [in the background](/docs/guides/terminal/#agents-in-the-background) waits when it asks you something, and **Open fix** gives it a tab.
+The agent opens in a new terminal tab. To have it work without one, press the arrow beside **Fix** and choose **Fix in the background**. The computer that runs the trigger remembers your choice for that space, or for the project the space is of, and uses it for the other agents you start there from a notice too. An agent [in the background](/docs/guides/terminal/#agents-in-the-background) waits when it asks you something, and **Open fix** gives it a tab.
 
 The row says whether it works, asks you something or is finished, with the branch and the files it changed. **Open fix** shows its tab, or opens a new one in the worktree after you closed it.
 **Not now** puts the report away; the agent and its worktree stay.
@@ -412,7 +412,7 @@ outside_access = "look"
 params = { persona = "debugger", project = "auto" }
 ```
 
-The projects are in `projects.toml`, in `~/Library/Application Support/AIDE/aide-mux/` on the Mac and `~/.local/state/aide-mux/` on Linux. Only `name` and `folder` are needed:
+Add your projects in [**Settings › Projects**](/docs/guides/terminal/#settings--projects). They are kept in `projects.toml`, which you can also write by hand, in `~/Library/Application Support/AIDE/aide-mux/` on the Mac and `~/.local/state/aide-mux/` on Linux. Only `name` and `folder` are needed:
 
 ```toml
 version = 1
@@ -435,7 +435,7 @@ jira = [{ site = "acme.atlassian.net", key = "API" }]
 - **The start fails, and says why,** when the project or its folder is gone, or the terminal server is older than this. Lever never starts it somewhere else instead.
 
 `"auto"` works only for [signals](#signals). `project` doesn't go together with `outside_access = "ask"`: when `[defaults]` says that, give the trigger its own `outside_access`.
-The trigger's form keeps `project`, but you can only write it in the file.
+In the trigger's form this is **Where it works**, once you have a project: **The project it comes from** is `"auto"`, or choose one by name. **Space** and **Folder** then go, and **Prepare, then ask** isn't offered.
 
 ### Prepare, then ask
 

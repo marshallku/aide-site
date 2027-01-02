@@ -931,6 +931,25 @@ that project's todos:
   palette. Either shows the newest space with that project, or opens **New space…** with the project
   filled in.
 
+#### Settings › Projects
+
+<Badge text="Next release" /> Tell Lever which folder each of your projects is in, and what belongs to it. A [trigger](/docs/guides/triggers/#start-it-in-a-project) can then
+start its agent in the right one.
+
+1. Open **Settings › Projects** and choose **Add project…**. Projects found in your open spaces are listed under **From your open spaces**: **Add…** fills one in, and nothing is added until you save it.
+2. Give it a **Name** and a **Folder**. The folder has to exist.
+3. Under **What belongs to it**, add its **Repository** (`acme/api`), its **Jira projects** with their site (`acme.atlassian.net/API`), and **Words** people use for it. Put commas between several. Words only suggest the
+   project to you; an agent never starts by them alone.
+4. Under **Slack channels**, pick one [Radar](/docs/plugins/radar/) has told you about, or paste a channel's link from Slack.
+5. Under **Its agents**, choose the **Agent** to offer first when you start one here from a notice, and the most an agent may do here by itself: **Prepare only** or **Look at its folder**. A trigger that allows less stays at less. **Where its agents run** says whether
+   the agents you start here open in a tab or work [in the background](#agents-in-the-background). Choosing differently when you start one changes it.
+6. Choose **Save**.
+
+**Remove** takes only the entry away. The folder, its spaces and its cards on the board stay, and triggers set to it stop starting agents.
+
+The projects are those of the computer whose terminal you use. On an iPhone or iPad they are the paired computer's: type the folder's path there, or pick a space's folder. Without a paired
+computer, the page says to pair one. The Mac App Store version has no terminal and no Projects.
+
 #### Worktrees
 
 A worktree is a second checkout of your repository on a branch of its own, so an agent can work on
@@ -1624,6 +1643,7 @@ An agent can work without a tab. Its program keeps running on the computer the t
 - **When you close the tab of an agent that is working**, the question that asks first has **Keep running in the background** beside **Close**.
 - **To start one there**, set **Where** to **In the background** in **Start agent…**, in **Hand to agent…** or when you
   [start an agent on a notice](/docs/guides/home/#start-an-agent-on-a-notice). Lever remembers the choice for that space, on the device you chose it on.
+  <Badge text="Next release" /> In a space of one of your [projects](#settings--projects) it is remembered for the project instead, on all your devices.
   Until you choose it, agents start in a tab. What starts by itself, from a trigger or a schedule, always gets a tab.
 
 It stays in the Agents list and the Tabs list with **Background** before its state, and it shows under **Needs you** and on Home like any other agent, so you can
