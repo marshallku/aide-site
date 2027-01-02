@@ -423,7 +423,7 @@ leverctl search <query…> [--in FOLDER] [--since YYYY-MM-DD] [--limit N] [--jso
 
 전문 검색이에요. 일치하는 노트마다 경로와 제목을 탭으로 구분해 출력해요. `--limit`의 기본값은 20이고, 서버는 최대 50개까지 돌려줘요.
 
-찾은 노트의 경로와 제목을 잘 맞는 순서로 출력해요. `--in topics`는 그 폴더 안의 노트만, `--since 2027-01-01`은 노트의 시간대로 그날부터 수정된 노트만 찾아요. `--json`에는 맞은 줄인 `snippet`과 그 줄이 속한 소제목인 `heading`이 더 들어 있어요. 충돌 사본은 `--in conflicts`로만 찾을 수 있어요. `--in`과 `--since`를 모르는 이전 버전 Lever에서는 업데이트하라는 오류가 나요.
+찾은 노트의 경로와 제목을 잘 맞는 순서로 출력해요. `--in topics`는 그 폴더 안의 노트만, `--since 2027-01-01`은 노트의 시간대로 그날부터 수정된 노트만 찾아요. `--json`에는 맞은 줄인 `snippet`과 그 줄이 속한 소제목인 `heading`이 더 들어 있어요. 충돌 사본은 `--in conflicts`로만 찾을 수 있어요. <Badge text="다음 릴리스" /> [에이전트 메모리](/ko/docs/plugins/agent-memory/#세션도-보관하기)가 보관한 세션 노트는 `--in agents/sessions`로만 찾을 수 있어요. `--in`과 `--since`를 모르는 이전 버전 Lever에서는 업데이트하라는 오류가 나요.
 
 ### capture
 
@@ -1025,9 +1025,14 @@ leverctl transcript share <host> [--since DAYS] [--dry-run]
 
 ```sh
 leverctl work projects [<name>] [--since DAYS] [--json]
+leverctl work list [--since DAYS] [--json]
+leverctl work show <session|repository|note> [--json]
+leverctl work questions [--json]
+leverctl work answer <question> same|related|unrelated
+leverctl work answer <session> <session> same|related|unrelated
 ```
 
-어떤 저장소끼리 함께 작업했는지 이유와 함께 보여 줘요. Claude Code와 Codex가 이 컴퓨터에 남긴 파일을 바로 읽어서
+`work projects`는 어떤 저장소끼리 함께 작업했는지 이유와 함께 보여 줘요. Claude Code와 Codex가 이 컴퓨터에 남긴 파일을 바로 읽어서
 앱이 실행 중이 아니어도 되고, 아무것도 저장하거나 보내지 않아요.
 
 ```text
@@ -1042,6 +1047,28 @@ app + docs: 1 session in docs named app
 
 git 워크트리는 원래 저장소로 세고, Claude Code 세션의 서브에이전트가 수정한 것은 그 세션이 수정한 것으로 세요. Codex는 서브에이전트의
 작업을 별도 세션으로 남기는데, 이런 세션은 빼요. 임시 폴더의 저장소와 프로그램이 시작한 세션(`claude -p`, `codex exec`)은 빼요.
+
+<Badge text="다음 릴리스" /> `work list`는 하나의 작업이었던 세션을 저장소나 컴퓨터가 달라도 함께 묶어서 최근 것부터 보여 줘요.
+[에이전트 메모리](/ko/docs/plugins/agent-memory/#세션도-보관하기) 플러그인이 보관한 세션 노트를 읽으니, 먼저 그
+플러그인에서 **세션 보관**을 켜세요. **풀 리퀘스트 제목 읽기**도 켜면 풀 리퀘스트마다 제목을 보여 주고, 제목에 있는
+티켓도 근거로 써요.
+
+```text
+Login screen (2 sessions; github.com/acme/api#12 "[ABC-12] Login endpoint"; 1 open question)
+  3cc9a46d  2027-01-12 10:00  claude on laptop  app  Login screen
+  422f2323  2027-01-12 15:30  codex on desktop  api  Login endpoint
+```
+
+- `work show`에는 세션 id의 앞부분, 저장소 이름, 세션 노트의 경로 중 하나를 주세요. 세션마다 묶은 이유(같은 풀
+  리퀘스트, 같은 Slack 스레드 등)와 함께일 수도 있는 세션, 관련만 있는 세션, 각 세션을 다시 여는 명령을 보여 줘요.
+- `work questions`는 확실하지 않거나 아직 답하지 않은 세션 쌍을 확실한 것부터 보여 줘요.
+- `work answer`로 답하세요. `same`은 같은 작업, `related`는 관련은 있지만 다른 작업, `unrelated`는 상관없는 작업이에요.
+  질문의 id나 아무 세션 두 개를 주면 돼요. 앞선 답과 모순되는 답은 받지 않아요.
+
+답은 `agents/links` 노트에 한 줄씩 남고, 이 노트를 쓰는 모든 컴퓨터에 적용돼요. 줄을 지우면 답을 취소해요. 무언가를
+쓰는 명령은 `work answer`뿐이고, AI 모델에 묻지 않아요.
+
+종료 코드는 맞는 세션, 저장소, 질문이 없으면 5, 세션 id의 앞부분이 여러 세션과 맞으면 6이에요.
 
 ### browser
 

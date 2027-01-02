@@ -1,19 +1,19 @@
 ---
 title: Agent memory
-description: What Claude Code remembers about each of your projects on this computer becomes notes, so an agent on any of your computers can find it.
+description: What Claude Code remembers about each of your projects on this computer, and the sessions you typed in if you want them, become notes an agent on any of your computers can find.
 sidebar:
     order: 19
 ---
 
-import { Aside, Steps } from "@astrojs/starlight/components";
+import { Aside, Badge, Steps } from "@astrojs/starlight/components";
 import PluginFacts from "#components/PluginFacts.astro";
 import PluginSettings from "#components/PluginSettings.astro";
-
-
 
 Claude Code writes down what it learns about a project in files on the computer it runs on. Agent memory
 keeps those files as notes in your vault, so an agent on another computer, or another tool, can search them.
 It uses no AI, and doesn't read what Codex remembers.
+
+<Badge text="Next release" /> It can keep your Claude Code and Codex sessions the same way, and the titles of the pull requests they named.
 
 <PluginFacts id="agent-memory" />
 
@@ -34,10 +34,47 @@ linked worktree counts as its repository.
 An agent that starts in a repository with memories is told how many there are and the search to run
 ([Your notes about a repository](/docs/guides/terminal/#your-notes-about-a-repository)).
 
+## Keep your sessions too
+
+<Badge text="Next release" /> With **What to do** on **Keep them in notes**, turn on **Keep sessions** and each Claude Code and Codex session you typed in becomes a note,
+`agents/sessions/<month>/<date>-<agent>-<id>`, with:
+
+- what you typed, and the agent's last words. Long ones are cut.
+- `title` (your first line), `agent`, `computer`, `project`, `edited` (the repositories it changed), `started`,
+  `ended` and `resume`, the command that opens the session again.
+- a hidden line with the pull requests, tickets, pages and board cards the session named.
+
+A session's note is written an hour after its last line, and again if you go on with it. The note stays when the
+agent cleans up its own file of the session.
+
+These sessions aren't kept: ones a program started, ones in a temporary folder, subagents, and ones you typed
+fewer messages in than **Fewest messages**. What Lever or another session typed doesn't count as yours.
+
+The first time, it goes back as far as **Days to look back**. With many sessions that takes several runs; the
+status says how many are left.
+
+To search them, name the folder: `leverctl search "words" --in agents/sessions`. Other text searches leave them
+out ([Searching notes](/docs/guides/search-graph-review/#searching-notes)).
+
+To see which of them were one piece of work, run [`leverctl work list`](/docs/developers/aidectl/#work).
+
+### Read pull requests' titles
+
+<Badge text="Next release" /> Turn on **Read pull requests' titles** too, and the pull requests your kept sessions name are listed in
+`agents/pulls/<computer>`, with their title, whether they are open, merged or closed, and the day they were opened.
+`leverctl work` then shows the titles, and counts a ticket such as `ABC-12` that two titles carry in brackets
+(`[ABC-12] Login form`) as a sign that sessions belong together.
+
+- It asks GitHub with the `gh` command on this computer and the account you signed in to it with, GitHub Enterprise
+  hosts included. Without `gh`, or signed out, the status says so and your sessions are still kept.
+- From a pull request's description it keeps only what it refers to (pull requests, Slack threads, tickets and so on),
+  never its words.
+- It asks about at most 100 new pull requests at a time. It asks about an open one again once a day, and about a merged or closed one never again.
+
 ## Before you start
 
 - **A desktop host, or a server's plugin runner, on the computer where you use Claude Code.** The plugin reads
-  only that computer's memories ([Host on your desktop](/docs/self-hosting/desktop-host/)).
+  only that computer's memories and sessions ([Host on your desktop](/docs/self-hosting/desktop-host/)).
 
 ## Set it up
 
@@ -53,27 +90,32 @@ An agent that starts in a repository with memories is told how many there are an
 
 ## Settings
 
-<PluginSettings id="agent-memory" defaults={{ mode: "Preview", neverRead: "" }} />
+<Badge text="Next release" /> **Keep sessions**, the settings for it, and **Read pull requests' titles** come with the next release.
+
+<PluginSettings id="agent-memory" defaults={{ mode: "Preview", neverRead: "", sessions: "Off", pullRequests: "Off" }} />
 
 A change takes up to a minute to start.
 
 ## Remove what it wrote
 
-Set **What to do** to **Remove everything it wrote**. It removes the notes this computer wrote for good, the
-ones in **Recently deleted** too.
+Set **What to do** to **Remove everything it wrote**. It removes the notes this computer wrote for good, memories,
+sessions and pull requests, the ones in **Recently deleted** too. Turning off **Keep sessions** or
+**Read pull requests' titles** only stops new ones.
 
 <Aside type="caution">You can't undo this.</Aside>
 
 - A note you wrote in stays, with only your text and properties.
-- A note you moved out of `agents/memory` isn't touched, nor is one where you changed the `aide:slot` lines around
-  the memory. The status counts them; delete those yourself.
+- A note you moved out of `agents/memory`, `agents/sessions` or `agents/pulls` isn't touched, nor is one where you changed the
+  `aide:slot` lines. The status counts them; delete those yourself.
 - Git history, backups and copies on your other devices may still have the notes. Earlier versions of a note
   stay in the vault's `.aide` folder for up to a day.
 
 ## Privacy
 
 - Keys, tokens, passwords and sign-ins in links are replaced with `[masked]`, and the part of a link after `?`
-  is dropped. A memory with a private key or a block of environment variables is left out.
+  is dropped. A memory with a private key or a block of environment variables is left out, and so is such a message
+  in a session. Commands you ran with `!` are left out too.
 - Masking goes by how a secret looks, so it can miss one. Check the preview, and use **Never read**
   for projects that shouldn't be in your notes.
-- The notes sync like any other note of yours. Nothing is sent to an AI.
+- The notes sync like any other note of yours. This plugin sends nothing to an AI; what [Radar](/docs/plugins/radar/#privacy) reads of these notes is on its page. With **Read pull requests' titles** on,
+  GitHub is asked about the pull requests by their address; nothing else of your sessions is sent.

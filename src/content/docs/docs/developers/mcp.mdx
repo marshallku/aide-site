@@ -5,7 +5,7 @@ sidebar:
     order: 2
 ---
 
-import { Aside, Steps } from "@astrojs/starlight/components";
+import { Aside, Badge, Steps } from "@astrojs/starlight/components";
 
 Lever speaks the Model Context Protocol, so Claude (or any MCP client) can search and read your notes, add todos, check them off and propose a plan for your day. There are two ways in: `leverctl mcp` for a client on the computer that hosts your vault, and a remote endpoint for the Claude app on your own server.
 
@@ -95,7 +95,7 @@ Read tools are always offered. Write tools need a token with changes allowed, or
 
 | Tool | Kind | What it does | Arguments |
 | --- | --- | --- | --- |
-| `search_notes` | read | Full-text search; id, path, title and a snippet per hit. Best first, with the heading the snippet is under; conflict copies only with `folder` set to `conflicts` | `query` (required), `limit` (default 20, max 50), `folder`, `since` (YYYY-MM-DD, the owner's time zone) |
+| `search_notes` | read | Full-text search; id, path, title and a snippet per hit. Best first, with the heading the snippet is under; conflict copies only with `folder` set to `conflicts`. <Badge text="Next release" /> Past agent sessions only with `folder` set to `agents/sessions` | `query` (required), `limit` (default 20, max 50), `folder`, `since` (YYYY-MM-DD, the owner's time zone) |
 | `list_notes` | read | Notes whose path starts with a prefix, metadata only | `prefix` (empty lists every note) |
 | `read_note` | read | A note's Markdown body, version and todos. Or part of it: its headings with their sizes, or one section | `id` or `path`; optionally `outline`, or `heading` with an optional `line` |
 | `note_backlinks` | read | The notes that link to a note, with the line of each link. Only notes the connection may read | `id` or `path` |

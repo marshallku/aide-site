@@ -5,7 +5,7 @@ sidebar:
     order: 21
 ---
 
-import { Aside, Steps } from "@astrojs/starlight/components";
+import { Aside, Badge, Steps } from "@astrojs/starlight/components";
 import PluginFacts from "#components/PluginFacts.astro";
 import PluginSettings from "#components/PluginSettings.astro";
 
@@ -39,6 +39,19 @@ Neither the Slack message nor your session said "remind me". Radar connected the
 - Its own pending reminders and what it already told you today.
 
 Folders in **Never read** are kept out of all of it.
+
+### Sessions of one piece of work
+
+<Badge text="Next release" /> Turn on **Put sessions of one work together** and Radar also sees which of your sessions and Slack
+threads are one piece of work, whatever project or computer they're in. Someone asks "can we drop the mock yet?" in a
+thread you gave two sessions, one in the storefront and one in the API: Radar answers from both, and leaves your third
+project's mock out of it.
+
+- Sessions belong together when they share at least two things, such as a Slack thread and a pull request, or when you said
+  so with [`leverctl work answer`](/docs/developers/aidectl/#work). The same rules as `leverctl work list`; no AI decides it.
+- A Slack thread belongs to the sessions you gave its link, or the link of a pull request it names.
+- To count past sessions and those of your other computers, turn on **Keep sessions** in
+  [Agent memory](/docs/plugins/agent-memory/#keep-your-sessions-too).
 
 ## What it can do
 
@@ -244,6 +257,8 @@ the other takes over if the first stops for 15 minutes.
 
 ## Settings
 
+<Badge text="Next release" /> **Put sessions of one work together** comes with the next release.
+
 <PluginSettings
     id="radar"
     defaults={{
@@ -253,6 +268,7 @@ the other takes over if the first stops for 15 minutes.
         from: "08:00",
         until: "20:00",
         sessions: "On",
+        works: "Off",
         follow: "On",
         notePrefixes: "topics",
         neverRead: "",
@@ -315,7 +331,8 @@ doesn't match what Radar expects is ignored whole, and Radar looks again next ti
 - Radar runs on your computer. The Slack feed and your session transcripts stay there.
 - Each look sends its input (the Slack messages, session excerpts, people, todo titles and note
   names) to your model's provider: Anthropic for Claude Code, OpenAI for Codex, or, with **Model** set
-  to `server`, the server and its AI provider.
+  to `server`, the server and its AI provider. <Badge text="Next release" /> With **Put sessions of one work together** on, also the titles of past
+  sessions and pull requests of that work.
 - What it writes are notes and therefore go to the server and your other devices: facts in people
   notes, the day's lines with their links, `radar/now`, todo proposals, lines added to notes, and `radar/proposals`, with
   the messages it proposes replies to, quoted. `radar/watches` has what you're waiting for, from whom

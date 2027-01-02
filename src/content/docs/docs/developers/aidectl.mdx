@@ -428,7 +428,7 @@ leverctl search <query…> [--in FOLDER] [--since YYYY-MM-DD] [--limit N] [--jso
 
 Full-text search. Prints path and title, tab-separated, for each match. `--limit` defaults to 20; the most the server returns is 50.
 
-Prints the path and title of each note found, best first. `--in topics` keeps the notes in that folder, `--since 2027-01-01` those updated on or after that day in your notes' time zone. `--json` adds `snippet`, the matching line, and `heading`, the heading it is under. Conflict copies are found only with `--in conflicts`. On a Lever too old for `--in` and `--since`, the command fails and asks you to update.
+Prints the path and title of each note found, best first. `--in topics` keeps the notes in that folder, `--since 2027-01-01` those updated on or after that day in your notes' time zone. `--json` adds `snippet`, the matching line, and `heading`, the heading it is under. Conflict copies are found only with `--in conflicts`. <Badge text="Next release" /> Session notes that [Agent memory](/docs/plugins/agent-memory/#keep-your-sessions-too) keeps are found only with `--in agents/sessions`. On a Lever too old for `--in` and `--since`, the command fails and asks you to update.
 
 ### capture
 
@@ -1076,9 +1076,14 @@ with the full path that `command -v leverctl` prints:
 
 ```sh
 leverctl work projects [<name>] [--since DAYS] [--json]
+leverctl work list [--since DAYS] [--json]
+leverctl work show <session|repository|note> [--json]
+leverctl work questions [--json]
+leverctl work answer <question> same|related|unrelated
+leverctl work answer <session> <session> same|related|unrelated
 ```
 
-See which of your repositories were worked on together, and why. It reads the files Claude Code and Codex
+`work projects` shows which of your repositories were worked on together, and why. It reads the files Claude Code and Codex
 keep on this computer, so it works without the app, and it stores and sends nothing.
 
 ```text
@@ -1095,6 +1100,29 @@ app + docs: 1 session in docs named app
 A git worktree counts as its repository, and what the subagents of a Claude Code session edited counts as that
 session's. Left out are repositories in temporary folders, sessions a program started (`claude -p`,
 `codex exec`), and what Codex's subagents did, which Codex keeps as sessions of their own.
+
+<Badge text="Next release" /> `work list` puts together the sessions of one piece of work, whatever repository or computer each ran on, the
+newest first. It reads the notes the [Agent memory](/docs/plugins/agent-memory/#keep-your-sessions-too) plugin
+keeps of your sessions, so turn on **Keep sessions** there first. With
+**Read pull requests' titles** on too, it shows each pull request's title and uses the tickets in them as a sign that sessions belong together.
+
+```text
+Login screen (2 sessions; github.com/acme/api#12 "[ABC-12] Login endpoint"; 1 open question)
+  3cc9a46d  2027-01-12 10:00  claude on laptop  app  Login screen
+  422f2323  2027-01-12 15:30  codex on desktop  api  Login endpoint
+```
+
+- `work show` takes the start of a session's id, a repository's name or a session note's path. It says why each
+  session belongs (the same pull request, Slack thread and so on), what may belong, what is only related, and the
+  command that opens each session again.
+- `work questions` lists the pairs it isn't sure of, or hasn't heard from you about, the surest first.
+- `work answer` settles one: `same`, `related` (connected, but not the same work) or `unrelated`. Give a
+  question's id, or any two sessions. An answer that contradicts an earlier one is refused.
+
+Your answers stay in the note `agents/links`, one line each, and count on every computer with these notes. Delete
+a line to take an answer back. Only `work answer` writes anything, and no AI model is asked.
+
+Exit codes: 5 when no session, repository or question matches, and 6 when a session id's start fits more than one.
 
 ### browser
 

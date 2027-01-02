@@ -18,6 +18,19 @@
                     }
                 },
                 {
+                    "id": "agent-memory",
+                    "title": {
+                        "en": "Agent memory",
+                        "ko": "에이전트 메모리"
+                    },
+                    "manual": "plugins/agent-memory",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Agent memory can keep your Claude Code and Codex sessions too: turn on Keep sessions and each session you typed in becomes a note with what you typed, the agent's last words and the command that opens it again. Read pull requests' titles adds the titles of the pull requests they named, so leverctl work finds the sessions of one ticket.",
+                        "ko": "에이전트 메모리가 Claude Code와 Codex 세션도 보관할 수 있어요. 세션 보관을 켜면 직접 입력한 세션마다 노트가 하나씩 생기고, 입력한 내용과 에이전트의 마지막 말, 다시 여는 명령이 들어가요. 풀 리퀘스트 제목 읽기를 켜면 세션에 나온 풀 리퀘스트의 제목도 저장돼서, leverctl work가 티켓 하나에 속한 세션들을 찾아요."
+                    }
+                },
+                {
                     "id": "home",
                     "title": {
                         "en": "Home",

@@ -956,10 +956,12 @@
             "id": "agent-memory",
             "manifest": {
                 "name": "Agent memory",
-                "description": "Keeps what Claude Code on this computer remembers about each project in notes under agents/memory, so an agent on any computer can find it. No AI reads it, and passwords and keys are masked.",
-                "version": "0.1.0",
+                "description": "Keeps what Claude Code on this computer remembers about each project in notes under agents/memory, and if you want your sessions with Claude Code and Codex under agents/sessions, so an agent on any computer can find them. It can keep the titles of the pull requests those sessions named, too. No AI reads them, and passwords and keys are masked.",
+                "version": "0.2.0",
                 "slots": [
-                    "agent-memory.memory"
+                    "agent-memory.memory",
+                    "agent-memory.session",
+                    "agent-memory.pulls"
                 ],
                 "settings": [
                     {
@@ -978,7 +980,35 @@
                         "key": "neverRead",
                         "title": "Never read",
                         "type": "list",
-                        "help": "Memories of projects in these folders are never kept, e.g. ~/work/secret. Notes already written go to Recently deleted."
+                        "help": "Memories and sessions of projects in these folders are never kept, e.g. ~/work/secret. Notes already written go to Recently deleted."
+                    },
+                    {
+                        "key": "sessions",
+                        "title": "Keep sessions",
+                        "type": "bool",
+                        "help": "One note for each Claude Code and Codex session you typed in, an hour after its last line: what you typed, the agent's last words and how to open it again. A note stays when the agent removes the session's own file.",
+                        "default": "false"
+                    },
+                    {
+                        "key": "minMessages",
+                        "title": "Fewest messages",
+                        "type": "number",
+                        "help": "Sessions you typed fewer messages in aren't kept.",
+                        "default": "2"
+                    },
+                    {
+                        "key": "days",
+                        "title": "Days to look back",
+                        "type": "number",
+                        "help": "How old a session may be, in days, when sessions are first kept.",
+                        "default": "30"
+                    },
+                    {
+                        "key": "pullRequests",
+                        "title": "Read pull requests' titles",
+                        "type": "bool",
+                        "help": "Asks GitHub, with this computer's gh and your login, about the pull requests your kept sessions name, and keeps each one's title, date and what its description refers to in agents/pulls. leverctl work then finds sessions of one ticket. Needs Keep sessions.",
+                        "default": "false"
                     }
                 ],
                 "locales": {
@@ -990,10 +1020,14 @@
                         ]
                     },
                     "ko": {
-                        "description": "이 컴퓨터의 Claude Code가 프로젝트마다 기억하는 내용을 agents/memory 아래 노트로 보관해서, 어느 컴퓨터의 에이전트든 찾을 수 있게 해요. AI를 쓰지 않고, 비밀번호와 키는 가려요.",
-                        "jobs.memory.does": "새로 생기거나 바뀐 메모리를 agents/memory 아래 노트에 써요.",
-                        "jobs.memory.title": "메모리 보관",
+                        "description": "이 컴퓨터의 Claude Code가 프로젝트마다 기억하는 내용을 agents/memory 아래 노트로, 원하면 Claude Code와 Codex 세션도 agents/sessions 아래 노트로 보관해서, 어느 컴퓨터의 에이전트든 찾을 수 있게 해요. 세션에 나온 풀 리퀘스트의 제목도 보관할 수 있어요. AI를 쓰지 않고, 비밀번호와 키는 가려요.",
+                        "jobs.memory.does": "새로 생기거나 바뀐 메모리를 agents/memory 아래 노트에 쓰고, 세션 보관을 켜면 세션도 agents/sessions 아래에 써요. 풀 리퀘스트 제목 읽기를 켜면 그 제목도 agents/pulls에 써요.",
+                        "jobs.memory.title": "메모리와 세션 보관",
                         "name": "에이전트 메모리",
+                        "settings.days.help": "세션 보관을 처음 시작할 때 며칠 전 세션까지 보관할지 정해요.",
+                        "settings.days.title": "돌아볼 날 수",
+                        "settings.minMessages.help": "입력한 메시지가 이보다 적은 세션은 보관하지 않아요.",
+                        "settings.minMessages.title": "최소 메시지 수",
                         "settings.mode.help": "미리보기는 노트를 쓰지 않고, 몇 개를 쓸지와 예시를 보여줘요. 모두 지우기는 이 컴퓨터에서 쓴 노트를 최근 삭제된 항목에 있는 것까지 완전히 지워요. 되돌릴 수 없어요.",
                         "settings.mode.options": [
                             "미리보기",
@@ -1001,19 +1035,29 @@
                             "쓴 것 모두 지우기"
                         ],
                         "settings.mode.title": "동작",
-                        "settings.neverRead.help": "여기 적은 폴더와 그 안의 프로젝트는 메모리를 보관하지 않아요. 예: ~/work/secret. 이미 쓴 노트는 최근 삭제된 항목으로 옮겨요.",
-                        "settings.neverRead.title": "읽지 않을 폴더"
+                        "settings.neverRead.help": "여기 적은 폴더와 그 안의 프로젝트는 메모리와 세션을 보관하지 않아요. 예: ~/work/secret. 이미 쓴 노트는 최근 삭제된 항목으로 옮겨요.",
+                        "settings.neverRead.title": "읽지 않을 폴더",
+                        "settings.pullRequests.help": "보관한 세션에 나온 풀 리퀘스트를 이 컴퓨터의 gh와 그 로그인으로 GitHub에 물어서, 제목과 날짜, 설명에서 가리키는 것만 agents/pulls에 보관해요. 그러면 leverctl work가 같은 티켓의 세션을 찾아요. 세션 보관을 켜야 해요.",
+                        "settings.pullRequests.title": "풀 리퀘스트 제목 읽기",
+                        "settings.sessions.help": "직접 입력한 Claude Code와 Codex 세션마다 노트를 하나씩, 마지막 줄이 쓰이고 한 시간 뒤에 써요. 입력한 내용, 에이전트의 마지막 말, 다시 여는 명령이 들어가요. 에이전트가 세션 파일을 지워도 노트는 남아요.",
+                        "settings.sessions.title": "세션 보관"
                     }
                 },
                 "jobs": [
                     {
                         "id": "memory",
-                        "title": "Keep memories",
-                        "does": "Writes new and changed memories to notes under agents/memory.",
+                        "title": "Keep memories and sessions",
+                        "does": "Writes new and changed memories to notes under agents/memory, and sessions to agents/sessions when that is on. With Read pull requests' titles on, those go to agents/pulls.",
                         "every": "15m",
                         "writes": [
                             {
                                 "slot": "agent-memory.memory"
+                            },
+                            {
+                                "slot": "agent-memory.session"
+                            },
+                            {
+                                "slot": "agent-memory.pulls"
                             }
                         ]
                     }
@@ -1021,7 +1065,11 @@
             },
             "scopes": [
                 "notes:write:agents/memory",
-                "notes:purge:agents/memory"
+                "notes:purge:agents/memory",
+                "notes:write:agents/sessions",
+                "notes:purge:agents/sessions",
+                "notes:write:agents/pulls",
+                "notes:purge:agents/pulls"
             ]
         },
         {
@@ -1317,6 +1365,12 @@
                         "help": "What you're doing in this computer's Claude Code and Codex sessions."
                     },
                     {
+                        "key": "works",
+                        "title": "Put sessions of one work together",
+                        "type": "bool",
+                        "help": "Radar sees which sessions and Slack threads are one piece of work, whatever project or computer they're in, by what they share, such as a pull request. Turn on Keep sessions in Agent memory to count past sessions too."
+                    },
+                    {
                         "key": "follow",
                         "title": "Follow threads until they're done",
                         "type": "bool",
@@ -1398,7 +1452,9 @@
                         "settings.sessions.help": "이 컴퓨터의 Claude Code·Codex 세션에서 하는 작업을 읽어요.",
                         "settings.sessions.title": "내 세션 읽기",
                         "settings.until.help": "이 시간까지 살펴봐요. 기본 08:00–20:00예요.",
-                        "settings.until.title": "종료"
+                        "settings.until.title": "종료",
+                        "settings.works.help": "프로젝트나 컴퓨터가 달라도 같은 풀 리퀘스트처럼 공유하는 것을 보고, 하나의 작업인 세션과 Slack 스레드를 레이더가 함께 봐요. 지난 세션도 포함하려면 에이전트 메모리에서 세션 보관을 켜세요.",
+                        "settings.works.title": "한 작업의 세션 묶기"
                     }
                 },
                 "jobs": [
