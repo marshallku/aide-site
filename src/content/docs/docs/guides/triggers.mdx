@@ -5,7 +5,7 @@ sidebar:
     order: 17
 ---
 
-import { Aside, Steps } from "@astrojs/starlight/components";
+import { Aside, Badge, Steps } from "@astrojs/starlight/components";
 
 Triggers run something for you when something happens: when a note appears in a folder, a
 terminal rings its bell, a focus ends, a calendar event is about to start, or on a schedule. Each
@@ -222,7 +222,7 @@ params = { command = 'echo "$AIDE_EVENT_KIND" >> "$HOME/aide-today.log"' }
 | `vault` | Only this vault's events, and run in its window. A path, or the name of one vault. |
 | `enabled` | `false` to keep it in the file but off. The switch on the page does the same. |
 | `allow_privileged` | Required for `spawn` and `check`. A `persona` doesn't need it: what it may run is up to its note. Started by a [signal](#signals), it can only search the web, unless `outside_access` is `"full"` or `"look"` for it. |
-| `params` | For `spawn`: `{ command = "…" }`, run with `/bin/sh`. For `persona`: `{ persona = "<id>" }`, and optionally `prompt`, `space` and `folder`. |
+| `params` | For `spawn`: `{ command = "…" }`, run with `/bin/sh`. For `persona`: `{ persona = "<id>" }`, and optionally `prompt`, `space` and `folder`. <Badge text="Next release" /> Or [`project`](#start-it-in-a-project) in place of the last two. |
 | `judge` | For a trigger that a [signal](#signals) starts: what a model checks first, in 1 to 500 characters. See [Before it starts](#before-it-starts). |
 | `once_per` | For a trigger that a [signal](#signals) starts: `"thread"` starts once for each thread in 7 days. Without it, every reply can start it. |
 | `max_per_day` | For a trigger that a [signal](#signals) starts: how many times it may start a day. Without it, there is no limit. |
@@ -377,7 +377,7 @@ folder, finds the cause and reports it. The built-in persona [Debugger](/docs/gu
 - **It only reads.** It can open, list and search the files of its folder, and nothing else on this computer. It can't change a file, run a command, use the web or reach your
   connected tools. Lever gives it the folder's Git branch and the titles of its last 20 commits.
 - **Every run is held to this**, also **Run now** and **Try on one**.
-- **It needs a folder:** the trigger's, else the persona's, else the space's. It doesn't run in your home folder or in one that holds it.
+- **It needs a folder:** the trigger's or its [project](#start-it-in-a-project)'s, else the persona's, else the space's. It doesn't run in your home folder or in one that holds it.
 - **It needs Claude Code 2.1.316 or later.** With an older one, or another agent, the run fails and says why.
 
 What it found waits for you where [prepared results](#prepare-then-ask) do, with **Open pane** and **Not now**. There's no **Start** on it: press [**Fix**](#fix-what-it-found) instead.
@@ -401,6 +401,41 @@ The row says whether it works, asks you something or is finished, with the branc
 **Not now** puts the report away; the agent and its worktree stay.
 
 When the folder isn't in a Git repository there is no **Fix**, and the row says why. During [Pause all](#pause-all), **Fix** starts nothing. If the row says that the terminal server is too old, restart it to update it.
+
+### Start it in a project
+
+<Badge text="Next release" /> One trigger can serve several projects. Instead of a `space` or `folder`, give `persona` a `project`: a project's name, or `"auto"` for the
+project the signal comes from.
+
+```toml
+outside_access = "look"
+params = { persona = "debugger", project = "auto" }
+```
+
+The projects are in `projects.toml`, in `~/Library/Application Support/AIDE/aide-mux/` on the Mac and `~/.local/state/aide-mux/` on Linux. Only `name` and `folder` are needed:
+
+```toml
+version = 1
+
+[[project]]
+name = "api"
+folder = "~/dev/api"
+access = "look"
+repo = "acme/api"
+slack = [{ workspace = "T012AB", channel = "C034CD", name = "#backend" }]
+jira = [{ site = "acme.atlassian.net", key = "API" }]
+```
+
+- **`"auto"` goes by where the signal is from:** its Slack channel, Jira project or GitHub repository. What the message says never decides, as anyone can write that.
+- **When it isn't certain, nothing runs.** The signal waits where [prepared results](#prepare-then-ask) do and asks **Which project is this for?**, with up to three
+  projects to pick from and **Not now**. Your pick starts the agent there.
+- **Remember the channel:** when no project has the Slack channel yet, a check offers to remember it for the project you pick, so the next message from there starts by itself. It's off until you
+  tick it, as one channel can be about several projects. Lever then says what it remembered, with **Undo**, on the computer that runs the trigger.
+- **The project sets a limit too.** The agent gets no more than both the trigger and the project allow. For Debugger to read the project's files, both say `"look"`, as above. Without `access`, a project allows only `"prepare"`.
+- **The start fails, and says why,** when the project or its folder is gone, or the terminal server is older than this. Lever never starts it somewhere else instead.
+
+`"auto"` works only for [signals](#signals). `project` doesn't go together with `outside_access = "ask"`: when `[defaults]` says that, give the trigger its own `outside_access`.
+The trigger's form keeps `project`, but you can only write it in the file.
 
 ### Prepare, then ask
 
