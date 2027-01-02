@@ -307,6 +307,19 @@ The assistant can start the conversation on its own, under **Settings › Assist
 - When the system has Lever's notifications turned off, the settings say **System notifications are
   off** with **Open notification settings**.
 
+### Suggestions you pass over
+
+<Badge text="Next release" />
+
+When the assistant keeps suggesting something about the same todo and you leave it alone, it stops bringing that todo up by itself.
+
+- **What counts**: a day on which you saw the suggestion's card in something the assistant said first, and left it open or dropped it. A notification alone, a card you didn't scroll to and a day you didn't open Lever don't count.
+- **When it stops**: after 3 such days within 30. The next time the assistant speaks first it tells you once: "I've stopped suggesting …". The [morning briefing](/docs/plugins/briefing/) leaves the todo out from then on too.
+- **What stays**: the todo itself. It stays on Todos and in **Plan your day**, its time block still reminds you, and the assistant still sees it when you ask something. Something the assistant says about your Slack or your work can still mention it.
+- **When it comes back**: when it's due today or tomorrow, when you change its text, date or time, or when you choose **Bring back** in **Settings › Stopped suggestions**, which lists every stopped one with the days you passed over it.
+
+The days are kept in the note `assistant/passed`, so all your devices agree.
+
 ### Todos it finds
 
 What [radar](/docs/plugins/radar/) picks up from Slack and your coding sessions, and mail [Gmail](/docs/plugins/gmail/) finds asks for a reply ("Reply to Kim: sign the contract"), come as new todos. **Settings › Assistant › Speak first › Todos it finds** decides what happens to them on this device, every minute while Lever is open:

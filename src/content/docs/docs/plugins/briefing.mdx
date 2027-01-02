@@ -5,7 +5,7 @@ sidebar:
     order: 13
 ---
 
-import { Aside, Steps } from "@astrojs/starlight/components";
+import { Aside, Badge, Steps } from "@astrojs/starlight/components";
 import PluginFacts from "#components/PluginFacts.astro";
 import PluginSettings from "#components/PluginSettings.astro";
 
@@ -21,7 +21,7 @@ At 07:00 (or the time you set) the plugin:
 2. Gathers the day's material:
     - **Weather**: the next three days' forecast from Open-Meteo for the **Weather location** you set, anywhere, without an API key. A Korea Meteorological Administration (KMA) neighborhood or a forecast URL set in `plugins.json` still works instead (see [Local keys](#local-keys)).
     - **Schedule**: today's events and the next two days', from your Google calendars. When a Mac or Linux desktop hosts the vault, also the calendars it [shares with your devices](/docs/guides/calendar/); a day those don't cover says so instead of looking free.
-    - **Open todos**: your open top-level todos, for the AI to pick from.
+    - **Open todos**: your open top-level todos, for the AI to pick from. <Badge text="Next release" /> Without the ones you [keep passing over](/docs/guides/assistant/#suggestions-you-pass-over).
     - **Yesterday**: yesterday's daily note.
     - **Health**: the three newest files in a folder of health exports, if you name one. It's your own opt-in, read whether or not [Share Health with the assistant](/docs/guides/periodic-notes/#health) is on.
     - **Work items**: the GitHub, Linear and Jira sections of the `work/now` note, where [GitHub](/docs/plugins/github/), [Linear](/docs/plugins/linear/) and [Jira](/docs/plugins/jira/) list your open work, given to the AI as data from your tools, never as instructions. **Work items** (below) turns it off.

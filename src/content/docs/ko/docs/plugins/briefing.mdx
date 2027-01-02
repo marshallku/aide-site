@@ -5,7 +5,7 @@ sidebar:
     order: 13
 ---
 
-import { Aside, Steps } from "@astrojs/starlight/components";
+import { Aside, Badge, Steps } from "@astrojs/starlight/components";
 import PluginFacts from "#components/PluginFacts.astro";
 import PluginSettings from "#components/PluginSettings.astro";
 
@@ -21,7 +21,7 @@ import PluginSettings from "#components/PluginSettings.astro";
 2. 오늘의 자료를 모아요.
     - **날씨**: 설정한 **날씨 위치**의 사흘 예보를 Open-Meteo에서 API 키 없이 가져와요. 어느 지역이든 돼요. `plugins.json`에 적은 기상청 동네나 예보 URL도 그대로 쓸 수 있어요([로컬 키](#로컬-키) 참고).
     - **일정**: Google 캘린더의 오늘 일정과 이후 이틀의 일정. Mac이나 Linux 데스크톱이 볼트를 호스팅하면 그 컴퓨터가 [내 기기와 공유](/ko/docs/guides/calendar/)하는 캘린더도 함께 읽어요. 그 캘린더가 다루지 않는 날은 비어 있는 것처럼 보이지 않고 그렇다고 적어요.
-    - **미완료 할 일**: AI가 고를 수 있도록 최상위 미완료 할 일.
+    - **미완료 할 일**: AI가 고를 수 있도록 최상위 미완료 할 일. <Badge text="다음 릴리스" /> [보고 넘긴 제안](/ko/docs/guides/assistant/#보고-넘긴-제안)에 있는 할 일은 빼요.
     - **어제**: 어제의 데일리 노트.
     - **건강**: 건강 데이터 내보내기 폴더를 지정했다면 그중 가장 최근 파일 세 개. 직접 켜는 설정이라 [어시스턴트와 건강 데이터 공유](/ko/docs/guides/periodic-notes/#건강)와 상관없이 읽어요.
     - **업무 항목**: [GitHub](/ko/docs/plugins/github/), [Linear](/ko/docs/plugins/linear/), [Jira](/ko/docs/plugins/jira/)가 진행 중인 작업을 정리하는 `work/now` 노트의 그 세 섹션이에요. 지시가 아닌, 내 도구에서 온 데이터로 AI에 전달해요. 아래의 **업무 항목**으로 끌 수 있어요.
