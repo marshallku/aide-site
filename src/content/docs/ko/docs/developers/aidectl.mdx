@@ -1054,7 +1054,7 @@ Lever 앱의 [브라우저](/ko/docs/guides/browser/)를, 탭과 페이지를 �
 | 명령 | 하는 일 |
 | --- | --- |
 | `open <url>` | 새 탭에 페이지를 열고 보여 줘요. 키보드를 가져가지 않아요 |
-| `open <url> --headless [--signed-in] [--viewport 390x844@3]` | <Badge text="다음 릴리스" /> [아무에게도 보이지 않는 페이지](/ko/docs/guides/browser/#에이전트가-따로-여는-페이지)를 열고 `--tab`에 쓸 id를 출력해요. `--signed-in`이 없으면 내 로그인 정보 없이 열려요. `--viewport`가 없으면 1280x800이에요(`@3`은 배율). 다 쓰면 `tab close`로 닫으세요 |
+| `open <url> --headless [--signed-in] [--text-only] [--viewport 390x844@3]` | <Badge text="다음 릴리스" /> [아무에게도 보이지 않는 페이지](/ko/docs/guides/browser/#에이전트가-따로-여는-페이지)를 열고 `--tab`에 쓸 id를 출력해요. `--signed-in`이 없으면 내 로그인 정보 없이 열려요. `--text-only`를 붙이면 이미지, 글꼴, 영상 파일을 받지 않아요. `--viewport`가 없으면 1280x800이에요(`@3`은 배율). 다 쓰면 `tab close`로 닫으세요 |
 | `view <page>` | <Badge text="다음 릴리스" /> 명령을 실행한 Lever 터미널 페인 위에 헤드리스 페이지를 보여 줘요. Ctrl-C를 누르면 끝나요 |
 | `split <page> [--down]` | <Badge text="다음 릴리스" /> 옆의 새 페인에 보여 줘요. `--down`이면 아래에 열려요 |
 | `navigate <url>`, `back`, `forward`, `reload` | 탭을 이동해요 |

@@ -235,7 +235,11 @@ leverctl browser snapshot --tab "$page"
 - Such a page starts clean, without your cookies and sign-ins, so the agent may use it on any site.
   Once you type in it, [the rule for tabs](#which-tabs-agents-may-use) applies.
 - With `--signed-in` it has your sign-ins, and the rule for tabs applies from the start.
-- Up to 16 can be open. One unused for 30 minutes closes, and none come back after a restart.
+- With `--text-only` it loads no image, font or video files, which suits reading a page rather than
+  checking how it looks.
+- Up to 16 can be open, and none come back after a restart.
+- To stay light, a page that no agent uses and nobody watches rests after 20 seconds: its animations stop and its
+  timers slow down until someone uses it again. After 5 minutes it closes, or after 30 if you did something in it.
 - Extensions don't run in them, and passwords can't be filled.
 
 The [`leverctl browser`](/docs/developers/aidectl/#browser) commands read such a page, click and type

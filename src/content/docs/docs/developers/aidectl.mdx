@@ -1107,7 +1107,7 @@ Drives the Lever app's [Browser](/docs/guides/browser/): its tabs and pages. Tur
 | Command | What it does |
 | --- | --- |
 | `open <url>` | Opens the page in a new tab and shows it. It never takes the keyboard |
-| `open <url> --headless [--signed-in] [--viewport 390x844@3]` | <Badge text="Next release" /> Opens [a page nobody sees](/docs/guides/browser/#pages-agents-open-for-themselves) and prints its id for `--tab`. It has none of your sign-ins without `--signed-in`. It starts at 1280x800 without `--viewport` (`@3` is the scale). Close it with `tab close` when done |
+| `open <url> --headless [--signed-in] [--text-only] [--viewport 390x844@3]` | <Badge text="Next release" /> Opens [a page nobody sees](/docs/guides/browser/#pages-agents-open-for-themselves) and prints its id for `--tab`. It has none of your sign-ins without `--signed-in`. `--text-only` loads no image, font or video files. It starts at 1280x800 without `--viewport` (`@3` is the scale). Close it with `tab close` when done |
 | `view <page>` | <Badge text="Next release" /> Shows a headless page over the Lever terminal pane this runs in, until Ctrl-C |
 | `split <page> [--down]` | <Badge text="Next release" /> Shows it in a new pane beside this one, or below with `--down` |
 | `navigate <url>`, `back`, `forward`, `reload` | Moves the tab |
