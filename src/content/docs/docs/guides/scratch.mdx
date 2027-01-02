@@ -5,7 +5,7 @@ sidebar:
     order: 5
 ---
 
-import { Aside, Badge, Steps } from "@astrojs/starlight/components";
+import { Aside, Steps } from "@astrojs/starlight/components";
 
 Scratch is where you write without deciding where something belongs. Each scratch note is an ordinary note kept under `scratch/`; later, **Organize** proposes a place in your wiki for each one, and nothing moves until you approve it.
 
@@ -20,7 +20,7 @@ On Linux, right-click a note in the list (or press the Menu key) for its command
 - **From a terminal or a launcher**: `leverctl capture "call the bank"` adds a scratch note, the same way the apps do; with `-` or no text it reads standard input. See [leverctl](/docs/developers/aidectl/).
 - **With Siri or Shortcuts** (iPhone, iPad, Mac): the **Jot down** action (say "Jot down in Lever" to Siri) asks "What should I jot down?" and keeps the answer as a new scratch note ("Jotted down in Scratch."). On the iPhone and iPad it runs in the background without opening Lever; on the Mac it opens Lever to write. If Siri or Shortcuts runs it again with the same words within five minutes, the note is kept once ("Already in Scratch."); the same words later make a new note.
 - **The Jot down control** (iPhone, iPad): add **Jot down** to Control Center or the Lock Screen. It opens Lever on Scratch with the capture field ready to type.
-- <Badge text="Next release" /> **Share › Lever** (iPhone, iPad): send text or a link from another app. See [From the share sheet](#from-the-share-sheet).
+- **Share › Lever** (iPhone, iPad): send text or a link from another app. See [From the share sheet](#from-the-share-sheet).
 
 **Settings › Quick capture** on the Mac turns **Show Lever in the menu bar** and **Quick capture shortcut** on or off (both on by default) and records another shortcut: click the field and press the keys, <kbd>Esc</kbd> keeps the old one, and **Reset** goes back to <kbd>⌥</kbd><kbd>Space</kbd>.
 
@@ -95,7 +95,7 @@ If Lever can't reach your notes when you capture (the server is offline, say), t
 
 ### From the share sheet
 
-<Badge text="Next release" /> On the iPhone and iPad, tap **Share** in another app and choose **Lever**. If Lever isn't in the row of apps, it's behind that row's **More**.
+On the iPhone and iPad, tap **Share** in another app and choose **Lever**. If Lever isn't in the row of apps, it's behind that row's **More**.
 
 - **What it keeps**: text you selected, a link, or a page from Safari with its title and link. If you selected part of the page, that part comes too. Pictures and files aren't kept, only the text and the link.
 - **Put it in**: **Scratch** makes a new note, and **Today's todos** adds a todo to today's daily note. Lever remembers the one you used last. Write your own line in **Add words** if you like.

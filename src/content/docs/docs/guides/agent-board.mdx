@@ -5,8 +5,6 @@ sidebar:
     order: 15
 ---
 
-import { Badge } from "@astrojs/starlight/components";
-
 When Claude Code, Codex or Grok works on a task with more than one step, it writes its plan into your notes as a card: a short title, its steps, and a line that says what it's doing now. You see the work in your notes without reading the agent's terminal, and you can tick a step yourself at any time.
 
 ## What a card looks like
@@ -69,7 +67,7 @@ The card shows its states on one line with how long ago the newest was set, `Tes
 
 ### Checks a card's work passed
 
-<Badge text="Next release" />
+
 
 A script or another tool can record on a card which checks its work passed or failed, such as a test run or a review.
 
@@ -92,7 +90,7 @@ To hand one of your todos to a coding agent, choose **Give to an agent** in its 
 
 ### Handing a card to a persona
 
-**Hand to agent…** in a card's menu (or in its details) lists your [personas](/docs/guides/personas/), agents with a fixed role, and starts the one you choose in a new terminal tab, or [in the background](/docs/guides/terminal/#agents-in-the-background) <Badge text="Next release" />, with that card as its work, its pane linked to the card. It's on the Mac, Linux, the iPad and the iPhone; see [From a board card](/docs/guides/personas/#from-a-board-card). From a terminal, `leverctl persona run reviewer --card <card>` does the same. Moving a card or mentioning a persona never hands it over.
+**Hand to agent…** in a card's menu (or in its details) lists your [personas](/docs/guides/personas/), agents with a fixed role, and starts the one you choose in a new terminal tab, or [in the background](/docs/guides/terminal/#agents-in-the-background), with that card as its work, its pane linked to the card. It's on the Mac, Linux, the iPad and the iPhone; see [From a board card](/docs/guides/personas/#from-a-board-card). From a terminal, `leverctl persona run reviewer --card <card>` does the same. Moving a card or mentioning a persona never hands it over.
 
 A persona can also run on a schedule, such as a morning triage on weekdays: see [Run on a
 schedule](/docs/guides/personas/#run-on-a-schedule). Its runs show on the board like any other agent. It can [run later if missed](/docs/guides/personas/#when-a-run-is-missed) while the computer was off or asleep, and it waits while [most of the 5-hour limit is used](/docs/guides/triggers/#when-the-5-hour-limit-is-nearly-used).

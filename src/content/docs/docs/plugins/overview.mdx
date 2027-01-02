@@ -5,7 +5,7 @@ sidebar:
     order: 1
 ---
 
-import { Aside, Badge } from "@astrojs/starlight/components";
+import { Aside } from "@astrojs/starlight/components";
 
 Plugins add work Lever does for you: a morning briefing, your Google calendars, a git mirror of your notes, a weekly scan for benefits. Some run beside your Lever server around the clock; others run inside the app on one device.
 
@@ -170,7 +170,7 @@ Each server plugin's token is limited to scopes, listed on its page under **Toke
 | ------------------------------- | ------------------------------------------------------------------------------ |
 | `notes:read:<folder>`           | Read notes under that folder. `notes:read:*` reads every note.                 |
 | `notes:write:<folder>`          | Create and change notes under that folder. `notes:write:*` covers every folder but `personas/`. |
-| `notes:purge:<folder>` <Badge text="Next release" /> | Remove for good the archived notes under that folder that hold only what the plugin wrote. Never `*`. |
+| `notes:purge:<folder>` | Remove for good the archived notes under that folder that hold only what the plugin wrote. Never `*`. |
 | `events:read:aide.notes`        | Be told when a note is created or changed, so it can react (fill a new daily). |
 | `events:publish:<topic>`        | Post events to the Feed under topics that start with that name.                |
 | `ai:run`                        | Ask the AI from Settings › AI, with only the notes it may already read.        |
@@ -193,7 +193,7 @@ A plugin you turned off can't use its token at all: the server refuses every req
 | [Recall](/docs/plugins/recall/)                    | Both   | Spaced-repetition cards from your notes, made nightly and reviewed on any device.             |
 | [Gmail](/docs/plugins/gmail/)                      | Server | Once a day, the mail that needs a reply and what you're waiting on; urgent mail pushed.       |
 | [Catch-up](/docs/plugins/catchup/)                 | Server | Each night, your Claude Code and Codex sessions and git history written into your notes.      |
-| [Agent memory](/docs/plugins/agent-memory/) <Badge text="Next release" /> | Server | What Claude Code remembers about each project on this computer, kept as notes. |
+| [Agent memory](/docs/plugins/agent-memory/) | Server | What Claude Code remembers about each project on this computer, kept as notes. |
 | [Slack](/docs/plugins/slack/)                      | Server | Save to Lever saves a Slack thread as a note, with a summary and action items.                 |
 | [Discord](/docs/plugins/discord/) | Server | A Discord bot brings followed channels, mentions and DMs to the Feed; a 🔖 reaction saves a message as a note. |
 | [Radar](/docs/plugins/radar/)                      | Server | Watches your Slack channels and coding sessions on this computer and tells you what you'd miss. |

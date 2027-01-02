@@ -114,7 +114,7 @@ Prints the note's Markdown body. `--json` prints the whole note instead: `id`, `
 
 ### Reading part of a long note
 
-<Badge text="Next release" />
+
 
 ```sh
 leverctl outline <path> [--json]
@@ -132,7 +132,7 @@ A connected Claude can do the same: the [`read_note`](/docs/developers/mcp/) too
 
 ### backlinks
 
-<Badge text="Next release" />
+
 
 ```sh
 leverctl backlinks <path> [--json]
@@ -225,7 +225,7 @@ How this vault is laid out, for an agent about to write into it: the folders (wi
 
 ### repo-notes
 
-<Badge text="Next release" />
+
 
 ```sh
 leverctl repo-notes [--dir D] [--limit N] [--json]
@@ -235,7 +235,7 @@ Lists the notes about the git repository you're in (or the one `--dir` is in), b
 
 ### vault health
 
-<Badge text="Next release" />
+
 
 ```sh
 leverctl vault health [--folder F]… [--size KB] [--age DAYS] [--json]
@@ -342,7 +342,7 @@ The [agent board](/docs/guides/agent-board/): coding agents keep their plan here
   ```
 
   `--key` is 1 to 32 of `a-z`, `0-9` and `-`. `--text` is one line of up to 40 characters, and `--url` starts with `https://`. `--clear` without a key clears all of the card's states. It talks only to Lever's terminal server on this computer, never to your notes, so a script, a hook or cron can call it from anywhere. When no tab is linked to the card it sets nothing, says so in one line and exits 8, which a script can ignore. An older terminal server exits 1.
-- `evidence` records how one check of the card's work ended, in the card's note: see [Checks a card's work passed](/docs/guides/agent-board/#checks-a-cards-work-passed). `show`, also with `--json`, gives the records back. <Badge text="Next release" />
+- `evidence` records how one check of the card's work ended, in the card's note: see [Checks a card's work passed](/docs/guides/agent-board/#checks-a-cards-work-passed). `show`, also with `--json`, gives the records back.
 
 Every change to a card is made on the note as just read and saved only if nobody changed it meanwhile; if you ticked a step in the note at that moment, leverctl reads it again and makes its change on top of yours, never over it. A card you moved to a note outside the `board` folder is no card any more.
 
@@ -428,7 +428,7 @@ leverctl search <query…> [--in FOLDER] [--since YYYY-MM-DD] [--limit N] [--jso
 
 Full-text search. Prints path and title, tab-separated, for each match. `--limit` defaults to 20; the most the server returns is 50.
 
-<Badge text="Next release" /> Prints the path and title of each note found, best first. `--in topics` keeps the notes in that folder, `--since 2027-01-01` those updated on or after that day in your notes' time zone. `--json` adds `snippet`, the matching line, and `heading`, the heading it is under. Conflict copies are found only with `--in conflicts`. On a Lever too old for `--in` and `--since`, the command fails and asks you to update.
+Prints the path and title of each note found, best first. `--in topics` keeps the notes in that folder, `--since 2027-01-01` those updated on or after that day in your notes' time zone. `--json` adds `snippet`, the matching line, and `heading`, the heading it is under. Conflict copies are found only with `--in conflicts`. On a Lever too old for `--in` and `--since`, the command fails and asks you to update.
 
 ### capture
 
@@ -1006,7 +1006,7 @@ leverctl session go <id>
 ```
 
 `session` asks Lever's terminal server about what ran in its terminal. To search what you typed in any
-Claude Code or Codex session, also without Lever running, use [`transcript`](#transcript) (next release).
+Claude Code or Codex session, also without Lever running, use [`transcript`](#transcript).
 
 Find an agent session by what it works on, then go back to it. The terminal server keeps a short
 record of each [coding agent](/docs/guides/terminal/#coding-agents) session: its title (the one the
@@ -1039,7 +1039,7 @@ says so: restart it from **Settings › Terminal**.
 
 ### transcript
 
-<Badge text="Next release" />
+
 
 ```sh
 leverctl transcript list [--since DAYS] [--cwd TEXT] [--limit N] [--all] [--json]
@@ -1072,7 +1072,7 @@ with the full path that `command -v leverctl` prints:
 
 ### work
 
-<Badge text="Next release" />
+
 
 ```sh
 leverctl work projects [<name>] [--since DAYS] [--json]

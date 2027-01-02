@@ -66,7 +66,7 @@ The same inputs, JSON shapes, status codes and errors as the note routes of a Le
 | `GET /daily/{date}` | The daily note for `YYYY-MM-DD`, created from your template if missing |
 | `GET /periodic/{period}/{key}` | The note of `daily`, `weekly`, `monthly`, `quarterly` or `yearly` containing `key` (`YYYY-MM-DD`, `today`, `2026-W43`, `2026-10`), created if missing; `?create=false` answers `404` instead |
 | `GET /periodic/{period}/{key}/prev` | The latest existing note of that period before `key`'s |
-| `GET /search?q=&limit=&folder=&except=&since=` | `{"notes": [{id, path, kind, title, summary?, heading?, snippet?}], folder?, since?}`, `limit` up to 50. <Badge text="Next release" /> Best first. `folder` keeps the notes inside a folder, `except` leaves those inside one out, `since` (YYYY-MM-DD) those updated since that day in the owner's time zone. Conflict copies come only with `folder=conflicts`. The answer repeats `folder` and `since` as applied; an older Lever ignores them and leaves them out |
+| `GET /search?q=&limit=&folder=&except=&since=` | `{"notes": [{id, path, kind, title, summary?, heading?, snippet?}], folder?, since?}`, `limit` up to 50. Best first. `folder` keeps the notes inside a folder, `except` leaves those inside one out, `since` (YYYY-MM-DD) those updated since that day in the owner's time zone. Conflict copies come only with `folder=conflicts`. The answer repeats `folder` and `since` as applied; an older Lever ignores them and leaves them out |
 | `GET /notes/{id}/sections/{name}` | A named section a plugin owns; `404` none, `409 section_ambiguous` |
 | `PUT /notes/{id}/sections/{name}` | `{content, version?}` → Note |
 | `GET /settings` | Your effective settings, plus `serverTimezone` |

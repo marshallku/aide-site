@@ -71,7 +71,7 @@ The terminal offers your personas without a command, the vault's notes and the b
   the space you're in. It's in the command palette and in the menu of the status bar's **+** (on the Mac, click the arrow
   beside **+**; on Linux, right-click or press and hold **+**). Type to find one by its name.
 
-  <Badge text="Next release" /> Set **Where** to **In the background** to start it [without a tab](/docs/guides/terminal/#agents-in-the-background).
+  Set **Where** to **In the background** to start it [without a tab](/docs/guides/terminal/#agents-in-the-background).
 
   On Linux the arrow is beside **+** too. On the Mac and iPad the menu is the person button beside **+**, and **+**
   itself opens a new tab.
@@ -96,7 +96,7 @@ space already working on that card, else in the space you're looking at, and Lev
 the iPad and the iPhone; on a phone or a tablet, the persona starts on the computer the vault's terminal runs on, and if
 none can be reached, Lever says so.
 
-<Badge text="Next release" /> Set **Where** to **In the background** and it starts [in the background](/docs/guides/terminal/#agents-in-the-background), without opening a tab.
+Set **Where** to **In the background** and it starts [in the background](/docs/guides/terminal/#agents-in-the-background), without opening a tab.
 
 Lever never hands a card to a persona by itself: moving a card to another column or mentioning a persona hands nothing.
 
@@ -138,7 +138,7 @@ isn't sent.
 | `reviewer` | Reviewer | Reviews the staged change, else the last commit. It runs on the other agent than the pane you start it from (Codex from a Claude Code pane, Claude Code from a Codex pane, else Codex), only reads, and writes its review under `reviews/`. |
 | `morning-triage` | Morning triage | Reads today's note, the board and your overdue todos, then plans three priorities as a card. It only reads and adds. |
 | `release-check` | Release check | Checks what changed since the last release against the project's release steps. It never tags, pushes or releases. |
-| `debugger` | Debugger | <Badge text="Next release" /> Finds the cause of a reported problem in a folder's code and says how to fix it. It changes nothing. |
+| `debugger` | Debugger | Finds the cause of a reported problem in a folder's code and says how to fix it. It changes nothing. |
 
 To change a built-in, write a note with its id, such as `personas/reviewer.md`; your note replaces the built-in.
 
@@ -268,7 +268,7 @@ and told why:
 - With Codex, a command its sandbox stops fails instead of asking.
 - A persona that a [signal](/docs/guides/triggers/#signals) starts can only search the web, whatever its note
   allows, unless its trigger gives it [full access](/docs/guides/triggers/#signals).
-  <Badge text="Next release" /> A trigger can also hold it to [reading its folder](/docs/guides/triggers/#look-at-its-folder).
+  A trigger can also hold it to [reading its folder](/docs/guides/triggers/#look-at-its-folder).
 - Otherwise, a persona with `permissions: bypass` runs everything, as it does when you start it, except what its `deny` names
   (Claude Code). Give it a `deny` list for the commands you never want run while you're away.
 - <Badge text="Next release" /> With **Use the browser**, it opens web pages of its own, without your tabs, sign-ins or saved passwords. A persona a signal

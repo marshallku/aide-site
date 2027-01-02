@@ -78,7 +78,7 @@ kind waits:
 3. **Stands still since 09:10:** an agent that needs your answer.
 4. **Nothing is running there:** an agent that [stopped partway](#have-an-agent-that-stopped-partway-go-on).
 5. **Ready since 09:10:** a result or [suggestions](#decide-on-what-an-agent-suggests) to look at.
-   <Badge text="Next release" /> A message a trigger's model wasn't sure of says **Waiting since 09:10**, as nothing ran for it yet.
+   A message a trigger's model wasn't sure of says **Waiting since 09:10**, as nothing ran for it yet.
 
 Next also has work that didn't come from an agent, so it's there without agents too:
 
@@ -116,7 +116,9 @@ what they did since you last looked:
   [suggests something](#decide-on-what-an-agent-suggests) waits here too, with **Review**.
   So do [changes for Jira](/docs/guides/assistant/#ask-it-to-change-jira) you haven't approved yet, in one row that
   opens [Attention](/docs/guides/todos/#attention). Ones that weren't sent, or may have been sent, have a row under
-  **Stopped early or failed**.
+  **Stopped early or failed**. What an agent found when a trigger had it
+  [look into something](/docs/guides/triggers/#look-at-its-folder) waits here with
+  [**Fix**](/docs/guides/triggers/#fix-what-it-found).
 - **Running:** agents you [started from a Radar notice](#start-an-agent-on-a-notice), while they
   work. On the Mac and Linux, **Stop** ends one.
   The iPhone and iPad have **Stop** too. A [review of an agent's work](/docs/guides/personas/#have-an-agents-work-reviewed)
@@ -340,7 +342,7 @@ A notice you opened or put away is gone from Home on all your devices. It doesn'
 in the Feed, from a notification or from the character's bubble. One opened on Android stays until you open it elsewhere or put it
 away. The others leave after three days.
 
-<Badge text="Next release" /> A notice about a Slack message also leaves when you
+A notice about a Slack message also leaves when you
 [answer it in Slack](/docs/plugins/radar/#when-youve-already-answered), in the same thread or DM.
 
 Home shows four. Choose **n more** to see the rest, and **Show less** to fold them again. The section's title opens the
@@ -365,7 +367,7 @@ computer can be reached.
 3. Leave **Use this for reviews from #backend from now on** on if you want Lever to remember the choice.
 4. Choose **Start**. The agent opens in a new tab, and the notice leaves Home.
 
-<Badge text="Next release" /> Set **Where** to **In the background** and the agent works [without a tab](/docs/guides/terminal/#agents-in-the-background). Home still shows it
+Set **Where** to **In the background** and the agent works [without a tab](/docs/guides/terminal/#agents-in-the-background). Home still shows it
 with **Stop**, and its row opens it in a tab.
 
 The next review from the same repository or channel then has a button such as **Start Reviewer in api**, with why under

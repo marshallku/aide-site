@@ -5,7 +5,7 @@ sidebar:
     order: 3
 ---
 
-import { Aside, Badge, Steps } from "@astrojs/starlight/components";
+import { Aside, Steps } from "@astrojs/starlight/components";
 
 A vault is a folder of Markdown files. Lever reads and writes the files themselves, so the same folder opens in Obsidian, a text editor, git or a sync tool, and nothing about your notes is locked inside Lever.
 
@@ -109,11 +109,11 @@ Deleting a note moves it into the vault's archive (`.aide/archive/`); nothing is
 
 Scratch notes filed by [Organize](/docs/guides/scratch/) are archived the same way.
 
-<Badge text="Next release" /> One thing does delete for good: a plugin you gave `notes:purge`, for notes that hold only what it wrote ([Agent memory](/docs/plugins/agent-memory/#remove-what-it-wrote)).
+One thing does delete for good: a plugin you gave `notes:purge`, for notes that hold only what it wrote ([Agent memory](/docs/plugins/agent-memory/#remove-what-it-wrote)).
 
 ## Tidy up
 
-<Badge text="Next release" />
+
 
 **Settings › Notes › Tidy up** lists the notes that have grown large (over 25 KB) and the ones left untouched for 90 days. Choose a row to see its notes, and a note to open it. Journal notes, the board and the folders Lever writes don't count.
 

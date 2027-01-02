@@ -5,7 +5,7 @@ sidebar:
     order: 3
 ---
 
-import { Aside, Badge, Steps } from "@astrojs/starlight/components";
+import { Aside, Steps } from "@astrojs/starlight/components";
 
 보관소는 Markdown 파일이 든 폴더예요. Lever는 파일 자체를 읽고 쓰기 때문에 같은 폴더를 Obsidian, 텍스트 편집기, git, 동기화 도구에서도 열 수 있고, 노트가 Lever 안에 갇히는 일은 없어요.
 
@@ -109,11 +109,11 @@ Lever가 그대로 받아들일 수 없는 파일이 보관소에 있으면 설�
 
 [정리](/ko/docs/guides/scratch/)로 정리한 스크래치 노트도 같은 방식으로 보관돼요.
 
-<Badge text="다음 릴리스" /> 영구히 지우는 예외가 하나 있어요. `notes:purge` 권한을 준 플러그인은 자기가 쓴 내용만 있는 노트를 완전히 지울 수 있어요([에이전트 메모리](/ko/docs/plugins/agent-memory/#쓴-것-지우기)).
+영구히 지우는 예외가 하나 있어요. `notes:purge` 권한을 준 플러그인은 자기가 쓴 내용만 있는 노트를 완전히 지울 수 있어요([에이전트 메모리](/ko/docs/plugins/agent-memory/#쓴-것-지우기)).
 
 ## 정리하기
 
-<Badge text="다음 릴리스" />
+
 
 **설정 › 노트 › 정리하기**에서 커진 노트(25KB 초과)와 90일 동안 고치지 않은 노트를 볼 수 있어요. 줄을 누르면 목록이 나오고, 노트를 누르면 열려요. 저널 노트와 보드, Lever가 쓰는 폴더는 세지 않아요.
 

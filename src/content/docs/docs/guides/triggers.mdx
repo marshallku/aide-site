@@ -5,7 +5,6 @@ sidebar:
     order: 17
 ---
 
-import { Badge } from '@astrojs/starlight/components';
 import { Aside, Steps } from "@astrojs/starlight/components";
 
 Triggers run something for you when something happens: when a note appears in a folder, a
@@ -43,11 +42,11 @@ issue assigned to you, or what Radar tells you.
    is, the form says so and links to the setting.
 3. Under **Only if**, narrow it down: where, who, words in it, and for Radar what it asks for. You choose from what came in during
    the last 14 days, or type it with **Other…**. Bots and what you wrote yourself can be left out; for Slack messages they are at first.
-4. <Badge text="Next release" /> Under **Before it starts**, say what a [model checks](#before-it-starts), and how often it may start.
+4. Under **Before it starts**, say what a [model checks](#before-it-starts), and how often it may start.
 5. Look at **What it would have matched**: how many signals of the last 14 days fit it, and the newest five.
    It's empty for notes this computer doesn't [host](/docs/self-hosting/desktop-host/).
 6. Choose the agent, and if you like its space, folder and prompt.
-7. Choose **What it may do**: **Prepare only**, [**Look at its folder**](#look-at-its-folder) <Badge text="Next release" />, [**Prepare, then ask**](#prepare-then-ask), **Full access**, or the
+7. Choose **What it may do**: **Prepare only**, [**Look at its folder**](#look-at-its-folder), [**Prepare, then ask**](#prepare-then-ask), **Full access**, or the
    [file's default](#defaults-for-the-whole-file). With full access, anyone who can write where the signal comes from can steer an agent with
    full access on this computer, so say where and who.
 8. Change the name if you like, and press **Save**.
@@ -63,7 +62,7 @@ Give a trigger a new name in the form and it keeps its switch, its runs and what
 
 ### Before it starts
 
-<Badge text="Next release" /> A place and a person can't always say which messages you mean. Three settings in the form stand between a signal that fits and the agent:
+A place and a person can't always say which messages you mean. Three settings in the form stand between a signal that fits and the agent:
 
 - **What a model checks (optional)** takes a sentence, such as "Someone reports that something is broken in production". A small model reads each signal that fits the rest, and the agent starts only when it says yes.
 - **One start for each thread** keeps the replies in a thread from starting the agent again for 7 days. A bot that posts the same message in the same place again within an hour, with only its numbers changed, doesn't start it again either.
@@ -100,7 +99,7 @@ A card shows the trigger it would make: when it starts, only if what, which agen
 Under **Last 14 days** you see which signals would have started it, and which wouldn't.
 
 - If something is unclear, such as which agent, the card asks. Choose an answer, or say it.
-- <Badge text="Next release" /> Say what only reading can tell, such as "when a message in #cs looks like a payment error", and the card shows it as a condition [a model checks](#before-it-starts), in your words. A word to look for stays a word.
+- Say what only reading can tell, such as "when a message in #cs looks like a payment error", and the card shows it as a condition [a model checks](#before-it-starts), in your words. A word to look for stays a word.
 - To correct it, say so: "only in #builds". The same card changes. **Edit…** changes what the agent is asked, and **Change…** opens the form, filled in.
 - If you have already turned the card's trigger on, correcting it makes a new card. It says which trigger **Turn on** replaces, and **Undo** then brings the first one back. If you changed the first one yourself since, or saved it through the form, it stays and **Turn on** adds another.
 - If a plugin is off, or triggers are, the card says so and has the button that leads there.
@@ -111,7 +110,7 @@ Nothing is on until you press **Turn on**; saying yes doesn't do it. **Undo** ta
 To see what the agent would do before you turn a trigger on or save a change to it, press **Try on one** and pick a signal of the last 14 days. The agent runs once on it, and **Trial** on the card shows what it prepared.
 
 - It uses your agent's plan, like any run, and counts as one of the [agents at once](#how-many-agents-at-once) while it runs.
-- It only prepares, even if the trigger will have full access. <Badge text="Next release" /> With `"look"` it reads its folder. What comes after **Start** can't be tried.
+- It only prepares, even if the trigger will have full access. With `"look"` it reads its folder. What comes after **Start** can't be tried.
 - It turns nothing on, and it isn't in Automations. **Stop**, a corrected card, **Turn on**, **Save** and **Not now** end it.
 - It needs a Claude Code persona and at least one signal in the last 14 days. Otherwise the card says why you can't try it.
 
@@ -224,12 +223,12 @@ params = { command = 'echo "$AIDE_EVENT_KIND" >> "$HOME/aide-today.log"' }
 | `enabled` | `false` to keep it in the file but off. The switch on the page does the same. |
 | `allow_privileged` | Required for `spawn` and `check`. A `persona` doesn't need it: what it may run is up to its note. Started by a [signal](#signals), it can only search the web, unless `outside_access` is `"full"` or `"look"` for it. |
 | `params` | For `spawn`: `{ command = "…" }`, run with `/bin/sh`. For `persona`: `{ persona = "<id>" }`, and optionally `prompt`, `space` and `folder`. |
-| `judge` | <Badge text="Next release" /> For a trigger that a [signal](#signals) starts: what a model checks first, in 1 to 500 characters. See [Before it starts](#before-it-starts). |
-| `once_per` | <Badge text="Next release" /> For a trigger that a [signal](#signals) starts: `"thread"` starts once for each thread in 7 days. Without it, every reply can start it. |
-| `max_per_day` | <Badge text="Next release" /> For a trigger that a [signal](#signals) starts: how many times it may start a day. Without it, there is no limit. |
+| `judge` | For a trigger that a [signal](#signals) starts: what a model checks first, in 1 to 500 characters. See [Before it starts](#before-it-starts). |
+| `once_per` | For a trigger that a [signal](#signals) starts: `"thread"` starts once for each thread in 7 days. Without it, every reply can start it. |
+| `max_per_day` | For a trigger that a [signal](#signals) starts: how many times it may start a day. Without it, there is no limit. |
 | `timeout` | How long a command may run, such as `"30s"` or `"5m"`. 10 minutes unless you say; an hour for `persona`. |
 | `accept_external` | Lets what comes from outside fire it: `leverctl event emit`, the local API and [signals](#signals). |
-| `outside_access` | For a `persona`: what it may do when a signal starts it. `"prepare"` only searches the web. `"ask"` does the same, then waits for you to press [**Start**](#prepare-then-ask). <Badge text="Next release" /> `"look"` [only reads its folder](#look-at-its-folder), however it starts. `"full"` is everything its note allows. Without it, what [`[defaults]`](#defaults-for-the-whole-file) says, else `"prepare"`. |
+| `outside_access` | For a `persona`: what it may do when a signal starts it. `"prepare"` only searches the web. `"ask"` does the same, then waits for you to press [**Start**](#prepare-then-ask). `"look"` [only reads its folder](#look-at-its-folder), however it starts. `"full"` is everything its note allows. Without it, what [`[defaults]`](#defaults-for-the-whole-file) says, else `"prepare"`. |
 
 A trigger with a mistake is shown with its error on the page; the others keep working. A file that
 doesn't parse keeps the last good set.
@@ -250,7 +249,7 @@ outside_access = "prepare"
 | `parallel` | How many agents triggers run at once: 4 unless you say, `0` for no limit. See [How many agents at once](#how-many-agents-at-once). |
 | `waiting_results` | How many results may wait for you before nothing from outside starts another agent: 5 unless you say, `0` for no limit. See [Results that wait for you](#results-that-wait-for-you). |
 | `usage_limit` | How much of its 5-hour limit Claude or Codex may have used before scheduled agents wait for the reset, in percent: 70 unless you say, `0` for no limit. See [When the 5-hour limit is nearly used](#when-the-5-hour-limit-is-nearly-used). |
-| `outside_access` | What a `persona` may do when a signal starts it, for the triggers that don't say it themselves: `"prepare"`, `"look"` <Badge text="Next release" />, `"ask"` or `"full"`. |
+| `outside_access` | What a `persona` may do when a signal starts it, for the triggers that don't say it themselves: `"prepare"`, `"look"`, `"ask"` or `"full"`. |
 
 You can set them all under **Agents** on the Triggers page, too. It writes them into the file and keeps the rest as it is.
 
@@ -261,8 +260,8 @@ You can set them all under **Agents** on the Triggers page, too. It writes them 
 | `app.started`, `vault.opened` | Lever starts; a vault's first window opens. |
 | `action.<id>.completed`, `action.<id>.failed` | A command palette action ran. |
 | `note.created`, `note.changed` | A note appeared or changed (`path`, and `journal = "daily"` for today's daily note). |
-| `card.moved` <Badge text="Next release" /> | A card on the agent board moved to another column (`card`, `project`, `title`, `from`, `to`). Columns are `todo`, `doing`, `waiting` and `done`. |
-| `card.evidence` <Badge text="Next release" /> | A check was recorded on a card (`card`, `project`, `title`, `name`, `result`, and `at` when it has a commit). `result` is `pass` or `fail`. |
+| `card.moved` | A card on the agent board moved to another column (`card`, `project`, `title`, `from`, `to`). Columns are `todo`, `doing`, `waiting` and `done`. |
+| `card.evidence` | A check was recorded on a card (`card`, `project`, `title`, `name`, `result`, and `at` when it has a commit). `result` is `pass` or `fail`. |
 | `terminal.bell`, `terminal.exited`, `terminal.title` | A terminal pane rang, its shell ended, or its title changed. |
 | `agent.state` | A [coding agent](/docs/guides/terminal/#coding-agents) in one of the window's panes changed state: `tab`, `pane`, `kind` (`claude`, `codex`, …), `from` and `to`, and `wait` while it needs you. |
 | `focus.ended` | A focus ended (`reason`: `elapsed`, `stopped`, `done`, `replaced`, `skipped`). |
@@ -351,7 +350,7 @@ for running too often: the ones over the limit wait too. Turning the trigger off
 wait.
 
 A persona that a signal starts gets the signal after its prompt and only prepares an answer. It can
-search the web, but can't read or change anything on this computer, even with `permissions: bypass`. <Badge text="Next release" /> With
+search the web, but can't read or change anything on this computer, even with `permissions: bypass`. With
 [`"look"`](#look-at-its-folder) it reads its folder instead.
 This needs a Claude Code persona; others don't start. A prompt that starts with `/` or `!` isn't given a
 signal, so that persona doesn't start.
@@ -372,7 +371,7 @@ To decide each time instead, use `outside_access = "ask"`.
 
 ### Look at its folder
 
-<Badge text="Next release" /> With `outside_access = "look"`, on the trigger or in `[defaults]`, a persona looks into something by itself: it reads the files of its
+With `outside_access = "look"`, on the trigger or in `[defaults]`, a persona looks into something by itself: it reads the files of its
 folder, finds the cause and reports it. The built-in persona [Debugger](/docs/guides/personas/#built-in-personas) is written for this.
 
 - **It only reads.** It can open, list and search the files of its folder, and nothing else on this computer. It can't change a file, run a command, use the web or reach your
@@ -388,7 +387,7 @@ An older Lever doesn't know `"look"`: it doesn't run a trigger that says it, and
 
 ### Fix what it found
 
-<Badge text="Next release" /> When a persona that only looked has found something, press **Fix** under its report. The same persona starts again, with what it found still in mind, and makes the change.
+When a persona that only looked has found something, press **Fix** under its report. The same persona starts again, with what it found still in mind, and makes the change.
 
 - **Add a word of your own** in the field beside it if you like, such as "Keep the old name working".
 - **It works on a copy.** Lever makes a new branch and a Git worktree from what your folder has checked out, and the agent works only there. Your folder stays as it is. Changes you haven't committed aren't in the copy.
@@ -427,7 +426,7 @@ What the agent prepared is based on words other people wrote, so read it before 
 ### From a paired device
 
 When the computer that runs your triggers also [hosts your notes](/docs/self-hosting/desktop-host/), the results
-that wait there are on [Home](/docs/guides/home/#while-you-were-away) of each paired iPhone, iPad and desktop too. Read what the agent prepared, then press **Start** or **Not now**. Press **Fix** <Badge text="Next release" /> on [what an agent found](#fix-what-it-found), there or in [Automations](/docs/guides/automations/).
+that wait there are on [Home](/docs/guides/home/#while-you-were-away) of each paired iPhone, iPad and desktop too. Read what the agent prepared, then press **Start** or **Not now**. Press **Fix** on [what an agent found](#fix-what-it-found), there or in [Automations](/docs/guides/automations/).
 The agent starts on the computer that runs the trigger, never on the device you press it on.
 
 - Lever has to be open on that computer, with a window on those notes. When it isn't, or the computer can't be reached, the row stays and says so, without **Start**, **Fix** and **Not now**.
@@ -507,7 +506,7 @@ can't pause or resume the others.
   it, its timeout, and quitting Lever end everything still in that group, including what it left
   running in the background. A program that detaches itself on purpose (with `setsid`, say) keeps
   running.
-- Only one run of a trigger at a time, besides one you began with [**Start**](#prepare-then-ask). An event that comes in meanwhile is
+- Only one run of a trigger at a time, besides one you began with [**Start**](#prepare-then-ask) or [**Fix**](#fix-what-it-found). An event that comes in meanwhile is
   skipped, unless it is a [signal](#signals) or a missed time with `catch_up`, which wait.
 - At most 4 agents run at once unless you [change it](#how-many-agents-at-once).
 - Nothing from outside starts another agent while 5 results wait for you, unless you [change it](#results-that-wait-for-you).

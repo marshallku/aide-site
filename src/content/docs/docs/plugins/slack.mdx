@@ -5,7 +5,7 @@ sidebar:
     order: 20
 ---
 
-import { Aside, Badge, Steps } from "@astrojs/starlight/components";
+import { Aside, Steps } from "@astrojs/starlight/components";
 import PluginFacts from "#components/PluginFacts.astro";
 import PluginSettings from "#components/PluginSettings.astro";
 
@@ -100,7 +100,7 @@ haven't answered from it, and those go to the AI and, with `{{source slack}}`, i
 - **Never these channels** leaves channels out.
 - **Follow DMs** includes direct and group messages (on by default).
 - Joins, topic changes and link previews are left out.
-- <Badge text="Next release" /> An alert that a monitoring bot or webhook puts in an
+- An alert that a monitoring bot or webhook puts in an
   attachment or blocks is read whole, here and in the threads you save.
 
 When the plugin was disconnected for more than 2 minutes (the computer asleep, Lever closed), it reads

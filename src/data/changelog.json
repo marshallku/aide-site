@@ -5,6 +5,128 @@
             "version": "next",
             "items": [
                 {
+                    "id": "wiki",
+                    "title": {
+                        "en": "Wiki",
+                        "ko": "위키"
+                    },
+                    "manual": "guides/editor",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Branch to a new note opens the new note beside the one you're in: in the right panel on the Mac, Linux and iPad, in a sheet on iPhone, with the cursor at its end. The card under the block opens it there again. Press ⌥⌘B on the Mac, Ctrl+Alt+B on Linux.",
+                        "ko": "새 노트로 가지 치기를 하면 새 노트가 지금 노트 옆에 열려요. Mac, Linux, iPad에서는 오른쪽 패널에, iPhone에서는 시트로 열리고 커서는 맨 끝에 놓여요. 블록 아래 카드를 누르면 그 자리에 다시 열려요. 단축키는 Mac에서 ⌥⌘B, Linux에서 Ctrl+Alt+B예요."
+                    }
+                },
+                {
+                    "id": "home",
+                    "title": {
+                        "en": "Home",
+                        "ko": "홈"
+                    },
+                    "manual": "guides/home",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Ask an agent to change Home: “put my reading list on Home”. It adds, moves, sets or removes one widget with leverctl home, and only when you ask. What it added says “Added by Claude Code” while you arrange Home, until you choose Keep. On the Mac, Linux, iPhone and iPad.",
+                        "ko": "에이전트에게 홈을 바꿔 달라고 할 수 있어요: “읽는 책 목록을 홈에 올려 줘”. 부탁할 때만 leverctl home으로 위젯을 하나씩 추가하거나 옮기고, 설정하거나 뺍니다. 에이전트가 추가한 위젯에는 홈을 편집할 때 “Claude Code이(가) 추가함”이라고 표시되고, 남기기를 고르면 사라져요. Mac, Linux, iPhone, iPad에서 됩니다."
+                    }
+                },
+                {
+                    "id": "terminal",
+                    "title": {
+                        "en": "Terminal",
+                        "ko": "터미널"
+                    },
+                    "manual": "guides/terminal",
+                    "kind": "changed",
+                    "text": {
+                        "en": "See which past agent sessions were one piece of work, whatever project or computer each ran on: with Agent memory's Keep sessions on, leverctl work list puts them together, and show says why each belongs and how to open it again. leverctl work questions asks about the rest, and your answers stay in the note agents/links. With Read pull requests' titles on too, it finds the sessions of one ticket. On the Mac and Linux.",
+                        "ko": "지난 에이전트 세션 중 하나의 작업이었던 것을 프로젝트나 컴퓨터가 달라도 함께 볼 수 있어요. Agent memory의 세션 보관을 켜면 leverctl work list가 세션을 묶어 주고, show는 묶은 이유와 다시 여는 방법을 알려 줘요. 나머지는 leverctl work questions가 물어보고, 답은 agents/links 노트에 남아요. 풀 리퀘스트 제목 읽기도 켜면 같은 티켓의 세션을 찾아요. Mac과 Linux에서 돼요."
+                    }
+                },
+                {
+                    "id": "browser",
+                    "title": {
+                        "en": "Browser",
+                        "ko": "브라우저"
+                    },
+                    "manual": "guides/browser",
+                    "kind": "changed",
+                    "text": {
+                        "en": "The browser shows inside Lever's window: open the Browser section and browse there, tabs, downloads and extensions included. To keep it in a window of its own, turn off Show pages in Lever's window in Settings › Core plugins › Browser. Mac with Apple silicon, and Linux on Wayland with GTK 4.24 or later.",
+                        "ko": "브라우저가 Lever 창 안에 열려요. 브라우저 섹션을 열면 탭, 다운로드, 확장 프로그램까지 그 자리에서 쓸 수 있어요. 별도 창으로 쓰려면 설정 › 코어 플러그인 › 브라우저에서 Lever 창에서 페이지 보기를 끄세요. Apple Silicon Mac과, Wayland에서 GTK 4.24 이상을 쓰는 Linux에서 돼요."
+                    }
+                },
+                {
+                    "id": "browser",
+                    "title": {
+                        "en": "Browser",
+                        "ko": "브라우저"
+                    },
+                    "manual": "guides/browser",
+                    "kind": "changed",
+                    "text": {
+                        "en": "An agent can open a page nobody sees to test what it built, with leverctl browser open --headless. See it under Agents' pages in the Browser section, use it yourself, open it in a tab or split it beside your terminal; when the agent needs you, to sign in for example, Lever tells you and waits for Done. A page nobody uses rests, then closes after 5 minutes.",
+                        "ko": "에이전트가 만든 화면을 시험할 때 보이지 않는 페이지를 열 수 있어요(leverctl browser open --headless). 브라우저 섹션의 ‘에이전트의 페이지’에서 그 페이지를 보고, 직접 쓰고, 탭으로 열거나 터미널 옆에 나눠 띄울 수 있어요. 로그인처럼 사람이 필요하면 Lever가 알려 주고, 완료를 누를 때까지 기다려요. 아무도 쓰지 않는 페이지는 쉬다가 5분 뒤에 닫혀요."
+                    }
+                },
+                {
+                    "id": "browser",
+                    "title": {
+                        "en": "Browser",
+                        "ko": "브라우저"
+                    },
+                    "manual": "guides/browser",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Your agents and the assistant can use the browser on their own, on a schedule too: turn on Use the browser in an agent's form, or in Settings › Assistant › Simple todos. They open pages nobody sees, without your sign-ins, and can't reach your tabs or saved passwords.",
+                        "ko": "에이전트와 어시스턴트가 스스로 브라우저를 쓸 수 있어요. 예약 실행에서도요. 에이전트 양식이나 설정 › 어시스턴트 › 간단한 할 일에서 브라우저 사용을 켜세요. 로그인 정보 없이 아무에게도 보이지 않는 페이지를 열고, 내 탭과 저장된 비밀번호에는 접근하지 못해요."
+                    }
+                },
+                {
+                    "id": "triggers",
+                    "title": {
+                        "en": "Triggers",
+                        "ko": "트리거"
+                    },
+                    "manual": "guides/triggers",
+                    "kind": "changed",
+                    "text": {
+                        "en": "A trigger can start its agent in one of your projects. In the triggers file, set project to a project's name, or to \"auto\" for the project the Slack channel, Jira project or GitHub repository belongs to. When that isn't certain, nothing starts: the message waits and asks which project it is for, and can remember its channel for the one you pick. The agent gets no more access than the project allows. On Mac and Linux, and the question also on a paired iPhone or iPad.",
+                        "ko": "트리거가 내 프로젝트에서 에이전트를 시작할 수 있어요. 트리거 파일에서 project에 프로젝트 이름을 적거나, \"auto\"를 적어 Slack 채널, Jira 프로젝트, GitHub 저장소가 속한 프로젝트를 따르게 하세요. 확실하지 않으면 아무것도 시작하지 않아요. 메시지가 기다리면서 어느 프로젝트 일인지 물어보고, 고른 프로젝트에 그 채널을 기억해 둘 수 있어요. 에이전트는 프로젝트가 허용한 것보다 많은 권한을 받지 않아요. Mac과 Linux에서 쓸 수 있고, 물어보는 줄은 페어링한 iPhone이나 iPad에도 보여요."
+                    }
+                },
+                {
+                    "id": "gcal",
+                    "title": {
+                        "en": "Google Calendar",
+                        "ko": "Google Calendar"
+                    },
+                    "manual": "plugins/gcal",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Ask the assistant to add an event to your calendar. A card shows the day, the time, the calendar and what else you have then, and Lever adds the event only after you press Create event, or Approve all for several. Undo on the card removes it again. It's off until you turn on Lever can act here in Calendar's settings, and Google asks for permission again the first time. On the Mac, Linux, iPhone and iPad.",
+                        "ko": "어시스턴트에게 캘린더에 일정을 추가해 달라고 하세요. 카드에 날짜, 시간, 캘린더, 그 시간에 있는 다른 일정이 나오고, 일정 만들기(여러 개면 모두 승인)를 눌러야 Lever가 추가해요. 카드의 실행 취소를 누르면 다시 지워요. 캘린더 설정에서 Lever가 바꿀 수 있음을 켜기 전까지는 꺼져 있고, 처음에는 Google이 권한을 다시 물어요. Mac, Linux, iPhone, iPad에서 돼요."
+                    }
+                },
+                {
+                    "id": "radar",
+                    "title": {
+                        "en": "Radar",
+                        "ko": "레이더"
+                    },
+                    "manual": "plugins/radar",
+                    "kind": "changed",
+                    "text": {
+                        "en": "Radar can see which coding sessions and Slack threads are one piece of work, even across projects and computers: turn on Put sessions of one work together in its settings. A message about a pull request or thread you gave a session then reaches you once, about that work. Past sessions count when Agent memory keeps them.",
+                        "ko": "레이더가 프로젝트나 컴퓨터가 달라도 하나의 작업인 코딩 세션과 Slack 스레드를 함께 볼 수 있어요. 레이더 설정에서 한 작업의 세션 묶기를 켜세요. 세션에 알려 준 풀 리퀘스트나 스레드에 관한 메시지는 그 작업의 일로 한 번만 알려 줘요. 에이전트 메모리가 보관한 지난 세션도 포함해요."
+                    }
+                }
+            ]
+        },
+        {
+            "version": "1.0.76",
+            "items": [
+                {
                     "id": "agent-memory",
                     "title": {
                         "en": "Agent memory",
@@ -187,16 +309,16 @@
                     }
                 },
                 {
-                    "id": "gcal",
+                    "id": "triggers",
                     "title": {
-                        "en": "Google Calendar",
-                        "ko": "Google Calendar"
+                        "en": "Triggers",
+                        "ko": "트리거"
                     },
-                    "manual": "plugins/gcal",
+                    "manual": "guides/triggers",
                     "kind": "changed",
                     "text": {
-                        "en": "Ask the assistant to add an event to your calendar. A card shows the day, the time, the calendar and what else you have then, and Lever adds the event only after you press Create event, or Approve all for several. Undo on the card removes it again. It's off until you turn on Lever can act here in Calendar's settings, and Google asks for permission again the first time. On the Mac, Linux, iPhone and iPad.",
-                        "ko": "어시스턴트에게 캘린더에 일정을 추가해 달라고 하세요. 카드에 날짜, 시간, 캘린더, 그 시간에 있는 다른 일정이 나오고, 일정 만들기(여러 개면 모두 승인)를 눌러야 Lever가 추가해요. 카드의 실행 취소를 누르면 다시 지워요. 캘린더 설정에서 Lever가 바꿀 수 있음을 켜기 전까지는 꺼져 있고, 처음에는 Google이 권한을 다시 물어요. Mac, Linux, iPhone, iPad에서 돼요."
+                        "en": "Fix what an agent found with one press. Under the report of a run that only looked at its folder, press Fix, with a word of your own if you like: the same agent goes on from what it found, in a new branch and git worktree, and asks before it changes anything. The arrow beside Fix has it work in a tab or in the background. The row shows how it goes, its branch and the changed files. Nothing is committed or pushed for you. On Mac and Linux, and from a paired iPhone or iPad.",
+                        "ko": "에이전트가 알아낸 것을 한 번에 고치게 할 수 있어요. 폴더를 살펴보기만 한 실행의 보고 아래에서 고치기를 누르세요. 덧붙일 말을 적어도 돼요. 같은 에이전트가 알아낸 내용을 이어받아 새 브랜치와 git 워크트리에서 일하고, 바꾸기 전에 물어봐요. 고치기 옆의 화살표에서 탭과 백그라운드 중 어디서 일할지 고를 수 있어요. 줄에는 어떻게 되어 가는지와 브랜치, 바뀐 파일이 보여요. 대신 커밋하거나 푸시하지 않아요. Mac과 Linux에서, 그리고 페어링한 iPhone이나 iPad에서 쓸 수 있어요."
                     }
                 },
                 {
