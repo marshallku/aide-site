@@ -5,7 +5,7 @@ sidebar:
     order: 1
 ---
 
-import { Aside, Tabs, TabItem } from "@astrojs/starlight/components";
+import { Aside, Badge, Tabs, TabItem } from "@astrojs/starlight/components";
 
 Every note in Lever is a Markdown file, and you edit it in one live-preview editor that is the same on the iPhone, the Mac and Linux. What you type stays plain Markdown; the editor only styles it and hides the syntax on lines your cursor isn't on.
 
@@ -121,11 +121,21 @@ A paragraph, a list item (with what's under it) or a quote can be connected to o
 
 - **Memo**: a `> [!memo]` callout right under the block, for a remark about it. It stays with the block when you extract it.
 - **Extract to a new note**: the block (and its memo) moves to a new note beside this one, which links back with `source:`; here it becomes a link to the new note. If the block changed meanwhile it stays in both notes, and Lever says so. A block that other notes point at stays where it is: copy its link instead.
-- **Branch to a new note**: grows a new note out of this one and keeps your text here. Name it (the first words are filled in) and Lever makes it beside this note with a copy of the block, or of every whole block your selection touches, `source:` pointing back and a `branch:` id that ties the two together. Here a `> [!branch] [[New note]]` callout goes under the block, and Lever draws it as a card with the new note's title and first lines; click the card to open the note in a new tab (on the iPhone, it opens on top). When the editor is wide enough, the card sits in the margin beside its block instead, like a comment; with the sidebar or right panel taking the room, or on the iPhone, it stays under the block. Point at a card to highlight its block. A block can have several branches: the card says **+n more**, click it to list them all. On the Mac it's also **Edit › Branch to a New Note…**, and on the Mac and Linux it's in the command palette. Lever says **Branched to …** once this note is saved with the link; if the link couldn't be added, it says so and offers **Add link**.
+- **Branch to a new note**: grows a new note out of this one and keeps your text here. Name it (the first words are filled in) and Lever makes it beside this note with a copy of the block, or of every whole block your selection touches, `source:` pointing back and a `branch:` id that ties the two together. Here a `> [!branch] [[New note]]` callout goes under the block, and Lever draws it as a card with the new note's title and first lines; click the card to open the note. When the editor is wide enough, the card sits in the margin beside its block instead, like a comment; with the sidebar or right panel taking the room, or on the iPhone, it stays under the block. Point at a card to highlight its block. A block can have several branches: the card says **+n more**, click it to list them all. On the Mac it's also **Edit › Branch to a New Note…**, and on the Mac and Linux it's in the command palette. See [Growing a note beside this one](#growing-a-note-beside-this-one) for where it opens. Lever says **Branched to …** once this note is saved with the link; if the link couldn't be added, it says so and offers **Add link**.
 - **Link to a note…**: pick a note, and the block shows there under **Linked** (`![[This note#^id]]`), once.
 - **Copy link**: `[[This note#^id]]`, to paste anywhere. On a heading, `[[This note#Heading]]`.
 
 Each gives the block an id (` ^k3x9qa`) where Obsidian looks for it, so the links work there too.
+
+### Growing a note beside this one
+
+<Badge text="Next release" /> A branched note opens next to the note it came from, so you can write the thought out without losing your place. Until that release, the card opens the note in a new tab (on the iPhone, on top).
+
+1. Put the cursor in a block and press <kbd>⌥</kbd><kbd>⌘</kbd><kbd>B</kbd> (<kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>B</kbd> on Linux), or choose **Branch to a new note** from the block's menu or the **Connect** button.
+2. Name the note and press <kbd>Return</kbd>. It opens in the right panel with the cursor at its end, and your first note stays where it is. On the iPhone it opens in a sheet.
+3. Write, then choose **Close** (**Done** on the iPhone). The right panel goes back to what it showed before.
+
+Click the card under the block to open the note there again. <kbd>⌘</kbd>-click it (<kbd>Ctrl</kbd>-click or the middle button on Linux), or choose **Open in New Tab** at the top of the panel, to give it a tab. A note that already has a tab opens in that tab.
 
 ## Images and embeds
 
